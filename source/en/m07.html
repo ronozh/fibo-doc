@@ -1,0 +1,190 @@
+<!--SUMMARY
+Bank bills, NCDs, commercial paper, Treasury Notes, repo and term deposits; discount versus yield; how BBSW is built; the RBA cash rate, AONIA and open market operations.
+SUMMARY-->
+<!--BRIEF
+The money market covers borrowing and lending under a year: bank bills, NCDs, commercial paper, Treasury Notes, repo and deposits, priced with simple interest. NCDs are tradable securities; term deposits are non-transferable contracts with no market price, protected by the deposit guarantee and depositor priority.
+The RBA sets the cash rate target and publishes the cash rate (AONIA), Australia's overnight risk-free rate alongside SOFR, SONIA and €STR. BBSW is calculated by ASX from Prime Bank bill and NCD transactions in a morning window, with fallbacks, and is the floating rate in most AUD swaps and FRNs. Watch quote bases: a US bill discount rate differs from a yield by several basis points.
+BRIEF-->
+<p class="lead">The money market is where borrowing and lending for less than a year happens: overnight, for a week, for three months. Its rates are the foundation of every yield curve, and two of them, BBSW and AONIA, are the reference rates for trillions of dollars of Australian loans, bonds and swaps. If the market data platform gets these wrong, almost everything downstream is wrong.</p>
+
+<h2 id="what">What the money market is for</h2>
+<p>Every organisation has cash that arrives and leaves at different times. The money market smooths those gaps.</p>
+<ul>
+<li><strong>Borrowers:</strong> banks (funding their loan books short-term), the government (Treasury Notes for cash management), companies (commercial paper), dealers (repo to fund bond inventory).</li>
+<li><strong>Lenders:</strong> money market funds, corporate treasurers with surplus cash, super funds' cash allocations, state government treasuries, other banks, and the central bank itself.</li>
+</ul>
+<p>Money market instruments are short, usually high quality, and mostly priced with simple interest (Module 2) on an ACT/365 Fixed basis in Australia.</p>
+
+<h2 id="instruments">The instruments</h2>
+<table>
+<thead><tr><th>Instrument</th><th>Issuer or parties</th><th>Form</th><th>Tradable?</th></tr></thead>
+<tbody>
+<tr><td>{{g:bank-bill|Bank bill}}</td><td>Bank (as acceptor)</td><td>Discount security: pays face at maturity, no coupon</td><td>Yes</td></tr>
+<tr><td>{{g:ncd|Negotiable certificate of deposit (NCD)}}</td><td>Bank</td><td>Discount security, usually 1 to 6 months. In Australia NCDs have largely replaced accepted bills as the main short-term bank paper</td><td>Yes: "negotiable" means it can be transferred</td></tr>
+<tr><td>{{g:cp|Commercial paper (CP)}}</td><td>Companies, banks, SSAs (called promissory notes in Australia)</td><td>Unsecured discount security, days to a year</td><td>Yes, though secondary trading is thin</td></tr>
+<tr><td>{{g:treasury-note|Treasury Note}}</td><td>Australian Government (AOFM)</td><td>Discount security, up to 12 months</td><td>Yes</td></tr>
+<tr><td>{{g:repo|Repurchase agreement (repo)}}</td><td>Any two parties; the RBA uses repo for its operations</td><td>Sale of a security with an agreement to buy it back later: a collateralised loan</td><td>No: a bilateral contract</td></tr>
+<tr><td>{{g:term-deposit|Term deposit}}</td><td>Bank and depositor</td><td>Deposit for a fixed term at a fixed rate</td><td>No</td></tr>
+</tbody></table>
+<p>US equivalents: Treasury bills, certificates of deposit, commercial paper and a very large repo market. UK: Treasury bills, CDs and gilt repo.</p>
+
+<h3 id="term-deposits">Why a term deposit cannot be traded</h3>
+<div class="bq"><p class="bq-q">A term deposit and an NCD both lend money to a bank for three months. Why can one be sold and not the other?</p><p>An NCD is a security issued to be transferable: whoever holds it on maturity gets paid, so it can be sold to anyone, and it has a market price. A term deposit is a private contract between the bank and a named depositor. The terms do not allow the depositor to transfer it, so there is no secondary market and no market price. To get money out early the depositor must ask the bank to break the deposit, usually with notice (many Australian banks require 31 days, a practice linked to APRA's liquidity rules) and a reduced interest rate. For the market data platform, term deposits generate no market data: they are valued from the bank's own funding curve, which is derived data.</p></div>
+<p>Deposits have protections that bonds and NCDs do not:</p>
+<ul>
+<li>The {{g:fcs|Financial Claims Scheme (FCS)}}, the Australian Government's deposit guarantee, covers deposits up to A$250,000 per account holder per authorised deposit-taking institution (ADI).</li>
+<li>{{g:depositor-priority|Depositor priority}}: under the Banking Act, if an ADI is wound up, depositors in Australia rank ahead of other unsecured creditors, including senior bondholders. This is one reason senior bank bonds yield more than deposits.</li>
+</ul>
+
+<h2 id="discount-vs-coupon">Discount instruments versus coupon instruments</h2>
+<p>A discount instrument pays nothing until maturity, when it pays face value. You buy it for less than face; the difference is your interest. A coupon instrument (a bond) pays interest along the way.</p>
+<p>In Australia, bank bills, NCDs and Treasury Notes are quoted as a yield, and the price is calculated from it:</p>
+<div class="formula"><var>P</var> = <span class="frac"><span><var>F</var></span><span>1 + <var>r</var> &times; <var>d</var> / 365</span></span><span class="where">P = price; F = face value; r = yield (decimal); d = days to maturity.</span></div>
+<div class="example"><h4>Pricing a 90-day bank bill</h4>
+<p>A$1,000,000 face, 90 days to maturity, yield 4.35%.</p>
+<ol class="steps">
+<li>Year fraction = 90 / 365 = 0.246575.</li>
+<li>1 + 0.0435 &times; 0.246575 = 1.010726.</li>
+<li>Price = 1,000,000 / 1.010726 = <strong>A$989,387.80</strong> (98.9388 per 100).</li>
+<li>Interest earned = 1,000,000 &minus; 989,387.80 = A$10,612.20 over 90 days.</li>
+</ol></div>
+<p>The US quotes Treasury bills differently, as a <strong>discount rate</strong> on face value over a 360-day year: <var>P</var> = <var>F</var> &times; (1 &minus; <var>d</var>&nbsp;&times;&nbsp;<var>t</var>/360). A 91-day bill at a 4.20% discount rate is priced at 98.9383. Its money market yield is (100/98.9383 &minus; 1) &times; 360/91 = 4.245%, and its bond-equivalent yield on a 365-day basis is 4.304%. The same instrument, three numbers: another reason the market data platform must store the quote type.</p>
+<div class="callout warn"><span class="callout-title">Classic data error</span><p>A discount rate is stored as if it were a yield. For a 3-month bill at around 4%, the gap is about 5 bp. That is larger than the tolerance of most money market checks, but too small to look obviously wrong to a human.</p></div>
+
+<h2 id="repo">Repo: secured borrowing</h2>
+<p>In a repo, one party sells a security (say, an ACGB) and agrees to buy it back on a set date at a set higher price. Economically it is a loan secured by the bond. The difference between the two prices is interest at the {{g:repo-rate|repo rate}}. The lender protects itself with a {{g:haircut|haircut}}: it lends less than the bond's value.</p>
+<div class="example"><h4>A 7-day repo</h4>
+<ol class="steps">
+<li>A dealer needs A$10m for 7 days to fund bonds it holds. It delivers ACGBs worth A$10.2m (market value) to a lender and receives A$10m: a 2% haircut ((10.2 &minus; 10.0) / 10.2 &asymp; 1.96%, usually stated as 2%).</li>
+<li>Repo rate 3.85%, ACT/365: interest = 10,000,000 &times; 0.0385 &times; 7/365 = <strong>A$7,383.56</strong>.</li>
+<li>After 7 days the dealer pays back A$10,007,383.56 and receives the bonds.</li>
+</ol>
+<p>Market data used: the repo rate, and the bond's price for the collateral value and margin calls during the trade. If the bond price drops, the lender calls for more collateral.</p></div>
+<p>A reverse repo is the same trade from the lender's side. The RBA's open market operations are mostly repo (next section), so repo is central to how the policy rate reaches the market.</p>
+
+<h2 id="cash-rate">The RBA cash rate, AONIA and open market operations</h2>
+<p>The {{g:cash-rate|cash rate}} is the interest rate on unsecured overnight loans between banks. Banks lend to each other overnight to manage the balances in their Exchange Settlement (ES) accounts at the RBA, which they use to settle payments with each other.</p>
+<ul>
+<li>The RBA sets a <strong>cash rate target</strong>. Monetary policy decisions are made by the RBA's Monetary Policy Board, which meets eight times a year.</li>
+<li>The RBA publishes the actual cash rate each business day, calculated from transactions reported by banks. That published rate is also known as {{g:aonia|AONIA}} (Australian Overnight Index Average) and serves as the AUD overnight risk-free reference rate, the equivalent of SOFR (US), SONIA (UK) and €STR (euro area).</li>
+<li>The RBA keeps the cash rate at its target through {{g:omo|open market operations (OMO)}}: buying and selling securities and conducting repo to adjust the supply of ES balances, and through standing facilities that let banks borrow from or deposit with the RBA at rates set around the target. With the large volume of ES balances created since 2020, the cash rate has tended to sit slightly below the target.</li>
+</ul>
+<table>
+<caption>Overnight reference rates</caption>
+<thead><tr><th>Currency</th><th>Rate</th><th>Administrator</th><th>Secured?</th><th>Day count</th></tr></thead>
+<tbody>
+<tr><td>AUD</td><td>AONIA (the cash rate)</td><td>RBA</td><td>Unsecured</td><td>ACT/365F</td></tr>
+<tr><td>USD</td><td>SOFR (Secured Overnight Financing Rate)</td><td>Federal Reserve Bank of New York</td><td>Secured (Treasury repo)</td><td>ACT/360</td></tr>
+<tr><td>GBP</td><td>SONIA (Sterling Overnight Index Average)</td><td>Bank of England</td><td>Unsecured</td><td>ACT/365F</td></tr>
+<tr><td>EUR</td><td>€STR (euro short-term rate)</td><td>European Central Bank</td><td>Unsecured</td><td>ACT/360</td></tr>
+</tbody></table>
+<p>The market's expectation of future cash rates is visible in ASX 30-day interbank cash rate futures and in overnight index swaps (Module 8). Every RBA decision day is a known date on which short-end rates can jump; checks should expect larger moves on those days.</p>
+
+<h2 id="bbsw">BBSW: how the bank bill swap rate is built</h2>
+<p>{{g:bbsw|BBSW}} (bank bill swap rate) is the benchmark rate for Australian bank short-term paper, published for 1-, 2-, 3-, 4-, 5- and 6-month tenors. It is the floating rate in most AUD interest rate swaps and FRNs, so it is one of the most important numbers in Australian finance.</p>
+<p>ASX has administered BBSW since 2017, and calculates it from actual market transactions:</p>
+<ol>
+<li><strong>Eligible instruments.</strong> Bank bills and NCDs issued by a defined set of "Prime Banks" (the major banks whose paper is the most liquid), maturing in the standard tenor windows.</li>
+<li><strong>Rate set window.</strong> Transactions are collected during a window on each Sydney business morning (8:30 am to 10:00 am under the current conventions).</li>
+<li><strong>Calculation waterfall.</strong> First, a volume-weighted average price (VWAP) of eligible transactions in each tenor, provided there is enough volume (with a regression-based method as an alternative). If there is not enough, the second level uses the national best bid and offer (NBBO) from trading venues. A further fallback hierarchy covers the case where neither works.</li>
+<li><strong>Publication.</strong> The rates are published shortly after the window, around 10:30 am Sydney time, and distributed through vendors (Bloomberg, LSEG and others).</li>
+</ol>
+<p>BBSW is a "term" rate: it fixes a rate for the coming 1 to 6 months on the first day, and it includes a small bank credit premium because it reflects bank paper. That is why 3-month BBSW is usually above the expected average of the overnight cash rate over the next 3 months; the gap is the BBSW&ndash;OIS spread, which widens when banks are under stress (it spiked in 2008 and briefly in March 2020). BBSW is a "significant financial benchmark" regulated by ASIC, and swaps and FRNs have contractual fallbacks to a compounded AONIA-based rate if BBSW ever stopped.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>The BBSW fixing is a single value per tenor per day from a single authoritative administrator. The check is not "is it plausible" so much as "is it the official value": compare the vendor value with the ASX publication, confirm the date and tenor, and make sure the market data platform does not use a provisional or prior-day value. A wrong fixing propagates into every FRN coupon and swap reset that day.</p></div>
+
+<h2 id="futures">Money market futures and forward rates</h2>
+<p>ASX 90-day bank bill futures let traders lock in a 3-month rate for a future period. They are quoted as 100 minus the yield: a price of 95.70 means 4.30%. At expiry they are cash settled against 3-month BBSW. The ASX 30-day interbank cash rate futures do the same for the average cash rate over a calendar month. In the US, SOFR futures at CME play the same role.</p>
+<p>Because a price of 100 minus yield moves up when rates fall, a bank bill futures position behaves like a bill: buying the future benefits from falling rates. Each 0.01 change is worth about A$24 per A$1 million contract, varying slightly with the rate level (at 4.30% it is A$24.14).</p>
+<p>From two money market rates you can derive the market's implied rate for the period between them. If 90-day bills yield 4.35% and 180-day NCDs yield 4.50%, the implied 90-day rate starting in 90 days is about 4.60%: ((1 + 0.045 &times; 180/365) / (1 + 0.0435 &times; 90/365) &minus; 1) &times; 365/90. These forward rates are the building blocks of curve construction in Module 8.</p>
+
+<h2 id="who">Who borrows, who lends, and what the market data platform sees</h2>
+<table>
+<thead><tr><th>Data</th><th>Source</th><th>Frequency</th><th>Key</th></tr></thead>
+<tbody>
+<tr><td>Cash rate target</td><td>RBA</td><td>Changes on decision days</td><td>Date</td></tr>
+<tr><td>AONIA (published cash rate)</td><td>RBA</td><td>Each Sydney business day</td><td>Date</td></tr>
+<tr><td>BBSW 1&ndash;6M</td><td>ASX</td><td>Each Sydney business day, morning</td><td>Tenor + date</td></tr>
+<tr><td>Bank bill and NCD yields by tenor</td><td>Dealers, brokers, vendors</td><td>Intraday, snapped end of day</td><td>Issuer or generic + tenor + snap + date</td></tr>
+<tr><td>Treasury Note yields</td><td>Dealers, AOFM tender results</td><td>Daily; tenders when held</td><td>ISIN + snap + date</td></tr>
+<tr><td>Repo rates</td><td>Dealers, brokers, RBA operations</td><td>Daily</td><td>Collateral type + term + snap + date</td></tr>
+<tr><td>Bank bill and cash rate futures</td><td>ASX settlement prices</td><td>Daily</td><td>Contract (month) + date</td></tr>
+<tr><td>Term deposit rates</td><td>The bank itself (internal)</td><td>When changed</td><td>Product + term + effective date</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- The money market covers borrowing and lending under a year: bank bills, NCDs, commercial paper, Treasury Notes, repo and deposits. Australia prices them with simple interest on ACT/365.
+- NCDs and bills are transferable securities with market prices; term deposits are non-transferable contracts with no market price, protected by the FCS and depositor priority.
+- Australian discount securities are quoted as a yield; US bills as a discount rate. Store which, because they differ by several bp.
+- Repo is a loan secured by a security; the haircut protects the lender. RBA open market operations work mostly through repo.
+- The RBA sets the cash rate target; the published cash rate is AONIA, the AUD overnight risk-free rate (equivalents: SOFR, SONIA, €STR).
+- BBSW is built by ASX from Prime Bank bill and NCD transactions in a morning window, with NBBO and fallbacks. It is the floating rate in most AUD swaps and FRNs, and includes a bank credit premium over expected overnight rates.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Price a A$5m face 60-day NCD at a yield of 4.20%.
+A: 5,000,000 / (1 + 0.042 &times; 60/365) = 5,000,000 / 1.0069041 = A$4,965,716.
+Q: Why does a term deposit have no market price, while an NCD does?
+A: An NCD is a negotiable security that can be sold to anyone, so it trades and has a price. A term deposit is a non-transferable contract between the bank and the depositor; it cannot be sold, only broken by agreement with the bank.
+Q: A dealer repos A$50m of semi-government bonds with a 3% haircut. How much cash does it receive, and why is there a haircut?
+A: About A$50m &times; (1 &minus; 0.03) = A$48.5m (precisely, cash = market value of collateral &times; (1 &minus; haircut)). The haircut protects the cash lender against a fall in the collateral's value if the borrower defaults.
+Q: What is AONIA and who administers it? Name its USD and GBP equivalents.
+A: AONIA is the Australian Overnight Index Average, the RBA's published measure of the interbank overnight cash rate, administered by the RBA. USD: SOFR (New York Fed). GBP: SONIA (Bank of England).
+Q: Describe the three levels of the BBSW calculation waterfall.
+A: First, volume-weighted average of eligible Prime Bank bill and NCD transactions in the rate set window (with a regression method as an alternative). Second, if there is not enough volume, the national best bid and offer from trading venues. Third, a hierarchy of fallback methods.
+Q: Why is 3-month BBSW normally higher than the 3-month OIS rate (the expected average cash rate)?
+A: BBSW reflects term bank paper, so it includes a premium for bank credit risk and for locking funds away for 3 months, while OIS reflects only the expected overnight rate. The gap widens in times of bank stress.
+Q: A vendor's 3-month T-bill "yield" for USD is 4.20%, but your yield-based check against another source at 4.25% raises a 5 bp break. What might explain it?
+A: One source may be quoting the discount rate (4.20%) and the other the money market yield (about 4.25% for a 91-day bill). They are the same bill. Check the quote type.
+QUIZ-->
+
+<!--PLATFORM
+ref: Instrument terms for bills, NCDs, CP and Treasury Notes (issuer, face, issue and maturity dates, quote basis: yield or discount rate); rate index definitions for BBSW tenors, AONIA, SOFR, SONIA, €STR (administrator, publication time, day count, calendar, fallback); RBA decision calendar.
+mkt: BBSW 1&ndash;6M fixings, AONIA, cash rate target, bill and NCD yields by tenor, repo rates by collateral and term, ASX futures settlement prices.
+der: Discount factors and money market curves; implied forward rates; BBSW&ndash;OIS spreads; prices from yields.
+key: Fixing: index + tenor + fixing date (+ source for verification). Generic bill rate: currency + tenor + snap + date. Futures: contract code + expiry month + date.
+units: Yields in % per annum, simple interest, ACT/365F (AUD); discount rates for US bills on ACT/360; futures as 100 minus rate.
+checks: Fixing exists on every Sydney business day and none on holidays; vendor fixing equals the administrator's official value; tenor ordering broadly sensible (large inversions between adjacent BBSW tenors are rare outside policy expectations); move vs previous day in bp with wider tolerance on RBA decision days; futures price consistent with BBSW at expiry.
+errors: Prior-day or provisional fixing used; discount rate stored as yield; wrong tenor mapped (3M vs 6M); percent vs decimal; holiday carry-forward labelled as a new fixing.
+consumers: Every AUD swap and FRN reset in the trading system; curve building in the quant platform and the trading system (the front end of every AUD curve); treasury funds transfer pricing; liquidity reporting. A wrong BBSW fixing mis-sets coupons and swap payments for a whole period.
+PLATFORM-->
+
+<!--READING
+https://www.asx.com.au/content/dam/asx/benchmarks/asx-bbsw-conventions.pdf | ASX: BBSW conventions and methodology | the official calculation rules
+https://www.rba.gov.au/statistics/cash-rate/ | RBA: Cash rate | the published cash rate (AONIA) and target history
+https://www.rba.gov.au/mkt-operations/ | RBA: Domestic market operations | how the RBA implements policy, including repo
+https://www.apra.gov.au/financial-claims-scheme | APRA: Financial Claims Scheme | the A$250,000 deposit guarantee
+https://www.aofm.gov.au/securities/treasury-notes | AOFM: Treasury Notes | the Commonwealth's short-term securities
+https://www.asx.com.au/content/dam/asx/participants/derivatives-market/90-Day-bank-bill-futures-factsheet.pdf | ASX: 90 Day Bank Bill Futures factsheet | contract specifications
+https://www.newyorkfed.org/markets/reference-rates/sofr | New York Fed: SOFR | the USD overnight reference rate
+https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html | ECB: €STR | the euro overnight reference rate
+READING-->
+
+<!--TERMS
+money-market | Money market | The market for borrowing and lending for less than about a year: bills, NCDs, commercial paper, Treasury Notes, repo and deposits.
+bank-bill | Bank bill | A short-term discount security accepted by a bank, paying face value at maturity. Largely replaced by NCDs in Australia.
+ncd | Negotiable certificate of deposit (NCD) | A transferable short-term discount security issued by a bank.
+cp | Commercial paper (CP) | Unsecured short-term discount debt issued by companies, banks and others; called promissory notes in Australia.
+treasury-note | Treasury Note | An Australian Government discount security with a maturity of up to 12 months, issued by the AOFM for cash management.
+repo | Repurchase agreement (repo) | A sale of a security with an agreement to buy it back later at a set price: economically a loan secured by the security.
+repo-rate | Repo rate | The interest rate implied by the difference between the sale and repurchase prices in a repo.
+haircut | Haircut | The percentage by which collateral value exceeds the cash lent, protecting the lender against a fall in collateral value.
+term-deposit | Term deposit | A bank deposit for a fixed term at a fixed rate under a non-transferable contract. It has no market price.
+fcs | Financial Claims Scheme (FCS) | The Australian Government guarantee of deposits up to A$250,000 per account holder per ADI, administered by APRA.
+adi | Authorised deposit-taking institution (ADI) | A bank, building society or credit union authorised by APRA to take deposits.
+depositor-priority | Depositor priority | The Banking Act rule that depositors in Australia rank ahead of other unsecured creditors if an ADI is wound up.
+discount-rate-quote | Discount rate (quote basis) | A quote convention, used for US Treasury bills, stating interest as a percentage of face value over a 360-day year, rather than as a yield on the price paid.
+cash-rate | Cash rate | The interest rate on unsecured overnight interbank loans in Australia. The RBA sets a target and publishes the actual rate (AONIA).
+es-account | Exchange Settlement (ES) account | An account at the RBA that banks use to settle payments with each other.
+omo | Open market operations (OMO) | Central bank transactions, mostly repo and outright purchases or sales of securities, used to manage the supply of settlement balances and keep the overnight rate near target.
+sofr | Secured Overnight Financing Rate (SOFR) | The USD overnight risk-free rate, based on Treasury repo transactions, published by the Federal Reserve Bank of New York. ACT/360.
+sonia | Sterling Overnight Index Average (SONIA) | The GBP overnight risk-free rate, based on unsecured overnight transactions, administered by the Bank of England. ACT/365F.
+estr | Euro short-term rate (€STR) | The EUR overnight risk-free rate, based on unsecured overnight borrowing by euro area banks, published by the European Central Bank. ACT/360.
+bbsw | Bank bill swap rate (BBSW) | The ASX-administered benchmark rate for 1- to 6-month Australian Prime Bank paper, calculated from transactions in a morning rate set window, with NBBO and fallback levels. The floating rate in most AUD swaps and FRNs.
+prime-bank | Prime Bank | A bank whose bills and NCDs are eligible for the BBSW calculation because they are the most liquid and highly rated.
+nbbo | National best bid and offer (NBBO) | The best bid and best offer across trading venues; the second level of the BBSW calculation waterfall.
+vwap | Volume-weighted average price (VWAP) | The average price of transactions weighted by their size.
+bbsw-ois-spread | BBSW&ndash;OIS spread | The gap between a BBSW tenor and the OIS rate of the same tenor, reflecting bank credit and term funding premium. A gauge of bank funding stress.
+ib-futures | 30-day interbank cash rate futures | ASX futures settled on the average cash rate over a calendar month, used to read market expectations of RBA decisions.
+bank-bill-futures | 90-day bank bill futures | ASX futures quoted as 100 minus a 3-month yield and cash settled against 3-month BBSW at expiry.
+central-banks | Federal Reserve (Fed), Bank of England (BoE), European Central Bank (ECB) | The central banks of the US, UK and euro area, which set policy rates and publish or oversee the SOFR, SONIA and €STR reference rates.
+TERMS-->

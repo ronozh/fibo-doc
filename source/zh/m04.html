@@ -1,0 +1,262 @@
+<!--SUMMARY
+参考数据、市场数据与衍生数据；按地区的快照；标识符与分类；行业数据模型；供应商、许可与评估定价；以及为什么供应商数据仍需检查。
+SUMMARY-->
+<!--BRIEF
+市场数据工作建立在三类数据之上：参考数据（通过事件而变化的条款和惯例）、市场数据（不断变化的观测价格）和衍生数据（计算得出的数值）。一个价格只有带上快照、来源、日期、方向和报价类型，才算一个事实。
+没有任何单一标识符能覆盖一切，因此要把 ISIN、CUSIP、FIGI、Bloomberg 代码和 RIC 映射到同一个内部 ID，曲线和曲面则需要自己的 ID。CFI、FIBO、ISO 20022、FIX 和 ESMA FIRDS 是设计工具数据模型的有用清单。供应商许可限制数据的使用和再分发；评估价是供应商的模型；供应商数据会有陈旧值、映射错误和单位错误，因此必须检查并保留数据血缘。
+BRIEF-->
+<p class="lead">本模块是从市场通往数据工程的桥梁。它给出后续每个模块都会用到的分类、键、标识符和数据来源，并解释为什么一家每年为供应商数据支付数百万美元的银行，仍然必须检查每一个数字。</p>
+
+<h2 id="three-kinds">参考数据、市场数据与衍生数据</h2>
+<p>市场数据平台中的每个数值都属于三类之一。把它们混为一谈是最常见的设计错误。</p>
+<table>
+<thead><tr><th></th><th>{{g:reference-data|参考数据}}</th><th>{{g:market-data|市场数据}}</th><th>{{g:derived-data|衍生数据}}</th></tr></thead>
+<tbody>
+<tr><td>是什么</td><td>定义工具、实体或惯例的静态条款</td><td>观测到的价格、利率和报价</td><td>由市场数据和参考数据计算出的数值</td></tr>
+<tr><td>示例</td><td>票息、到期日、币种、计息天数惯例、发行人、受偿顺序、赎回安排、节假日日历、指数定义</td><td>债券收益率、互换利率、外汇即期汇率、期权波动率、CDS 利差、股价、定盘利率</td><td>零息曲线、贴现因子、插值波动率、应计利息、利差、收益率、代理值</td></tr>
+<tr><td>何时变化</td><td>很少，通过事件变化（发行、增发、赎回、评级变化、公司行动）</td><td>每天甚至每秒</td><td>只要输入变化就变化</td></tr>
+<tr><td>键</td><td>工具或实体标识符</td><td>工具（或曲线点）+ 来源 + 时间 + 方向</td><td>输出对象 + 输入 + 方法版本 + 时间</td></tr>
+<tr><td>典型错误</td><td>一个条款错误会让该工具永远定错价</td><td>一个数值错误会让它定错一天的价</td><td>方法或输入错误会传播到基于它构建的一切</td></tr>
+</tbody></table>
+<div class="bq"><p class="bq-q">信用评级是参考数据还是市场数据？</p><p>它偶尔通过事件（上调或下调）发生变化，所以要像参考数据一样带生效日期管理。浮息债的本期票息也是如此：它在每次重置时变化，属于由市场定盘值得出的“缓慢变化”参考数据。一个有用的判断方法是：如果数值变化是因为工具发生了事件，它就是带历史的参考数据；如果是因为市场变动，它就是市场数据。</p></div>
+<p>市场数据平台主要是市场数据系统，但离不开参考数据。要判断债券价格是否合理，需要知道它的票息和到期日；要计算应计利息，需要它的计息天数惯例和付息日；要把价格发送给使用方，需要它的标识符。</p>
+
+<h2 id="snaps">快照：按地区的日终快照与日内快照</h2>
+<p>全球市场从不同时收市。从悉尼的早晨到纽约的下午，价格一直在变。因此“今天的价格”意味着“在某个指定时刻的价格”，这称为{{g:snap|快照（snap）}}。</p>
+<ul>
+<li><strong>按地区的日终（EOD）快照。</strong>澳大利亚银行通常需要为澳大利亚账簿取一个悉尼收市快照（悉尼时间傍晚），再为亚洲、伦敦和纽约的账簿各取一个当地收市快照。每个地区的账簿按各自的收市时点估值。</li>
+<li><strong>交易所结算价。</strong>期货和上市期权由交易所在规定时间设定官方每日结算价，它可能与任何供应商快照不同。</li>
+<li><strong>基准定盘。</strong>有些利率在指定时间确定：BBSW 由 ASX 在悉尼上午公布；WM/Reuters 外汇基准汇率在伦敦下午 4 点确定。</li>
+<li><strong>日内快照。</strong>在交易时段内采集，用于日内风险、限额监控、交易价格核验和部分客户估值。</li>
+</ul>
+<div class="callout warn"><span class="callout-title">夏令时陷阱</span><p>悉尼、伦敦和纽约在不同日期调整时钟，而且悉尼的调整方向与北半球相反。伦敦下午 4 点的快照，根据季节不同，在悉尼可能是凌晨 2 点、3 点或 4 点。应按市场所在时区安排快照，并以 UTC 存储时间戳，同时记录所用时区。按固定 UTC 时间安排的快照每年会两次偏移一小时。</p></div>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>快照是价格自然键的一部分。“AUD/USD = 0.6512”是不完整的；“AUD/USD 中间价，LSEG，悉尼下午 5 点快照，2026-11-27”才是一个事实。把同一工具的悉尼快照与纽约快照进行比较，会产生虚假的差异，因为市场在两者之间已经变动。</p></div>
+
+<h2 id="identifiers">工具与实体标识符</h2>
+<p>没有任何单一标识符能覆盖所有工具。市场数据平台需要一张交叉引用（xref）表，把每个供应商的标识符映射到同一个内部工具 ID。</p>
+<table>
+<thead><tr><th>标识符</th><th>格式</th><th>发放机构</th><th>覆盖范围</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>{{g:isin|ISIN}}</td><td>12 个字符：2 位国家代码、9 位国家编码、1 位校验位（ISO 6166）</td><td>各国编码机构（澳大利亚为 ASX），由 ANNA 协调</td><td>证券：股票、债券、许多上市衍生品。不覆盖大多数场外衍生品</td><td>AU000000BHP4（BHP Group Ltd 普通股）</td></tr>
+<tr><td>{{g:cusip|CUSIP}}</td><td>9 个字符</td><td>CUSIP Global Services</td><td>美国和加拿大证券；嵌入在美国 ISIN 中</td><td>037833100（Apple Inc. 普通股；ISIN 为 US0378331005）</td></tr>
+<tr><td>SEDOL</td><td>7 个字符</td><td>伦敦证券交易所</td><td>英国及国际上市证券，按市场区分</td><td>&ndash;</td></tr>
+<tr><td>{{g:figi|FIGI}}</td><td>以“BBG”开头的 12 个字符</td><td>开放标准（对象管理组织 OMG）；Bloomberg 为注册机构</td><td>证券及许多没有 ISIN 的工具；每个交易所上市、综合代码和股份类别都有单独的 FIGI。免费使用</td><td>通过 OpenFIGI 查询</td></tr>
+<tr><td>{{g:bbg-ticker|Bloomberg 代码}}</td><td>代码 + 交易所或定价来源 +“黄键”（市场板块）</td><td>Bloomberg</td><td>Bloomberg 上的一切，包括曲线和指数</td><td>BHP AU Equity</td></tr>
+<tr><td>{{g:ric|RIC}}</td><td>代码 + 交易所后缀</td><td>LSEG（原 Refinitiv）</td><td>LSEG 数据源中的一切</td><td>BHP.AX</td></tr>
+<tr><td>交易所代码</td><td>简短代码</td><td>各交易所</td><td>上市证券和合约</td><td>ASX 上的 BHP</td></tr>
+<tr><td>{{g:lei|LEI}}</td><td>20 个字符（ISO 17442）</td><td>GLEIF 下属的各地运营机构</td><td>法人实体：发行人、交易对手、基金</td><td>在 GLEIF 查询</td></tr>
+<tr><td>{{g:upi|UPI}}</td><td>12 个字符（ISO 4914）</td><td>ANNA 衍生品服务局</td><td>场外衍生品产品（产品类型而非单笔交易），用于交易报告</td><td>&ndash;</td></tr>
+</tbody></table>
+<div class="example"><h4>验证 ISIN 校验位</h4>
+<p>ISIN 的最后一个字符是用 Luhn 算法计算的校验位，能发现大多数录入错误。以 AU000000BHP4 为例。</p>
+<ol class="steps">
+<li>把前 11 个字符中的字母转换为数字（A = 10，B = 11，&hellip;，Z = 35）：A=10，U=30，然后是 0 0 0 0 0 0，再是 B=11，H=17，P=25。得到数字串 <code>1030000000111725</code>。</li>
+<li>从最右边一位开始，每隔一位乘以 2（从右数第 1、3、5&hellip; 位）：5&rarr;10，7&rarr;14，1&rarr;2，0&rarr;0，0&rarr;0，0&rarr;0，0&rarr;0，0&rarr;0。结果为两位数时把两位相加（10&rarr;1，14&rarr;5）。</li>
+<li>全部相加：乘 2 的各位 1 + 5 + 2 + 0 + 0 + 0 + 0 + 0 = 8；未乘 2 的各位 2 + 1 + 1 + 0 + 0 + 0 + 3 + 1 = 8；总和 = 16。</li>
+<li>校验位 = (10 &minus; (16 mod 10)) mod 10 = <strong>4</strong>。与最后一个字符一致，说明这个 ISIN 格式正确。</li>
+</ol>
+<p>校验位只能证明字符串格式正确，不能证明该工具存在，也不能证明它就是你以为的那个工具。</p></div>
+<p>标识符映射比看起来难：</p>
+<ul>
+<li>同一个 ISIN 可能在多个交易所、以多种币种交易，各有各的价格。对股票而言，仅凭 ISIN 不能作为价格的键，需要 ISIN 加交易所（MIC）加币种，或使用上市级别的 FIGI。</li>
+<li>供应商有时会在 ISIN 生成之前为新发行证券分配临时标识符。</li>
+<li>公司行动（合并、更名、股份合并）之后，标识符可能被重复使用或更改。</li>
+<li>曲线、波动率曲面和指数没有 ISIN，各供应商命名不同，因此市场数据平台需要自己的曲线和曲面标识符，并映射到每个供应商的代码。</li>
+</ul>
+
+<h2 id="classification">分类：CFI 与资产类别体系</h2>
+<p>{{g:cfi|金融工具分类（CFI）}}代码（ISO 10962）是描述工具类型的六字母代码：第一个字母是类别，第二个是组别，后四个是取决于组别的属性。它与 ISIN 一起分配。</p>
+<div class="example"><h4>解读 ESVUFR</h4>
+<table class="calc"><tbody>
+<tr><td>E</td><td>类别：股权</td></tr>
+<tr><td>S</td><td>组别：普通股</td></tr>
+<tr><td>V</td><td>表决权：有表决权</td></tr>
+<tr><td>U</td><td>所有权或转让限制：自由（无限制）</td></tr>
+<tr><td>F</td><td>缴款状态：已全额缴付</td></tr>
+<tr><td>R</td><td>形式：记名</td></tr>
+</tbody></table>
+<p>在 ASX 上市的普通股通常是 ESVUFR。固定利率债券以 D（债务）、B（债券）、F（固定利率）开头，后面依次是担保或受偿顺序、偿还方式（例如固定到期、可赎回、永续）和形式的代码。</p></div>
+<p>CFI 适合用于交叉核对（供应商给出的资产类别是否与 CFI 一致？），但过于粗略，不能用来驱动定价。银行还会维护自己的产品分类体系，与交易系统和监管类别（例如模块 18 中的 FRTB 风险类别）保持一致。</p>
+
+<h2 id="industry-models">行业数据模型与标准</h2>
+<p>你不必从零开始设计工具数据模型。即使不全盘采用，几项公开标准也可以作为字段和定义的核对清单。</p>
+<table>
+<thead><tr><th>标准</th><th>是什么</th><th>对设计市场数据平台的帮助</th></tr></thead>
+<tbody>
+<tr><td>{{g:fibo|FIBO}}（金融行业业务本体）</td><td>由 EDM 委员会（企业数据管理委员会）发布的本体，以正式、机器可读的方式定义金融概念及其关系</td><td>对工具、参与方、合约及其关系的精确定义；为实体和属性命名时的参考</td></tr>
+<tr><td>{{g:iso20022|ISO 20022}}</td><td>一套金融报文（支付、证券、贸易服务、参考数据）的方法论和目录，正日益成为支付和证券报文的标准</td><td>标准化的数据元素名称和代码表；在市场数据平台与结算或报告系统交换数据时适用</td></tr>
+<tr><td>{{g:fix|FIX}} SecurityDefinition</td><td>金融信息交换（FIX）协议中在交易系统之间描述工具属性的报文（报文类型“d”）</td><td>一份紧凑、广泛实现的工具字段清单；常见于交易所和交易场所的数据源</td></tr>
+<tr><td>{{g:firds|ESMA FIRDS}}</td><td>欧洲证券和市场管理局的金融工具参考数据系统，依据 MiFIR 收集在欧盟交易工具的参考数据</td><td>监管机构规定的每个工具最低字段集（ISIN、全称、CFI、发行人 LEI、交易场所、币种、到期日、利率类型和参考利率）；许多工具的数据可免费公开获取</td></tr>
+</tbody></table>
+
+<h2 id="vendors">供应商与许可</h2>
+<p>银行的大部分市场数据购自少数几家大型供应商和众多专业来源。</p>
+<table>
+<thead><tr><th>供应商</th><th>与市场数据平台相关的主要产品</th></tr></thead>
+<tbody>
+<tr><td>Bloomberg</td><td><strong>Data License</strong>：按批量或按证券请求的文件，提供日终价格、参考数据和历史数据，通过安全文件传输或 API 交付。<strong>B-PIPE</strong>：企业级实时数据源。<strong>Terminal</strong>：按用户许可的桌面产品，在其上查看的数据不得载入企业系统。<strong>BVAL</strong> 评估价。</td></tr>
+<tr><td>LSEG（原 Refinitiv）</td><td><strong>DataScope Select</strong>，提供日终、参考数据和评估定价；实时数据源；<strong>Workspace</strong> 桌面产品；逐笔历史数据。</td></tr>
+<tr><td>ION Group</td><td>交易平台和市场连接，尤其是固定收益和回购领域，汇总来自电子交易场所和交易商的可成交价格。</td></tr>
+<tr><td>交易商间经纪商（TP ICAP、BGC、Tradition）</td><td>互换、外汇期权、信用和低流动性产品的经纪商报价与成交，以数据形式出售（例如 TP ICAP 旗下的 Parameta Solutions）。</td></tr>
+<tr><td>其他</td><td>ICE Data Services 和 S&amp;P Global（评估定价、CDS 和指数数据）；ASX（BBSW、期货结算价）；RBA（现金利率）；各交易所自己的数据源；Yieldbroker 的澳大利亚债券交易数据。</td></tr>
+<tr><td>内部</td><td>交易员的日终估值；银行自身的成交；在交易系统或量化平台中构建的曲线和曲面。</td></tr>
+</tbody></table>
+<p>许可对架构的影响不亚于技术：</p>
+<ul>
+<li><strong>按证券和字段组计费。</strong>Data License 按请求内容收费，请求用不上的字段也要花钱。</li>
+<li><strong>展示用途与{{g:non-display|非展示用途}}。</strong>把数据展示给人看，与把数据输入自动化流程（估值、风险、算法），需要分别获得许可。</li>
+<li><strong>再分发。</strong>把供应商数据发送给另一个系统、法律实体或客户，可能需要额外权利。</li>
+<li><strong>衍生数据。</strong>用供应商报价构建的曲线可能仍受该供应商的限制。</li>
+<li><strong>审计。</strong>供应商会审计使用情况。市场数据平台必须能说明每个数值来自哪里、发给了谁。</li>
+</ul>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>记录每个数值的来源和许可，并在发布时执行权限控制。从 Bloomberg 数据中选出的黄金价格，只能发布给获得 Bloomberg 数据许可的使用方。数据血缘不仅是良好的工程实践，也是合同义务。</p></div>
+
+<h2 id="evaluated-pricing">供应商如何构建评估价</h2>
+<p>大多数债券并非每天都有成交，供应商用评估价填补空白。方法各异，但遵循共同的模式：</p>
+<ol>
+<li><strong>收集观测值。</strong>成交（来自美国 TRACE 等交易报告、交易场所和贡献者）、可成交和参考性的交易商报价，以及新发行条款。</li>
+<li><strong>清洗。</strong>剔除异常值、零星小额交易、陈旧报价和看似偏离市场的成交。</li>
+<li><strong>尽可能直接定价。</strong>如果该债券本身有足够多近期、高质量的观测值，就使用它们，并按时间和数量调整。</li>
+<li><strong>否则通过比较定价。</strong>用确有交易的债券，为该发行人或某个行业与评级构建利差曲线，并在该债券的到期期限上读取利差，再按差异（受偿顺序、票息、流动性、内嵌期权）调整。</li>
+<li><strong>对复杂结构使用模型</strong>：抵押贷款支持证券使用提前还款模型（模块 6），可赎回债券使用期权模型。</li>
+<li><strong>附带元数据发布</strong>：快照时间、买价/中间价/卖价，以及质量指标（例如 BVAL 评分）。</li>
+<li><strong>处理质询。</strong>客户可以提供证据质询某个价格，供应商复核后可能修改。</li>
+</ol>
+
+<h2 id="why-check">为什么供应商数据仍需检查</h2>
+<p>供应商很专业，但它们不对你的估值负责。它们的合同免除了对错误的责任，监管机构期望银行独立核验价格（模块 16），而数据量之大也注定会出错。实践中见过的错误包括：</p>
+<table>
+<thead><tr><th>错误</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>陈旧数值</td><td>一只低流动性债券因为没有新的观测值，连续数周沿用昨天的价格</td></tr>
+<tr><td>工具错误</td><td>新发行债券被映射到同一发行人的旧债券；标识符在公司行动后被重复使用</td></tr>
+<tr><td>数量级与单位错误</td><td>以便士（GBp）计价的英国股票被当作英镑（GBP）读取：相差 100 倍。百分比与小数混淆。每 100 与每 1 混淆</td></tr>
+<tr><td>未应用公司行动</td><td>拆股使价格减半，而持仓系统仍是原来的股数（模块 10）</td></tr>
+<tr><td>贡献者错误</td><td>交易商在贡献页面上把 4.52 输成 4.25</td></tr>
+<tr><td>节假日沿用</td><td>在当地节假日，供应商沿用前一天的价格，却标上今天的日期</td></tr>
+<tr><td>模型滞后</td><td>评估价跟随行业曲线，错过了关于发行人的消息</td></tr>
+<tr><td>时点</td><td>快照在重要数据发布之前采集，或与银行其他价格的采集时间不同</td></tr>
+<tr><td>数据缺失</td><td>字段不在许可范围内、请求文件格式错误、交付延迟</td></tr>
+</tbody></table>
+
+<h2 id="data-flow">从供应商到黄金价格再到使用方的数据流</h2>
+<p>综上，市场数据平台位于众多来源与众多使用方之间。模块 21 会详细讲解这一流程的一天。</p>
+<figure class="figure">
+<svg viewBox="0 0 760 360" role="img" aria-label="数据流：供应商来源经接收、标识符解析和原始存储，再经检查和异常处理得到黄金价格，最后发布给使用方">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<text x="70" y="22" text-anchor="middle" class="lbl-b">来源</text>
+<rect class="box-a" x="10" y="34" width="120" height="34" rx="6"/><text x="70" y="56" text-anchor="middle" class="lbl-s">Bloomberg DL</text>
+<rect class="box-a" x="10" y="76" width="120" height="34" rx="6"/><text x="70" y="98" text-anchor="middle" class="lbl-s">LSEG DSS</text>
+<rect class="box-a" x="10" y="118" width="120" height="34" rx="6"/><text x="70" y="140" text-anchor="middle" class="lbl-s">交易场所数据</text>
+<rect class="box-a" x="10" y="160" width="120" height="34" rx="6"/><text x="70" y="182" text-anchor="middle" class="lbl-s">经纪商</text>
+<rect class="box-a" x="10" y="202" width="120" height="34" rx="6"/><text x="70" y="224" text-anchor="middle" class="lbl-s">交易所、ASX、RBA</text>
+<rect class="box-a" x="10" y="244" width="120" height="34" rx="6"/><text x="70" y="266" text-anchor="middle" class="lbl-s">内部估值</text>
+<rect class="box" x="160" y="60" width="130" height="66" rx="8"/><text x="225" y="86" text-anchor="middle" class="lbl-b">接收</text><text x="225" y="104" text-anchor="middle" class="lbl-s">按快照落地文件</text>
+<rect class="box" x="160" y="150" width="130" height="66" rx="8"/><text x="225" y="176" text-anchor="middle" class="lbl-b">解析 ID</text><text x="225" y="194" text-anchor="middle" class="lbl-s">交叉引用 + 参考数据</text>
+<rect class="box" x="160" y="240" width="130" height="66" rx="8"/><text x="225" y="266" text-anchor="middle" class="lbl-b">原始存储</text><text x="225" y="284" text-anchor="middle" class="lbl-s">不可变，按来源</text>
+<path class="arrow" d="M130 120 L158 95" marker-end="url(#ah4)"/><path class="arrow" d="M225 126 V148" marker-end="url(#ah4)"/><path class="arrow" d="M225 216 V238" marker-end="url(#ah4)"/>
+<rect class="box-w" x="320" y="105" width="140" height="70" rx="8"/><text x="390" y="132" text-anchor="middle" class="lbl-b">检查</text><text x="390" y="150" text-anchor="middle" class="lbl-s">无状态、上下文、</text><text x="390" y="165" text-anchor="middle" class="lbl-s">曲线、多源比较</text>
+<rect class="box-b" x="320" y="215" width="140" height="70" rx="8"/><text x="390" y="242" text-anchor="middle" class="lbl-b">异常</text><text x="390" y="260" text-anchor="middle" class="lbl-s">双人复核</text><text x="390" y="275" text-anchor="middle" class="lbl-s">带理由的人工覆盖</text>
+<path class="arrow" d="M290 262 L318 160" marker-end="url(#ah4)"/><path class="arrow" d="M390 175 V213" marker-end="url(#ah4)"/>
+<rect class="box-g" x="490" y="150" width="120" height="70" rx="8"/><text x="550" y="178" text-anchor="middle" class="lbl-b">黄金价格</text><text x="550" y="196" text-anchor="middle" class="lbl-s">每个键一个价格，</text><text x="550" y="210" text-anchor="middle" class="lbl-s">有版本、可审计</text>
+<path class="arrow" d="M460 140 L488 172" marker-end="url(#ah4)"/><path class="arrow" d="M460 250 L488 205" marker-end="url(#ah4)"/>
+<text x="690" y="22" text-anchor="middle" class="lbl-b">使用方</text>
+<rect class="box-v" x="635" y="50" width="115" height="34" rx="6"/><text x="692" y="72" text-anchor="middle" class="lbl-s">交易系统</text>
+<rect class="box-v" x="635" y="95" width="115" height="34" rx="6"/><text x="692" y="117" text-anchor="middle" class="lbl-s">量化平台</text>
+<rect class="box-v" x="635" y="140" width="115" height="34" rx="6"/><text x="692" y="162" text-anchor="middle" class="lbl-s">市场风险</text>
+<rect class="box-v" x="635" y="185" width="115" height="34" rx="6"/><text x="692" y="207" text-anchor="middle" class="lbl-s">资本（FRTB）</text>
+<rect class="box-v" x="635" y="230" width="115" height="34" rx="6"/><text x="692" y="252" text-anchor="middle" class="lbl-s">财务、IPV</text>
+<rect class="box-v" x="635" y="275" width="115" height="34" rx="6"/><text x="692" y="297" text-anchor="middle" class="lbl-s">交易监控</text>
+<path class="arrow" d="M610 185 L633 67" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 112" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 157" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 202" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 247" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 292" marker-end="url(#ah4)"/>
+<text x="380" y="340" text-anchor="middle" class="lbl-s muted">每一步都记录数据血缘：来源文件、规则版本、复核人、时间戳。使用方只能收到其获得许可的数据。</text>
+</svg>
+<figcaption>从供应商到黄金价格再到使用方。原始存储原样保留每个来源数值；黄金存储为每个键保存一个经批准的数值及其历史。</figcaption></figure>
+<p>本模块的内容可以归结为两条设计原则：</p>
+<ul>
+<li><strong>绝不覆盖原始数据。</strong>按收到时的原样保存每个数值，连同其来源、快照和到达时间。{{g:golden-price|黄金价格}}是一个独立的、有版本的决定，并指回它所用的原始数值。</li>
+<li><strong>让时间显式化。</strong>既存储价格适用的时间（营业日和快照），也存储市场数据平台得知或修改它的时间。这种{{g:bitemporal|双时态}}设计让你能回答“上周二晚上 7 点我们向交易系统发布了什么？”，审计师和监管机构会问这个问题。</li>
+</ul>
+
+<!--TAKEAWAYS
+- 参考数据定义工具和惯例，通过事件变化；市场数据是不断变化的观测价格；衍生数据是计算得出的。三者要分开管理。
+- 价格只有带上快照才是事实：工具、来源、快照时间、营业日、方向和报价类型。
+- 没有任何单一标识符能覆盖一切。要维护从 ISIN、CUSIP、FIGI、Bloomberg 代码和 RIC 到同一内部 ID 的交叉引用，并为曲线和曲面分配自己的 ID。
+- CFI 代码、FIBO、ISO 20022、FIX SecurityDefinition 和 ESMA FIRDS 是设计工具数据模型的有用清单。
+- 供应商许可限制数据的使用、再分发和衍生数据。市场数据平台必须追踪数据血缘并执行权限控制。
+- 评估价是供应商基于成交、报价和可比工具构建的模型。供应商数据会有陈旧值、映射错误、单位错误和遗漏的公司行动，因此必须检查。
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: 请把下列各项归类为参考数据、市场数据或衍生数据：债券的到期日；今天的 5 年期互换利率；由互换曲线插值得到的 7 年期零息利率；浮息债的本期票息。
+A: 到期日：参考数据。5 年期互换利率：市场数据。7 年期零息利率：衍生数据。浮息债本期票息：每次重置时变化（由市场定盘值确定）的参考数据，带生效日期存储。
+Q: 为什么单凭 ISIN 不足以作为股票价格的键？
+A: 同一个 ISIN 可能在多个交易所、以多种币种按不同价格交易。键需要包含上市信息（交易所/MIC 和币种），或使用交易所级别 FIGI 这类上市级别的标识符。
+Q: 验证 US0378331005 的校验位。
+A: 转换 U=30、S=28：数字串为 3028037833100。从右边起、从最右一位开始每隔一位乘以 2：0&rarr;0，1&rarr;2，3&rarr;6，7&rarr;14&rarr;5，0&rarr;0，2&rarr;4，3&rarr;6；和为 23。未乘 2 的各位：0、3、8、3、8、0，和为 22。总和 45。校验位 = (10 &minus; 5) mod 10 = 5，与之相符。
+Q: 为什么伦敦日终快照应按伦敦当地时间安排，而不是固定在某个 UTC 或悉尼时间？
+A: 悉尼、伦敦和纽约在不同日期调整夏令时。固定在 UTC 或悉尼时间的快照，每年会有两次相对伦敦收市偏移一小时。
+Q: 即使是顶级供应商，你也会预期其数据中出现哪三类错误？
+A: 任意三类：陈旧价格、工具映射错误、单位或数量级错误（便士与英镑、百分比与小数）、未应用公司行动、贡献者录入错误、节假日沿用却标为新数据、评估价模型滞后、时点不一致、字段缺失。
+Q: 为什么市场数据平台需要知道它发布的每个数值所附带的许可？
+A: 供应商许可限制了允许的系统、实体和用途（展示或非展示、再分发、衍生数据）。把数值发布给未获许可的使用方会违反合同，而供应商会审计使用情况。
+Q: 双时态设计能回答哪些简单的“最新价格”表无法回答的问题？
+A: 过去某一时刻所认定或发布的数值，区别于现在适用于某营业日的数值。例如，在后来的更正之前，交易系统上周二晚上 7 点收到的是什么。
+QUIZ-->
+
+<!--PLATFORM
+ref: 工具主数据（标识符、CFI、发行人 LEI、币种、条款）、带有效日期的标识符交叉引用、带供应商代码映射的曲线和曲面定义、节假日日历、供应商许可与权限元数据。
+mkt: 按收到时原样保存的供应商原始数值，按来源、按快照存储，并带到达时间戳。
+der: 黄金价格（对原始数值的决定）、换算后的单位、插值点、代理值、质量评分。
+key: 价格：内部工具 ID + 来源 + 快照 + 营业日 + 方向 + 报价类型。曲线点：曲线 ID + 期限 + 快照 + 日期。曲面点：曲面 ID + 到期 + 行权价或 Delta（互换期权还需期限）+ 快照 + 日期。每行还要带系统时间，以支持双时态历史。
+units: 为每个数值显式存储（每 100 面值价格、%、基点、点、波动率 %）；绝不能仅凭列名推断。
+checks: 标识符有效性（ISIN 校验位、长度）；交叉引用唯一性（每个日期每个供应商 ID 只对应一个内部 ID）；每个快照所有预期的键都已到位；供应商资产类别与 CFI 一致；发布时检查许可。
+errors: 陈旧值、映射错误、单位与数量级错误、未应用的公司行动、贡献者录入错误、节假日沿用、文件迟到或缺失。
+consumers: 所有下游系统。错误的参考数据会让工具一直定错价直到修正；错误的映射会把正确的价格挂到错误的工具上，任何价格层面的检查都发现不了。
+PLATFORM-->
+
+<!--READING
+https://www.anna-web.org/ | ANNA：各国编码机构协会 | ISIN 和 CFI 的管理（英文）
+https://www.openfigi.com/ | OpenFIGI | 查询 FIGI 及其与其他标识符的映射（英文）
+https://www.gleif.org/ | GLEIF：全球法人识别编码基金会 | LEI 查询与标准（英文）
+https://spec.edmcouncil.org/fibo/ | EDM 委员会：FIBO 规范 | 金融行业业务本体（英文）
+https://edmcouncil.org/frameworks/industry-models/fibo/ | EDM 委员会：FIBO 概览 | FIBO 的用途（英文）
+https://www.fixtrading.org/ | FIX Trading Community | FIX 协议，包括 SecurityDefinition（英文）
+https://www.esma.europa.eu/ | ESMA | FIRDS 及 MiFIR 参考数据规则（英文）
+https://www.lseg.com/en/data-analytics | LSEG Data &amp; Analytics | 供应商产品概览（英文）
+https://iongroup.com/ | ION Group | 供应商概览（英文）
+READING-->
+
+<!--TERMS
+reference-data | 参考数据（reference data） | 定义工具、实体和惯例的静态或缓慢变化的数据：条款、标识符、日历、分类。通过事件而非市场变动而变化。
+market-data | 市场数据（market data） | 随市场变化的观测价格、利率、报价、波动率和定盘值。
+derived-data | 衍生数据（derived data） | 由市场数据和参考数据计算得出的数值，例如零息曲线、插值波动率、利差和代理值。
+golden-price | 黄金价格（golden price, golden copy） | 某个键在某营业日和快照下唯一经批准的数值，按有文档记录的规则和复核从来源数值中选取或推导，并发布给使用方。
+snap | 快照（snapshot, snap） | 在指定时刻采集的市场数据，例如悉尼日终快照。是价格自然键的一部分。
+eod | 日终（end of day, EOD） | 一个账簿或市场的官方每日估值时点，通常为当地收市。
+isin | 国际证券识别编码（ISIN） | 12 位证券标识符（ISO 6166）：国家代码、国家编码和校验位。由各国编码机构发放（澳大利亚为 ASX）。
+cusip | CUSIP | 美国和加拿大证券的 9 位标识符，由 CUSIP Global Services 发放（名称源自统一证券识别程序委员会）。嵌入在美国 ISIN 中。
+sedol | SEDOL | 伦敦证券交易所发放的 7 位标识符（Stock Exchange Daily Official List），通常对应某一上市地。
+figi | 金融工具全球标识符（FIGI） | 开放的 12 位标识符（以“BBG”开头），对每个上市地、综合代码和股份类别分别编码。Bloomberg 为注册机构。
+bbg-ticker | Bloomberg 代码（Bloomberg ticker） | Bloomberg 的标识符：代码 + 交易所或定价来源 +“黄键”（市场板块），例如“BHP AU Equity”。
+ric | 路透工具代码（Reuters Instrument Code, RIC） | LSEG 的工具标识符，由代码加交易所后缀组成，例如 BHP.AX。
+lei | 法人识别编码（Legal Entity Identifier, LEI） | 法人实体的 20 位标识符（ISO 17442），由 GLEIF 协调。用于发行人和交易对手。
+upi | 唯一产品标识符（Unique Product Identifier, UPI） | 场外衍生品产品类型的标识符（ISO 4914），由 ANNA 衍生品服务局发放，用于交易报告。
+mic | 市场标识码（Market Identifier Code, MIC） | 标识交易所或交易场所的 4 位代码（ISO 10383），例如 ASX 为 XASX。
+nna | 国家编码机构（national numbering agency, NNA） | 为一个国家发放 ISIN（及 CFI 代码）的机构。ASX 是澳大利亚的国家编码机构。
+cfi | 金融工具分类（Classification of Financial Instruments, CFI） | 描述工具类别、组别和属性的六字母代码（ISO 10962），例如有表决权普通股为 ESVUFR。
+fibo | 金融行业业务本体（FIBO） | 由 EDM 委员会（企业数据管理委员会）发布的金融概念形式化本体。
+iso20022 | ISO 20022 | 金融报文（支付、证券、参考数据）的国际标准方法论和目录。
+fix | 金融信息交换协议（Financial Information eXchange, FIX） | 交易系统之间使用的报文协议；其 SecurityDefinition 报文（类型“d”）携带工具属性。
+firds | 金融工具参考数据系统（FIRDS） | ESMA 依据 MiFIR（金融工具市场法规）收集的欧盟交易工具参考数据库。
+esma | 欧洲证券和市场管理局（ESMA） | 欧盟的证券市场监管机构。
+data-license | Bloomberg Data License | Bloomberg 的批量和按证券数据产品，提供日终价格、参考数据和历史数据，以文件或 API 交付。
+bpipe | Bloomberg B-PIPE | Bloomberg 的企业级实时市场数据源。
+dss | LSEG DataScope Select（DSS） | LSEG 以文件或 API 交付日终价格、参考数据和评估定价的平台。
+non-display | 非展示用途（non-display use） | 由应用程序使用市场数据而无人查看（估值、风险、算法）。与展示用途分别许可。
+trace | TRACE | 美国金融业监管局（FINRA）的交易报告与合规引擎，公布美国公司债和机构债的成交。
+xref | 标识符交叉引用（identifier cross-reference, xref） | 把每个供应商的标识符映射到银行内部工具、曲线或曲面 ID 的映射表，带有效日期。
+bitemporal | 双时态数据（bitemporal data） | 记录两个时间的数据：事实适用的时间（业务时间或有效时间），以及系统记录或修改它的时间（交易时间）。支持按时点审计。
+lineage | 数据血缘（data lineage） | 关于一个数值来自何处、经过哪些转换和决定的记录。
+anna | 各国编码机构协会（ANNA） | 协调发放 ISIN 和 CFI 代码的各国编码机构的组织；其衍生品服务局发放 UPI。
+utc | 协调世界时（UTC） | 全球时间标准。应以 UTC 存储时间戳，并同时记录用于排程的当地时区。
+TERMS-->

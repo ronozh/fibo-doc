@@ -1,0 +1,3553 @@
+{
+  "asset_class": "IRD",
+  "name": "Interest rate derivatives",
+  "generated_from": {
+    "fibo_tag": "master_2026Q3",
+    "fibo_commit": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
+  },
+  "sub_types": [
+    {
+      "code": "IRS",
+      "meaning": "Fixed-for-floating interest rate swap in one currency, against a term rate such as 3M or 6M BBSW",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FixedFloatSingleCurrencyInterestRateSwap",
+          "label": "fixed float single currency interest rate swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "OIS",
+      "meaning": "Overnight index swap: fixed against a compounded overnight rate such as AONIA",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/OvernightIndexSwap",
+          "label": "overnight index swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "BASIS_SWAP",
+      "meaning": "Floating-for-floating swap in one currency, such as 3M BBSW against 6M BBSW or BBSW against AONIA",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatFloatSingleCurrencyInterestRateSwap",
+          "label": "float float single currency interest rate swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "XCCY_SWAP",
+      "meaning": "Cross-currency swap exchanging interest (and usually principal) in two currencies",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap",
+          "label": "cross-currency interest rate swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "FRA",
+      "meaning": "Forward rate agreement on a future interest period, such as 3x6",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/ForwardRateAgreement",
+          "label": "forward rate agreement",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "RATE_FUTURE",
+      "meaning": "Exchange-traded future on a short-term rate, such as the 90-day bank bill or 30-day cash rate future",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/InterestRateFuture",
+          "label": "interest rate future",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "BOND_FUTURE",
+      "meaning": "Exchange-traded future on a notional government bond, such as the ASX 3-year and 10-year bond futures",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/BondFuture",
+          "label": "bond future",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "CAP_FLOOR",
+      "meaning": "Cap or floor on a floating rate: a strip of options on each fixing",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateCapOption",
+          "label": "interest rate cap option",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateFloorOption",
+          "label": "interest rate floor option",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "SWAPTION",
+      "meaning": "Option to enter an interest rate swap",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/Swaption",
+          "label": "swaption",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "attr_key": "name",
+      "label": "Name",
+      "definition": "The human-readable name of the instrument, used for display and search. Example: ACGB 4.25 04/26 (an Australian government bond paying 4.25% and maturing in April 2026).",
+      "data_type": "text",
+      "unit_or_format": "free text, up to 200 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "yes",
+      "fibo_concept": "has name <https://www.omg.org/spec/Commons/Designators/hasName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has names on parties and short names on instruments (see fisn), but no generic instrument display name.",
+      "notes": "Not a key for matching. Identifiers (isin, figi, exchange_ticker) are used for resolution.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Every instrument must be findable on screens and in exception queues.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://www.omg.org/spec/Commons/Designators/hasName",
+          "label": "has name",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "asset_class",
+      "label": "Asset class",
+      "definition": "The broad market the instrument belongs to, which decides which dictionary applies to it. Example: FIXED_INCOME.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "FIXED_INCOME",
+          "meaning": "Debt securities: bonds, money market instruments, securitised products",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/DebtInstrument",
+              "label": "debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INTEREST_RATE_DERIVATIVE",
+          "meaning": "Derivatives whose payoff depends on interest rates: swaps, FRAs, rate futures, caps, floors, swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/InterestRateDerivative",
+              "label": "interest rate derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FOREIGN_EXCHANGE",
+          "meaning": "Exchange of one currency for another: spot, forwards, FX swaps, NDFs, FX options",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencyDerivative",
+              "label": "currency derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencySpotContract",
+              "label": "currency spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY",
+          "meaning": "Shares, equity indices, ETFs and equity derivatives",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/EquityInstrument",
+              "label": "equity instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "COMMODITY",
+          "meaning": "Physical goods and their derivatives: energy, metals, agriculture, environmental, freight",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/CommodityDerivative",
+              "label": "commodity derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Commodity",
+              "label": "commodity",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CREDIT_DERIVATIVE",
+          "meaning": "Contracts that transfer the credit risk of a reference entity: CDS and CDS indices",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/CreditDerivative",
+              "label": "credit derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MARKET_DATA_CONSTRUCT",
+          "meaning": "Priced entities that are not single instruments: curves, curve points, volatility surfaces, reference rates",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "Always INTEREST_RATE_DERIVATIVE in this dictionary.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no asset-class code list; the values follow FIBO's top-level instrument classes and the ISO 10962 (CFI) categories.",
+      "notes": "Promoted to a column because almost every collection rule, check rule and publishing group filters on it first.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "First filter of every rule.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "instrument_type",
+      "label": "Instrument type",
+      "definition": "The legal or contract form of the instrument, using the same codes in every asset class so that rules can target, for example, all futures. Example: FUTURE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "DEBT_SECURITY",
+          "meaning": "Tradable debt: bonds, notes, bills, CDs, CP, ABS / MBS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/TradableDebtInstrument",
+              "label": "tradable debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_SECURITY",
+          "meaning": "A share or depositary receipt",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Share",
+              "label": "share",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUND_UNIT",
+          "meaning": "A unit in a pooled fund, including ETFs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/FundUnit",
+              "label": "fund unit",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPOT",
+          "meaning": "A contract that settles for immediate delivery, such as FX spot",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/SpotContract",
+              "label": "spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD",
+          "meaning": "A privately negotiated contract to exchange something at a future date, including FX forwards and FRAs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/Forward",
+              "label": "forward",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUTURE",
+          "meaning": "An exchange-traded, standardised forward contract",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future",
+              "label": "future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SWAP",
+          "meaning": "An exchange of cash-flow streams, including IRS, OIS, cross-currency swaps, FX swaps and CDS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Swaps/Swap",
+              "label": "swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "OPTION",
+          "meaning": "A right but not an obligation to buy or sell, including caps, floors and swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option",
+              "label": "option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX",
+          "meaning": "A published index computed from a basket, such as an equity or credit index",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex",
+              "label": "reference index",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "REFERENCE_RATE",
+          "meaning": "A published rate or fixing, such as a benchmark interest rate or an FX fixing",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/ReferenceInterestRate",
+              "label": "reference interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CURVE",
+          "meaning": "A set of rates or prices by tenor or maturity, priced point by point",
+          "fibo": []
+        },
+        {
+          "code": "SURFACE",
+          "meaning": "A set of volatilities by expiry and strike or delta",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "SWAP for the four swap sub-types, FORWARD for FRA, FUTURE for the futures, OPTION for caps, floors and swaptions.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values are FIBO top-level contract classes; CURVE and SURFACE have no FIBO class.",
+      "notes": "Derivable from sub_type; stored so that cross-asset rules (for example \"all futures\") do not need a per-asset-class mapping. A check keeps it consistent with sub_type.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Lets cross-asset rules target all futures or all options.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument",
+          "label": "financial instrument",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "sub_type",
+      "label": "Sub-type",
+      "definition": "The primary instrument category within its asset class, which decides which keys are required. The allowed values are listed in each asset-class dictionary. Example: BOND.",
+      "data_type": "text",
+      "unit_or_format": "enum code (per asset class)",
+      "allowed_values": [
+        {
+          "code": "IRS",
+          "meaning": "Fixed-for-floating interest rate swap in one currency, against a term rate such as 3M or 6M BBSW",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FixedFloatSingleCurrencyInterestRateSwap",
+              "label": "fixed float single currency interest rate swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "OIS",
+          "meaning": "Overnight index swap: fixed against a compounded overnight rate such as AONIA",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/OvernightIndexSwap",
+              "label": "overnight index swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "BASIS_SWAP",
+          "meaning": "Floating-for-floating swap in one currency, such as 3M BBSW against 6M BBSW or BBSW against AONIA",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatFloatSingleCurrencyInterestRateSwap",
+              "label": "float float single currency interest rate swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "XCCY_SWAP",
+          "meaning": "Cross-currency swap exchanging interest (and usually principal) in two currencies",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap",
+              "label": "cross-currency interest rate swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FRA",
+          "meaning": "Forward rate agreement on a future interest period, such as 3x6",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/ForwardRateAgreement",
+              "label": "forward rate agreement",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "RATE_FUTURE",
+          "meaning": "Exchange-traded future on a short-term rate, such as the 90-day bank bill or 30-day cash rate future",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/InterestRateFuture",
+              "label": "interest rate future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "BOND_FUTURE",
+          "meaning": "Exchange-traded future on a notional government bond, such as the ASX 3-year and 10-year bond futures",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/BondFuture",
+              "label": "bond future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CAP_FLOOR",
+          "meaning": "Cap or floor on a floating rate: a strip of options on each fixing",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateCapOption",
+              "label": "interest rate cap option",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateFloorOption",
+              "label": "interest rate floor option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SWAPTION",
+          "meaning": "Option to enter an interest rate swap",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/Swaption",
+              "label": "swaption",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values come from each asset class's FIBO class hierarchy; see the asset-class dictionary.",
+      "notes": "Only one primary dimension is encoded here. Other dimensions (coupon type, seniority, embedded options, collateral) are separate keys so that the code list does not multiply.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Decides required keys, check rules and curve assignment.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "status",
+      "label": "Lifecycle status",
+      "definition": "Where the instrument is in its life, which decides whether the platform should still collect, check and publish prices for it. Example: ACTIVE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRE_ISSUE",
+          "meaning": "Announced or priced but not yet issued (when-issued trading)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/WhenIssued",
+              "label": "when issued",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "ACTIVE",
+          "meaning": "Issued, outstanding and priced normally",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Active",
+              "label": "active",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SUSPENDED",
+          "meaning": "Trading halted on its exchange; still outstanding",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/TradingHalted",
+              "label": "trading halted",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MATURED",
+          "meaning": "Reached its maturity date and was repaid in full",
+          "fibo": []
+        },
+        {
+          "code": "REDEEMED",
+          "meaning": "Fully repaid or cancelled before maturity (called, bought back, exchanged)",
+          "fibo": []
+        },
+        {
+          "code": "EXPIRED",
+          "meaning": "A derivative or construct past its last trading or exercise date",
+          "fibo": []
+        },
+        {
+          "code": "DELISTED",
+          "meaning": "Removed from its exchange but may still exist and trade elsewhere",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasDelistingDate",
+              "label": "has delisting date",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "INACTIVE",
+          "meaning": "No longer maintained for any other reason (cancelled before issue, duplicate)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Inactive",
+              "label": "inactive",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "security lifecycle status <https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus>",
+      "fibo_maturity": "DEV",
+      "fibo_match": "NEAREST",
+      "source": "FIBO's lifecycle and trading statuses are Development content and split across several classes; MATURED, REDEEMED, EXPIRED and DELISTED are market practice.",
+      "notes": "A credit default is not a lifecycle status: a defaulted bond is still ACTIVE and still needs prices. Default is a separate fixed income key (in_default).",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Generic quotes stay ACTIVE; dated contracts expire.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus",
+          "label": "security lifecycle status",
+          "maturity": "DEV",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "currency",
+      "label": "Currency",
+      "definition": "The ISO 4217 currency in which the instrument is denominated and its prices are expressed. Example: AUD.",
+      "data_type": "text",
+      "unit_or_format": "ISO 4217 alpha-3",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "Cross-currency swaps use leg1_currency and leg2_currency instead.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "is denominated in <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn>; currency <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "For instruments with two currencies (FX pairs, cross-currency swaps) this key is not used; those dictionaries define leg or pair currency keys with the same ISO 4217 format. Redenominations are handled by versioning the instrument, not by editing this key.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "-",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Scopes curves, checks and publishing by currency.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn",
+          "label": "is denominated in",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency",
+          "label": "currency",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "is_generic",
+      "label": "Generic",
+      "definition": "True when the instrument is a rolling, constant-tenor quote that is re-dated every day (the 5-year swap rate, the 1-month AUD/USD forward), rather than a contract with fixed dates. Example: true.",
+      "data_type": "bool",
+      "unit_or_format": "true / false",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "Futures are always dated contracts.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Market data practice; FIBO models contracts, which always have dates.",
+      "notes": "When true, tenor is required and maturity_date must be empty; when false, maturity_date is required.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Decides whether the instrument is identified by tenor or by dates.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "tenor",
+      "label": "Tenor",
+      "definition": "The length of a rolling (generic) instrument or of its underlying period, written as a tenor code. Example: 5Y for a 5-year swap rate.",
+      "data_type": "text",
+      "unit_or_format": "tenor code: ON, TN, SN, 1W, 1M, 3M, 6M, 1Y, 5Y, 10Y",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "Swaps: required when is_generic = true. FRA: the length of the rate period (3M in a 3x6 FRA). RATE_FUTURE: the term of the underlying rate. CAP_FLOOR: the cap's maturity. SWAPTION: the underlying swap's tenor.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE|QUALITY_CHECK|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has tenor <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines a tenor only on reference rates, with duration individuals (one month, five years); the code format is market practice.",
+      "notes": "Generic instruments are identified by tenor rather than dates: the 5Y swap is re-dated every day.",
+      "matrix": {
+        "IRS": "C",
+        "OIS": "C",
+        "BASIS_SWAP": "C",
+        "XCCY_SWAP": "C",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Identifies a generic quote and places it on its curve.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor",
+          "label": "has tenor",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "forward_start_tenor",
+      "label": "Forward start tenor",
+      "definition": "The time from spot to the start of a forward-starting instrument, as a tenor code. Example: 3M for a 3x6 FRA.",
+      "data_type": "text",
+      "unit_or_format": "tenor code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has effective date <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasEffectiveDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has effective dates only; forward-start tenors are market practice.",
+      "notes": "Absent means spot-starting. A 1Y-forward 5Y swap has forward_start_tenor 1Y and tenor 5Y.",
+      "matrix": {
+        "IRS": "O",
+        "OIS": "O",
+        "BASIS_SWAP": "O",
+        "XCCY_SWAP": "O",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Distinguishes FRAs and forward-starting swaps that share a tenor.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasEffectiveDate",
+          "label": "has effective date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "maturity_date",
+      "label": "Maturity date",
+      "definition": "The final scheduled date on which the instrument ends: final principal repayment for debt, termination date for swaps, settlement date for forwards. Example: 2033-11-21.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "Required when is_generic = false; empty for generic quotes, whose dates roll daily.",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|CLASSIFICATION_SCOPE|DISPLAY_SEARCH",
+      "promote_to_column": "yes",
+      "fibo_concept": "has maturity date <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasMaturityDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "The unadjusted contractual date. Options and futures use expiry and last trading date keys, defined in their dictionaries. Promoted because \"stop collecting after maturity\" and maturity-bucket scopes run on every load.",
+      "matrix": {
+        "IRS": "C",
+        "OIS": "C",
+        "BASIS_SWAP": "C",
+        "XCCY_SWAP": "C",
+        "FRA": "C",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "C",
+        "SWAPTION": "C"
+      },
+      "justification": "Basic check for dated instruments: no quote after maturity.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasMaturityDate",
+          "label": "has maturity date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "expiry_date",
+      "label": "Expiry date",
+      "definition": "The last date on which an option can be exercised or a futures contract expires. Example: 2026-12-10.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "Futures: always. Caps, floors and swaptions: required when is_generic = false.",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has expiration date <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Check: no price after expiry; status moves to EXPIRED.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "C",
+        "SWAPTION": "C"
+      },
+      "justification": "Stops collection after expiry and drives roll checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate",
+          "label": "has expiration date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_float_index",
+      "label": "Leg 1 floating index",
+      "definition": "The floating reference rate of leg 1, the leg whose spread is quoted, as a FIBO benchmark code. Example: AUD-BBSW for the 3-month leg of a 3s6s basis swap.",
+      "data_type": "text",
+      "unit_or_format": "benchmark code (FIBO interest rate benchmark individual)",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "BASIS_SWAP|XCCY_SWAP",
+      "condition": "XCCY_SWAP: required when the quoted leg floats (a float-float cross-currency basis swap).",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "floating interest rate leg <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatingInterestRateLeg>; interest rate benchmark <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "A leg without a floating index is a fixed leg.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "C",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Assigns basis quotes to the right pair of curves.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatingInterestRateLeg",
+          "label": "floating interest rate leg",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark",
+          "label": "interest rate benchmark",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_float_index_tenor",
+      "label": "Leg 1 index tenor",
+      "definition": "The term of leg 1's floating rate. Example: 3M.",
+      "data_type": "text",
+      "unit_or_format": "tenor code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "BASIS_SWAP|XCCY_SWAP",
+      "condition": "Required when leg1_float_index is a term rate (not for overnight indices such as AONIA).",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tenor <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "C",
+        "XCCY_SWAP": "C",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "3M and 6M BBSW legs belong to different curves.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor",
+          "label": "has tenor",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_float_index",
+      "label": "Leg 2 floating index",
+      "definition": "The floating reference rate of leg 2, the reference leg, as a FIBO benchmark code. Example: AUD-AONIA for an AUD overnight index swap.",
+      "data_type": "text",
+      "unit_or_format": "benchmark code (FIBO interest rate benchmark individual)",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "floating interest rate leg <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatingInterestRateLeg>; overnight rate index leg <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/OvernightRateIndexLeg>; interest rate benchmark <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "For caps, floors and FRAs it is the rate the option or agreement settles against; for swaptions, the floating leg of the underlying swap.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Decides which curve (BBSW, AONIA, SOFR) the quote builds or is checked against.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/FloatingInterestRateLeg",
+          "label": "floating interest rate leg",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/OvernightRateIndexLeg",
+          "label": "overnight rate index leg",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark",
+          "label": "interest rate benchmark",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_float_index_tenor",
+      "label": "Leg 2 index tenor",
+      "definition": "The term of leg 2's floating rate. Example: 6M for a 6-month BBSW leg.",
+      "data_type": "text",
+      "unit_or_format": "tenor code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "Required when leg2_float_index is a term rate (not for overnight indices).",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tenor <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "C",
+        "OIS": "-",
+        "BASIS_SWAP": "C",
+        "XCCY_SWAP": "C",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "C",
+        "SWAPTION": "C"
+      },
+      "justification": "AUD swaps switch from 3M to 6M BBSW legs at longer tenors; the curve depends on it.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor",
+          "label": "has tenor",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_currency",
+      "label": "Leg 1 currency",
+      "definition": "The ISO 4217 currency of leg 1 of a cross-currency swap. Example: AUD.",
+      "data_type": "text",
+      "unit_or_format": "ISO 4217 alpha-3",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "XCCY_SWAP",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "is denominated in <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn>; cross-currency interest rate swap <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Scopes the cross-currency basis curve by currency pair.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn",
+          "label": "is denominated in",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap",
+          "label": "cross-currency interest rate swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_currency",
+      "label": "Leg 2 currency",
+      "definition": "The ISO 4217 currency of leg 2 of a cross-currency swap. Example: USD.",
+      "data_type": "text",
+      "unit_or_format": "ISO 4217 alpha-3",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "IRD",
+      "applies_to_sub_types": "XCCY_SWAP",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "is denominated in <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn>; cross-currency interest rate swap <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "The second currency of the basis curve.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn",
+          "label": "is denominated in",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/CrossCurrencyInterestRateSwap",
+          "label": "cross-currency interest rate swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "quote_convention",
+      "label": "Quote convention",
+      "definition": "How the market normally quotes the instrument's price, which sets the unit of every price check. Example: YIELD_PERCENT for an Australian government bond.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRICE_PERCENT_OF_PAR",
+          "meaning": "Clean price per 100 of face value, e.g. 98.75",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/CleanPrice",
+              "label": "clean price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "YIELD_PERCENT",
+          "meaning": "Yield in percent per annum, e.g. 4.125",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/Yield",
+              "label": "yield",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "DISCOUNT_MARGIN_BP",
+          "meaning": "Floating-rate discount margin over the index in basis points, e.g. 85.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/Margin",
+              "label": "margin",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPREAD_BP",
+          "meaning": "Spread over a benchmark in basis points, e.g. 120",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/YieldSpread",
+              "label": "yield spread",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PRICE_PER_UNIT",
+          "meaning": "Price in currency per share, unit or contract, e.g. 101.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+              "label": "security price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "RATE_PERCENT",
+          "meaning": "A rate in percent, e.g. a swap rate of 4.0525",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/InterestRate",
+              "label": "interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX_100_MINUS_RATE",
+          "meaning": "100 minus a rate or yield, as for ASX bank bill, cash rate and bond futures, e.g. 95.835",
+          "fibo": []
+        },
+        {
+          "code": "FX_RATE",
+          "meaning": "Units of quote currency per one unit of base currency, e.g. 0.6512",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD_POINTS",
+          "meaning": "Forward minus spot, scaled by the pair's points factor, e.g. -12.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/CurrencyForwardRate",
+              "label": "currency forward rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "VOLATILITY_PERCENT",
+          "meaning": "Lognormal (Black) implied volatility in percent, e.g. 9.5",
+          "fibo": []
+        },
+        {
+          "code": "VOLATILITY_NORMAL_BP",
+          "meaning": "Normal (Bachelier) implied volatility in basis points per annum, e.g. 85",
+          "fibo": []
+        },
+        {
+          "code": "INDEX_POINTS",
+          "meaning": "Index level in points, e.g. 8250.4",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexValue",
+              "label": "has index value",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "UPFRONT_PERCENT",
+          "meaning": "Upfront payment in percent of notional, e.g. 2.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasUpFrontFee",
+              "label": "has up front fee",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|RATE_FUTURE|BOND_FUTURE|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "security price <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines price, yield, exchange-rate and index-value types but not a per-instrument quoting convention; futures, volatility and upfront conventions are market practice.",
+      "notes": "Prices can arrive in other conventions (for example a yield for a bond quoted in price); the platform converts and records which one was received. Typical values: RATE_PERCENT for IRS, OIS and FRA; SPREAD_BP for basis and cross-currency basis; INDEX_100_MINUS_RATE for ASX rate and bond futures; VOLATILITY_NORMAL_BP or VOLATILITY_PERCENT for caps, floors and swaptions.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Sets the unit of every check (bp of rate, futures price points, vol points).",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+          "label": "security price",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "underlying_index",
+      "label": "Underlying index",
+      "definition": "The code of the index, benchmark rate or price series that the derivative's payoff depends on. Example: AUD-BBSW for a 90-day bank bill future; XJO for an S&P/ASX 200 index option.",
+      "data_type": "text",
+      "unit_or_format": "index or benchmark code (FIBO benchmark code for interest rates)",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has underlier <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier>; reference index <https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Points to the index or rate record (an INDEX or REFERENCE_RATE instrument, or a FIBO benchmark individual). Single-security underlyings use underlying_isin instead. For rate futures the underlying is a benchmark (AUD-BBSW for bank bill futures, AUD-AONIA for cash rate futures); tenor gives its term.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Links the future to the rate it settles on for convergence checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+          "label": "has underlier",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex",
+          "label": "reference index",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_code",
+      "label": "Contract code",
+      "definition": "The exchange's code for a futures or options product, shared by all its contract months. Example: YT for ASX 3-year bond futures.",
+      "data_type": "text",
+      "unit_or_format": "exchange-defined code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "ticker symbol <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has ticker symbols for listings but no product (root) code; codes come from exchange specifications.",
+      "notes": "Unique only with primary_exchange_mic. Together with contract_month it identifies a listed contract.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Resolves exchange futures feeds.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol",
+          "label": "ticker symbol",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_month",
+      "label": "Contract month",
+      "definition": "The delivery or expiry month that distinguishes one listed contract from the others in its product. Example: 2026-12.",
+      "data_type": "text",
+      "unit_or_format": "YYYY-MM",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Exchange contract specifications.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Identifies the contract within its product and drives roll logic.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "option_type",
+      "label": "Option type",
+      "definition": "The payoff of the option, or of the standard option combination, that the instrument represents. Example: PAYER for a payer swaption.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "CALL",
+          "meaning": "Right to buy the underlying",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/CallOption",
+              "label": "call option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PUT",
+          "meaning": "Right to sell the underlying",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/PutOption",
+              "label": "put option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PAYER",
+          "meaning": "Swaption: right to enter a swap paying fixed",
+          "fibo": []
+        },
+        {
+          "code": "RECEIVER",
+          "meaning": "Swaption: right to enter a swap receiving fixed",
+          "fibo": []
+        },
+        {
+          "code": "CAP",
+          "meaning": "Series of calls on a floating rate",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateCapOption",
+              "label": "interest rate cap option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FLOOR",
+          "meaning": "Series of puts on a floating rate",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateFloorOption",
+              "label": "interest rate floor option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "STRADDLE",
+          "meaning": "A call plus a put at the same strike (the usual at-the-money volatility quote)",
+          "fibo": []
+        },
+        {
+          "code": "RISK_REVERSAL",
+          "meaning": "Call minus put at the same delta (an FX skew quote)",
+          "fibo": []
+        },
+        {
+          "code": "BUTTERFLY",
+          "meaning": "Average of call and put volatility minus ATM (an FX smile quote)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "CAP_FLOOR|SWAPTION",
+      "condition": "CAP_FLOOR: CAP or FLOOR. SWAPTION: PAYER, RECEIVER or STRADDLE.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "option <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has call and put options and cap and floor options; payer, receiver, straddle, risk reversal and butterfly are market practice.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Caps and floors, payers and receivers sit on different sides of the smile.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option",
+          "label": "option",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "option_expiry_tenor",
+      "label": "Option expiry tenor",
+      "definition": "The time to expiry of a generic option quote, written as a tenor code. Example: 1Y for a 1-year-expiry swaption.",
+      "data_type": "text",
+      "unit_or_format": "tenor code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SWAPTION",
+      "condition": "Required when is_generic = true. Caps and floors have no separate expiry: tenor is their maturity.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has expiration date <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has expiry dates only; tenors for generic option quotes are market practice.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "C"
+      },
+      "justification": "Places a generic swaption quote on the expiry axis of its surface.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate",
+          "label": "has expiration date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "strike_type",
+      "label": "Strike type",
+      "definition": "How the option's strike is specified. Example: ATM for an at-the-money quote; ABSOLUTE for a listed option with a fixed strike.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "ABSOLUTE",
+          "meaning": "A fixed strike, given in strike",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice",
+              "label": "has exercise price",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "ATM",
+          "meaning": "At the money, by the market's ATM convention",
+          "fibo": []
+        },
+        {
+          "code": "ATM_OFFSET_BP",
+          "meaning": "ATM plus or minus an offset in basis points (rates), given in strike",
+          "fibo": []
+        },
+        {
+          "code": "DELTA",
+          "meaning": "Set by the option's delta (FX), given in strike_delta",
+          "fibo": []
+        },
+        {
+          "code": "MONEYNESS_PERCENT",
+          "meaning": "A percent of spot or forward (equity, commodity), given in strike",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikePercentageAmount",
+              "label": "has strike percentage amount",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "CAP_FLOOR|SWAPTION",
+      "condition": "ATM, ABSOLUTE or ATM_OFFSET_BP.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "strike price <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/StrikePrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has a strike price, rate and percentage but no relative-strike concept; ATM, offset, delta and moneyness strikes are market practice.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Distinguishes ATM from smile quotes.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/StrikePrice",
+          "label": "strike price",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "strike",
+      "label": "Strike",
+      "definition": "The strike of the option, in the unit implied by strike_type and the underlying's quote convention. Example: 4.25 (a rate in percent), 0.6500 (an FX rate) or 45.00 (a share price).",
+      "data_type": "numeric",
+      "unit_or_format": "per strike_type: underlying quote unit, basis points offset or percent moneyness",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "CAP_FLOOR|SWAPTION",
+      "condition": "Required when strike_type is ABSOLUTE (a rate in percent) or ATM_OFFSET_BP (an offset in basis points).",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has exercise price <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice>; has strike rate <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikeRate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Required when strike_type is ABSOLUTE, ATM_OFFSET_BP or MONEYNESS_PERCENT; empty for ATM and DELTA.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "C",
+        "SWAPTION": "C"
+      },
+      "justification": "Places the quote on the strike axis.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice",
+          "label": "has exercise price",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikeRate",
+          "label": "has strike rate",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_day_count_convention",
+      "label": "Leg 1 day count",
+      "definition": "The day count convention of leg 1. Example: ACT_365_FIXED for an AUD fixed leg.",
+      "data_type": "text",
+      "unit_or_format": "day_count_convention values",
+      "allowed_values": [
+        {
+          "code": "ACT_360",
+          "meaning": "Actual days / 360",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual360",
+              "label": "day-count convention actual/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_365_FIXED",
+          "meaning": "Actual days / 365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual365Fixed",
+              "label": "day-count convention actual/365 fixed",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ICMA",
+          "meaning": "Actual / actual per coupon period (ICMA rule 251)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualICMA",
+              "label": "day-count convention actual/actual ICMA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ISDA",
+          "meaning": "Actual / actual, splitting the period by calendar year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualISDA",
+              "label": "day-count convention actual/actual ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_BOND_BASIS",
+          "meaning": "30/360 bond basis",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360BondBasis",
+              "label": "day-count convention 30/360 bond basis",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_US",
+          "meaning": "30/360 US (end-of-February rules)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360US",
+              "label": "day-count convention 30/360 US",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360",
+          "meaning": "30E/360 (Eurobond basis)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360",
+              "label": "day-count convention 30E/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360_ISDA",
+          "meaning": "30E/360 ISDA",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360ISDA",
+              "label": "day-count convention 30E/360 ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_365",
+          "meaning": "30/365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30365",
+              "label": "day-count convention 30/365",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "interest rate swap leg <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwapLeg>; day-count convention <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "R"
+      },
+      "justification": "Needed to rebuild or reprice a quote; standard per currency.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwapLeg",
+          "label": "interest rate swap leg",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention",
+          "label": "day-count convention",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_day_count_convention",
+      "label": "Leg 2 day count",
+      "definition": "The day count convention of leg 2. Example: ACT_365_FIXED for an AUD BBSW leg.",
+      "data_type": "text",
+      "unit_or_format": "day_count_convention values",
+      "allowed_values": [
+        {
+          "code": "ACT_360",
+          "meaning": "Actual days / 360",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual360",
+              "label": "day-count convention actual/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_365_FIXED",
+          "meaning": "Actual days / 365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual365Fixed",
+              "label": "day-count convention actual/365 fixed",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ICMA",
+          "meaning": "Actual / actual per coupon period (ICMA rule 251)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualICMA",
+              "label": "day-count convention actual/actual ICMA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ISDA",
+          "meaning": "Actual / actual, splitting the period by calendar year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualISDA",
+              "label": "day-count convention actual/actual ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_BOND_BASIS",
+          "meaning": "30/360 bond basis",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360BondBasis",
+              "label": "day-count convention 30/360 bond basis",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_US",
+          "meaning": "30/360 US (end-of-February rules)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360US",
+              "label": "day-count convention 30/360 US",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360",
+          "meaning": "30E/360 (Eurobond basis)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360",
+              "label": "day-count convention 30E/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360_ISDA",
+          "meaning": "30E/360 ISDA",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360ISDA",
+              "label": "day-count convention 30E/360 ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_365",
+          "meaning": "30/365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30365",
+              "label": "day-count convention 30/365",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "interest rate swap leg <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwapLeg>; day-count convention <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Needed for curve building and repricing.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwapLeg",
+          "label": "interest rate swap leg",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention",
+          "label": "day-count convention",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_payment_frequency",
+      "label": "Leg 1 payment frequency",
+      "definition": "How often leg 1 pays. Example: SEMI_ANNUAL for a long-dated AUD fixed leg.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "ANNUAL",
+          "meaning": "Once a year",
+          "fibo": []
+        },
+        {
+          "code": "SEMI_ANNUAL",
+          "meaning": "Twice a year",
+          "fibo": []
+        },
+        {
+          "code": "QUARTERLY",
+          "meaning": "Four times a year",
+          "fibo": []
+        },
+        {
+          "code": "MONTHLY",
+          "meaning": "Twelve times a year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/Monthly",
+              "label": "monthly",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "AT_MATURITY",
+          "meaning": "One payment at maturity (short-dated OIS)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has interest payment frequency <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines the property and a \"monthly\" individual; AT_MATURITY (one payment, used by short OIS) and the other codes are market practice.",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "R"
+      },
+      "justification": "Needed for curve building and repricing.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency",
+          "label": "has interest payment frequency",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_payment_frequency",
+      "label": "Leg 2 payment frequency",
+      "definition": "How often leg 2 pays (for caps and floors, the caplet frequency). Example: QUARTERLY.",
+      "data_type": "text",
+      "unit_or_format": "leg1_payment_frequency values",
+      "allowed_values": [
+        {
+          "code": "ANNUAL",
+          "meaning": "Once a year",
+          "fibo": []
+        },
+        {
+          "code": "SEMI_ANNUAL",
+          "meaning": "Twice a year",
+          "fibo": []
+        },
+        {
+          "code": "QUARTERLY",
+          "meaning": "Four times a year",
+          "fibo": []
+        },
+        {
+          "code": "MONTHLY",
+          "meaning": "Twelve times a year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/Monthly",
+              "label": "monthly",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "AT_MATURITY",
+          "meaning": "One payment at maturity (short-dated OIS)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has interest payment frequency <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "As leg1_payment_frequency.",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Needed for curve building and repricing.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency",
+          "label": "has interest payment frequency",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg1_float_rate_method",
+      "label": "Leg 1 rate method",
+      "definition": "How leg 1's floating rate is set each period. Example: OVERNIGHT_COMPOUNDED_IN_ARREARS for an AONIA leg.",
+      "data_type": "text",
+      "unit_or_format": "float_rate_method values",
+      "allowed_values": [
+        {
+          "code": "TERM_SET_IN_ADVANCE",
+          "meaning": "A term rate (such as 3M BBSW) fixed at the start of each period",
+          "fibo": []
+        },
+        {
+          "code": "OVERNIGHT_COMPOUNDED_IN_ARREARS",
+          "meaning": "Daily overnight rates (such as AONIA) compounded over the period",
+          "fibo": []
+        },
+        {
+          "code": "OVERNIGHT_AVERAGED_IN_ARREARS",
+          "meaning": "Daily overnight rates averaged over the period",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "BASIS_SWAP|XCCY_SWAP",
+      "condition": "Required when leg1_float_index is present.",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "interest rate reset <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/InterestRateReset>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "As float_rate_method (fixed income).",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "C",
+        "XCCY_SWAP": "C",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Term and overnight legs are priced differently.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/InterestRateReset",
+          "label": "interest rate reset",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "leg2_float_rate_method",
+      "label": "Leg 2 rate method",
+      "definition": "How leg 2's floating rate is set each period. Example: TERM_SET_IN_ADVANCE for a BBSW leg.",
+      "data_type": "text",
+      "unit_or_format": "float_rate_method values",
+      "allowed_values": [
+        {
+          "code": "TERM_SET_IN_ADVANCE",
+          "meaning": "A term rate (such as 3M BBSW) fixed at the start of each period",
+          "fibo": []
+        },
+        {
+          "code": "OVERNIGHT_COMPOUNDED_IN_ARREARS",
+          "meaning": "Daily overnight rates (such as AONIA) compounded over the period",
+          "fibo": []
+        },
+        {
+          "code": "OVERNIGHT_AVERAGED_IN_ARREARS",
+          "meaning": "Daily overnight rates averaged over the period",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "interest rate reset <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/InterestRateReset>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "As float_rate_method (fixed income).",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Term and overnight legs are priced differently.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/InterestRateReset",
+          "label": "interest rate reset",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "settlement_lag_days",
+      "label": "Settlement lag",
+      "definition": "The standard number of business days between trade date and settlement date for the instrument's market. Example: 2 (T+2).",
+      "data_type": "int",
+      "unit_or_format": "business days",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "settlement date rule <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/ParametricSchedules/SettlementDateRule>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Market practice for each market and instrument type.",
+      "notes": "Needed to turn a quoted yield into a price (the settlement date fixes the accrued interest). For swaps this is the spot lag from trade date to effective date (1 day for AUD, 2 for most other currencies).",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Fixes start dates for repricing and curve building.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/ParametricSchedules/SettlementDateRule",
+          "label": "settlement date rule",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "payment_calendar",
+      "label": "Payment calendar",
+      "definition": "The business-day calendar or calendars that decide when payments and settlements can happen, written as business centre codes joined by \"+\" in alphabetical order. Example: AUSY or AUSY+USNY.",
+      "data_type": "text",
+      "unit_or_format": "FpML business centre codes joined by \"+\"",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "business center code <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessCenters/BusinessCenterCode>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Code list: FpML business centre scheme. FIBO defines the concept but only a few individual centres.",
+      "notes": "One value per instrument (a combined calendar), so it stays flat. Multi-leg instruments use leg-prefixed keys.",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Rolls payment dates; cross-currency swaps need joint calendars.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessCenters/BusinessCenterCode",
+          "label": "business center code",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "business_day_convention",
+      "label": "Business day convention",
+      "definition": "The rule for moving a payment date that falls on a non-business day. Example: MODIFIED_FOLLOWING.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "FOLLOWING",
+          "meaning": "Move to the next business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayFollowing",
+              "label": "business day following",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "MODIFIED_FOLLOWING",
+          "meaning": "Next business day, unless that is in the next month, then the previous business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayModifiedFollowing",
+              "label": "business day modified following",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "PRECEDING",
+          "meaning": "Move to the previous business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayPreceding",
+              "label": "business day preceding",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "MODIFIED_PRECEDING",
+          "meaning": "Previous business day, unless that is in the previous month, then the next business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayModifiedPreceding",
+              "label": "business day modified preceding",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "NEAREST",
+          "meaning": "The nearest business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayNearest",
+              "label": "business day nearest",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "NONE",
+          "meaning": "No adjustment",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayNone",
+              "label": "business day none",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "business day convention <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayConvention>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "R",
+        "OIS": "R",
+        "BASIS_SWAP": "R",
+        "XCCY_SWAP": "R",
+        "FRA": "R",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "R",
+        "SWAPTION": "R"
+      },
+      "justification": "Adjusts payment dates for repricing.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayConvention",
+          "label": "business day convention",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "primary_exchange_mic",
+      "label": "Primary exchange MIC",
+      "definition": "The ISO 10383 Market Identifier Code of the instrument's home exchange. Example: XASX.",
+      "data_type": "text",
+      "unit_or_format": "ISO 10383, 4 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has home exchange <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasHomeExchange>; market identifier <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Only for listed instruments. Other venues an instrument trades on are a repeating listing table.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Makes contract_code unique and scopes exchange snaps.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasHomeExchange",
+          "label": "has home exchange",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier",
+          "label": "market identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "exchange_ticker",
+      "label": "Exchange ticker",
+      "definition": "The short code that identifies the instrument on its primary exchange; it is unique only together with that exchange. Example: BHP (on XASX).",
+      "data_type": "text",
+      "unit_or_format": "exchange-defined, up to 16 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "ID_RESOLUTION|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "ticker symbol <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Tickers can be reassigned after delisting, so always resolve with primary_exchange_mic and an as-of date.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "O",
+        "BOND_FUTURE": "O",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Resolves exchange feeds that use full contract tickers.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol",
+          "label": "ticker symbol",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_size",
+      "label": "Contract size",
+      "definition": "The quantity of the underlying in one contract, in the unit of the underlying. Example: 100 shares for an ASX equity option.",
+      "data_type": "numeric",
+      "unit_or_format": "units of the underlying (face value, shares, barrels, tonnes)",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has lot size <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/hasLotSize>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Can change after a corporate action on the underlying share (option contract adjustments); a new reference version records it.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Needed with tick value for price-to-value checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/hasLotSize",
+          "label": "has lot size",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "tick_size",
+      "label": "Tick size",
+      "definition": "The smallest price change allowed by the exchange, in the quote convention's unit. Example: 0.005.",
+      "data_type": "numeric",
+      "unit_or_format": "quote convention unit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tick size <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasTickSize>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "A check flags prices that are not on the tick grid.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Flags futures prices off the tick grid.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasTickSize",
+          "label": "has tick size",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "tick_value",
+      "label": "Tick value",
+      "definition": "The money value of one tick for one contract, in the contract currency. Example: 24.00.",
+      "data_type": "numeric",
+      "unit_or_format": "currency units per contract",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tick value <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasTickValue>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Converts price moves to money for move checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasTickValue",
+          "label": "has tick value",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "last_trading_date",
+      "label": "Last trading date",
+      "definition": "The last day an exchange-traded contract can be traded. Example: 2026-12-10.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has last trading date and time <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasLastTradingDateTime>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Often the same as expiry_date; differs for physically delivered futures.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Drives roll to the next contract before expiry.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasLastTradingDateTime",
+          "label": "has last trading date and time",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "settlement_type",
+      "label": "Settlement type",
+      "definition": "Whether the contract settles by delivering the underlying or by a cash payment. Example: CASH.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PHYSICAL",
+          "meaning": "The underlying is delivered",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/PhysicalSettlementTerms",
+              "label": "physical settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CASH",
+          "meaning": "A cash amount is paid instead of delivery",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/CashSettlementTerms",
+              "label": "cash settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has settlement terms <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "R",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "R"
+      },
+      "justification": "Cash- and physically-settled swaptions are quoted differently.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms",
+          "label": "has settlement terms",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "exercise_style",
+      "label": "Exercise style",
+      "definition": "When the holder may exercise the option. Example: EUROPEAN.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "EUROPEAN",
+          "meaning": "Only at expiry",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/EuropeanExerciseConvention",
+              "label": "European exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "AMERICAN",
+          "meaning": "Any time up to expiry",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/AmericanExerciseConvention",
+              "label": "American exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "BERMUDAN",
+          "meaning": "On a set of dates",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/BermudanExerciseConvention",
+              "label": "Bermudan exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has exercise style <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExerciseStyle>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "R"
+      },
+      "justification": "European and Bermudan swaptions need different models.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExerciseStyle",
+          "label": "has exercise style",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "notional_exchange",
+      "label": "Notional exchange",
+      "definition": "How principal is exchanged in a cross-currency swap. Example: MTM_RESETTING.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "INITIAL_AND_FINAL",
+          "meaning": "Principal exchanged at start and end at the initial FX rate",
+          "fibo": []
+        },
+        {
+          "code": "MTM_RESETTING",
+          "meaning": "One leg's notional resets to the current FX rate each period",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "XCCY_SWAP",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "notional step schedule <https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/NotionalStepSchedule>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO models notional steps but not the cross-currency exchange types; values are market practice.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "R",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "The two types have different basis levels.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/NotionalStepSchedule",
+          "label": "notional step schedule",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "bond_future_notional_coupon",
+      "label": "Notional coupon",
+      "definition": "The coupon of the notional bond the future is priced on, in percent per annum. Example: 6.0.",
+      "data_type": "numeric",
+      "unit_or_format": "percent per annum",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Exchange contract specifications.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Converts the quoted yield into a contract value.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "bond_future_notional_term",
+      "label": "Notional term",
+      "definition": "The term in years of the notional bond. Example: 10.",
+      "data_type": "int",
+      "unit_or_format": "years",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "IRD",
+      "applies_to_sub_types": "BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Exchange contract specifications.",
+      "notes": "",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "R",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Places the future against the right part of the bond curve.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "figi",
+      "label": "FIGI",
+      "definition": "The 12-character Financial Instrument Global Identifier, an open identifier that can identify an instrument at listing (venue) level as well as globally. Example: BBG000BLNNH6.",
+      "data_type": "text",
+      "unit_or_format": "OMG FIGI, 12 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION",
+      "promote_to_column": "no",
+      "fibo_concept": "financial instrument global identifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/FinancialInstrumentGlobalIdentifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "One instrument can have several FIGIs (composite, share class, venue level); store the composite-level FIGI here and venue-level FIGIs in the identifier table.",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "O",
+        "BOND_FUTURE": "O",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Occasional identifier for futures feeds.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/FinancialInstrumentGlobalIdentifier",
+          "label": "financial instrument global identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "cfi_code",
+      "label": "CFI code",
+      "definition": "The 6-letter ISO 10962 Classification of Financial Instruments code, whose letters describe the category, group and main attributes. Example: DBFTFB (a fixed-rate bond).",
+      "data_type": "text",
+      "unit_or_format": "ISO 10962, 6 letters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "RATE_FUTURE|BOND_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "financial instrument classification code <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassificationCode>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Used as a cross-check: the first two letters must agree with asset_class and sub_type (for example DB, DT, DC or DW for BOND).",
+      "matrix": {
+        "IRS": "-",
+        "OIS": "-",
+        "BASIS_SWAP": "-",
+        "XCCY_SWAP": "-",
+        "FRA": "-",
+        "RATE_FUTURE": "O",
+        "BOND_FUTURE": "O",
+        "CAP_FLOOR": "-",
+        "SWAPTION": "-"
+      },
+      "justification": "Cross-check for listed contracts only.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassificationCode",
+          "label": "financial instrument classification code",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "clearing_house",
+      "label": "Clearing house",
+      "definition": "The central counterparty that clears the contract or whose cleared prices a generic quote represents, as an LEI. Example: an illustrative 549300CCPEXAMPLE0000.",
+      "data_type": "text",
+      "unit_or_format": "ISO 17442, 20 characters",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "central counterparty clearing house <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/CentralCounterpartyClearingHouse>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Cleared swap rates can differ between clearing houses (a CCP basis), so quotes are kept apart when it matters.",
+      "matrix": {
+        "IRS": "O",
+        "OIS": "O",
+        "BASIS_SWAP": "O",
+        "XCCY_SWAP": "O",
+        "FRA": "O",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "O",
+        "SWAPTION": "O"
+      },
+      "justification": "Only when quotes differ by clearing house.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/CentralCounterpartyClearingHouse",
+          "label": "central counterparty clearing house",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "fixing_lag_days",
+      "label": "Fixing lag",
+      "definition": "The number of business days between a floating rate's fixing and the start of its period. Example: 0 for BBSW.",
+      "data_type": "int",
+      "unit_or_format": "business days",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has reset date offset <https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/hasResetDateOffset>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Standard per index; FIBO's reset date offset is defined for bonds.",
+      "notes": "",
+      "matrix": {
+        "IRS": "O",
+        "OIS": "-",
+        "BASIS_SWAP": "O",
+        "XCCY_SWAP": "O",
+        "FRA": "O",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "O",
+        "SWAPTION": "O"
+      },
+      "justification": "Standard per index; needed only for exact repricing.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/hasResetDateOffset",
+          "label": "has reset date offset",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "rate_definitions_version",
+      "label": "Rate definitions version",
+      "definition": "The version of the standard interest rate definitions the instrument follows. Example: ISDA_2021.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "ISDA_2006",
+          "meaning": "2006 ISDA Definitions",
+          "fibo": []
+        },
+        {
+          "code": "ISDA_2021",
+          "meaning": "2021 ISDA Interest Rate Derivatives Definitions",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "3",
+      "scope": "IRD",
+      "applies_to_sub_types": "IRS|OIS|BASIS_SWAP|XCCY_SWAP|FRA|CAP_FLOOR|SWAPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "ISDA interest rate definitions (cited by name).",
+      "notes": "",
+      "matrix": {
+        "IRS": "O",
+        "OIS": "O",
+        "BASIS_SWAP": "O",
+        "XCCY_SWAP": "O",
+        "FRA": "O",
+        "RATE_FUTURE": "-",
+        "BOND_FUTURE": "-",
+        "CAP_FLOOR": "O",
+        "SWAPTION": "O"
+      },
+      "justification": "Matters only for fallback and compounding details.",
+      "checkpoint": "",
+      "fibo": []
+    }
+  ],
+  "outside_flat_object": {
+    "repeating": [
+      {
+        "name": "bond_future_basket",
+        "holds": "The bonds deliverable into a bond future, each with its conversion factor or weight",
+        "stored": "future_basket(instrument_id, bond_isin, conversion_factor)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/BondFuture",
+            "label": "bond future",
+            "maturity": "PROD",
+            "kind": "class"
+          },
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/hasConversionFactor",
+            "label": "has conversion factor",
+            "maturity": "PROD",
+            "kind": "property"
+          }
+        ]
+      },
+      {
+        "name": "notional_schedule",
+        "holds": "Notional steps of amortising or accreting swaps",
+        "stored": "notional_step(instrument_id, step_date, notional)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/NotionalStepSchedule",
+            "label": "notional step schedule",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "contract_calendar",
+        "holds": "Listed contract months with first and last trading dates for each futures product",
+        "stored": "contract_calendar(contract_code, mic, contract_month, last_trading_date, expiry_date)",
+        "fibo": []
+      }
+    ],
+    "relationships": [
+      {
+        "name": "floating_index",
+        "holds": "The benchmark rate record (publisher, fixing time, tenors) for leg1_float_index, leg2_float_index and underlying_index",
+        "stored": "Benchmark code to a reference-rate record (market data constructs)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark",
+            "label": "interest rate benchmark",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "deliverable_bonds",
+        "holds": "The government bonds in a bond future basket",
+        "stored": "bond_isin in the basket table, to fixed income instruments",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/BondFuture",
+            "label": "bond future",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "clearing_house",
+        "holds": "The central counterparty",
+        "stored": "clearing_house (Tier 3) to the legal entity table",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/CentralCounterpartyClearingHouse",
+            "label": "central counterparty clearing house",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "name": "swap, OIS and FRA rates; basis spreads",
+        "holds": "The quotes themselves",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/ReferenceInterestRate",
+            "label": "reference interest rate",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "futures prices and daily settlement prices",
+        "holds": "Exchange prices",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/FuturesTemporal/FuturesDailySettlementPrice",
+            "label": "futures daily settlement price",
+            "maturity": "DEV",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "implied volatilities",
+        "holds": "Cap, floor and swaption volatilities",
+        "stored": "market data, grouped into surfaces",
+        "fibo": []
+      },
+      {
+        "name": "zero rates and discount factors",
+        "holds": "Curve outputs",
+        "stored": "derived data (curves)",
+        "fibo": []
+      },
+      {
+        "name": "benchmark fixings",
+        "holds": "Daily BBSW and AONIA values",
+        "stored": "market data of the reference rate",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark",
+            "label": "interest rate benchmark",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "DV01, PV01",
+        "holds": "Risk analytics",
+        "stored": "derived data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/DebtTemporal/DebtAnalytics/PriceValueOfBasisPoint",
+            "label": "price value of basis point",
+            "maturity": "DEV",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "volume and open interest",
+        "holds": "Exchange statistics",
+        "stored": "market data",
+        "fibo": []
+      }
+    ]
+  }
+}

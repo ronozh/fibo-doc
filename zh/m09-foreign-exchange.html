@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外汇 &middot; 市场数据教程</title>
+<meta name="description" content="即期、远期与远期点、外汇掉期、无本金交割远期和期权；基础货币与报价货币；抛补利率平价；以 ATM、风险逆转和蝶式报价的波动率曲面；Delta 惯例；以及为什么澳元呈现下行偏斜。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 9</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m09-foreign-exchange.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#who">9.1 谁在使用外汇，为什么</a></li><li><a href="#quoting">9.2 报价惯例：基础货币、报价货币与点</a></li><li><a href="#spot">9.3 即期</a></li><li><a href="#forwards">9.4 远期与远期点</a></li><li><a href="#swaps-ndfs">9.5 外汇掉期与无本金交割远期</a></li><li><a href="#options">9.6 外汇期权</a></li><li><a href="#delta-conventions">9.7 Delta，以及如何把 Delta 换算为行权价</a></li><li><a href="#vol-surface">9.8 外汇波动率曲面</a></li><li><a href="#aud-skew">9.9 为什么澳元呈现下行偏斜</a></li><li><a href="#data">9.10 参考数据、每日数据与错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li class="current"><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 9</p><h1>外汇</h1><p class="meta only-full"><span>预计阅读时间：15 分钟</span> <span>&middot; 5,260 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>外汇汇率以每单位基础货币对应的报价货币数量表示（AUD/USD 0.6500）。远期汇率由抛补利率平价决定而非预测，并以远期点报价；外汇掉期是交易量最大的外汇产品，也是核心融资工具；无本金交割远期（NDF）以定盘汇率对受管制货币进行现金结算。</p>
+<p>外汇期权用 Garman-Kohlhagen 模型定价：波动率 9.5% 时，3 个月平值 AUD/USD 期权约值 122 点。波动率按 Delta 以 ATM、风险逆转和蝶式报价，把 Delta 换算成行权价取决于 Delta 惯例。AUD/USD 通常呈现下行偏斜：看跌期权的波动率更高，但虚值看跌期权仍比平值期权便宜得多。</p><h3>要点总结</h3><ul><li>外汇汇率以每一单位基础货币对应的报价货币数量报价（AUD/USD 0.6500 = 每澳元 0.65 美元）。点为 0.0001（日元为 0.01）。</li><li>远期汇率由抛补利率平价决定，而非预测。远期点取决于利差；美元利率高于澳元利率时，AUD/USD 远期点为正。</li><li>外汇掉期（即期加反向远期）是交易量最大的外汇产品和核心融资工具；NDF 以定盘汇率对受限货币进行现金结算。</li><li>外汇期权用 Garman-Kohlhagen 模型定价。波动率 9.5% 时，3 个月平值 AUD/USD 期权约 122 点（名义本金的 1.9%）。</li><li>波动率按 Delta 而非行权价报价：ATM，以及 25 和 10 Delta 的风险逆转和蝶式。把 Delta 换算为行权价取决于惯例（即期、远期、期权费调整）。</li><li>AUD/USD 风险逆转通常为负（下行偏斜）：以波动率计澳元看跌期权更贵，但虚值看跌期权仍比平值期权便宜得多。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">外汇（FX）是全球规模最大、交易最连续的市场。它的价格是市场数据平台收到的最干净的数据之一，但其惯例（哪种货币以哪种货币报价、远期点、Delta 惯例、波动率的报价结构）十分密集。本模块以 AUD/USD 为贯穿示例逐一讲解。</p>
+
+<h2 id="who"><span class="secno">9.1</span> 谁在使用外汇，为什么</h2>
+<ul>
+<li><strong>进口商和出口商</strong>：澳大利亚矿企赚取美元、以澳元支付工资；进口商用美元购货、以澳元出售。两者都用远期和期权对冲。</li>
+<li><strong>投资者</strong>：澳大利亚养老金基金购买美国股票，并对部分汇率风险进行对冲；日本保险公司购买 ACGB，并把澳元风险对冲回日元。</li>
+<li><strong>银行</strong>：以美元和欧元融资，再换回澳元（外汇掉期和交叉货币互换）；经营外汇交易台。</li>
+<li><strong>央行</strong>：管理外汇储备，有时进行干预。</li>
+</ul>
+
+<h2 id="quoting"><span class="secno">9.2</span> 报价惯例：基础货币、报价货币与点</h2>
+<p>汇率是以一种货币表示的另一种货币的价格。“AUD/USD 0.6500”（常写作 AUDUSD）表示 1 澳元值 0.6500 美元。</p>
+<ul>
+<li>第一种货币（AUD）是<a class="gl" href="glossary.html#base-currency" title="货币对中的第一种货币；汇率是它一个单位的价格。AUD/USD 中为 AUD。">基础货币</a>，第二种货币（USD）是<a class="gl" href="glossary.html#quote-currency" title="货币对中的第二种货币，汇率以它表示。AUD/USD 中为 USD。">报价货币</a>（或计价货币）。汇率表示每一单位基础货币对应的报价货币数量。</li>
+<li>市场惯例规定了每个货币对中哪个是基础货币，大致顺序为 EUR、GBP、AUD、NZD、USD、CAD、CHF、JPY。所以是 EUR/USD、GBP/USD、AUD/USD，但 USD/JPY 和 USD/CAD。</li>
+<li><a class="gl" href="glossary.html#pip" title="外汇中最小的标准价格变动单位：大多数货币对为 0.0001，日元货币对为 0.01。">点（pip）</a>是最小的标准价格变动单位：大多数货币对为 0.0001，日元货币对为 0.01。AUD/USD 从 0.6500 升至 0.6512 即上涨 12 点。“大数”（big figure）为 0.01（100 点）。</li>
+<li>交叉汇率通过美元推算：AUD/JPY = AUD/USD &times; USD/JPY。若 AUD/USD 为 0.6500、USD/JPY 为 150.00，则 AUD/JPY = 97.50。</li>
+</ul>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>存储汇率时必须明确基础货币和报价货币，绝不能只为某个币种存一个孤立的数字。“AUD 0.65”有歧义；倒置（USD/AUD = 1.5385）会造成真实错误。交叉汇率三角验证是一项强有力的检查：如果 AUD/USD、USD/JPY 和 AUD/JPY 来自同一快照，三角关系必须在几个点以内闭合。</p></div>
+
+<h2 id="spot"><span class="secno">9.3</span> 即期</h2>
+<p><a class="gl" href="glossary.html#fx-spot" title="在交易后两个营业日（USD/CAD 为一个）结算的货币交换。">即期</a>是在交易日后两个营业日（T+2）交换货币，USD/CAD 等少数货币对为一个营业日。结算日必须同时是两种货币所在中心的营业日，美元假日另有特殊规则。即期在深度很好的电子市场中交易（交易商之间通过 EBS 和 Refinitiv Matching，银行对客户则通过自己的流式报价平台），所以中间市场即期汇率几乎可以连续观察。</p>
+<p>日终即期汇率通常在指定时间快照。最广泛使用的基准是伦敦下午 4 点的 WM/Reuters 定盘汇率，许多基金管理人用它为组合估值。该定盘曾是 2013&ndash;2015 年操纵丑闻的中心，由此导致罚款以及基于五分钟窗口内成交和报价的现行方法。</p>
+
+<h2 id="forwards"><span class="secno">9.4</span> 远期与远期点</h2>
+<p><a class="gl" href="glossary.html#fx-forward" title="按今天约定的汇率在即期之后某个日期交换货币的协议。">外汇远期</a>按今天约定的汇率在即期之后的某个日期交换货币。远期汇率不是预测，而是由套利决定，这一关系称为<a class="gl" href="glossary.html#cip" title="把即期汇率、远期汇率与两种货币利率联系起来的无套利条件。">抛补利率平价</a>：</p>
+<div class="formula"><var>F</var> = <var>S</var> &times; <span class="frac"><span>1 + <var>r</var><sub>报价</sub> &times; &tau;<sub>报价</sub></span><span>1 + <var>r</var><sub>基础</sub> &times; &tau;<sub>基础</sub></span></span><span class="where">S = 即期汇率；r = 各币种该期间的利率；&tau; = 按各币种货币市场惯例计算的年化比例（美元为 ACT/360，澳元为 ACT/365）。</span></div>
+<p>原因在于：你可以即期买入澳元，按澳元利率存款，再把本息远期卖出换成美元。这必须与直接按美元利率存入美元得到的美元相同；否则银行就会在一种货币借入、在另一种货币贷出，无风险套利，直到利率对齐。</p>
+<div class="example"><h4>AUD/USD 3 个月远期点</h4>
+<p>即期 0.6500。90 天美元利率 4.30%（ACT/360），90 天澳元利率 4.10%（ACT/365）。利率为示意。</p>
+<ol class="steps">
+<li>美元增长因子：1 + 0.043 &times; 90/360 = 1.010750。</li>
+<li>澳元增长因子：1 + 0.041 &times; 90/365 = 1.010110。</li>
+<li>远期汇率 = 0.6500 &times; 1.010750 / 1.010110 = <strong>0.650412</strong>。</li>
+<li><a class="gl" href="glossary.html#forward-points" title="远期汇率与即期汇率之差，以点表示，由利差决定。">远期点</a> = (0.650412 &minus; 0.6500) &times; 10,000 = <strong>+4.1 点</strong>。</li>
+</ol>
+<p>远期汇率高于即期，是因为美元利率高于澳元利率：持有澳元的一方赚取的利息较少，因此用更有利的远期汇率来补偿。如果澳元利率高于美元利率，远期点就为负。</p></div>
+<p>远期以加到即期汇率上的点数报价，因为点数只取决于利率，变动远比即期汇率慢。交易商对标准期限（隔夜、明日/次日、1 周、1、2、3、6、9、12 个月及更长）报出点数，非标准日期则通过插值得到。</p>
+<div class="callout warn"><span class="callout-title">经典数据错误</span><p>远期点有时以点为单位（4.12），有时以价格单位（0.000412）交付；当点数为负时，“买”和“卖”的点数符号惯例看起来可能是颠倒的。要显式存储点数的单位，并检查即期加点数得到的远期汇率是否与利差一致（隐含收益率检查）。</p></div>
+
+<h2 id="swaps-ndfs"><span class="secno">9.5</span> 外汇掉期与无本金交割远期</h2>
+<p><a class="gl" href="glossary.html#fx-swap" title="一笔即期交换加一笔方向相反的远期交换；经济实质是以一种货币为担保借入另一种货币。">外汇掉期</a>由一笔即期交易和一笔方向相反的远期交易组成。例如，即期以 650 万美元买入 1000 万澳元，并在三个月后以 6,504,121 美元卖出 1000 万澳元。从经济实质看，这是以一种货币为担保、借入另一种货币的贷款，也是交易量最大的外汇工具。银行每天都用外汇掉期管理各币种的资金。其价格就是远期点。</p>
+<p><a class="gl" href="glossary.html#ndf" title="对受限货币的远期，不交割受限货币，而按官方定盘汇率以美元结算。">无本金交割远期（NDF）</a>用于境外流动受限的货币（例如印度卢比、韩元、新台币、印尼盾，以及在岸人民币）。受限货币本身不交割，到期时以美元结算约定汇率与官方定盘汇率之差。NDF 增加了一项数据需求：每种货币的定盘来源及其公布时间。</p>
+
+<h2 id="options"><span class="secno">9.6</span> 外汇期权</h2>
+<p>外汇期权赋予在到期日按约定<a class="gl" href="glossary.html#strike" title="期权可以行权的价格或利率。">行权价</a>交换货币的权利而非义务。当客户既想获得保护、又想在汇率有利变动时获益时，就需要期权。模块 13 讲解期权定价，这里聚焦外汇的特殊之处。如果你对期权还不熟悉，请先阅读模块 13 的前几节。</p>
+<ul>
+<li>每个外汇期权都是对一种货币的看涨期权，同时也是对另一种货币的看跌期权。澳元看涨/美元看跌期权在澳元上涨时获益。</li>
+<li>外汇期权用 <a class="gl" href="glossary.html#garman-kohlhagen" title="针对外汇期权、使用两种货币利率的 Black-Scholes 模型。">Garman-Kohlhagen 模型</a>定价，即针对两种利率调整后的 Black-Scholes 模型。</li>
+<li>期权费可以用任一种货币支付，这会影响 Delta 惯例（见下文）。</li>
+</ul>
+<div class="example"><h4>以 9.5% 波动率为 3 个月 AUD/USD 期权定价</h4>
+<p>澳元看涨/美元看跌期权，名义本金 1000 万澳元，行权价等于远期汇率。即期 0.6500，美元利率 4.30%，澳元利率 4.10%，期限 3 个月（T = 0.25），波动率 9.5%。为简化起见，这里采用连续复利利率，得到远期汇率 0.650325（与上文按货币市场惯例计算的结果略有不同）。</p>
+<ol class="steps">
+<li>&sigma;&radic;T = 0.095 &times; &radic;0.25 = 0.095 &times; 0.5 = <strong>0.0475</strong>。</li>
+<li>行权价等于远期汇率，所以 ln(F/K) = 0，因此 d1 = &frac12;&sigma;&radic;T = 0.02375，d2 = &minus;0.02375。</li>
+<li>N(d1) = 0.509474，N(d2) = 0.490526（N 为标准正态累积分布函数），所以 N(d1) &minus; N(d2) = 0.018948。</li>
+<li>美元贴现因子：e<sup>&minus;0.043 &times; 0.25</sup> = 0.989308。</li>
+<li>期权费 = 0.989308 &times; [F &times; N(d1) &minus; K &times; N(d2)] = 0.989308 &times; 0.650325 &times; 0.018948 = <strong>每澳元 0.012191 美元</strong>，即 <strong>121.9 美元点</strong>。</li>
+<li>1000 万澳元：10,000,000 &times; 0.012191 = <strong>121,906 美元</strong>，即澳元名义本金的 1.875%。</li>
+</ol>
+<p>交互工具使用 91 天（T = 0.2493 年）而非恰好 0.25 年，所以其期权费与上述手算结果相差不到一个点。</p>
+<p>经验法则：平值期权的价格约为 0.4 &times; &sigma;&radic;T &times; 即期汇率：0.4 &times; 0.0475 &times; 0.65 = 0.01235，与精确结果很接近。</p></div>
+
+<h2 id="delta-conventions"><span class="secno">9.7</span> Delta，以及如何把 Delta 换算为行权价</h2>
+<p>期权的 <a class="gl" href="glossary.html#delta" title="期权价值随标的价格变动的变化率，即对冲比率；也用于外汇和股票期权的行权价报价。">Delta</a> 是即期汇率小幅变动时期权价值的变化量，也是对冲所需的标的数量（模块 13）。外汇期权市场不是按行权价而是按 Delta 报价波动率：“25 Delta 看涨期权”是指其行权价使 Delta 为 0.25 的看涨期权。这样即使即期汇率变动，报价仍然可比：25 Delta 期权从概率角度看始终“同样虚值”。</p>
+<p>要使用按 Delta 的报价，必须把它换算为行权价，而结果取决于 <a class="gl" href="glossary.html#delta-convention" title="把所报 Delta 换算为行权价时采用哪种 Delta 定义：即期、远期或期权费调整。">Delta 惯例</a>：</p>
+<table>
+<thead><tr><th>惯例</th><th>定义（看涨期权）</th><th>适用情形</th></tr></thead>
+<tbody>
+<tr><td>即期 Delta</td><td>e<sup>&minus;r<sub>基础</sub>T</sup> &times; N(d1)</td><td>大多数货币对 1 年及以内</td></tr>
+<tr><td>远期 Delta</td><td>N(d1)</td><td>大多数货币对 1 年以上</td></tr>
+<tr><td>期权费调整（即期或远期）</td><td>Delta 减去以基础货币表示的期权费：(K/F) &times; N(d2)，即期版本再乘以 e<sup>&minus;r<sub>基础</sub>T</sup></td><td>期权费以基础货币支付的货币对，例如 USD/JPY（期权费以美元支付）和许多新兴市场货币对</td></tr>
+</tbody></table>
+<p>AUD/USD 的期权费通常以报价货币美元支付，因此 AUD/USD 使用未调整的 Delta：1 年及以内用即期 Delta，1 年以上用远期 Delta。</p>
+<div class="example"><h4>把 25 Delta 换算为行权价</h4>
+<p>3 个月 25 Delta 澳元看涨期权的波动率为 9.15%（来自下文的微笑曲线）。采用即期 Delta 惯例。F = 0.650325，T = 0.25，澳元利率 4.10%。</p>
+<ol class="steps">
+<li>即期 Delta = e<sup>&minus;0.041 &times; 0.25</sup> &times; N(d1) = 0.25，所以 N(d1) = 0.25 &times; e<sup>0.01025</sup> = <strong>0.252576</strong>。</li>
+<li>d1 = N<sup>&minus;1</sup>(0.252576) = <strong>&minus;0.666406</strong>。</li>
+<li>&sigma;&radic;T = 0.0915 &times; 0.5 = 0.04575；&frac12;&sigma;&sup2;T = 0.5 &times; 0.0915&sup2; &times; 0.25 = 0.001047。</li>
+<li>由 d1 = [ln(F/K) + &frac12;&sigma;&sup2;T] / &sigma;&radic;T 变形得 K = F &times; exp(&minus;d1 &times; &sigma;&radic;T + &frac12;&sigma;&sup2;T) = 0.650325 &times; exp(0.666406 &times; 0.04575 + 0.001047) = 0.650325 &times; exp(0.031535) = <strong>0.6712</strong>。</li>
+</ol>
+<p>波动率为 10.35% 的 25 Delta 看跌期权，行权价算出来为 <strong>0.6291</strong>。所以这里的“25 Delta”意味着行权价比远期汇率高约 3.2% 和低约 3.3%。</p></div>
+<div class="widget" data-widget="delta-strike"></div>
+
+<h2 id="vol-surface"><span class="secno">9.8</span> 外汇波动率曲面</h2>
+<p>如果 Garman-Kohlhagen 模型完全正确，同一到期日的每个 AUD/USD 期权都会有相同的隐含波动率。但现实中，虚值期权的波动率与平值期权不同。把隐含波动率对行权价作图，得到的曲线称为<a class="gl" href="glossary.html#smile" title="同一到期日隐含波动率随行权价变化的形态。">微笑</a>，其倾斜程度称为<a class="gl" href="glossary.html#skew" title="微笑的不对称性，即一侧（常为虚值看跌期权）隐含波动率更高。">偏斜</a>。把不同到期日的微笑组合起来，就是<a class="gl" href="glossary.html#vol-surface" title="跨行权价（或 Delta）和到期日的隐含波动率。">波动率曲面</a>。</p>
+<p>外汇交易商用五个数字报出每个到期日的微笑：</p>
+<table>
+<thead><tr><th>报价</th><th>含义</th><th>衡量什么</th></tr></thead>
+<tbody>
+<tr><td>ATM</td><td>平值期权的波动率，通常定义为 Delta 中性跨式组合（看涨与看跌 Delta 大小相等、方向相反的行权价）</td><td>整体水平</td></tr>
+<tr><td>25D <a class="gl" href="glossary.html#risk-reversal" title="同一 Delta 的虚值看涨期权波动率减去虚值看跌期权波动率，衡量偏斜。">风险逆转（RR）</a></td><td>25 Delta 看涨期权波动率减去 25 Delta 看跌期权波动率</td><td>偏斜：哪一侧更贵</td></tr>
+<tr><td>25D <a class="gl" href="glossary.html#butterfly" title="同一 Delta 的虚值看涨与看跌期权平均波动率减去 ATM 波动率，衡量微笑曲率。">蝶式（BF）</a></td><td>25 Delta 看涨与看跌期权平均波动率减去 ATM 波动率</td><td>曲率：两翼比中心贵多少</td></tr>
+<tr><td>10D RR 和 10D BF</td><td>在 10 Delta 处的同样指标</td><td>更外侧两翼的形状</td></tr>
+</tbody></table>
+<p>一阶近似（“smile strangle”近似）：</p>
+<div class="formula">&sigma;<sub>25C</sub> = ATM + BF + RR/2 &nbsp;&nbsp;&nbsp;&nbsp; &sigma;<sub>25P</sub> = ATM + BF &minus; RR/2</div>
+<div class="example"><h4>重建 3 个月 AUD/USD 微笑</h4>
+<p>ATM 9.50%，25D RR &minus;1.20，25D BF +0.25（示意）。</p>
+<ol class="steps">
+<li>25 Delta 看涨期权波动率 = 9.50 + 0.25 + (&minus;1.20)/2 = <strong>9.15%</strong>。</li>
+<li>25 Delta 看跌期权波动率 = 9.50 + 0.25 &minus; (&minus;1.20)/2 = <strong>10.35%</strong>。</li>
+<li>验证：RR = 9.15 &minus; 10.35 = &minus;1.20；BF = (9.15 + 10.35)/2 &minus; 9.50 = 0.25。</li>
+</ol>
+<p>市场实践更精确：所报的蝶式是“经纪商”或“市场”宽跨式组合，由同一个波动率应用于两翼来定义，生产系统会求解能复现它的微笑曲线。上面的近似足以理解曲面并构建合理性检查。</p></div>
+<div class="widget" data-widget="vol-smile"></div>
+
+<h2 id="aud-skew"><span class="secno">9.9</span> 为什么澳元呈现下行偏斜</h2>
+<p>AUD/USD 的风险逆转通常为负：澳元看跌期权的波动率高于看涨期权。原因有三：</p>
+<ul>
+<li><strong>崩跌特性。</strong>澳元是“风险敏感”货币，与大宗商品价格和全球增长相关。在全球抛售（2008 年、2020 年 3 月）中，它下跌得很快，而上涨往往是渐进的。期权为这种不对称定价。</li>
+<li><strong>即期与波动率的相关性。</strong>澳元下跌时波动率往往上升。看跌期权同时从价格变动和波动率上升中获益，所以比恒定波动率模型显示的更值钱。</li>
+<li><strong>对冲需求。</strong>持有澳大利亚资产的境外投资者买入澳元看跌期权，以防范澳元下跌。</li>
+</ul>
+<p>避险货币则相反：USD/JPY 的风险逆转常常偏向日元看涨（美元看跌），因为日元在危机中往往走强。</p>
+<div class="bq"><p class="bq-q">为什么 25 Delta 看跌期权的波动率更高，价格却比平值期权便宜？</p><p>因为它是虚值的。波动率只是输入；期权费主要取决于期权有多大可能获得赔付以及赔付多少。25 Delta 看跌期权的行权价为 0.6291，比远期汇率低约 3.3%，只有澳元大幅下跌才会获得赔付。在示例中，按其 10.35% 的波动率它值 <strong>51.7 点</strong>，而按 9.5% 波动率的平值（Delta 中性）看涨期权值 <strong>118.4 点</strong>。如果按 ATM 波动率 9.5% 定价，同一看跌期权值 43.1 点：偏斜使它比平坦微笑下贵约 20%，但仍不到平值期权价格的一半。正因为波动率能让人比较期权费差异很大的期权，市场才以波动率报价。</p></div>
+
+<h2 id="data"><span class="secno">9.10</span> 参考数据、每日数据与错误</h2>
+<ul>
+<li><strong>参考数据：</strong>货币对、基础货币和报价货币、点的大小、即期延迟、结算日历、NDF 定盘来源、各货币对和期限的期权 Delta 及 ATM 惯例、期权费币种、期权到期截止时间（例如纽约上午 10 点或东京下午 3 点）。</li>
+<li><strong>每日数据：</strong>即期（买价、中间价、卖价）、各期限远期点、存款利率或隐含收益率、NDF 定盘值、ATM 波动率、各期限 25D 和 10D 的 RR 与 BF。</li>
+<li><strong>衍生数据：</strong>远期汇率、隐含收益率、交叉汇率、按行权价的微笑波动率、插值曲面。</li>
+</ul>
+<p>常见错误：货币对倒置；即期与远期点来自不同快照时间；远期点单位或符号错误；流动性较差期限的经纪商波动率陈旧；RR 符号惯例颠倒（有些来源报的是看跌减看涨）；一个来源把 ATM 定义为 ATMF，另一个定义为 DNS；交叉汇率三角关系不闭合。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>外汇汇率以每一单位基础货币对应的报价货币数量报价（AUD/USD 0.6500 = 每澳元 0.65 美元）。点为 0.0001（日元为 0.01）。</li><li>远期汇率由抛补利率平价决定，而非预测。远期点取决于利差；美元利率高于澳元利率时，AUD/USD 远期点为正。</li><li>外汇掉期（即期加反向远期）是交易量最大的外汇产品和核心融资工具；NDF 以定盘汇率对受限货币进行现金结算。</li><li>外汇期权用 Garman-Kohlhagen 模型定价。波动率 9.5% 时，3 个月平值 AUD/USD 期权约 122 点（名义本金的 1.9%）。</li><li>波动率按 Delta 而非行权价报价：ATM，以及 25 和 10 Delta 的风险逆转和蝶式。把 Delta 换算为行权价取决于惯例（即期、远期、期权费调整）。</li><li>AUD/USD 风险逆转通常为负（下行偏斜）：以波动率计澳元看跌期权更贵，但虚值看跌期权仍比平值期权便宜得多。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#atm">平值（at-the-money, ATM）</a></li><li><a href="glossary.html#atmf">远期平值（at-the-money forward, ATMF）</a></li><li><a href="glossary.html#base-currency">基础货币（base currency）</a></li><li><a href="glossary.html#butterfly">蝶式（butterfly, BF）</a></li><li><a href="glossary.html#cip">抛补利率平价（covered interest rate parity）</a></li><li><a href="glossary.html#cross-rate">交叉汇率（cross rate）</a></li><li><a href="glossary.html#currency-codes">货币代码（AUD、USD、EUR、GBP、JPY、NZD、CAD、CHF、CNH、INR）</a></li><li><a href="glossary.html#delta">Delta</a></li><li><a href="glossary.html#delta-convention">Delta 惯例（delta convention）</a></li><li><a href="glossary.html#dns">Delta 中性跨式组合（delta-neutral straddle, DNS）</a></li><li><a href="glossary.html#ebs">EBS 与 Refinitiv Matching</a></li><li><a href="glossary.html#fx">外汇（foreign exchange, FX）</a></li><li><a href="glossary.html#forward-points">远期点（forward points）</a></li><li><a href="glossary.html#fx-forward">外汇远期（FX forward）</a></li><li><a href="glossary.html#fx-spot">外汇即期（FX spot）</a></li><li><a href="glossary.html#fx-swap">外汇掉期（FX swap）</a></li><li><a href="glossary.html#garman-kohlhagen">Garman-Kohlhagen 模型</a></li><li><a href="glossary.html#ndf">无本金交割远期（non-deliverable forward, NDF）</a></li><li><a href="glossary.html#pip">点（pip）</a></li><li><a href="glossary.html#premium-adjusted-delta">期权费调整 Delta（premium-adjusted delta）</a></li><li><a href="glossary.html#quote-currency">报价货币（quote currency, terms currency）</a></li><li><a href="glossary.html#risk-reversal">风险逆转（risk reversal, RR）</a></li><li><a href="glossary.html#strike">行权价（strike）</a></li><li><a href="glossary.html#skew">波动率偏斜（volatility skew）</a></li><li><a href="glossary.html#smile">波动率微笑（volatility smile）</a></li><li><a href="glossary.html#vol-surface">波动率曲面（volatility surface）</a></li><li><a href="glossary.html#wmr-fix">WM/Reuters 下午 4 点定盘（WM/Reuters 4 pm fix）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>AUD/USD 为 0.6500，USD/JPY 为 151.20。AUD/JPY 应为多少？这提示了什么检查？</p><details><summary>显示答案</summary><div class="answer">0.6500 &times; 151.20 = 98.28。三角验证：同一快照下的交叉汇率应在几个点以内等于两条美元汇率的乘积。</div></details></li>
+<li><p>1 年期美元利率为 4.30%（ACT/360），澳元利率为 4.10%（ACT/365）。即期为 0.6500 时，1 年期（365 天）远期点是多少？</p><details><summary>显示答案</summary><div class="answer">F = 0.6500 &times; (1 + 0.043 &times; 365/360) / (1 + 0.041 &times; 1) = 0.6500 &times; 1.043597 / 1.041 = 0.651622。远期点 = +16.2 点。</div></details></li>
+<li><p>如果澳元利率高于美元利率，AUD/USD 远期点是正还是负？为什么？</p><details><summary>显示答案</summary><div class="answer">为负。持有澳元的一方会赚取更多利息，为了防止套利，澳元的远期汇率必须低于即期汇率。</div></details></li>
+<li><p>某外汇期权 ATM 波动率 8.0%，25D RR +0.6，25D BF 0.30。25 Delta 看涨和看跌期权的波动率分别是多少？</p><details><summary>显示答案</summary><div class="answer">看涨：8.0 + 0.30 + 0.3 = 8.60%。看跌：8.0 + 0.30 &minus; 0.3 = 8.00%。</div></details></li>
+<li><p>为什么外汇市场按 Delta 而不是按行权价报价波动率？</p><details><summary>显示答案</summary><div class="answer">Delta 衡量期权虚值程度的方式在即期变动时、在不同到期日和波动率水平之间都保持可比。固定的行权价会随即期每次变动而变得更虚值或更实值。</div></details></li>
+<li><p>为什么 USD/JPY 使用期权费调整 Delta，而 AUD/USD 不用？</p><details><summary>显示答案</summary><div class="answer">USD/JPY 的期权费通常以基础货币美元支付，期权费本身就改变了交易商对基础货币的敞口，因此对冲 Delta 要按期权费调整。AUD/USD 的期权费以报价货币美元支付，因此无需调整。</div></details></li>
+<li><p>请给出 AUD/USD 风险逆转通常为负的两个原因。</p><details><summary>显示答案</summary><div class="answer">任意两个：澳元在全球避险情绪中往往大幅下跌（崩跌风险）；澳元下跌时波动率上升（即期与波动率负相关）；境外投资者买入澳元看跌期权以对冲澳大利亚资产。</div></details></li>
+<li><p>同一快照下，一家供应商给出的 AUD/USD 1 个月风险逆转为 &minus;0.9，另一家为 +0.9。最可能的原因是什么？</p><details><summary>显示答案</summary><div class="answer">符号惯例相反：一个来源报的是看涨减看跌波动率，另一个报的是看跌减看涨。比较之前先统一到同一惯例。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">货币对、基础货币和报价货币、点的大小、即期延迟和结算日历、远期期限表、NDF 定盘来源与时间、各货币对和期限的期权惯例（Delta 类型、ATM 定义、期权费币种、到期截止时间）。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">即期买价/中间价/卖价、各期限远期点、NDF 点数和定盘值、ATM 波动率、各期限 25D 和 10D 的 RR 与 BF、WM/Reuters 定盘汇率。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">远期汇率、隐含收益率、交叉汇率、按 Delta 的微笑波动率和行权价、按到期日和行权价插值的曲面。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">即期：货币对 + 快照 + 日期。远期：货币对 + 期限 + 快照 + 日期。波动率曲面点：货币对 + 到期期限 + Delta 标签（ATM、25C、25P、10C、10P）或报价类型（ATM、RR25、BF25）+ 快照 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">即期以每单位基础货币对应的报价货币表示；远期点以点表示（注明单位）；波动率为年化 %；RR 和 BF 以波动率点表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">以 % 计的即期日间变动（例如主要货币对超过 2% 需复核）；以点计的交叉汇率三角验证；远期点与利差一致（隐含收益率检查）；远期点在各期限之间平滑；波动率为正，ATM 期限结构平滑；两翼波动率与无蝶式套利一致；各来源 RR 符号一致。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">货币对倒置、远期点单位或符号错误、即期与远期点来自不同快照、RR 符号惯例、ATM 惯例不一致（DNS 与 ATMF）、流动性差期限的陈旧数据、到期截止时间错误。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统（外汇和交叉货币估值、每个外币头寸的澳元价值）、资金部融资（外汇掉期）、量化平台（波动率曲面构建）、市场风险和 FRTB 外汇风险类别、财务（所有外币余额的重估）。错误的即期汇率会重估银行的每一笔外币余额。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/" rel="noopener">澳大利亚储备银行</a>——汇率统计与讲解（英文）</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib 文档</a>——代码中的 Garman-Kohlhagen 模型和外汇 Delta 惯例（英文）</li>
+<li><a href="https://www.lseg.com/en/data-analytics" rel="noopener">LSEG Data &amp; Analytics</a>——WM/Reuters 外汇基准的发布方（英文）</li>
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a>——外汇与货币期权定义（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m08-interest-rate-derivatives.html"><small>上一章</small>模块 8: 利率衍生品与收益率曲线</a><a class="next" href="m10-equity.html"><small>下一章</small>模块 10: 股票</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets.js"></script>
+</body>
+</html>

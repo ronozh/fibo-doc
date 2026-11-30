@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按资产类别的数据质量检查 &middot; 市场数据教程</title>
+<meta name="description" content="按资产类别和单位设定、以历史数据校准的合理阈值；陈旧性；跨来源比较；从第二家供应商重新获取；曲线和曲面形状检查；按敞口确定异常优先级；以及运营团队实际如何处理异常队列。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-d">第四部分：融会贯通</a> <span>&rsaquo;</span> <span aria-current="page">模块 22</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m22-data-quality-checks.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#principles">22.1 原则</a></li><li><a href="#thresholds">22.2 按资产类别的阈值</a></li><li><a href="#stale">22.3 陈旧价格</a></li><li><a href="#cross-source">22.4 跨来源比较</a></li><li><a href="#refetch">22.5 从第二家供应商重新获取被标记的价格</a></li><li><a href="#shape">22.6 曲线和曲面形状检查</a></li><li><a href="#prioritisation">22.7 按下游重要性和敞口确定优先级</a></li><li><a href="#operations">22.8 运营团队实际如何处理异常</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li class="current"><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第四部分：融会贯通 &middot; 模块 22</p><h1>按资产类别的数据质量检查</h1><p class="meta only-full"><span>预计阅读时间：12 分钟</span> <span>&middot; 4,522 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>好的检查能标记真实的问题，其他时候保持安静。在最稳定的单位上检查每个值（收益率和利差用基点，波动率用波动率点，外汇和股票用百分比），阈值按近期波动率调整并设下限，同时利用情境：同类工具、基准、其他来源，以及央行决议、公司行动和展期等已知事件。</p>
+<p>当相关市场变动而某个值保持不变时，陈旧性最为明显。跨来源检查需要先标准化，并使用真正独立的来源；可以只对被标记的项目查询第二家供应商。曲线和曲面检查能发现逐点检查看不到的错误。异常应按敏感度 &times; 疑似误差确定优先级，并调优检查以避免“一律批准”的文化。</p><h3>要点总结</h3><ul><li>在最稳定的单位上检查（收益率和利差用基点，波动率用波动率点，外汇和股票用 %），阈值按近期波动率调整并设下限。</li><li>利用情境：同类工具、基准、行业曲线、其他来源和已知事件（RBA 议息日、公司行动、展期）。</li><li>当相关市场变动而值不变时，陈旧性信号最强；跟踪供应商时间戳和连续不变的情况。</li><li>跨来源检查需要先标准化并使用独立来源；出现异常时从第二家供应商重新获取，使成本与问题成正比。</li><li>曲线和曲面检查（远期平滑度、拟合残差、套利）能发现逐点检查看不到的错误；要报告出问题的输入。</li><li>按敏感度 &times; 疑似误差 &times; 使用方权重确定异常优先级；衡量并调优检查，避免“一律批准”的文化。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">检查只有在能标记真实问题、其他时候保持安静时才有用。本模块把关于各资产类别学到的一切转化为具体检查：用什么单位、设什么阈值、对照什么情境，以及运营团队应按什么顺序查看结果。</p>
+
+<h2 id="principles"><span class="secno">22.1</span> 原则</h2>
+<ul>
+<li><strong>在最稳定的单位上检查。</strong>收益率和利差用基点，波动率用波动率点，外汇和股票用百分比，只有在没有更好的单位时才用债券价格点。公司债用利差检查比用价格检查更好（模块 3）。</li>
+<li><strong>按波动率调整阈值。</strong>固定阈值在波动的一周里太紧，在平静的一周里又太松。应使用近期波动率的倍数，并设下限。</li>
+<li><strong>利用情境。</strong>把一个值与相关市场今天的表现比较，而不只是与它自己昨天的值比较。</li>
+<li><strong>预先了解合理的跳变。</strong>RBA 议息日、数据发布、公司行动、展期、重置、指数再平衡、假日。</li>
+<li><strong>按影响确定优先级。</strong>一条异常的重要性等于可能误差的大小乘以依赖于它的敞口。</li>
+<li><strong>衡量检查本身。</strong>误报率、覆盖率以及漏掉的错误（后来由损益解释或 IPV 发现）会告诉你应调优哪些阈值。</li>
+</ul>
+
+<h2 id="thresholds"><span class="secno">22.2</span> 按资产类别的阈值</h2>
+<p>下列数值是在正常市场中、日终快照的日间变动检查的示意起点。每家银行都要用历史数据自行校准，并定期复核。</p>
+<table>
+<thead><tr><th>数据</th><th>单位</th><th>日间变动超过下列值时复核（示意）</th><th>其他关键检查</th></tr></thead>
+<tbody>
+<tr><td>政府债券收益率（ACGB、美国国债）</td><td>基点</td><td>10&ndash;15 个基点，或近期日波动率的 3&ndash;4 倍</td><td>跨来源 1&ndash;2 个基点；与期货隐含变动对比；拟合曲线残差</td></tr>
+<tr><td>州政府债券和 SSA</td><td>相对 ACGB 利差的基点</td><td>利差变动 3&ndash;5 个基点</td><td>与同一发行人的同类债券对比利差；跨来源</td></tr>
+<tr><td>银行债和公司债</td><td>利差基点（困境债券用价格点）</td><td>利差 10&ndash;25 个基点，或相对行业变动的残差超过 3 倍波动率</td><td>相对行业的陈旧性；评估价质量评分；发行人曲线一致性</td></tr>
+<tr><td>FRN</td><td>DM 基点或价格</td><td>DM 5&ndash;10 个基点，或价格 0.25</td><td>当期票息 = 定盘价 + 利差；重置日已应用</td></tr>
+<tr><td>证券化产品</td><td>价格点或 DM</td><td>1 个价格点，或 DM 10&ndash;20 个基点</td><td>资产池因子日期和单调性；按当前面值的价格</td></tr>
+<tr><td>BBSW、AONIA、SOFR 定盘价</td><td>基点</td><td>与管理人完全一致；非政策日变动超过 10 个基点需复核</td><td>只在营业日公布；期限正确</td></tr>
+<tr><td>货币市场收益率</td><td>基点</td><td>10 个基点（RBA 议息日放宽）</td><td>收益率与贴现率报价类型；期限排序</td></tr>
+<tr><td>互换和 OIS 节点</td><td>基点</td><td>5&ndash;10 个基点，按波动率调整</td><td>跨经纪商 0.5&ndash;1 个基点；远期平滑；与期货和定盘价一致</td></tr>
+<tr><td>基差和交叉货币基差</td><td>基点</td><td>2&ndash;5 个基点</td><td>在历史范围内；按期限平滑</td></tr>
+<tr><td>外汇即期（主要货币对）</td><td>%</td><td>1.5&ndash;2%（新兴市场货币对更宽）</td><td>三角换算相差几个点以内；快照时间一致</td></tr>
+<tr><td>外汇远期点</td><td>隐含收益率基点</td><td>隐含收益率差变动 10 个基点</td><td>各期限远期点平滑；单位和符号</td></tr>
+<tr><td>外汇期权波动率</td><td>波动率点</td><td>ATM 1&ndash;2 个波动率点；RR 和 BF 0.5 个波动率点</td><td>套利检查；RR 符号惯例；期限结构平滑</td></tr>
+<tr><td>互换期权和利率上限波动率</td><td>正态波动率基点（或对数正态 %）</td><td>正态波动率 5&ndash;10 个基点</td><td>波动率类型；矩阵上平滑；行权价套利</td></tr>
+<tr><td>股票（大盘股）</td><td>%</td><td>10&ndash;15%，除非能由公司行动或停牌解释</td><td>公司行动日历；成交量；与指数一致</td></tr>
+<tr><td>股票指数</td><td>%</td><td>3&ndash;5%</td><td>期货公允价值；与波动率指数一致</td></tr>
+<tr><td>商品期货（近月合约）</td><td>%</td><td>5&ndash;10%（电力、运费以及临近到期时更宽）</td><td>合约月份正确；只在可能出现负值时允许负值；季节性形态</td></tr>
+<tr><td>CDS 利差</td><td>基点和相对 %</td><td>25 个基点与利差的 15&ndash;20% 中取较大者</td><td>曲线形态；指数与成分对比；文件条款和受偿顺序</td></tr>
+</tbody></table>
+<div class="example"><h4>用历史数据校准阈值</h4>
+<p>10 年期 ACGB 收益率近期每日变动的指数加权波动率为 6.2 个基点。规则为：若 |变动| &gt; max(下限, <var>k</var> &times; &sigma;) 则复核，下限为 5 个基点，<var>k</var> = 3；在 RBA 议息日和重大数据发布日 <var>k</var> = 4.5。</p>
+<ol class="steps">
+<li>正常日阈值 = max(5, 3 &times; 6.2) = <strong>18.6 个基点</strong>。今天 21 个基点的变动被标记。</li>
+<li>在 RBA 议息日，阈值为 max(5, 4.5 &times; 6.2) = <strong>27.9 个基点</strong>，所以同样 21 个基点的变动不会被标记；这是预期之中的。</li>
+<li>在平静的月份，波动率降至 1.4 个基点，3 &times; 1.4 = 4.2 个基点低于下限，所以阈值为 <strong>5 个基点</strong>，避免正常噪声引发大量警报。</li>
+</ol>
+<p>使用稳健的波动率估计（例如经缩放的变动中位数绝对偏差），可以防止过去的一次尖峰（它本身可能就是数据错误）把阈值放宽数周。</p></div>
+
+<h2 id="stale"><span class="secno">22.3</span> 陈旧价格</h2>
+<ul>
+<li><strong>值不变</strong>持续 N 个营业日（N 取决于流动性：流动性好的外汇和政府债券为 1，低流动性公司债可能为 3 至 5）。</li>
+<li><strong>情境变动而值不变</strong>：最强的信号。行业曲线变动 10 个基点而某债券三天不变，几乎可以肯定是陈旧的；行业也不变时它不变，则很可能不是。</li>
+<li><strong>来源时间戳早于快照</strong>：许多供应商提供“最后更新”时间；最后更新是几天前的值即使最近有变化，也是陈旧的。</li>
+<li><strong>历史中的平直线</strong>：连续的零变化，会低估风险（模块 17）。</li>
+</ul>
+
+<h2 id="cross-source"><span class="secno">22.4</span> 跨来源比较</h2>
+<p>当有两个或更多来源时，相互比较是威力最大的单项检查，前提是这些来源真正可比：</p>
+<ul>
+<li>先标准化：相同的方向（中间价）、相同的报价类型（净价或收益率、即期 Delta 或远期 Delta）、相同的单位，并尽可能使用相同的快照时间。</li>
+<li>在稳定单位上设定容差：政府债券收益率 1 至 2 个基点，外汇即期几个点，流动性好的 ATM 波动率 0.5 个波动率点。</li>
+<li>有三个或更多来源时，使用中位数并标记异常值（例如偏离中位数超过 3 个稳健标准差）。</li>
+<li>警惕依赖关系：两家供应商重新包装同一经纪商的数据，只算一个来源，而不是两个。</li>
+</ul>
+
+<h2 id="refetch"><span class="secno">22.5</span> 从第二家供应商重新获取被标记的价格</h2>
+<p>每个工具都从两家供应商获得许可的成本很高。常见的模式是：广泛许可一个主要来源，只在出现异常时请求第二个来源：</p>
+<ol>
+<li>某个值未通过检查。</li>
+<li>市场数据平台自动向第二家供应商发送按证券的请求（例如只针对被标记 ISIN 的 Bloomberg Data License 请求），或向交易商报价服务请求。</li>
+<li>响应在几分钟内到达，作为该来源的原始数据存储，并带有其自己的快照时间。</li>
+<li>如果它与原值一致，异常被降级（很可能是真实变动）。如果它与原值不一致而与情境一致，它就成为待分析人员确认的拟议黄金值。</li>
+</ol>
+<p>这样成本与问题成正比，分析人员在打开异常之前就已掌握证据。</p>
+
+<h2 id="shape"><span class="secno">22.6</span> 曲线和曲面形状检查</h2>
+<table>
+<thead><tr><th>对象</th><th>检查</th></tr></thead>
+<tbody>
+<tr><td>互换和 OIS 曲线</td><td>自举收敛并能复现输入价格；远期利率在合理范围内且没有孤立尖峰（二阶差分）；OIS、BBSW 3 个月和 6 个月曲线之间通过基差保持一致；与期货一致</td></tr>
+<tr><td>政府债券曲线</td><td>每只债券的拟合残差（异常值是定价错误或特殊券）；拟合曲线平滑；新券与旧券利差在范围内</td></tr>
+<tr><td>信用曲线</td><td>健康名称的曲线向上倾斜；倒挂提示困境（真实的或数据造成的）；生存概率递减</td></tr>
+<tr><td>外汇远期曲线</td><td>各期限远期点平滑；隐含收益率与货币市场曲线一致</td></tr>
+<tr><td>波动率曲面和立方</td><td>波动率为正；垂直价差、蝶式和日历无套利（模块 13）；微笑平滑；ATM 期限结构平滑；经纪商报价惯例一致</td></tr>
+<tr><td>商品曲线</td><td>合约月份完整；与往年的季节性形态比较，而不是看平滑度</td></tr>
+</tbody></table>
+<p>曲线层面的失败应指回某个输入：报告移除哪个节点或报价最能改善形态，让分析人员知道该从哪里看起。</p>
+
+<h2 id="prioritisation"><span class="secno">22.7</span> 按下游重要性和敞口确定优先级</h2>
+<p>在波动的日子里，可能有数百条异常，而距截止只有一个小时。应按潜在影响而不是到达顺序处理。</p>
+<div class="formula">优先级 &asymp; |银行头寸对该值的敏感度| &times; |疑似误差| &times; 使用方权重</div>
+<div class="example"><h4>三条异常，距截止一小时</h4>
+<table class="calc"><thead><tr><th>异常</th><th>疑似误差</th><th>敞口</th><th class="num">潜在影响</th></tr></thead><tbody>
+<tr><td>低流动性公司债利差</td><td>8 个基点</td><td>DV01 每基点 2,000 澳元</td><td class="num">16,000 澳元</td></tr>
+<tr><td>澳元 10 年期互换节点</td><td>1.5 个基点</td><td>全行对该节点的 DV01 为每基点 900,000 澳元</td><td class="num">1,350,000 澳元</td></tr>
+<tr><td>AUD/USD 3 个月 ATM 波动率</td><td>0.8 个波动率点</td><td>Vega 每个波动率点 40,000 澳元</td><td class="num">32,000 澳元</td></tr>
+</tbody></table>
+<p>互换节点遥遥领先，尽管从原始数值看它的误差最小：数千笔交易和 FRTB GIRR 敏感度都依赖于它。还要按使用方加权：任何供给监管资本或 CCP 保证金核对的数据，都比只用于月度报告的值更紧急。</p></div>
+<p>为了计算敞口，市场数据平台需要从风险部门定期获得按风险因子的敏感度数据（不需要头寸本身）。每日“敞口地图”是一项成本低、价值高的补充。</p>
+
+<h2 id="operations"><span class="secno">22.8</span> 运营团队实际如何处理异常</h2>
+<ul>
+<li><strong>每日节奏。</strong>快照之前：复核已知事件（RBA 议息日、假日、公司行动、展期、指数调整），并在政策允许时预先批准预期的异常。快照之后：按优先级分诊，先处理高影响项目，对低风险的已知模式进行批量处理并记录。</li>
+<li><strong>调查工具箱。</strong>并排显示的各来源、相关市场的变动、新闻、工具的参考数据和公司行动、历史图表，以及一键重新获取。</li>
+<li>每次处置都附上<strong>证据和原因代码</strong>，以便日后分析规律。</li>
+<li>对错误的供应商值提出<strong>供应商质询</strong>并跟踪至关闭；反复出现的错误纳入供应商绩效评估。</li>
+<li><strong>根因分析与调优。</strong>每周复核最“吵”的规则（误报率高）以及由损益解释、IPV 或使用方发现的漏报；阈值通过受治理、有版本管理的流程修改。</li>
+<li><strong>也要关注人。</strong>覆盖率过高、某个分析人员批准的项目异常之多，或覆盖集中在某个交易台的工具上，都是控制信号。应轮换复核者。</li>
+<li><strong>关键指标：</strong>每个快照按严重程度的异常数、解决时间、截止时未解决的项目、每条规则的误报率、按原因统计的覆盖、按天数统计的陈旧值、按供应商统计的迟到文件、可追溯到数据的下游事件。</li>
+</ul>
+<div class="callout warn"><span class="callout-title">“一律批准”陷阱</span><p>如果 95% 的异常都是误报，分析人员就会学会批准一切，真正的错误也随噪声一起被批准。解决办法不是更加勤勉，而是更好的检查：考虑情境的阈值、对已知事件的抑制，以及自动获取第二来源，让到达人手中的事项值得人花时间。</p></div>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>在最稳定的单位上检查（收益率和利差用基点，波动率用波动率点，外汇和股票用 %），阈值按近期波动率调整并设下限。</li><li>利用情境：同类工具、基准、行业曲线、其他来源和已知事件（RBA 议息日、公司行动、展期）。</li><li>当相关市场变动而值不变时，陈旧性信号最强；跟踪供应商时间戳和连续不变的情况。</li><li>跨来源检查需要先标准化并使用独立来源；出现异常时从第二家供应商重新获取，使成本与问题成正比。</li><li>曲线和曲面检查（远期平滑度、拟合残差、套利）能发现逐点检查看不到的错误；要报告出问题的输入。</li><li>按敏感度 &times; 疑似误差 &times; 使用方权重确定异常优先级；衡量并调优检查，避免“一律批准”的文化。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#approve-all-trap">“一律批准”陷阱（approve-all trap）</a></li><li><a href="glossary.html#exposure-map">敞口地图（exposure map）</a></li><li><a href="glossary.html#false-positive-rate">误报率（false positive rate）</a></li><li><a href="glossary.html#known-event-calendar">已知事件日历（known-event calendar）</a></li><li><a href="glossary.html#mad">中位数绝对偏差（median absolute deviation, MAD）</a></li><li><a href="glossary.html#second-source">第二来源（second source, 重新获取）</a></li><li><a href="glossary.html#threshold">阈值（threshold, 容差）</a></li><li><a href="glossary.html#volatility-scaled-threshold">按波动率调整的阈值（volatility-scaled threshold）</a></li><li><a href="glossary.html#z-score">z 分数（z-score）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>为什么用利差检查公司债比用收益率或价格更好？</p><details><summary>显示答案</summary><div class="answer">它的收益率主要随政府债券或互换曲线变动，这对债券本身说明不了什么。利差分离出了发行人特有的部分，所以异常的利差变动更可能是真实的错误或真实的新闻。</div></details></li>
+<li><p>某互换节点的近期波动率为每天 4 个基点；规则为 max(3 个基点, 3.5 &times; &sigma;)。阈值是多少？12 个基点的变动是否会被标记？</p><details><summary>显示答案</summary><div class="answer">max(3, 14) = 14 个基点。12 个基点的变动不会被标记。</div></details></li>
+<li><p>三个来源给出的 5 年期州政府债券收益率分别为 4.512%、4.515% 和 4.561%。基于中位数的异常值检查说明了什么？</p><details><summary>显示答案</summary><div class="answer">中位数为 4.515%。前两个相差 0.3 个基点以内；第三个偏离 4.6 个基点，是需要调查的异常值（或在黄金价格选择中排除）。</div></details></li>
+<li><p>两家供应商对某债券价格一致，但都是错的。这怎么可能？</p><details><summary>显示答案</summary><div class="answer">两者可能使用同一个底层贡献者或模型（例如同一经纪商或交易商报价，或同一组可比债券），所以它们的一致并不是独立的证据。</div></details></li>
+<li><p>按优先级排序：CS01 为 5,000 澳元的公司债利差有 3 个基点误差；Vega 为 80,000 澳元的外汇波动率有 0.5 个波动率点误差；DV01 为 300,000 澳元的互换节点有 2 个基点误差。</p><details><summary>显示答案</summary><div class="answer">互换节点 600,000 澳元；外汇波动率 40,000 澳元；公司债利差 15,000 澳元。先处理互换节点。</div></details></li>
+<li><p>什么是“一律批准”陷阱？最好的补救方法是什么？</p><details><summary>显示答案</summary><div class="answer">当大多数异常是误报时，分析人员会批准一切，真正的错误随之漏过。补救方法是更好的检查（考虑情境并按波动率调整的阈值、对已知事件的抑制、自动获取第二来源），让更少、更有意义的异常到达人手中。</div></details></li>
+<li><p>请说出两个表明需要关注处理异常的人员（而非数据）的信号。</p><details><summary>显示答案</summary><div class="answer">任意两个：覆盖率异常高；某个分析人员批准的数量远多于同事；覆盖集中在某个交易台的工具上；总是一起工作的制作者与复核者组合；没有证据的覆盖。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">规则目录（规则、单位、参数、版本、负责人）；按资产类别和流动性层级的阈值；已知事件日历（RBA 会议、数据发布、公司行动、展期、假日）；同类和基准映射；来源依赖关系图；使用方权重。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">来自所有来源的值，包括从第二家供应商重新获取的值。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">波动率估计（EWMA 和稳健估计）、情境预期（同类和基准变动）、陈旧天数、跨来源统计量、曲线和曲面诊断、敞口地图（来自风险部门的按风险因子敏感度）、优先级评分。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">检查结果以原始值和规则版本为键；异常以键 + 规则 + 日期为键；敞口地图以风险因子 + 日期为键。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">每条规则都声明其单位；阈值视情况以基点、波动率点、%、点或价格点表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">对检查本身的元检查：每条规则的误报率、下游发现的漏报、按用户和交易台的覆盖率、截止时未解决的项目。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">在波动市场中使用固定阈值、在错误的单位上检查、把相互依赖的来源当作独立来源、缺少事件日历、按到达时间确定优先级、“一律批准”行为。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">运营团队（主要用户）、产品控制、风险、审核数据控制的审计和监管机构（BCBS 239、CPG 235）。好的检查以最低的运营成本保护每一个下游使用方。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.apra.gov.au/practice-guides/cpg-235" rel="noopener">APRA：CPG 235 管理数据风险</a>——数据验证与质量控制（英文）</li>
+<li><a href="https://www.bis.org/publ/bcbs239.htm" rel="noopener">BCBS 239</a>——准确性、完整性和及时性原则（英文）</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib 文档</a>——为形状检查独立重建曲线和曲面（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m21-day-in-the-life.html"><small>上一章</small>模块 21: 市场数据平台的一天</a><a class="next" href="m23-capstone-cheat-sheets.html"><small>下一章</small>模块 23: 总结：速查表</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

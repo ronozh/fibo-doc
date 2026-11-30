@@ -1,0 +1,289 @@
+<!--SUMMARY
+Government, semi-government, SSA, bank and corporate bonds; FRNs on BBSW and compounded overnight rates; duration, convexity, credit spreads and liquidity; and why bond reference data is the hardest.
+SUMMARY-->
+<!--BRIEF
+Bonds range from government and semi-government debt to supranational, bank (covered, senior, Tier 2, AT1) and corporate bonds; rank and collateral drive the credit spread. Duration measures rate sensitivity (the 3-year 5% bond has modified duration 2.72, about A$272 per A$1m per bp) and convexity its asymmetry.
+Floating-rate notes reset to BBSW or compounded overnight rates, so they carry little rate risk, but their margin is fixed, so they keep full credit spread risk: a 100 bp rate shock costs the example FRN 0.13, a 50 bp spread widening about 1.37. Taps, buybacks, calls and resets change bond terms over time, which is why fixed income reference data is the most complex and causes most bond pricing errors.
+BRIEF-->
+<p class="lead">Fixed income is the largest asset class in a bank's markets business and the hardest for a market data platform. There are tens of thousands of bonds, most trade rarely, each has its own terms, and the terms change through taps, calls, resets and defaults. This module covers what the bonds are, how they are priced, what moves them, and what can go wrong in the data.</p>
+
+<h2 id="what">What a bond is, and who uses bonds</h2>
+<p>A bond is a loan in tradable form. The issuer borrows a fixed amount (the face value or principal), promises to pay interest (the coupon) on a schedule, and to repay the principal at maturity. Because the bond is a security with an ISIN, the lender can sell it to someone else at any time.</p>
+<ul>
+<li><strong>Issuers</strong> use bonds for long-term funding at a known cost: governments funding deficits, state governments funding infrastructure, banks funding mortgages and loans, companies funding investment.</li>
+<li><strong>Investors</strong> buy bonds for steady income and capital preservation: super funds and insurers matching long-dated liabilities, banks holding high-quality liquid assets (HQLA) for liquidity regulation, central banks managing reserves, fund managers.</li>
+<li><strong>Dealers</strong> (Module 15) make markets in bonds, underwrite new issues and hedge with futures and swaps.</li>
+</ul>
+
+<h2 id="sub-classes">The main sub-classes</h2>
+<h3 id="government">Government bonds</h3>
+<p>Issued by a national government in its own currency, they are the lowest-risk asset in that currency and define the "risk-free" yield curve against which other bonds are measured. In Australia the AOFM issues:</p>
+<ul>
+<li><strong>Treasury Bonds</strong> (often called ACGBs, Australian Commonwealth Government Bonds): fixed coupon, paid semi-annually, maturities out to about 30 years. Quoted and traded on yield.</li>
+<li><strong>{{g:tib|Treasury Indexed Bonds (TIBs)}}</strong>: inflation-linked. The principal is indexed to the Consumer Price Index (CPI) with a lag, and a fixed real coupon is paid quarterly on the indexed principal. Quoted as a real yield. If CPI rises 3% since issue, the indexed principal is about 103, and a 1% real coupon pays 1%/4 of 103 each quarter.</li>
+<li><strong>Treasury Notes</strong>: short-term discount securities (no coupon) used for cash management, covered in Module 7.</li>
+</ul>
+<p>Equivalents: US Treasuries (bills, notes, bonds and Treasury Inflation-Protected Securities, TIPS), UK gilts (including index-linked gilts), German Bunds, Japanese Government Bonds.</p>
+
+<h3 id="semis">Semi-government bonds</h3>
+<p>Each Australian state and territory borrows through a central borrowing authority: NSW Treasury Corporation (TCorp), Treasury Corporation of Victoria (TCV), Queensland Treasury Corporation (QTC), Western Australian Treasury Corporation (WATC), South Australian Government Financing Authority (SAFA), Tasmanian Public Finance Corporation (Tascorp), the Northern Territory Treasury Corporation and the ACT. Their bonds are called {{g:semis|semi-governments ("semis")}}. They are guaranteed by the state, rated slightly below or equal to the Commonwealth, and trade at a spread over ACGBs that reflects state credit and liquidity. Semis are a large part of Australian banks' liquid asset portfolios, so they matter a great deal to an Australian market data platform.</p>
+
+<h3 id="ssa">Supranationals, sovereigns and agencies (SSA)</h3>
+<p>{{g:ssa|SSA}} covers supranational institutions (World Bank, Asian Development Bank, European Investment Bank), foreign sovereigns, and government agencies (for example Germany's KfW). Many issue AUD bonds in Australia, known as {{g:kangaroo|Kangaroo bonds}}. They are highly rated and trade at a small spread over semis or swap.</p>
+
+<h3 id="financials">Financials: bank bonds and the capital stack</h3>
+<p>Banks issue bonds of several ranks. Rank decides who is paid first if the bank fails, and therefore the credit spread.</p>
+<table>
+<thead><tr><th>Type</th><th>Rank and features</th><th>Why it exists</th></tr></thead>
+<tbody>
+<tr><td>{{g:covered-bond|Covered bond}}</td><td>Senior obligation of the bank <em>plus</em> a claim on a ring-fenced pool of assets (the cover pool, usually residential mortgages) held by a special-purpose guarantor. This {{g:dual-recourse|dual recourse}} makes them typically AAA rated</td><td>Cheapest long-term funding; Australian banks have been allowed to issue them since 2011, subject to a statutory cap on cover pool assets and a minimum level of over-collateralisation</td></tr>
+<tr><td>Senior unsecured</td><td>Ranks with other senior creditors, after depositors (Australia has depositor preference)</td><td>The bank's main wholesale term funding, issued fixed or floating</td></tr>
+<tr><td>{{g:tier2|Tier 2 (subordinated)}}</td><td>Ranks behind senior. Must convert to shares or be written off if APRA determines the bank is non-viable</td><td>Counts as regulatory capital (total capital). Used for loss-absorbing capacity</td></tr>
+<tr><td>{{g:at1|Additional Tier 1 (AT1)}}</td><td>Perpetual, coupons can be cancelled, converts to shares or is written off if the common equity ratio falls below a trigger or at non-viability. In Australia these were widely sold to retail investors as "hybrids"</td><td>Counts as Tier 1 capital. APRA decided in December 2024 to phase AT1 out of the Australian bank capital framework from 1 January 2027, with existing instruments treated as Tier 2 until their first call date and gone by 2032</td></tr>
+</tbody></table>
+<p>{{g:over-collateralisation|Over-collateralisation}} means the cover pool is worth more than the covered bonds it supports, giving a cushion against losses. The 2023 write-down of about CHF 16 billion of Credit Suisse AT1 bonds, while shareholders received something, showed investors how deep in the stack AT1 sits.</p>
+
+<h3 id="corporates">Corporate bonds</h3>
+<p>Companies borrow in bonds when they want longer terms or a broader investor base than bank loans. Credit rating agencies (S&amp;P Global Ratings, Moody's, Fitch) rate issuers and bonds. {{g:investment-grade|Investment grade (IG)}} means BBB&minus; (S&amp;P/Fitch) or Baa3 (Moody's) and above; below that is {{g:high-yield|high yield (HY)}}. The Australian corporate bond market is small: many Australian companies borrow offshore through US private placements, US 144A bonds or euro medium-term notes, so an Australian bank's market data platform carries plenty of USD and EUR corporate bonds.</p>
+
+<h3 id="structures">Coupon structures and embedded options</h3>
+<table>
+<thead><tr><th>Structure</th><th>What it means</th><th>Data implication</th></tr></thead>
+<tbody>
+<tr><td>Fixed coupon ("bullet")</td><td>Same coupon every period, principal at maturity</td><td>Simplest; price fully determined by yield</td></tr>
+<tr><td>{{g:frn|Floating-rate note (FRN)}}</td><td>Coupon = reference rate + fixed margin, reset each period</td><td>Needs index, margin, reset dates and fixings (next section)</td></tr>
+<tr><td>{{g:zero-coupon|Zero coupon}}</td><td>No coupons; issued at a discount and redeemed at 100. A 3-year zero at a 5% yield is worth 100 / 1.05<sup>3</sup> = 86.38</td><td>No accrued interest; very sensitive to rates</td></tr>
+<tr><td>{{g:callable|Callable}}</td><td>Issuer may redeem early at set dates and prices. Common for bank capital and corporates</td><td>Call schedule is reference data; price via yield-to-worst or an option model; spread quoted as option-adjusted spread (OAS)</td></tr>
+<tr><td>Putable</td><td>Investor may sell back to the issuer early</td><td>Put schedule; investor-friendly, so lower yield</td></tr>
+<tr><td>Step-up</td><td>Coupon rises on set dates or after a rating downgrade</td><td>Coupon schedule, triggers</td></tr>
+<tr><td>Amortising / sinking fund</td><td>Principal repaid in instalments</td><td>Outstanding face changes over time: price per 100 of current face</td></tr>
+<tr><td>{{g:convertible|Convertible}}</td><td>Investor can convert into the issuer's shares at a set ratio</td><td>Price depends on the share price and its volatility as well as credit: a hybrid of bond and equity data</td></tr>
+</tbody></table>
+
+<h2 id="duration">Price sensitivity: duration, DV01 and convexity</h2>
+<p>Module 3 showed that the 3-year 5% bond moves from 100 to 97.33 when yields rise to 6%. Traders need a quick measure of this sensitivity without repricing. That is duration.</p>
+<p>{{g:macaulay-duration|Macaulay duration}} is the present-value-weighted average time to the bond's cash flows, in years. {{g:modified-duration|Modified duration}} is the percentage price change for a 1-point (100 bp) change in yield. For annual compounding, modified duration = Macaulay duration / (1 + <var>y</var>).</p>
+<div class="formula">&Delta;<var>P</var> &asymp; &minus;<var>D</var><sub>mod</sub> &times; <var>P</var> &times; &Delta;<var>y</var> + &frac12; &times; <var>C</var> &times; <var>P</var> &times; (&Delta;<var>y</var>)<sup>2</sup><span class="where">D<sub>mod</sub> = modified duration; C = convexity; &Delta;y = change in yield as a decimal (1% = 0.01).</span></div>
+<p>The {{g:dv01|DV01}} (dollar value of one basis point, also called PV01 or BPV) is the price change for a 1 bp move: <var>D</var><sub>mod</sub> &times; <var>P</var> &times; 0.0001.</p>
+<div class="example"><h4>Duration and convexity of the 3-year 5% bond at a 5% yield</h4>
+<table class="calc"><thead><tr><th>Year t</th><th class="num">Cash flow</th><th class="num">PV at 5%</th><th class="num">t &times; PV</th><th class="num">t(t+1) &times; PV / 1.05<sup>2</sup></th></tr></thead><tbody>
+<tr><td>1</td><td class="num">5</td><td class="num">4.7619</td><td class="num">4.7619</td><td class="num">8.6384</td></tr>
+<tr><td>2</td><td class="num">5</td><td class="num">4.5351</td><td class="num">9.0703</td><td class="num">24.6810</td></tr>
+<tr><td>3</td><td class="num">105</td><td class="num">90.7029</td><td class="num">272.1088</td><td class="num">987.2433</td></tr>
+<tr class="total"><td>Sum</td><td></td><td class="num">100.0000</td><td class="num">285.9410</td><td class="num">1,020.5627</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>Macaulay duration = 285.9410 / 100 = <strong>2.8594 years</strong>.</li>
+<li>Modified duration = 2.8594 / 1.05 = <strong>2.7232</strong>. A 1% yield rise cuts the price by about 2.72%.</li>
+<li>DV01 = 2.7232 &times; 100 &times; 0.0001 = <strong>0.0272 per 100 face</strong>, or A$272 per A$1 million face.</li>
+<li>Convexity = 1,020.5627 / 100 = <strong>10.21</strong>.</li>
+<li>Yield +1%: &minus;2.7232 + &frac12; &times; 10.21 &times; 0.01<sup>2</sup> &times; 100 = &minus;2.7232 + 0.0510 = <strong>&minus;2.6722</strong>. Exact repricing gave &minus;2.6730.</li>
+<li>Yield &minus;1%: +2.7232 + 0.0510 = <strong>+2.7743</strong>. Exact repricing gave +2.7751.</li>
+</ol>
+<p>Duration alone predicts a symmetric &plusmn;2.72. Convexity explains why the bond gains more than it loses. Longer bonds have much higher duration: a 10-year 5% bond at a 5% yield has a modified duration of about 7.7.</p></div>
+<div class="widget" data-widget="bond-price"></div>
+<p>Banks rarely use a single duration for a portfolio. They compute sensitivity to each point of the yield curve separately ("key rate" or bucketed DV01), because the curve does not move in parallel. This is why curve points, not just bond prices, are core outputs of a market data platform (Modules 8 and 17).</p>
+
+<h2 id="frn">Floating-rate notes</h2>
+<p>An {{g:frn|FRN}} pays a coupon equal to a reference rate plus a fixed {{g:quoted-margin|quoted margin}}. In Australia the reference rate is usually 3-month {{g:bbsw|BBSW}} (the bank bill swap rate, Module 7) and coupons are paid quarterly. Australian banks are large issuers of FRNs and large holders of other banks' FRNs.</p>
+<h3 id="frn-term-vs-compounded">Term rates versus compounded overnight rates</h3>
+<p>There are two ways to set a floating coupon:</p>
+<ul>
+<li><strong>Forward-looking term rate (BBSW style).</strong> The rate for the whole coming period is fixed at the start of the period ("set in advance, paid in arrears"). On the reset date the coupon for the next three months is known: 3-month BBSW that morning plus the margin.</li>
+<li><strong>Compounded overnight rate in arrears (SOFR, SONIA, AONIA style).</strong> The coupon is the daily overnight rate compounded over the period, so it is only known at the end. To give time to calculate and pay, the observation period is shifted a few business days earlier (a "lookback" or "observation shift", typically 5 business days).</li>
+</ul>
+<p>After the LIBOR scandal and LIBOR's end (Module 8), USD, GBP, CHF and JPY markets moved to compounded overnight rates. Australia kept BBSW, which ASX calculates from actual transactions, alongside the overnight rate {{g:aonia|AONIA}}; most AUD FRNs still reference BBSW, with a smaller number referencing compounded AONIA.</p>
+<div class="example"><h4>A compounded AONIA coupon</h4>
+<p>An AONIA FRN with a 0.90% margin has a 14-day period (shortened to keep the arithmetic visible). AONIA is 3.60% for the first 9 days and 3.85% for the last 5 (illustrative). Friday's rate applies for three days (Friday, Saturday, Sunday).</p>
+<ol class="steps">
+<li>Compound each business day's rate for its number of days, ACT/365: (1 + 0.036 &times; 1/365) for each single day, (1 + 0.036 &times; 3/365) for the Friday, and so on. The product over the 14 days is <strong>1.00141594</strong>.</li>
+<li>Annualise: (1.00141594 &minus; 1) &times; 365 / 14 = <strong>3.6915%</strong>. The simple day-weighted average is 3.6893%; compounding adds about 0.2 bp.</li>
+<li>Add the margin: 3.6915% + 0.90% = 4.5915%.</li>
+<li>Coupon on A$10m: 10,000,000 &times; 4.5915% &times; 14/365 = <strong>A$17,611.41</strong>, known only at the end of the observation period.</li>
+</ol></div>
+
+<h3 id="frn-rate-risk">Why an FRN has little interest rate risk</h3>
+<p>On each reset date the coupon catches up with the market. If the issuer's credit is unchanged, the FRN is worth about par on every reset date, whatever has happened to rates. Between resets, only the coupon already fixed is out of line with the market, and only until the next reset.</p>
+<div class="example"><h4>An FRN after a mid-period rate shock</h4>
+<p>The bank FRN pays 3-month BBSW + 1.00% quarterly. At the last reset BBSW was 4.00%, so the current coupon rate is 5.00% for a 91-day period. 45 days later, BBSW jumps to 5.00%. Assume the market still demands a 1.00% margin over BBSW for this issuer (the discount margin is unchanged). Day count ACT/365.</p>
+<ol class="steps">
+<li>The coupon already fixed: 100 &times; 5.00% &times; 91/365 = <strong>1.2466</strong> per 100, paid in 46 days.</li>
+<li>At the next reset the FRN will again be worth par, 100. So in 46 days the holder receives 100 + 1.2466 = 101.2466 (in value terms).</li>
+<li>Discount that at today's rate for 46 days, BBSW + margin = 5.00% + 1.00% = 6.00%: 101.2466 / (1 + 0.06 &times; 46/365) = 101.2466 / 1.0075616 = <strong>100.4867</strong> (dirty).</li>
+<li>Accrued interest: 100 &times; 5.00% &times; 45/365 = <strong>0.6164</strong>. Clean price = 100.4867 &minus; 0.6164 = <strong>99.8703</strong>.</li>
+<li>Without the shock (discounting at 5.00%), the dirty price would be 100.6126 and the clean price 99.9961. The 100 bp shock cost <strong>0.126</strong> per 100.</li>
+</ol>
+<p>Compare the 3-year fixed 5% bond, which lost <strong>2.67</strong> for a similar 100 bp rise. The FRN's rate sensitivity is that of a 46-day instrument, because only 46 days of coupon are locked in.</p></div>
+
+<h3 id="frn-credit-risk">Why an FRN still carries credit risk</h3>
+<p>The coupon resets to the reference rate, but the margin is fixed for life. If the market starts demanding a larger margin for this issuer (its credit spread widens), the coupon does not adjust, and the price must fall.</p>
+<div class="example"><h4>The same FRN after a credit spread shock</h4>
+<p>On a reset date, with 3 years (12 quarters) left, BBSW is flat at 4.00% and the quoted margin is 1.00%. The FRN is at par. Then the issuer is downgraded and the market's required margin, the {{g:discount-margin|discount margin}}, widens from 100 bp to 150 bp.</p>
+<ol class="steps">
+<li>Each quarterly coupon is still (4.00% + 1.00%) &times; 0.25 = 1.25 per 100.</li>
+<li>Each is now discounted at 4.00% + 1.50% = 5.50% a year, compounded quarterly: discount factor per quarter = 1 / (1 + 0.055 &times; 0.25) = 0.986436.</li>
+<li>Price = 1.25 &times; (sum of the 12 discount factors) + 100 &times; (12th discount factor) = <strong>98.63</strong>.</li>
+<li>A widening to 200 bp gives <strong>97.27</strong>.</li>
+</ol>
+<p>The FRN lost 1.37 for a 50 bp spread widening, close to what a 3-year fixed bond would lose for the same spread move. FRNs remove interest rate risk, not credit risk. Their spread duration is about their remaining life.</p></div>
+<div class="widget" data-widget="frn-shock"></div>
+<div class="bq"><p class="bq-q">Why do FRNs have little rate risk but still carry credit risk?</p><p>Because only one of the two parts of the coupon resets. The reference rate (BBSW) resets every quarter, so changes in market rates are passed through within three months. The margin is fixed at issue for the life of the bond, so a change in the market's view of the issuer's credit can only be absorbed by the price.</p></div>
+<div class="bq"><p class="bq-q">Why does an FRN's current coupon change, and is that market data or reference data?</p><p>It changes at each reset because it is set from the new BBSW fixing. The fixing itself is market data (published daily by ASX). The resulting coupon for the period is instrument data with an effective date range: it does not change during the period no matter what the market does. A common error is a stale current coupon: the reset was missed, so accrued interest and the dirty price are wrong for three months.</p></div>
+
+<h2 id="credit-spreads">Credit spreads</h2>
+<p>A bond issued by a company yields more than a government bond of the same maturity. The extra yield, the {{g:credit-spread|credit spread}}, pays investors for:</p>
+<ul>
+<li><strong>Expected loss</strong>: the probability of default times the loss given default.</li>
+<li><strong>Risk premium</strong>: compensation for the uncertainty of that loss, which rises sharply in a crisis.</li>
+<li><strong>Liquidity premium</strong>: compensation for being harder to sell than a government bond.</li>
+</ul>
+<p>Spreads can be measured against government bonds (G-spread), against swaps (I-spread, asset swap spread, Z-spread) or, for callable bonds, after removing the value of the option (option-adjusted spread, {{g:oas|OAS}}). Credit risk is measured as {{g:cs01|CS01}}: the price change for a 1 bp widening of the spread. For the 3-year bond above, priced at a 6% yield, CS01 is about 0.026 per 100.</p>
+<p>Spreads are organised into credit curves by issuer, and into generic curves by sector, rating and currency (for example "AUD, A-rated bank senior unsecured"). These curves are used to price bonds that do not trade, which is exactly what evaluated pricing services do (Module 4), and to compute credit spread risk for capital (Module 18). They are also a key output of a market data platform.</p>
+
+<h2 id="liquidity">Liquidity, taps, buybacks and on-the-run bonds</h2>
+<ul>
+<li>{{g:on-the-run|On-the-run}} bonds are the most recently issued in each maturity area. They are the most liquid, trade at slightly lower yields, and are the benchmarks dealers quote. Older, off-the-run bonds trade less and can be cheaper.</li>
+<li>A {{g:tap|tap}} is an issue of more of an existing bond line: same ISIN, same coupon and maturity, larger outstanding amount. The AOFM mostly taps existing lines rather than creating new ones. A tap changes the amount outstanding, which is reference data.</li>
+<li>A {{g:buyback|buyback}} reduces the amount outstanding: the issuer buys bonds back, often short-dated ones, to smooth its refinancing.</li>
+<li>Bond futures (Module 8) are often more liquid than the bonds themselves, so dealers hedge with futures and price bonds relative to them.</li>
+<li>Repo "specialness": a bond in high demand to borrow (for example to deliver into a short sale) may lend at a lower repo rate, which can make its yield slightly lower than its neighbours.</li>
+</ul>
+
+<h2 id="quoting-pricing">How bonds are quoted and how prices form</h2>
+<table>
+<thead><tr><th>Bond type</th><th>Quoted as</th><th>Where prices form</th></tr></thead>
+<tbody>
+<tr><td>ACGBs</td><td>Yield (semi-annual), price from the RBA formula</td><td>Dealer-to-client RFQ platforms (Yieldbroker, Bloomberg, Tradeweb), interdealer brokers, futures basis</td></tr>
+<tr><td>Semis</td><td>Yield, or spread to ACGB or to swap</td><td>Dealer panel quotes, RFQ platforms</td></tr>
+<tr><td>SSA and Kangaroos</td><td>Spread to semis or to swap</td><td>Dealer quotes</td></tr>
+<tr><td>Bank FRNs</td><td>Price, or discount margin over BBSW</td><td>Dealer runs, RFQ</td></tr>
+<tr><td>Bank fixed and corporate</td><td>Spread to swap (I-spread or asset swap) in AUD; spread to Treasuries in USD</td><td>Dealer runs, evaluated pricing for the many that do not trade</td></tr>
+<tr><td>US Treasuries</td><td>Price in 32nds, and yield</td><td>Electronic interdealer markets, very liquid</td></tr>
+</tbody></table>
+<p>For the many bonds that do not trade on a given day, the end-of-day price is built from the issuer's or sector's spread curve plus the day's government or swap curve. So a bond's price can move every day without a single trade, because the curve under it moved.</p>
+
+<h2 id="why-reference-data-hard">Why fixed income reference data is the most complex</h2>
+<p>A share has a handful of important terms. A bond can have dozens, and many change over its life.</p>
+<table>
+<thead><tr><th>Area</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td>Identity</td><td>ISIN, other identifiers, issuer and guarantor LEIs, currency, country, issue date, amount issued and outstanding (changes with taps and buybacks)</td></tr>
+<tr><td>Coupon</td><td>Type (fixed, floating, zero, step, inflation-linked), rate or index and margin, reset frequency and lag, caps and floors, fallback rate, first coupon date (often a short or long first period), payment frequency, day count, business day convention, calendars, ex-interest days</td></tr>
+<tr><td>Redemption</td><td>Maturity, call and put schedules with prices and notice periods, amortisation schedule, perpetual flag, conversion terms</td></tr>
+<tr><td>Credit</td><td>Seniority, security or collateral, cover pool, ratings by agency with dates, regulatory capital tier, bail-in or non-viability terms</td></tr>
+<tr><td>Classification</td><td>Issuer type (sovereign, semi, SSA, financial, corporate), sector, CFI, HQLA and repo eligibility, green or social labels</td></tr>
+<tr><td>Events</td><td>Coupon fixings, calls exercised, defaults, restructurings, rating changes, index changes</td></tr>
+</tbody></table>
+<p>Most bond pricing errors in practice are reference data errors: a missed call, a wrong first coupon date, a stale FRN coupon, an amortising bond priced on its original face, a wrong index (3-month versus 6-month BBSW). These give a wrong value every day until someone notices, and a price-level check may not catch them because the price itself can be correct while the instrument terms behind it are wrong.</p>
+<table>
+<caption>Classification dimensions for a bond</caption>
+<thead><tr><th>Dimension</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td>Issuer</td><td>Sovereign, semi-government, supranational, agency, financial, corporate, securitisation vehicle</td></tr>
+<tr><td>Coupon structure</td><td>Fixed, floating (term or compounded), zero, step-up, inflation-linked</td></tr>
+<tr><td>Seniority</td><td>Covered, senior secured, senior unsecured, Tier 2, AT1</td></tr>
+<tr><td>Collateral</td><td>Unsecured, cover pool, asset pool (Module 6), government guarantee</td></tr>
+<tr><td>Embedded options</td><td>None, callable, putable, convertible, extendible</td></tr>
+<tr><td>Tenor</td><td>Short (under 1 year, Module 7), 1&ndash;5, 5&ndash;10, 10+ years</td></tr>
+</tbody></table>
+
+<h2 id="typical-errors">What changes daily and typical errors</h2>
+<p>Daily: clean price or yield (bid, mid, ask), spreads, discount margins, accrued interest (derived), BBSW and AONIA fixings, evaluated price scores. Occasionally: FRN coupons (each reset), amounts outstanding, ratings, call exercises.</p>
+<ul>
+<li>A bond that has matured or been called is still priced by a vendor, or still expected by the market data platform.</li>
+<li>A defaulted bond quoted "flat" (without accrued interest) while the system adds accrued.</li>
+<li>Prices quoted for the wrong side (bid versus mid), or a yield sent instead of a price.</li>
+<li>New issues with no history, priced by the vendor from comparables that do not match.</li>
+<li>Price moves around coupon dates caused by clean/dirty confusion.</li>
+<li>A large price jump on a bond that is legitimate: a call announcement, a downgrade, a restructuring. Checks must allow analysts to confirm and explain these.</li>
+</ul>
+
+<!--TAKEAWAYS
+- Bonds range from Commonwealth and state government debt to SSA, bank (covered, senior, Tier 2, AT1) and corporate bonds. Rank and collateral drive the credit spread.
+- Fixed-coupon prices move with yields: duration measures the size (the 3-year 5% bond has modified duration 2.72, DV01 A$272 per A$1m) and convexity the asymmetry.
+- FRNs reset to BBSW (set in advance) or compounded overnight rates (set in arrears), so they have little rate risk; but their margin is fixed, so they carry full credit spread risk.
+- Credit spreads compensate for expected loss, risk premium and liquidity. Spread curves by issuer or sector price the many bonds that do not trade.
+- Taps, buybacks, calls and resets change bond reference data during its life. On-the-run bonds are more liquid than off-the-run bonds.
+- Most bond pricing errors come from reference data, which is the most complex of any asset class.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: The 3-year 5% bond has modified duration 2.7232 at a 5% yield. Estimate the price change on A$50 million face for a 10 bp rise in yield.
+A: DV01 per 100 = 0.027232, so 10 bp = 0.27232 per 100. On A$50m face: 0.27232 / 100 &times; 50,000,000 = about A$136,000 loss.
+Q: Why is a 10-year bond more sensitive to rates than a 3-year bond with the same coupon?
+A: Its cash flows are further away, so its duration (the weighted average time to cash flows) is longer. Each discount factor responds more strongly to a change in yield the further away the cash flow is.
+Q: An FRN pays BBSW + 80 bp. Rates rise 50 bp the day after a reset. Roughly how much does the price fall, and why so little?
+A: Very little: about 0.5% &times; 0.25 years &asymp; 0.12 per 100 at most, falling towards zero as the next reset approaches. Only the coupon already fixed for the current quarter is below market; after the next reset the coupon catches up.
+Q: The same FRN's issuer is downgraded and the discount margin widens by 40 bp with 4 years to maturity. Roughly how much does the price fall?
+A: The spread duration is roughly the remaining life, about 3.7 to 4 years after discounting, so the price falls about 0.40% &times; 3.7 &asymp; 1.5 per 100.
+Q: What is dual recourse in a covered bond, and how does it differ from a senior unsecured bond?
+A: Covered bond investors have a claim on the issuing bank and, if the bank fails, on a ring-fenced cover pool of assets (usually mortgages). Senior unsecured investors have only a claim on the bank, ranking with other senior creditors after depositors.
+Q: The AOFM taps an existing Treasury Bond line by A$800 million. What changes in the platform's reference data, and what does not?
+A: The amount outstanding increases. The ISIN, coupon, maturity and all other terms stay the same, and the price history continues on the same instrument.
+Q: Give three reference data errors that would misprice a bond even if the vendor's clean price is correct.
+A: Any three: a stale FRN coupon (missed reset) giving wrong accrued interest; a wrong first coupon date or day count; an amortising bond valued on original instead of current face; a missed call (bond no longer exists or should be valued to call); wrong index tenor (3-month vs 6-month BBSW); wrong currency.
+Q: Why might a semi-government bond's price change today even though it did not trade?
+A: Its end-of-day price is derived from the government or swap curve plus its spread, and the curve moved. Vendors and dealers re-mark untraded bonds from the day's curves and comparable bonds.
+QUIZ-->
+
+<!--PLATFORM
+ref: ISIN and identifiers, issuer and guarantor LEI, currency, issue and maturity dates, coupon type and rate or index plus margin, reset and payment schedules, day count, business day convention, calendars, ex-interest days, call/put/amortisation schedules, seniority, collateral, ratings with dates, amount outstanding (with tap and buyback history), current FRN coupon with effective dates.
+mkt: Clean price or yield (bid, mid, ask), spread or discount margin, trade prints, BBSW and AONIA fixings, evaluated price and its quality score.
+der: Accrued interest, dirty price, yield from price (or the reverse), G-spread, I-spread, Z-spread, duration, DV01, CS01, issuer and sector spread curves.
+key: Instrument (internal ID mapped to ISIN) + source + snap + date + side + quote type. Spread curves: issuer or sector curve ID + tenor + snap + date.
+units: Price per 100 of current face, clean; yield % per annum with stated compounding (semi-annual for ACGBs); spreads and DM in bp.
+checks: Day-on-day yield or spread change in bp (for example over 10 bp for an ACGB, over 25 bp for a corporate spread needs review, scaled by duration if checking price); price within plausible bounds (for example 0 to 150); clean versus dirty consistency; cross-vendor difference in bp; stale price (unchanged for N days while the curve moved); bond priced after maturity or call; FRN coupon equals fixing plus margin.
+errors: Stale evaluated prices, wrong mapping for new issues, clean/dirty mix, missed resets and calls, defaulted bonds quoted flat, original versus current face on amortisers, wrong side.
+consumers: The trading system valuation and P&amp;L; market risk (bond prices and spread curves are risk factors); FRTB credit spread risk and default risk charge; liquidity reporting (HQLA valuations); finance (fair value levels). A wrong bond price mis-states P&amp;L and HQLA; a wrong spread curve misprices every bond mapped to it.
+PLATFORM-->
+
+<!--READING
+https://www.aofm.gov.au/securities/treasury-bonds | AOFM: Treasury Bonds | features and issuance of ACGBs
+https://www.aofm.gov.au/securities/treasury-indexed-bonds | AOFM: Treasury Indexed Bonds | how indexation works
+https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html | RBA: Pricing formulae | price-from-yield for fixed, indexed and discount securities
+https://www.apra.gov.au/news-and-publications/apra-finalises-changes-to-phase-out-additional-tier-1-capital-instruments | APRA: phase-out of Additional Tier 1 capital instruments | timeline for AT1 removal
+https://www.bankofengland.co.uk/markets/sonia-benchmark | Bank of England: SONIA | the compounded overnight rate model followed by many markets
+https://www.asx.com.au/content/dam/asx/benchmarks/asx-bbsw-conventions.pdf | ASX: BBSW conventions and methodology | how the FRN reference rate is set
+READING-->
+
+<!--TERMS
+tib | Treasury Indexed Bond (TIB) | An Australian Government inflation-linked bond whose principal is indexed to the Consumer Price Index (CPI) with a lag, paying a fixed real coupon quarterly. Quoted as a real yield.
+acgb | Australian Commonwealth Government Bond (ACGB) | Market name for Treasury Bonds issued by the AOFM: fixed coupon, semi-annual, quoted on yield.
+semis | Semi-government bonds (semis) | Bonds issued by Australian state and territory central borrowing authorities such as TCorp, TCV and QTC, guaranteed by the state.
+ssa | Supranationals, sovereigns and agencies (SSA) | Highly rated public-sector issuers: supranational institutions (World Bank, ADB, EIB), foreign sovereigns and government agencies (for example KfW).
+kangaroo | Kangaroo bond | An AUD-denominated bond issued in Australia by a foreign issuer, often an SSA.
+hqla | High-quality liquid assets (HQLA) | Assets that banks hold to meet liquidity regulation (for example the Liquidity Coverage Ratio). In Australia mainly Commonwealth and semi-government bonds and cash at the RBA.
+covered-bond | Covered bond | A bank bond backed by the issuer and, if it fails, by a ring-fenced cover pool of assets (usually residential mortgages), typically rated AAA.
+dual-recourse | Dual recourse | The covered bond feature of having a claim on both the issuing bank and the cover pool.
+cover-pool | Cover pool | The ring-fenced assets, usually mortgages, held by a special-purpose guarantor to secure covered bonds.
+over-collateralisation | Over-collateralisation (OC) | Holding assets worth more than the debt they secure, as a cushion against losses.
+senior-unsecured | Senior unsecured debt | Debt that ranks equally with the issuer's other general creditors and has no specific collateral. For Australian banks, it ranks after depositors.
+tier2 | Tier 2 capital | Subordinated debt that counts as regulatory capital and must convert to equity or be written off if the regulator determines the bank is non-viable.
+at1 | Additional Tier 1 (AT1) capital | Perpetual, loss-absorbing bank securities with cancellable coupons that convert or are written off at a capital trigger or non-viability. Known as hybrids in Australia; APRA is phasing them out from 1 January 2027.
+investment-grade | Investment grade (IG) | Credit ratings of BBB&minus; (S&amp;P, Fitch) or Baa3 (Moody's) and above.
+high-yield | High yield (HY) | Credit ratings below investment grade; also called sub-investment grade or junk.
+frn | Floating-rate note (FRN) | A bond whose coupon resets each period to a reference rate (for example 3-month BBSW or compounded AONIA) plus a fixed margin.
+quoted-margin | Quoted margin | The fixed spread over the reference rate written into an FRN's terms at issue.
+zero-coupon | Zero-coupon bond | A bond with no coupons, issued at a discount and redeemed at face value.
+callable | Callable bond | A bond the issuer may redeem before maturity on set dates at set prices.
+putable | Putable bond | A bond the investor may sell back to the issuer before maturity on set dates.
+step-up | Step-up bond | A bond whose coupon increases on set dates or after a trigger such as a downgrade.
+convertible | Convertible bond | A bond the investor can convert into the issuer's shares at a set ratio, so its value depends on the share price and its volatility.
+yield-to-worst | Yield to worst | The lowest yield among yield to maturity and the yields to each possible call date; used for callable bonds.
+oas | Option-adjusted spread (OAS) | The spread over a benchmark curve after removing the value of embedded options, computed with an option model.
+macaulay-duration | Macaulay duration | The present-value-weighted average time to a bond's cash flows, in years.
+modified-duration | Modified duration | The approximate percentage price change for a one-percentage-point change in yield; Macaulay duration divided by (1 + yield per period).
+dv01 | DV01 (PV01, BPV) | The change in value for a one basis point change in a rate or yield. The basic unit of interest rate risk.
+convexity | Convexity | The curvature of the price-yield relationship. Positive convexity means a bond gains more when yields fall than it loses when they rise by the same amount.
+key-rate-duration | Key rate duration (bucketed DV01) | Sensitivity to a 1 bp move at a single point (tenor) of the yield curve, holding other points fixed.
+credit-spread | Credit spread | The extra yield a bond pays over a risk-free benchmark, compensating for expected default loss, risk premium and liquidity.
+cs01 | CS01 | The change in value for a one basis point widening of the credit spread.
+spread-curve | Credit spread curve | Credit spreads by maturity for an issuer, or for a generic sector, rating and currency, used to price bonds that do not trade.
+on-the-run | On-the-run and off-the-run | On-the-run bonds are the most recently issued in a maturity area and the most liquid; older bonds are off-the-run.
+tap | Tap | Issuing more of an existing bond line: same ISIN and terms, larger amount outstanding.
+buyback | Buyback | An issuer repurchasing its own bonds before maturity, reducing the amount outstanding.
+aonia | Australian Overnight Index Average (AONIA) | The RBA's measure of the interbank overnight cash rate, published each business day. The AUD overnight risk-free reference rate.
+cpi | Consumer Price Index (CPI) | A measure of the average change in prices paid by households, published quarterly (and monthly) by the Australian Bureau of Statistics; used to index inflation-linked bonds.
+ust | US Treasuries (UST) | Bonds and bills issued by the US Treasury: bills, notes, bonds and TIPS. Prices are quoted in 32nds.
+tips | Treasury Inflation-Protected Securities (TIPS) | US Treasury bonds whose principal is indexed to US consumer prices.
+TERMS-->

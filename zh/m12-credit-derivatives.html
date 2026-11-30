@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信用衍生品 &middot; 市场数据教程</title>
+<meta name="description" content="单一名称 CDS 与指数（iTraxx，包括 iTraxx Australia，以及 CDX）；按期限的 CDS 曲线；回收率；信用事件与 ISDA 裁定；平价利差与固定票息加预付款报价。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 12</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m12-credit-derivatives.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#single-name">12.1 单一名称 CDS</a></li><li><a href="#pricing">12.2 利差的含义：信用三角关系</a></li><li><a href="#quoting">12.3 平价利差与固定票息加预付款</a></li><li><a href="#curves">12.4 按期限的 CDS 曲线与通用曲线</a></li><li><a href="#indices">12.5 CDS 指数：iTraxx 与 CDX</a></li><li><a href="#recovery">12.6 回收率</a></li><li><a href="#credit-events">12.7 信用事件与 ISDA 裁定</a></li><li><a href="#data">12.8 参考数据、每日数据与错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li class="current"><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 12</p><h1>信用衍生品</h1><p class="meta only-full"><span>预计阅读时间：11 分钟</span> <span>&middot; 4,023 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>当参考实体发生信用事件时，信用违约互换向保护买方支付名义本金乘以（1 减回收率）；买方支付持续的保费。利差约等于（1 &minus; 回收率）&times; 风险率，所以回收率 40% 时 120 个基点的利差意味着每年约 2% 的违约强度。</p>
+<p>自 2009 年起，合约支付标准票息加预付款，二者用 ISDA 标准模型换算。曲线因实体、受偿顺序、币种和文件条款而异；大多数名称没有流动的 CDS，因此通用代理曲线很重要。CDX 和 iTraxx 指数（包括 iTraxx Australia）每六个月展期一次。信用事件由裁定委员会决定，并通过拍卖结算。</p><h3>要点总结</h3><ul><li>当参考实体发生信用事件时，CDS 向买方支付名义本金 &times; (1 &minus; 回收率)；买方支付持续的保费。</li><li>利差 &asymp; (1 &minus; 回收率) &times; 风险率：回收率 40% 时 120 个基点意味着每年约 2% 的违约强度。</li><li>自 2009 年起，合约支付标准固定票息（北美以及亚太大多为 100 或 500 个基点），并用预付款弥补与公平利差的差额，二者用 ISDA 标准模型换算。</li><li>曲线因实体、受偿顺序、币种和文件条款而异。大多数名称没有流动的 CDS，因此按行业和评级的通用代理曲线很重要。</li><li>CDX 和 iTraxx（包括 iTraxx Australia）指数每六个月展期；键必须包含系列和版本。</li><li>信用事件由 ISDA 裁定委员会决定；拍卖确定最终结算价格。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">信用违约互换是针对企业或政府违约的保险。CDS 利差是可获得的最纯粹的信用风险市场价格，因此即使对交易 CDS 很少的银行，它也是估值、交易对手风险和资本的重要输入。它还附带一套市场数据平台必须遵守的密集惯例。</p>
+
+<h2 id="single-name"><span class="secno">12.1</span> 单一名称 CDS</h2>
+<p>在<a class="gl" href="glossary.html#cds" title="保护买方支付保费、在发生信用事件时由卖方赔付参考实体债务损失的合约。">信用违约互换（CDS）</a>中，保护买方定期向保护卖方支付保费。如果<a class="gl" href="glossary.html#reference-entity" title="其信用事件会触发 CDS 的公司或政府。">参考实体</a>（例如一家公司）在到期前发生破产等<a class="gl" href="glossary.html#credit-event" title="ISDA 定义中触发 CDS 的事件：破产、未能付款、重组、否认债务或暂停偿付、政府干预。">信用事件</a>，卖方就向买方赔付该实体一定金额债务的损失：名义本金 &times; (1 &minus; 回收率)。</p>
+<ul>
+<li><strong>谁买保护：</strong>对冲贷款或交易对手风险敞口的银行（银行的信用估值调整（CVA）交易台买入 CDS，对冲衍生品交易对手违约的风险）；对冲债券的投资者；表达负面看法的对冲基金。</li>
+<li><strong>谁卖保护：</strong>希望获得信用敞口而不想买债券（无需资金）的投资者、交易商、保险公司。</li>
+<li>买方无需持有该债务。因此某个名称的 CDS 规模可能超过其未偿债务。</li>
+</ul>
+<p>条款按 ISDA 信用衍生品定义标准化：保费日为每年 3 月、6 月、9 月和 12 月的 20 日（“IMM 日”），保费按 ACT/360 计息，标准到期日也在这些日期，并采用标准固定票息（见下文）。5 年期是流动性最好的期限，远超其他期限。</p>
+
+<h2 id="pricing"><span class="secno">12.2</span> 利差的含义：信用三角关系</h2>
+<p>一个简单而有用的近似把 CDS 利差与市场隐含的违约概率联系起来：</p>
+<div class="formula"><var>利差</var> &asymp; (1 &minus; <var>R</var>) &times; <var>&lambda;</var><span class="where">R = 回收率（违约后收回的债务比例）；&lambda; = 风险率（在此前未违约的条件下，每年的违约概率）。</span></div>
+<div class="example"><h4>由利差推算违约概率</h4>
+<ol class="steps">
+<li>某公司 5 年期 CDS 报每年 120 个基点；假设回收率为 40%。</li>
+<li>风险率 &lambda; &asymp; 0.0120 / (1 &minus; 0.40) = <strong>每年 2.0%</strong>。</li>
+<li>5 年存续概率 &asymp; e<sup>&minus;0.02 &times; 5</sup> = 0.905，因此 5 年内隐含违约概率为 9.5%。</li>
+</ol>
+<p>这些是“风险中性”概率：其中包含风险溢价，通常高于历史违约率。用于定价（这正是它们的用途）时没有问题。</p></div>
+<p>在利差、预付款和风险率之间换算的市场标准是 ISDA CDS 标准模型，这是所有交易商都使用的开源实现，确保报价换算一致。</p>
+
+<h2 id="quoting"><span class="secno">12.3</span> 平价利差与固定票息加预付款</h2>
+<p>2009 年以前，每份 CDS 都支付自己的“平价利差”：使合约在起始时价值为零的保费。这造成了成千上万份票息各不相同的合约，难以轧差或清算。2009 年的“大爆炸”（Big Bang）议定书对票息进行了标准化：</p>
+<ul>
+<li>北美合约支付 100 或 500 个基点的固定票息。欧洲合约使用一组标准票息（25、100、300、500、750 和 1,000 个基点）。亚太和澳大利亚合约大多使用 100 个基点（风险较高的名称使用 500 个基点）。</li>
+<li>由于固定票息不是公平利差，双方在起始时交换一笔<a class="gl" href="glossary.html#upfront" title="在标准化 CDS 起始时支付、用于弥补固定票息与公平利差之差的金额。">预付款</a>作为补偿。</li>
+<li>交易商仍可能报出“传统”平价利差，再由 ISDA 模型换算为预付款。风险较高的名称（以及 CDX 高收益指数）直接以预付款或价格报价。</li>
+</ul>
+<div class="example"><h4>由利差计算预付款</h4>
+<p>某名称 5 年期 CDS 报价 250 个基点，但标准票息为 100 个基点。回收率 40%；风险年金（RPV01：在违约或到期前每年支付 1 个基点的现值，以年计）约为 4.06。</p>
+<ol class="steps">
+<li>买方每年只支付 100 个基点而不是公平的 250 个基点：每年少付 150 个基点。</li>
+<li>预付款 &asymp; (2.50% &minus; 1.00%) &times; 4.06 = <strong>名义本金的 6.09%</strong>，由保护买方在起始时支付。</li>
+<li>名义本金 1000 万澳元：预付款约 <strong>609,000 澳元</strong>，另加每年 100 个基点（100,000 澳元）的持续保费。</li>
+</ol>
+<p>如果报价利差低于票息（比如 60 个基点对 100 个基点），则由卖方向买方支付预付款。</p></div>
+<div class="example"><h4>评级下调后的 CDS 头寸</h4>
+<p>一家银行以 120 个基点的利差买入 1000 万澳元 5 年期保护。该名称被下调评级，利差扩大到 200 个基点。按新利差计算的风险年金约为 4.15。</p>
+<ol class="steps">
+<li>银行所持有的保护现在要 200 个基点，而银行实际只支付 120 个基点。</li>
+<li>保护买方的收益 &asymp; (2.00% &minus; 1.20%) &times; 4.15 &times; 10,000,000 = <strong>332,000 澳元</strong>，卖方损失同样金额。</li>
+<li>CS01（每 1 个基点的价值变化）约为 4.15 &times; 0.0001 &times; 1000 万 = 4,150 澳元。</li>
+</ol></div>
+
+<h2 id="curves"><span class="secno">12.4</span> 按期限的 CDS 曲线与通用曲线</h2>
+<p>对每个参考实体，CDS 在多个期限（6 个月、1、2、3、4、5、7 和 10 年）上报价，形成 <a class="gl" href="glossary.html#cds-curve" title="某一实体、受偿顺序、币种和文件条款下按期限排列的 CDS 利差。">CDS 曲线</a>。一条曲线专属于：</p>
+<ul>
+<li>参考实体（以参考实体数据库代码标识，最好同时有其 LEI）；</li>
+<li>参考债务的受偿顺序（优先级无担保、次级）；</li>
+<li>合约币种；</li>
+<li>文件条款，它规定哪些重组算作信用事件（业内简写为 CR、MR、MM 或 XR，分别指完全重组、修正重组、修正后修正重组和不含重组）。</li>
+</ul>
+<p>银行账簿中的大多数实体根本没有流动的 CDS。对于它们，银行用流动的名称和指数，按行业、地区和评级构建<a class="gl" href="glossary.html#generic-cds-curve" title="由流动名称和指数构建、按行业、地区和评级划分的 CDS 曲线，用于没有流动 CDS 的实体。">通用（代理）CDS 曲线</a>（例如“澳大利亚 A 级工业企业，优先级，5 年”）。代理曲线是交易对手信用风险（CVA）和 FRTB 的核心，后者关心如何处理没有真实观测值的风险因子（模块 18）。</p>
+
+<h2 id="indices"><span class="secno">12.5</span> CDS 指数：iTraxx 与 CDX</h2>
+<p><a class="gl" href="glossary.html#cds-index" title="可交易的标准化单一名称 CDS 组合，如 CDX 或 iTraxx。">CDS 指数</a>是作为单一合约交易的标准化单一名称 CDS 组合。指数的流动性远好于大多数单一名称，是对冲广泛信用风险的主要工具。</p>
+<table>
+<thead><tr><th>指数</th><th>成分</th><th>报价</th></tr></thead>
+<tbody>
+<tr><td>CDX 北美投资级</td><td>125 个北美投资级名称</td><td>利差</td></tr>
+<tr><td>CDX 北美高收益</td><td>100 个高收益名称</td><td>价格（100 减预付款）</td></tr>
+<tr><td>iTraxx Europe（Main）与 Crossover</td><td>125 个欧洲投资级名称；Crossover 包含次投资级名称</td><td>利差</td></tr>
+<tr><td>iTraxx 亚洲（除日本）、iTraxx 日本</td><td>亚洲投资级名称</td><td>利差</td></tr>
+<tr><td><a class="gl" href="glossary.html#itraxx-australia" title="由 S&amp;P Global 管理、由澳大利亚投资级实体组成的 CDS 指数，每六个月推出新系列。">iTraxx Australia</a></td><td>澳大利亚投资级实体（银行、矿企、基础设施、零售商等）</td><td>利差；标准票息 100 个基点</td></tr>
+</tbody></table>
+<p>这些指数由 S&amp;P Global（原 IHS Markit）管理。每六个月（3 月和 9 月）推出一个新<strong>系列</strong>，更新成分名单；最新的系列是“当期”（on-the-run）系列，流动性最好，旧系列继续交易。当某个成分违约时，指数以减少后的名义本金继续存在（指数因子下降），违约名称单独结算。</p>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>指数价格的键必须包含系列和版本（违约后版本会变化），而不只是“iTraxx Australia 5Y”。在展期日，当期系列会改变；通用的“当期”代码会从一个系列跳到另一个系列，这并不是市场变动。</p></div>
+
+<h2 id="recovery"><span class="secno">12.6</span> 回收率</h2>
+<p><a class="gl" href="glossary.html#recovery-rate" title="违约后债权人收回的面值比例；报价时按惯例假设，结算时由拍卖确定。">回收率</a>是违约后债权人收回的面值比例。CDS 报价在利差与预付款之间换算时假设一个标准回收率（优先级无担保通常为 40%，次级债为 20% 至 25%）。真实违约中的实际回收率在事件发生后通过拍卖（见下一节）确定，往往大不相同：从接近零到超过 90% 都有可能。</p>
+<p>回收率本身是市场数据（部分困境名称和回收率互换会报价），也是每份合约的惯例性参考数据。把假设回收率与实际回收率混为一谈是常见的建模错误。</p>
+
+<h2 id="credit-events"><span class="secno">12.7</span> 信用事件与 ISDA 裁定</h2>
+<p>ISDA 定义列出了合约所涵盖的信用事件，主要包括：</p>
+<ul>
+<li><strong>破产</strong>：资不抵债、托管、清算。</li>
+<li><strong>未能付款</strong>：借款的某笔付款超过宽限期仍未支付。</li>
+<li><strong>重组</strong>：以不利于持有人的方式变更债务条款（降低票息或本金、推迟付款、次级化），具体取决于文件条款。</li>
+<li>对主权实体：<strong>否认债务或暂停偿付</strong>，以及债务加速到期。对部分金融机构：<strong>政府干预</strong>（例如自救）。</li>
+</ul>
+<p>是否发生了信用事件由<a class="gl" href="glossary.html#determinations-committee" title="按 ISDA 规则运作、由交易商和买方机构组成、裁定是否发生信用事件或继承事件的委员会。">信用衍生品裁定委员会</a>决定，这是一个按 ISDA 规则运作、由交易商和买方机构组成的小组。如果认定发生，交易商之间会进行<a class="gl" href="glossary.html#cds-auction" title="信用事件发生后，为违约债务确定最终价格、用于该实体所有 CDS 现金结算的程序。">拍卖</a>，为违约债务确定最终价格，该实体的所有 CDS 都按 (100 &minus; 最终价格) 现金结算。裁定结果、拍卖结果和继承事件（实体合并或分立后 CDS 转移到继承实体）都会公开发布。</p>
+<div class="bq"><p class="bq-q">为什么 CDS 利差会在违约之前跳升？</p><p>因为市场在事件发生之前就为风险定价。随着违约变得可能，利差急剧扩大，合约转为以接近预期损失的预付款或价格报价。单个名称的 CDS 大幅变动往往是真实的消息，而不是数据错误；市场数据平台应把它交给人工确认，而不是直接拒绝。</p></div>
+
+<h2 id="data"><span class="secno">12.8</span> 参考数据、每日数据与错误</h2>
+<ul>
+<li><strong>参考数据：</strong>参考实体（含 RED 代码、LEI、行业、国家）、受偿顺序、币种、文件条款、标准票息、回收率假设、指数系列、版本和成分、指数因子、继承历史。</li>
+<li><strong>每日数据：</strong>各期限平价或传统利差、预付款、指数利差或价格，以及（困境名称的）回收率报价。</li>
+<li><strong>衍生数据：</strong>风险率曲线、存续概率、通用代理曲线、CS01。</li>
+</ul>
+<p>常见错误：曲线映射了错误的文件条款或受偿顺序；比较了回收率假设不同的报价；利差与预付款混淆；流动性差名称的报价陈旧（许多单一名称很少报价，供应商发布的综合报价几乎不动）；指数通用代码在系列间切换；已违约实体仍按存续状态定价；未应用继承事件。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>当参考实体发生信用事件时，CDS 向买方支付名义本金 &times; (1 &minus; 回收率)；买方支付持续的保费。</li><li>利差 &asymp; (1 &minus; 回收率) &times; 风险率：回收率 40% 时 120 个基点意味着每年约 2% 的违约强度。</li><li>自 2009 年起，合约支付标准固定票息（北美以及亚太大多为 100 或 500 个基点），并用预付款弥补与公平利差的差额，二者用 ISDA 标准模型换算。</li><li>曲线因实体、受偿顺序、币种和文件条款而异。大多数名称没有流动的 CDS，因此按行业和评级的通用代理曲线很重要。</li><li>CDX 和 iTraxx（包括 iTraxx Australia）指数每六个月展期；键必须包含系列和版本。</li><li>信用事件由 ISDA 裁定委员会决定；拍卖确定最终结算价格。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#cds-auction">CDS 拍卖（CDS auction）</a></li><li><a href="glossary.html#cds-curve">CDS 曲线（CDS curve）</a></li><li><a href="glossary.html#cds-index">CDS 指数（CDS index, iTraxx、CDX）</a></li><li><a href="glossary.html#cdx">CDX</a></li><li><a href="glossary.html#cds">信用违约互换（credit default swap, CDS）</a></li><li><a href="glossary.html#determinations-committee">信用衍生品裁定委员会（Credit Derivatives Determinations Committee, DC）</a></li><li><a href="glossary.html#credit-event">信用事件（credit event）</a></li><li><a href="glossary.html#credit-triangle">信用三角关系（credit triangle）</a></li><li><a href="glossary.html#cva">信用估值调整（credit valuation adjustment, CVA）</a></li><li><a href="glossary.html#doc-clause">文件条款（documentation clause, CR、MR、MM、XR）</a></li><li><a href="glossary.html#generic-cds-curve">通用（代理）CDS 曲线（generic CDS curve）</a></li><li><a href="glossary.html#hazard-rate">风险率（hazard rate）</a></li><li><a href="glossary.html#imm-dates">IMM 日（IMM dates, CDS）</a></li><li><a href="glossary.html#index-factor">指数因子（index factor）</a></li><li><a href="glossary.html#index-series">指数系列与版本（index series and version）</a></li><li><a href="glossary.html#isda-standard-model">ISDA CDS 标准模型（ISDA CDS Standard Model）</a></li><li><a href="glossary.html#itraxx-australia">iTraxx Australia</a></li><li><a href="glossary.html#recovery-rate">回收率（recovery rate）</a></li><li><a href="glossary.html#red-code">RED 代码（RED code）</a></li><li><a href="glossary.html#reference-entity">参考实体（reference entity）</a></li><li><a href="glossary.html#rpv01">风险年金（risky annuity, RPV01）</a></li><li><a href="glossary.html#standard-coupon">标准票息（standard coupon, CDS）</a></li><li><a href="glossary.html#succession-event">继承事件（succession event）</a></li><li><a href="glossary.html#upfront">预付款（upfront payment）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>某 5 年期 CDS 报 300 个基点，假设回收率 40%。隐含风险率是多少？</p><details><summary>显示答案</summary><div class="answer">0.03 / 0.6 = 每年 5%。</div></details></li>
+<li><p>标准票息为 100 个基点，报价利差为 60 个基点，风险年金为 4.4。谁支付预付款？名义本金 2000 万澳元时约为多少？</p><details><summary>显示答案</summary><div class="answer">利差低于票息，保护买方每年多付，因此由卖方支付预付款：(1.00% &minus; 0.60%) &times; 4.4 = 名义本金的 1.76%，约 352,000 澳元。</div></details></li>
+<li><p>为什么 2009 年要引入标准固定票息？</p><details><summary>显示答案</summary><div class="answer">使同一名称的合约可以互换，以便轧差和集中清算，而不是每笔交易都有自己的平价利差。</div></details></li>
+<li><p>除期限外，列出决定一个报价属于哪条 CDS 曲线的四个属性。</p><details><summary>显示答案</summary><div class="answer">参考实体、受偿顺序、币种和文件（重组）条款。</div></details></li>
+<li><p>当某个成分违约时，iTraxx 指数头寸会怎样？</p><details><summary>显示答案</summary><div class="answer">违约名称单独（通过拍卖）结算，指数以剩余名称、按减少后的名义本金继续存在：指数因子下降，并生成该系列的新版本。</div></details></li>
+<li><p>某澳大利亚公司的单一名称 CDS 一天内从 150 个基点扩大到 900 个基点。市场数据平台应该拒绝这个报价吗？</p><details><summary>显示答案</summary><div class="answer">不应自动拒绝。在违约或重组之前，大幅变动可能是真实的。检查应提交异常，由人工对照新闻、其他来源和债券市场确认，而不是拒绝。</div></details></li>
+<li><p>为什么银行需要按行业和评级的通用 CDS 曲线？</p><details><summary>显示答案</summary><div class="answer">大多数交易对手和发行人没有流动的 CDS。银行需要为每个主体确定信用利差，用于计算 CVA、为有信用风险的头寸估值和计量信用利差风险，因此把它们映射到由流动名称和指数构建的代理曲线。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">参考实体（RED 代码、LEI、行业、国家、评级）、受偿顺序、币种、文件条款、标准票息、回收率假设、IMM 到期日程、指数系列、版本、成分和权重、指数因子、继承事件。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">各期限平价或传统利差、预付款和价格、指数报价、困境名称的回收率报价、拍卖最终价格。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">风险率曲线、存续概率、按行业、地区和评级的代理曲线、CS01、利差与预付款之间的换算。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">单一名称：实体 + 受偿顺序 + 币种 + 文件条款 + 期限 + 快照 + 日期。指数：指数族 + 系列 + 版本 + 期限 + 快照 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">利差以年化基点表示；预付款以名义本金的 % 表示（或价格 = 100 &minus; 预付款）；回收率以 % 表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">以基点和 % 计的利差日间变动（相对变动很重要：+20 个基点对 40 个基点的名称是巨变，对 900 个基点的名称则很小）；健康名称的曲线大体单调向上（倒挂意味着困境）；单一名称与指数之间一致；利差与预付款的换算与所述票息和回收率一致；陈旧性（综合报价多日不变）。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">文件条款或受偿顺序错误、回收率不一致、利差与预付款混淆、综合报价陈旧、系列展期被当作市场变动、已违约名称仍被定价、漏掉继承事件。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统（CDS 估值）、CVA 交易台和交易对手信用风险、市场风险和 FRTB 信用利差风险（包括代理处理以及适用时的不可建模风险因子）、违约风险资本、财务。错误的代理曲线会使映射到它的每个交易对手的 CVA 定价错误。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.cdsdeterminationscommittees.org/" rel="noopener">信用衍生品裁定委员会</a>——信用事件裁定与拍卖结果（英文）</li>
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a>——信用衍生品定义与 CDS 标准模型（英文）</li>
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">巴塞尔框架：MAR</a>——FRTB 中的信用利差风险和违约风险（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m11-commodities.html"><small>上一章</small>模块 11: 大宗商品</a><a class="next" href="m13-options-volatility.html"><small>下一章</small>模块 13: 期权与波动率</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

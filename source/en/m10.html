@@ -1,0 +1,149 @@
+<!--SUMMARY
+Shares, indices and ETFs (NAV, creation and redemption); corporate actions and why they cause legitimate price jumps; equity futures and options; implied volatility indices such as VIX.
+SUMMARY-->
+<!--BRIEF
+Shares trade on exchanges; the closing auction sets the natural end-of-day price. Indices summarise baskets, with price and total return versions differing by dividends. ETFs stay close to their net asset value through creation and redemption.
+The defining data problem in equities is corporate actions: splits, dividends, rights issues and spin-offs cause large but legitimate price jumps. A data platform needs a corporate actions feed to explain checks, adjust history and keep prices and positions consistent. Index futures fair value is the index carried at the interest rate minus expected dividends, and equity volatility smiles show strong downside skew, summarised by indices such as VIX.
+BRIEF-->
+<p class="lead">Equity prices are the most visible market data in the world and, for an exchange-listed share, the easiest to observe. The hard part for a market data platform is not finding the price but interpreting changes: a share that halves overnight may have crashed, or may simply have split two-for-one. Corporate actions are the defining data problem of equities.</p>
+
+<h2 id="what">What equity is and who uses it</h2>
+<p>A share is a unit of ownership in a company. Shareholders are entitled to a share of profits (dividends), to vote, and to whatever is left after all creditors in a wind-up, which is why equity is riskier than any bond of the same company.</p>
+<ul>
+<li><strong>Investors</strong>: super funds and fund managers (Australia's compulsory superannuation system makes them very large holders of ASX shares), retail investors, hedge funds.</li>
+<li><strong>Banks</strong>: equity derivatives desks selling structured products and hedging them; prime brokerage; market making in options and ETFs; holding shares as collateral; equity-linked notes for clients.</li>
+<li><strong>Corporates</strong>: issue shares to raise capital; use derivatives around employee share plans and buybacks.</li>
+</ul>
+<p>Shares trade on exchanges with central order books. On the ASX, normal trading runs from 10:00 am to 4:00 pm Sydney time, followed by a closing auction a few minutes later that sets the official closing price. That auction price is the natural end-of-day price for Australian shares.</p>
+
+<h2 id="indices">Indices</h2>
+<p>An {{g:equity-index|index}} tracks a basket of shares as a single number. The S&amp;P/ASX 200 covers the 200 largest ASX-listed companies, weighted by free-float market capitalisation (only shares available to trade count). Others: the All Ordinaries, the S&amp;P 500 (US), FTSE 100 (UK), EURO STOXX 50, Nikkei 225 (which is price-weighted, an exception).</p>
+<ul>
+<li>A <strong>price index</strong> reflects only price changes: it drops when constituents pay dividends. A <strong>total return (accumulation) index</strong> assumes dividends are reinvested. Mixing the two is a common data error.</li>
+<li>Index providers rebalance periodically (the S&amp;P/ASX indices quarterly), adding and removing members and changing weights. Index levels are licensed data; using them in products needs a licence from the provider.</li>
+</ul>
+
+<h2 id="etfs">Exchange-traded funds: NAV, creation and redemption</h2>
+<p>An {{g:etf|exchange-traded fund (ETF)}} is a fund whose units trade on an exchange like shares. Most track an index. The fund's {{g:nav|net asset value (NAV)}} per unit is the value of its holdings divided by units outstanding, calculated once a day; an indicative NAV (iNAV) is published during the day.</p>
+<p>What keeps an ETF's market price close to its NAV is the {{g:creation-redemption|creation and redemption}} mechanism:</p>
+<ol>
+<li>Authorised participants (usually large market makers) can deliver a basket of the underlying shares to the fund and receive new ETF units (creation), or hand back units and receive the shares (redemption).</li>
+<li>If the ETF trades above NAV, they buy the shares, create units and sell the units at the higher price. If it trades below, they buy units, redeem them for shares and sell the shares.</li>
+<li>That arbitrage keeps the premium or discount small, usually within the market makers' costs.</li>
+</ol>
+<div class="example"><h4>ETF premium to NAV</h4>
+<p>The NAV is A$50.00 per unit; the ETF trades at A$50.10. Premium = 50.10 / 50.00 &minus; 1 = <strong>0.20%</strong>. For a broad Australian equity ETF that is within normal range; for a bond ETF in a stressed market (as in March 2020) discounts of several percent appeared, because the ETF price reflected live trading while the NAV used stale bond prices. The ETF was arguably the better price.</p></div>
+
+<h2 id="corporate-actions">Corporate actions: legitimate price jumps</h2>
+<p>A {{g:corporate-action|corporate action}} is an event decided by the company that changes its shares: their number, their price, or what holders receive. Corporate actions are the most common cause of large equity price moves that are not market moves. The market data platform must know about them in advance, because otherwise its checks will flag correct prices as errors, or worse, history will look like a crash.</p>
+<table>
+<thead><tr><th>Action</th><th>What happens</th><th>Price effect</th><th>Adjustment factor for history</th></tr></thead>
+<tbody>
+<tr><td>Stock split (e.g. 2-for-1)</td><td>Each share becomes two</td><td>Price halves</td><td>0.5</td></tr>
+<tr><td>Consolidation (reverse split)</td><td>Several shares become one</td><td>Price rises proportionally</td><td>&gt; 1</td></tr>
+<tr><td>Cash dividend</td><td>Cash paid per share</td><td>Price drops by about the dividend on the ex-date</td><td>(P &minus; D) / P for total-return series</td></tr>
+<tr><td>Bonus issue</td><td>Free extra shares</td><td>Price falls proportionally</td><td>Like a split</td></tr>
+<tr><td>Rights issue</td><td>Holders may buy new shares at a discount</td><td>Price falls to about the theoretical ex-rights price</td><td>TERP / cum-rights price</td></tr>
+<tr><td>Spin-off (demerger)</td><td>Holders receive shares in a new company</td><td>Parent price falls by the value spun off</td><td>Depends on the spun-off value</td></tr>
+<tr><td>Takeover, delisting, name or code change</td><td>Shares cancelled, replaced or renamed</td><td>Price may stop; identifier changes</td><td>Identifier mapping, not a price factor</td></tr>
+</tbody></table>
+<div class="example"><h4>Three corporate actions</h4>
+<ol class="steps">
+<li><strong>Split.</strong> A share closes at A$80.00. It splits 2-for-1. It opens at about A$40.00. A holder of 1,000 shares now has 2,000. Value unchanged at A$80,000. A day-on-day check on price alone sees &minus;50%; a check that applies the 0.5 factor sees no move.</li>
+<li><strong>Dividend.</strong> A share closes at A$45.20 the day before it goes ex-dividend for a A$1.20 dividend. Next morning, a buyer no longer gets the dividend, so the price should open near 45.20 &minus; 1.20 = <strong>A$44.00</strong>, before any market move. In Australia many dividends carry franking credits (tax credits from the imputation system), so the drop can differ from the cash amount.</li>
+<li><strong>Rights issue.</strong> A company offers 1 new share for every 4 held at A$8.00; the share closes cum-rights at A$10.00. The theoretical ex-rights price is TERP = (4 &times; 10.00 + 1 &times; 8.00) / 5 = <strong>A$9.60</strong>. History before the ex-date is multiplied by 9.60 / 10.00 = 0.96 so returns are comparable.</li>
+</ol></div>
+<p>Dividends have four dates that matter: announcement, ex-date (the first day the share trades without the dividend), record date (who is on the register), and payment date. On the ASX, the ex-date is one business day before the record date because of T+2 settlement.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Integrate a corporate actions feed (from vendors such as Bloomberg or LSEG, or from exchange announcements), and apply it in three places: to suppress or explain price checks on the effective date; to adjust historical price series used by risk and quants (keep both raw and adjusted series); and to make sure positions (share counts) are adjusted on the same date as prices. A split applied to prices but not positions halves the reported value of the holding.</p></div>
+
+<h2 id="derivatives">Equity futures and options</h2>
+<ul>
+<li><strong>Index futures.</strong> The ASX SPI 200 futures contract tracks the S&amp;P/ASX 200 at A$25 per index point, quarterly expiries, cash settled. Its fair value is the index carried forward at the interest rate, minus expected dividends.</li>
+<li><strong>Single-stock options</strong> on the ASX are mostly American style (exercisable any time); index options (on the S&amp;P/ASX 200) are European style. Banks also trade large volumes of OTC equity options and structured products.</li>
+<li><strong>Dividends as market data.</strong> Equity derivatives depend on expected dividends, which are themselves traded (dividend futures and swaps) and form a "dividend curve" that the market data platform may need to store.</li>
+</ul>
+<div class="example"><h4>Index futures fair value</h4>
+<p>The S&amp;P/ASX 200 is at 8,000 (illustrative). Futures expire in 90 days. The interest rate is 4.10% and dividends worth 70 index points are expected before expiry.</p>
+<ol class="steps">
+<li>Carry the index forward: 8,000 &times; (1 + 0.041 &times; 90/365) = 8,000 &times; 1.010110 = 8,080.88.</li>
+<li>Subtract expected dividends: 8,080.88 &minus; 70 = <strong>8,010.88</strong>.</li>
+<li>The difference between futures and index, here about +11 points, is the basis. Each point is A$25, so one contract represents about A$200,000 of exposure.</li>
+</ol></div>
+
+<h2 id="implied-vol">Implied volatility and VIX</h2>
+<p>Equity options are quoted in implied volatility like every other option market (Module 13). Equity smiles are strongly skewed: out-of-the-money puts trade at much higher volatility than calls, for the same reasons as AUD (crashes are sudden, volatility rises when prices fall, investors buy protection). The skew became much steeper after the 1987 crash and has stayed.</p>
+<p>A {{g:vix|volatility index}} turns an option surface into one number. The Cboe {{g:vix|VIX}} measures the 30-day implied volatility of the S&amp;P 500 from a strip of listed options. The S&amp;P/ASX 200 VIX does the same for Australia. These indices are widely followed as "fear gauges" and spike in crises (the VIX exceeded 80 in 2008 and in March 2020). They are useful sanity checks for equity vol surfaces: if the index jumped and your surface did not, something is stale.</p>
+
+<h2 id="data">Reference data, daily data, checks and errors</h2>
+<ul>
+<li><strong>Reference:</strong> ISIN, exchange (MIC), ticker, currency, share class, lot size, index memberships and weights, dividend schedule, corporate action calendar.</li>
+<li><strong>Daily:</strong> closing (auction) price, bid/ask, volume, index levels, futures settlement, option implied vols, dividends declared, short interest.</li>
+<li><strong>Derived:</strong> adjusted price history, total return series, dividend curve, vol surface, betas.</li>
+</ul>
+<p>Typical errors: missed corporate action (a split flagged as a crash, or worse, not flagged and positions not adjusted); dual-listed shares priced in the wrong currency (BHP has listed on the ASX in AUD and in London in pence); pence (GBp) read as pounds (GBP); price index used where total return was needed; trading halts or suspensions producing a stale price that looks valid; ticker reuse after a delisting.</p>
+
+<!--TAKEAWAYS
+- Shares trade on exchanges; the ASX closing auction price is the natural end-of-day price. Indices summarise baskets; price and total return versions differ by dividends.
+- ETF prices stay close to NAV through creation and redemption by authorised participants. In stress, the ETF price can be more current than a NAV built on stale prices.
+- Corporate actions (splits, dividends, rights, spin-offs) cause legitimate price jumps. The market data platform needs a corporate actions feed to explain checks, adjust history and keep prices and positions consistent.
+- Index futures fair value = index carried at the interest rate minus expected dividends; dividends are themselves market data.
+- Equity smiles have strong downside skew. VIX-style indices summarise implied volatility and help sanity-check surfaces.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: A share closes at A$120 and splits 3-for-1 overnight. What price do you expect at the open, and what adjustment factor applies to history?
+A: About A$40 (120 / 3). Historical prices are multiplied by 1/3 so the series shows no artificial drop.
+Q: A share closes at A$30.00 before going ex-dividend for A$0.90. It opens at A$29.15. What is the market move, ignoring franking?
+A: Expected ex-dividend price is 29.10. The opening price of 29.15 is a market move of +0.05 (about +0.17%), not &minus;2.8%.
+Q: Compute the TERP for a 1-for-5 rights issue at A$4.00 when the share is A$5.00 cum-rights.
+A: (5 &times; 5.00 + 1 &times; 4.00) / 6 = 29 / 6 = A$4.8333.
+Q: An ETF has a NAV of A$25.00 and trades at A$24.80. What is the discount, and what would authorised participants do?
+A: 24.80 / 25.00 &minus; 1 = &minus;0.8%. They would buy ETF units, redeem them for the underlying basket and sell the basket, which pushes the ETF price back up towards NAV.
+Q: Why might a split cause a reported loss in a bank's books even when the prices in the market data platform are correct?
+A: If the position system does not adjust the share count on the same date, the bank holds the old number of shares at the new (lower) price, so the position value appears to halve.
+Q: What is the difference between a price index and a total return index, and why does it matter for a risk model?
+A: A price index excludes dividends, so it drops on ex-dates; a total return index assumes dividends are reinvested. Using a price index to compute returns understates returns and shows artificial negative moves on ex-dates.
+Q: The VIX rose from 15 to 28 today, but your S&amp;P 500 option surface's 1-month ATM vol is unchanged. What should you suspect?
+A: The surface is stale (not updated from today's data) or mapped to the wrong snap or date. A large move in the volatility index should be reflected in the surface.
+QUIZ-->
+
+<!--PLATFORM
+ref: ISIN, exchange MIC, ticker, currency, share class, lot size, index membership and weights, corporate action records (type, ratio, ex-date, record date, payment date), dividend schedule.
+mkt: Closing auction price, bid/ask, volume, index levels (price and total return), SPI 200 and other futures settlement prices, option implied vols, declared dividends.
+der: Adjusted price history and adjustment factors, total return series, dividend curves, vol surfaces, iNAV and premium/discount for ETFs.
+key: Listing (ISIN + MIC + currency, or listing FIGI) + snap + date. Index: index ID + variant (price or total return) + date. Vol: underlying + expiry + strike or moneyness + date.
+units: Price in the listing currency per share (watch GBp vs GBP); index points; vols in %.
+checks: Day-on-day % move with thresholds by liquidity and volatility (for example over 15% for a large cap needs review); suppression or explanation when a corporate action is effective; volume zero or trading halt flags; ETF premium/discount within band; futures consistent with index fair value; surface moves consistent with VIX-type indices.
+errors: Missed or wrong corporate action, currency or unit mix-ups, price vs total return index confusion, halted or suspended shares carrying stale prices, ticker reuse, dual listings mapped to the wrong line.
+consumers: The trading system (equity derivatives valuation), market risk (equity risk factors, adjusted histories for VaR), FRTB equity risk class, collateral valuation (shares pledged as collateral), surveillance. A missed split creates false P&amp;L and corrupts the return history used in VaR.
+PLATFORM-->
+
+<!--READING
+https://www.asx.com.au/ | ASX | trading hours, closing auction, corporate action announcements, SPI 200 futures
+https://www.cboe.com/tradable_products/vix/ | Cboe: VIX | methodology of the best-known volatility index
+https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules | ASIC: Market integrity rules | rules for equity market participants
+READING-->
+
+<!--TERMS
+share | Share (equity) | A unit of ownership in a company, entitling the holder to dividends, votes and the residual value after creditors.
+equity-index | Equity index | A number tracking a weighted basket of shares, such as the S&amp;P/ASX 200 or S&amp;P 500.
+total-return-index | Total return (accumulation) index | An index that assumes dividends are reinvested, unlike a price index which drops when dividends are paid.
+free-float | Free float | The shares available for public trading, excluding strategic and locked-up holdings; used to weight most indices.
+closing-auction | Closing auction | The end-of-day matching session that sets an exchange's official closing price.
+etf | Exchange-traded fund (ETF) | A fund whose units trade on an exchange, usually tracking an index, kept close to NAV by creation and redemption.
+nav | Net asset value (NAV) | The value of a fund's assets minus liabilities, per unit.
+inav | Indicative NAV (iNAV) | An intraday estimate of an ETF's NAV, published during trading hours.
+creation-redemption | Creation and redemption | The process by which authorised participants exchange baskets of underlying assets for new ETF units, or units for assets, keeping the ETF price near NAV.
+authorised-participant | Authorised participant (AP) | A firm, usually a market maker, permitted to create and redeem ETF units with the issuer.
+corporate-action | Corporate action | An event decided by a company that changes its shares or what holders receive: dividends, splits, rights issues, spin-offs, mergers.
+stock-split | Stock split | Dividing each share into several, with the price falling proportionally and no change in value.
+ex-date | Ex-date | The first trading day on which a share trades without the right to a declared dividend or entitlement.
+terp | Theoretical ex-rights price (TERP) | The expected share price after a rights issue: the weighted average of existing shares at the cum-rights price and new shares at the subscription price.
+rights-issue | Rights issue | An offer to existing shareholders to buy new shares in proportion to their holdings, usually at a discount.
+franking-credit | Franking credit | An Australian tax credit attached to dividends paid from company profits already taxed, under the dividend imputation system.
+adjustment-factor | Adjustment factor | The multiplier applied to historical prices so that a series is comparable across a corporate action.
+spi200 | SPI 200 futures | ASX futures on the S&amp;P/ASX 200 index, A$25 per index point, cash settled.
+dividend-curve | Dividend curve | Expected future dividends of a share or index by date, used to price equity derivatives.
+vix | VIX (volatility index) | The Cboe index of 30-day implied volatility of the S&amp;P 500, calculated from a strip of options. The S&amp;P/ASX 200 VIX is the Australian equivalent.
+american-european | American and European options | American options can be exercised any time before expiry; European options only at expiry.
+TERMS-->

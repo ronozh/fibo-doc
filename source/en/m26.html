@@ -1,0 +1,207 @@
+<!--SUMMARY
+The fixed income attribute dictionary derived from FIBO: seven structural sub-types, independent classification dimensions, the Tier 1 keys with their FIBO concepts, the applicability matrix, worked examples and the checks the keys enable.
+SUMMARY-->
+<!--BRIEF
+Fixed income is the first asset class built with the method of Module 25 and the template for the others. FIBO's debt class tree gives seven structural sub-types: BOND, BILL, CERTIFICATE_OF_DEPOSIT, COMMERCIAL_PAPER, ABS, RMBS and CMBS.
+Everything else that people call a "type" of bond (floating, zero coupon, callable, inflation-linked, perpetual, covered, Tier 2, AT1) is an independent dimension with its own key: issuer_sector, coupon_type, seniority and a set of flags.
+The 21 Tier 1 keys cover identity, classification, issuer, currency and country, life-cycle dates and status, and the coupon and convention terms that price checks need. Most map to FIBO Production concepts; lifecycle status maps to Development content, and seniority and coupon frequency values are market practice. An applicability matrix says which keys each sub-type requires.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers the fixed income sub-types, dimensions, Tier 1 keys and applicability matrix. The Tier 2 and Tier 3 keys, and the data kept outside the flat object, are in <a href="m27-fixed-income-tier2-tier3.html">Module 27</a>. The tables are generated from the dictionary files in <code>fibo-dictionary/</code>, so they always match them.</p></div>
+<p class="lead">Module 5 described fixed income instruments as a market. This module describes them as data: the keys the platform's instrument reference needs for every bond, bill, NCD, piece of commercial paper and securitised tranche, and where each key comes from in FIBO.</p>
+
+<h2 id="sub-types">Sub-types from FIBO's debt hierarchy</h2>
+<p>FIBO's <em>tradable debt instrument</em> has a deep class tree. It includes bonds and their many variants, money market instruments, strips and pool-backed securities, which split into asset-backed and mortgage-backed securities. The {{g:instrument-sub-type|sub-type}} keeps only the structural forms that change which keys apply and how prices are checked:</p>
+{{dict:fi:subtypes}}
+<p>How the seven were chosen:</p>
+<ul>
+<li><strong>Bonds</strong> have coupons, long maturities and possibly calls and puts. <strong>Bills, CP and discount NCDs</strong> have no coupon and are quoted as yields. <strong>Securitised tranches</strong> have pools, factors and legal final maturities far beyond their expected life. Each group needs different keys and checks.</li>
+<li>FIBO separates treasury bills (classified by issuer) from bills of exchange and {{g:bankers-acceptance|bankers' acceptances}} (classified by legal form). For the platform they are all short-term discount paper, priced and checked the same way, so they share <code>BILL</code>. The issuer type is a separate key.</li>
+<li>FIBO models a certificate of deposit as a deposit-account product; the Eurodollar deposit is its only traded CD. <code>CERTIFICATE_OF_DEPOSIT</code> is therefore a nearest mapping. Australian {{g:ncd|NCDs}} are discount securities that trade like bank bills.</li>
+<li>RMBS and CMBS map to FIBO Development classes; ABS is Production. All three line up with the ISO 10962 CFI groups DA (asset-backed) and DG (mortgage-backed). The money market sub-types correspond to DY, and BOND to DB, DT, DC, DW and DN.</li>
+</ul>
+
+<h2 id="dimensions">Classification dimensions</h2>
+<p>Floating, zero coupon, callable, putable, convertible, inflation-linked, perpetual, covered, Tier 2 and AT1 are all FIBO subclasses of <em>bond</em>, and they combine freely. A bank can issue a callable, subordinated, floating rate Tier 2 note. Each is therefore a separate dimension:</p>
+<table>
+<thead><tr><th>Dimension</th><th>Key</th><th>Tier</th><th>FIBO basis</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><code>sub_type</code></td><td>1</td><td>Subclasses of <em>tradable debt instrument</em></td></tr>
+<tr><td>Issuer type</td><td><code>issuer_sector</code></td><td>1</td><td><em>sovereign debt instrument</em>, <em>municipal security</em>, <em>corporate bond</em>; <em>supranational entity</em>, <em>government agency</em>, <em>financial institution</em></td></tr>
+<tr><td>Interest</td><td><code>coupon_type</code></td><td>1</td><td><em>fixed</em>, <em>variable</em>, <em>stepped</em> and <em>zero coupon terms</em>; <em>floating rate note</em></td></tr>
+<tr><td>Rank</td><td><code>{{g:seniority|seniority}}</code></td><td>1</td><td><em>is subordinated</em>, <em>is subordinated to</em> (values are market practice)</td></tr>
+<tr><td>Inflation</td><td><code>inflation_linked</code></td><td>1</td><td><em>inflation-linked bond</em></td></tr>
+<tr><td>Maturity</td><td><code>is_perpetual</code></td><td>1</td><td><em>perpetual bond</em></td></tr>
+<tr><td>Embedded options</td><td><code>is_callable</code>, <code>is_puttable</code>, <code>is_convertible</code></td><td>2</td><td><em>callable bond</em>, <em>put feature</em>, <em>convertible bond</em></td></tr>
+<tr><td>Principal</td><td><code>is_amortising</code></td><td>2</td><td><em>amortizing bond</em>, <em>sinking fund amortization terms</em></td></tr>
+<tr><td>Collateral</td><td><code>collateral_type</code></td><td>2</td><td><em>secured bond</em>, <em>unsecured bond</em>, <em>collateral</em>, <em>debt pool</em></td></tr>
+<tr><td>Capital treatment</td><td><code>regulatory_capital_tier</code></td><td>2</td><td>None in FIBO (Basel III terms)</td></tr>
+</tbody></table>
+<p>Every family in the fixed income scope can be described with these dimensions:</p>
+<table>
+<thead><tr><th>Instrument family</th><th>Classification</th></tr></thead>
+<tbody>
+<tr><td>Government bond; treasury bill or note</td><td>BOND or BILL + SOVEREIGN</td></tr>
+<tr><td>Inflation-linked government bond</td><td>BOND + SOVEREIGN + <code>inflation_linked</code> true</td></tr>
+<tr><td>{{g:semis|Semi-government}} bond</td><td>BOND + SUB_SOVEREIGN</td></tr>
+<tr><td>Supranational or agency bond</td><td>BOND + SUPRANATIONAL or AGENCY</td></tr>
+<tr><td>Bank senior bond; covered bond</td><td>BOND + FINANCIAL + SENIOR_UNSECURED; or SENIOR_SECURED with a cover-pool <code>collateral_type</code></td></tr>
+<tr><td>{{g:tier2|Tier 2}} note; {{g:at1|AT1}} capital note</td><td>BOND + FINANCIAL + SUBORDINATED; or JUNIOR_SUBORDINATED + <code>is_perpetual</code> true, with <code>regulatory_capital_tier</code></td></tr>
+<tr><td>Corporate bond</td><td>BOND + CORPORATE</td></tr>
+<tr><td>{{g:frn|FRN}}, zero coupon, callable, convertible</td><td>BOND + <code>coupon_type</code> FLOATING or ZERO; <code>is_callable</code> or <code>is_convertible</code> true</td></tr>
+<tr><td>Bank bill, NCD, commercial paper</td><td>BILL, CERTIFICATE_OF_DEPOSIT or COMMERCIAL_PAPER + FINANCIAL or CORPORATE + ZERO</td></tr>
+<tr><td>RMBS, CMBS, ABS</td><td>RMBS, CMBS or ABS + SPECIAL_PURPOSE_VEHICLE</td></tr>
+</tbody></table>
+<p>The values of the three fixed income dimension keys:</p>
+{{dict:values:issuer_sector}}
+{{dict:values:coupon_type}}
+{{dict:values:seniority}}
+
+<h2 id="tier1">Tier 1 keys</h2>
+<p>Tier 1 is what every fixed income instrument needs for identifier resolution, scope, display and the basic checks. Shared keys (scope <code>SHARED</code> in the dictionary files) are defined once in Module 25; fixed income only sets their tier and applicability. Each FIBO concept links to its definition. <span class="mat mat-dev">DEV</span> marks Development content and <span class="mat mat-non_fibo">NON_FIBO</span> marks keys with no FIBO concept.</p>
+{{dict:fi:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (the condition is in the last column), - not applicable (must be absent).</p>
+{{dict:fi:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>The bank FRN as a flat object</h4>
+<p>The running example from Module 5: a 3-year senior floating-rate note from a fictional bank, paying 3-month BBSW + 100 bp quarterly. Identifiers are illustrative. Only Tier 1 keys are shown; the floating index and margin are Tier 2.</p>
+<pre><code>{
+  "asset_class": "FIXED_INCOME",
+  "instrument_type": "DEBT_SECURITY",
+  "sub_type": "BOND",
+  "name": "EXAMPLE BANK FRN 3M BBSW+1.00 15/03/2029",
+  "isin": "AU3FN0000000",
+  "issuer_lei": "5493000EXAMPLEBANK00",
+  "issuer_name": "Example Bank Limited",
+  "issuer_sector": "FINANCIAL",
+  "country_of_risk": "AU",
+  "currency": "AUD",
+  "issue_date": "2026-03-15",
+  "maturity_date": "2029-03-15",
+  "status": "ACTIVE",
+  "coupon_type": "FLOATING",
+  "coupon_frequency": "QUARTERLY",
+  "day_count_convention": "ACT_365_FIXED",
+  "quote_convention": "PRICE_PERCENT_OF_PAR",
+  "seniority": "SENIOR_UNSECURED",
+  "inflation_linked": false,
+  "is_perpetual": false
+}</code></pre>
+<p>There is no <code>coupon_rate</code>: it is conditional on <code>coupon_type = FIXED</code>. The coupon for the current quarter is market data and is not stored here.</p>
+</div>
+<div class="example"><h4>A bank bill with fewer keys</h4>
+<p>A 90-day bank bill from the same issuer. It has no ISIN (the matrix makes ISIN conditional for bills), no coupon keys (not applicable) and no seniority (optional, defaulting to senior unsecured).</p>
+<pre><code>{
+  "asset_class": "FIXED_INCOME",
+  "instrument_type": "DEBT_SECURITY",
+  "sub_type": "BILL",
+  "name": "EXAMPLE BANK BILL 15/06/2026",
+  "issuer_lei": "5493000EXAMPLEBANK00",
+  "issuer_name": "Example Bank Limited",
+  "issuer_sector": "FINANCIAL",
+  "country_of_risk": "AU",
+  "currency": "AUD",
+  "issue_date": "2026-03-17",
+  "maturity_date": "2026-06-15",
+  "status": "ACTIVE",
+  "coupon_type": "ZERO",
+  "day_count_convention": "ACT_365_FIXED",
+  "quote_convention": "YIELD_PERCENT"
+}</code></pre>
+</div>
+<div class="example"><h4>What the catalog rejects</h4>
+<p>A vendor load produces this object for a bond (other keys omitted):</p>
+<pre><code>{ "sub_type": "BOND", "coupon_type": "ZERO", "coupon_rate": 0.0425,
+  "is_perpetual": false, "day_count_convention": "ACT/365" }</code></pre>
+<ol class="steps">
+<li><code>coupon_rate</code> is present but its condition is <code>coupon_type = FIXED</code>. Either the coupon type or the rate is wrong. The value 0.0425 also looks like a fraction rather than a percent.</li>
+<li><code>maturity_date</code> is missing, and it is required for a bond unless <code>is_perpetual = true</code>.</li>
+<li><code>ACT/365</code> is not an allowed value. It has to be mapped to <code>ACT_365_FIXED</code> in the vendor mapping, not stored as received.</li>
+</ol>
+<p>The object is rejected with three errors before any price for it reaches the checks.</p>
+</div>
+
+<h2 id="checks">The checks Tier 1 makes possible</h2>
+<table>
+<thead><tr><th>Check</th><th>Keys it needs</th></tr></thead>
+<tbody>
+<tr><td>No price before issue or after maturity; stop collecting matured and redeemed instruments</td><td><code>issue_date</code>, <code>maturity_date</code>, <code>is_perpetual</code>, <code>status</code></td></tr>
+<tr><td>Thresholds in the right unit (bp of yield, points of price, bp of margin)</td><td><code>quote_convention</code>, <code>currency</code></td></tr>
+<tr><td>Check groups and publishing groups (government, semis, financials senior and subordinated, corporates, securitised)</td><td><code>sub_type</code>, <code>issuer_sector</code>, <code>seniority</code>, <code>inflation_linked</code>, <code>currency</code>, <code>country_of_risk</code></td></tr>
+<tr><td>Price and yield consistency, accrued interest</td><td><code>coupon_type</code>, <code>coupon_rate</code>, <code>coupon_frequency</code>, <code>day_count_convention</code>, <code>maturity_date</code></td></tr>
+<tr><td>Identifier validity</td><td><code>isin</code> (country prefix and check digit), <code>issuer_lei</code> (check digits)</td></tr>
+<tr><td>Internal consistency</td><td><code>instrument_type</code> against <code>sub_type</code>; coupon keys against <code>coupon_type</code>; the CFI code (Tier 2) against <code>sub_type</code></td></tr>
+</tbody></table>
+
+<h2 id="gaps">FIBO gaps found so far</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No covered bond, Tier 2 or AT1 class</td><td>Dimensions: <code>seniority</code>, <code>collateral_type</code>, <code>regulatory_capital_tier</code> (Basel III terms)</td></tr>
+<tr><td>NCDs only as a deposit-account product</td><td><code>CERTIFICATE_OF_DEPOSIT</code> as a NEAREST mapping</td></tr>
+<tr><td>Government and municipal classes are US and UK oriented</td><td><code>issuer_sector</code> combines instrument classes with entity classes (supranational entity, government agency)</td></tr>
+<tr><td>No seniority ranks, only an "is subordinated" flag</td><td>Market-practice ranks that match CDS seniority levels</td></tr>
+<tr><td>Only a "monthly" recurrence individual</td><td>Coupon frequency codes from market practice</td></tr>
+<tr><td>No quoting convention, no country of risk</td><td>Shared NEAREST keys with a named source</td></tr>
+<tr><td>Mortgage-backed securities and lifecycle statuses are Development content</td><td>Used and flagged DEV</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- FIBO's debt hierarchy gives seven structural sub-types for the platform: BOND, BILL, CERTIFICATE_OF_DEPOSIT, COMMERCIAL_PAPER, ABS, RMBS and CMBS.
+- Floating, zero coupon, callable, inflation-linked, perpetual, covered, Tier 2 and AT1 are independent dimensions (issuer_sector, coupon_type, seniority and flags), not sub-types.
+- The 21 Tier 1 keys cover identity, classification, issuer, currency and country, life-cycle dates and status, and the coupon and convention terms that price checks need.
+- The applicability matrix makes ISIN conditional for short-term paper, coupon keys conditional on coupon type, and maturity conditional on the bond not being perpetual.
+- Most Tier 1 keys map to FIBO Production concepts; lifecycle status is Development content, and seniority, coupon frequency and quote convention values are market practice, all flagged.
+- The catalog rejects inconsistent objects (a coupon rate on a zero, a missing maturity, an unmapped day count) before their prices reach the checks.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: How is an AT1 capital note issued by a bank classified in this dictionary?
+A: sub_type BOND, issuer_sector FINANCIAL, seniority JUNIOR_SUBORDINATED, is_perpetual true, with regulatory_capital_tier AT1 (Tier 2) and usually is_callable true.
+Q: Why do treasury bills and bank bills share the BILL sub-type although FIBO models them as different classes?
+A: Both are short-term discount securities that are priced, quoted and checked the same way. FIBO splits them by issuer and legal form; the issuer difference is captured by issuer_sector instead.
+Q: Why is isin conditional rather than required for bills, NCDs and commercial paper?
+A: Many short-term instruments are issued without an ISIN. They are then resolved by issuer, maturity date and the platform's own identifier.
+Q: An FRN arrives with coupon_rate = 4.85. What is wrong?
+A: coupon_rate applies only when coupon_type is FIXED. For an FRN the current coupon is market data (index fixing plus margin), and the margin is a separate Tier 2 key.
+Q: What does maturity_date hold for an RMBS tranche, and why does that matter for checks?
+A: The legal final maturity date, which is often decades after the expected repayment. Checks and maturity buckets that need the expected life must use the Tier 2 expected maturity, not this key.
+Q: Which Tier 1 key maps to FIBO Development content, and what does the dictionary do about it?
+A: status (lifecycle status), whose FIBO classes are in the Development MD domain. It is used but marked DEV, and values with no FIBO individual are listed as NON_FIBO.
+Q: Why is seniority not applicable to securitised tranches?
+A: A tranche's rank is within the deal's payment waterfall, not within the issuer's debt. That is a different meaning, so it gets its own key (tranche_seniority, Tier 2).
+QUIZ-->
+
+<!--PLATFORM
+ref: Tier 1 fixed income keys: identity (isin, name), classification (asset_class, instrument_type, sub_type, issuer_sector, coupon_type, seniority, inflation_linked, is_perpetual), issuer (issuer_lei, issuer_name), currency and country, dates and status, and the coupon and convention terms.
+mkt: Price, yield, spread, discount margin, accrued interest, the current FRN coupon and the day's pool factor are market data, not keys.
+der: Yield from price (and the reverse) and accrued interest are derived using coupon, frequency, day count and maturity from the reference object.
+key: One object per instrument, keyed by the platform's identifier. Short-term paper without an ISIN is still one instrument, resolved by issuer and maturity.
+units: Coupon rates are in percent per annum; quote_convention decides whether a price check is in price points, yield basis points or margin basis points.
+checks: Before price checks run, the catalog enforces the matrix and conditions (coupon keys against coupon type, maturity against perpetual) and validates ISIN and LEI check digits.
+errors: Fractions instead of percents, coupon rates on zeros, missing maturities, vendor day-count strings stored unmapped, and perpetuals given a placeholder maturity such as 2999-12-31.
+consumers: Check groups, publishing groups and curves all filter on sub_type, issuer_sector, seniority and currency. A wrong value moves an instrument into the wrong curve or out of scope.
+PLATFORM-->
+
+<!--READING
+m05-fixed-income.html | Module 5: Fixed income | the instruments behind these keys
+m06-securitised-products.html | Module 6: Securitised products | pools, tranches and legal final maturity
+m07-money-markets.html | Module 7: Money markets | bank bills, NCDs and commercial paper
+m27-fixed-income-tier2-tier3.html | Module 27: Fixed income Tier 2 and Tier 3 attributes | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/Bond | FIBO: bond | the class at the root of the BOND sub-type
+https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/TradedShortTermDebt/MoneyMarketInstrument | FIBO: money market instrument | bills of exchange, bankers' acceptances, CP
+https://www.anna-web.org/ | ANNA: Association of National Numbering Agencies | ISIN and CFI allocation, including CFI debt groups
+READING-->
+
+<!--TERMS
+instrument-sub-type | Sub-type (instrument) | The primary structural category of an instrument within its asset class, such as BOND or BILL; it decides which keys are required.
+issuer-sector | Issuer sector | The kind of entity that issued a debt security: sovereign, sub-sovereign, supranational, agency, financial, corporate or special purpose vehicle.
+seniority | Seniority | The rank of a debt holder's claim on the issuer in a failure, from senior secured to junior subordinated.
+coupon-type | Coupon type | How a debt instrument's interest is set: fixed, floating, zero, step or another formula.
+perpetual-bond | Perpetual bond | A bond with no maturity date that pays interest until the issuer chooses to redeem it, such as many AT1 capital notes.
+inflation-linked-bond | Inflation-linked bond | A bond whose principal or coupons are indexed to an inflation index such as the CPI, so its yield is a real yield.
+bankers-acceptance | Bankers' acceptance | A short-term bill of exchange that a bank has accepted, guaranteeing payment; in Australia the basis of bank accepted bills.
+legal-final-maturity | Legal final maturity | The latest date by which a securitised tranche must be repaid under its terms, usually far later than its expected repayment.
+TERMS-->

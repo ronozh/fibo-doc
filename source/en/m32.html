@@ -1,0 +1,124 @@
+<!--SUMMARY
+The equity dictionary derived from FIBO: seven sub-types for shares, receipts, ETFs, indices, options and futures, the underlying and index-return keys, and the Tier 1 keys with their applicability.
+SUMMARY-->
+<!--BRIEF
+Equity is well covered by FIBO Production content: common and preferred shares, depositary receipts, ETFs, equity indices, equity options and equity and index futures all have classes. The seven sub-types are COMMON_SHARE, PREFERRED_SHARE, DEPOSITARY_RECEIPT, ETF, EQUITY_INDEX, EQUITY_OPTION and EQUITY_FUTURE.
+Listed securities are identified by ISIN and by ticker with the exchange's MIC. Derivatives point to their underlying with underlying_isin (a share) or underlying_index (an index). Indices carry an index return type, because a price index drops on ex-dividend dates and a total return index does not.
+The 22 Tier 1 keys cover identity and listing, issuer, currency and country, quote convention, underlying links, index return type and the contract and option terms of listed derivatives.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers sub-types, dimensions, Tier 1 keys and applicability. Tier 2 and Tier 3 keys and the data kept outside the flat object are in <a href="m33-equity-tier2-tier3.html">Module 33</a>. The tables are generated from <code>fibo-dictionary/data/eq_keys.ini</code>.</p></div>
+<p class="lead">Module 10 described shares, indices, ETFs and equity derivatives as markets. This module turns them into keys.</p>
+
+<h2 id="sub-types">Sub-types</h2>
+{{dict:eq:subtypes}}
+<p>Index options and single-stock options share EQUITY_OPTION, and index and single-stock futures share EQUITY_FUTURE, because their keys are the same; what differs is the underlying, which is either <code>underlying_isin</code> or <code>underlying_index</code>. Exchange-listed hybrid securities are debt and belong in the fixed income dictionary. Equity swaps are trades, and over-the-counter equity volatility quotes are surface points, so both are left out.</p>
+<table>
+<thead><tr><th>Dimension</th><th>Key</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><code>sub_type</code></td><td>Seven sub-types</td></tr>
+<tr><td>Underlying</td><td><code>underlying_isin</code> or <code>underlying_index</code></td><td>A share or an index</td></tr>
+<tr><td>Index return</td><td><code>index_return_type</code></td><td>PRICE, TOTAL_RETURN, NET_TOTAL_RETURN</td></tr>
+<tr><td>Option payoff</td><td><code>option_type</code></td><td>CALL, PUT</td></tr>
+<tr><td>Exercise</td><td><code>exercise_style</code> (Tier 2)</td><td>AMERICAN for most single-stock options, EUROPEAN for index options</td></tr>
+</tbody></table>
+{{dict:values:index_return_type}}
+
+<h2 id="tier1">Tier 1 keys</h2>
+{{dict:eq:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:eq:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>An ordinary share</h4>
+<pre><code>{
+  "asset_class": "EQUITY",
+  "instrument_type": "EQUITY_SECURITY",
+  "sub_type": "COMMON_SHARE",
+  "name": "EXAMPLE RESOURCES LTD ORD",
+  "isin": "AU000000XYZ1",
+  "exchange_ticker": "XYZ",
+  "primary_exchange_mic": "XASX",
+  "issuer_lei": "5493000EXAMPLERES000",
+  "issuer_name": "Example Resources Limited",
+  "country_of_risk": "AU",
+  "currency": "AUD",
+  "status": "ACTIVE",
+  "quote_convention": "PRICE_PER_UNIT"
+}</code></pre>
+<p>A fictional company; the identifiers are illustrative.</p>
+</div>
+<div class="example"><h4>A listed call option on that share</h4>
+<pre><code>{
+  "asset_class": "EQUITY",
+  "instrument_type": "OPTION",
+  "sub_type": "EQUITY_OPTION",
+  "name": "XYZ DEC26 45.00 CALL",
+  "exchange_ticker": "XYZBC6",
+  "primary_exchange_mic": "XASX",
+  "underlying_isin": "AU000000XYZ1",
+  "currency": "AUD",
+  "status": "ACTIVE",
+  "expiry_date": "2026-12-17",
+  "option_type": "CALL",
+  "strike_type": "ABSOLUTE",
+  "strike": 45.00,
+  "quote_convention": "PRICE_PER_UNIT"
+}</code></pre>
+<p>The ticker and expiry date are illustrative. Contract size (100 shares) and exercise style (American) are Tier 2.</p>
+</div>
+
+<h2 id="gaps">FIBO gaps</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No index return type</td><td><code>index_return_type</code> (index provider methodology)</td></tr>
+<tr><td>No exchange contract specifications</td><td>Contract, size and tick keys (exchange specifications)</td></tr>
+<tr><td>Industry schemes are generic classifiers only</td><td><code>industry_sector</code> stored as scheme and code (Tier 2)</td></tr>
+<tr><td>No link from an ETF to the index it tracks</td><td><code>underlying_index</code> used for ETFs</td></tr>
+<tr><td>Corporate actions are in the mostly Development CAE domain</td><td>Kept as repeating event data</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- Seven equity sub-types map to FIBO Production classes; index and single-stock derivatives share a sub-type and differ by underlying.
+- Listed securities are resolved by ISIN, or by ticker together with the exchange MIC.
+- Derivatives and receipts point to their underlying with underlying_isin or underlying_index.
+- index_return_type tells a price index (which drops on ex-dividend dates) from a total return index.
+- Listed hybrids are fixed income; equity swaps and OTC volatility quotes are outside this dictionary.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why do index options and single-stock options share one sub-type?
+A: They need the same keys; the only difference is the underlying, which is given by underlying_index or underlying_isin.
+Q: The S&P/ASX 200 price index falls 0.4% on a day when many large companies go ex-dividend. Should a check flag it?
+A: Not necessarily: index_return_type PRICE means dividends leave the index, so ex-dividend drops are expected. A total return index would not drop for that reason.
+Q: Why is a ticker not enough on its own to identify a share?
+A: Tickers are unique only within an exchange and can be reused after delisting, so the MIC (and an as-of date) are needed too.
+Q: Where does an exchange-listed bank capital note belong?
+A: In the fixed income dictionary: it is a debt security (BOND, FINANCIAL, usually JUNIOR_SUBORDINATED and perpetual), even though it trades on the share market.
+Q: Which key links a depositary receipt to the share it represents?
+A: underlying_isin, with the receipt ratio (Tier 2) giving the number of shares per receipt.
+QUIZ-->
+
+<!--PLATFORM
+ref: Identity and listing, issuer, currency and country, quote convention, underlying links, index return type and listed derivative terms.
+mkt: Prices, volumes, index levels, ETF NAVs, implied volatilities and futures settlement prices are market data.
+der: Market capitalisation, dividend yield and Greeks are derived.
+key: ISIN, or ticker plus MIC plus as-of date for securities; contract code plus month plus MIC for futures; ticker or underlying plus expiry plus strike plus type for options.
+units: Prices in currency per share or unit; indices in points; option strikes in the underlying's price unit.
+checks: Price-move checks adjusted for corporate actions, option price bounds against the underlying, ETF price against NAV, index futures against the index.
+errors: Splits not applied (prices halve overnight), the wrong line of a dual-listed share, a price index treated as total return.
+consumers: Trading-system marks, market risk and index-tracking reports depend on correctly linked underlyings and corporate actions.
+PLATFORM-->
+
+<!--READING
+m10-equity.html | Module 10: Equity | shares, indices, ETFs and corporate actions
+m33-equity-tier2-tier3.html | Module 33: Equity Tier 2 and Tier 3 | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Share | FIBO: share | share class, voting and share counts
+READING-->
+
+<!--TERMS
+index-return-type | Index return type | Whether an index measures price changes only, or also reinvested dividends (gross total return or net total return).
+underlying-link | Underlying link | The key that points a derivative or receipt to what it is based on: an ISIN for a single security or a code for an index or rate.
+TERMS-->

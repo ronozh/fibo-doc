@@ -1,0 +1,92 @@
+<!--SUMMARY
+The fixed income keys beyond Tier 1: Tier 2 keys for conventions, floating and inflation terms, embedded options, size, credit structure and securitisation; Tier 3 specialist keys; and the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds the keys that checks, scopes or publishing use for common sub-types: settlement conventions, coupon dates, floating-rate and inflation terms, embedded option flags, issue and outstanding amounts, collateral, capital tier, guarantor, default and rating band, and the securitisation keys.
+Tier 3 holds specialist terms that FIBO supports but routine checks rarely need, such as call exercise style, coupon caps and floors, strippable and payment-in-kind flags, and attachment and detachment points.
+Schedules (coupon steps, calls, puts, amortisation, pool factors, ratings, identifiers, listings) are child tables. Issuers, guarantors, conversion shares and securitisation deals are relationships. Prices, yields, spreads, accrued interest, risk analytics and the current FRN coupon are excluded as market data.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This page lists the fixed income keys beyond Tier 1, in the same format as <a href="m26-fixed-income-dictionary.html#tier1">Module 26</a>. It is generated from the same dictionary files. Where review questions were still open, these defaults were used:</p>
+<ul>
+<li>Tier 2 holds the keys that checks, scopes or publishing use; everything else is Tier 3.</li>
+<li><code>first_call_date</code> is kept flat; the full call schedule is a child table.</li>
+<li><code>amount_outstanding</code> stays in the object and is versioned; securitised balances come from the pool factor instead.</li>
+<li><code>rating_band</code> is flat; agency ratings are a child table.</li>
+<li><code>ex_coupon_days</code> and the inflation index terms are kept as NON_FIBO keys.</li>
+</ul></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+<p>Keys needed for common sub-types, conditional checks and publishing. They are listed in groups: identifiers and conventions, coupon dates, floating-rate terms, inflation terms, embedded options, size, credit structure, and securitisation.</p>
+{{dict:fi:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+<p>Specialist terms that FIBO supports but routine checks rarely need. Absent usually means the common case (par call, no cap, not strippable).</p>
+{{dict:fi:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:fi:matrix23}}
+
+<h2 id="values">Allowed values</h2>
+{{dict:values:float_rate_method}}
+{{dict:values:inflation_indexation_type}}
+{{dict:values:collateral_type}}
+{{dict:values:regulatory_capital_tier}}
+{{dict:values:rating_band}}
+{{dict:values:tranche_seniority}}
+{{dict:values:call_exercise_style}}
+{{dict:values:partial_redemption_convention}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:fi:repeating}}
+<h3 id="relationships">Relationships: only an identifier in the object</h3>
+{{dict:fi:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:fi:excluded}}
+
+<!--TAKEAWAYS
+- Tier 2 holds 34 fixed income keys that checks, scopes or publishing use: conventions, coupon dates, floating and inflation terms, embedded options, size, credit structure and securitisation.
+- Tier 3 holds 20 specialist keys; when one is absent, the common case applies (par call, no cap or floor, not strippable).
+- Most Tier 2 and Tier 3 keys map exactly to FIBO properties; the ex-coupon period, inflation lag, base index value and expected maturity have no FIBO concept and are marked NON_FIBO.
+- Schedules, pool factors, agency ratings, identifier history and listings are child tables. Issuer, guarantor, conversion share and securitisation deal are relationships.
+- Prices, yields, spreads, accrued interest, risk analytics, the current FRN coupon and the next call date are market or derived data, not keys.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: An AONIA-linked FRN has coupon_type FLOATING. Which Tier 2 keys must it have, and which one does it not need?
+A: It needs float_index (AUD-AONIA), float_margin and float_rate_method (OVERNIGHT_COMPOUNDED_IN_ARREARS). float_index_tenor is only required for term rates set in advance, so it is not needed.
+Q: Why is amount_outstanding not stored for securitised tranches?
+A: Their balance changes every payment date with the pool. It is derived as issue_amount times the pool factor, which is kept in a dated child table.
+Q: first_call_date is flat, but the next call date is excluded. Why?
+A: The first call date is a fixed term of the bond. The next call date moves forward as call dates pass, so it is derived from the call schedule rather than stored.
+Q: Which key tells you that a bank bill is guaranteed by the accepting bank, and how is it stored?
+A: guarantor_lei, a RELATIONSHIP key holding the accepting bank's LEI; the bank's details stay on the legal entity record.
+Q: Why does ex_coupon_days matter for a price check on an Australian government bond?
+A: Inside the ex-coupon period the buyer does not receive the next coupon, so accrued interest is negative and the dirty price drops. Without the key, a check would flag a normal price move as an error.
+QUIZ-->
+
+<!--PLATFORM
+ref: 34 Tier 2 and 20 Tier 3 fixed income keys, each with a FIBO concept or a named source, a tier justification and an applicability row per sub-type.
+mkt: Prices, yields, spreads, accrued interest, the current FRN coupon and the next call date are excluded; the pool factor is a dated table.
+der: Securitised balances (issue amount times pool factor), index ratios and next call dates are derived from reference terms and dated data.
+key: Child tables are keyed by the platform's instrument identifier plus a date or sequence: call date, step date, factor date, rating date.
+units: Margins in basis points, rates and caps in percent per annum, call and issue prices in percent of par, amounts in currency units of face value.
+checks: Conditional rules tie keys to dimensions: floating terms to coupon_type, inflation terms to inflation_linked, call terms to is_callable, capital tier to issuer_sector.
+errors: Typical errors: a floating margin sent in percent instead of basis points, a missing first call date on a callable, and inflation terms on a nominal bond.
+consumers: Pricing models and check rules for FRNs, inflation-linked bonds, callables and securitised tranches depend on Tier 2; reporting uses parts of Tier 3.
+PLATFORM-->
+
+<!--READING
+m26-fixed-income-dictionary.html | Module 26: Fixed income attribute dictionary | sub-types, dimensions and Tier 1
+m05-fixed-income.html | Module 5: Fixed income | FRNs, inflation-linked bonds, callables, bank capital
+m06-securitised-products.html | Module 6: Securitised products | tranches, pool factor and calls
+https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/CallSchedule | FIBO: call schedule | the source of the call schedule child table
+READING-->
+
+<!--TERMS
+dated-date | Dated date (interest accrual start date) | The date from which a debt instrument starts to accrue interest, when it differs from the issue date.
+capital-indexed-bond | Capital-indexed bond | An inflation-linked bond whose principal is scaled by an inflation index ratio and pays a fixed real coupon on the indexed principal.
+index-lag | Index lag | The gap in months between the inflation index period used and the payment it adjusts.
+rating-band | Rating band | A simple credit band (investment grade, high yield, not rated) derived from agency ratings for check scoping.
+TERMS-->

@@ -1,0 +1,126 @@
+<!--SUMMARY
+How a bank's trading desks quote, skew, hedge and carry inventory; client flow versus market making; and how daily P&L is computed and explained, which is where bad market data first shows up.
+SUMMARY-->
+<!--BRIEF
+Trading desks quote a mid from live market data plus a spread that depends on size, liquidity, risk and client, and skew quotes to manage inventory. Dealers hedge directly, with proxies (leaving basis risk) and at portfolio level by curve bucket. Inventory costs funding, balance sheet and capital.
+Daily P&L is the change in mark-to-market plus cash flows, and P&L explain attributes it to new trades, carry and market moves, leaving a residual. Stale or wrong market data creates phantom P&L that reverses the next day, so residuals are a useful data quality signal. End-of-day prices must come from a function independent of the traders.
+BRIEF-->
+<p class="lead">Traders are the first consumers of market data and the first to notice when it is wrong, because their profit and loss (P&amp;L) moves. This module explains what a trading desk does all day, and why the end-of-day P&amp;L must be computed from independent prices rather than the traders' own.</p>
+
+<h2 id="desks">How a markets business is organised</h2>
+<p>A bank's markets division is split into desks by asset class and product: rates (government and semi-government bonds, swaps, rates options), credit (corporate and bank bonds, CDS), FX (spot, forwards, swaps, options), commodities, and equity derivatives. Alongside them:</p>
+<ul>
+<li><strong>Sales</strong> teams own client relationships and bring client orders to the traders.</li>
+<li>An <strong>XVA desk</strong> manages valuation adjustments for counterparty credit (CVA), funding and capital across all derivatives.</li>
+<li>The bank's <strong>treasury</strong> manages the bank's own funding, liquidity and interest rate risk in the banking book (Module 8's ALM).</li>
+</ul>
+<p>Each desk's positions are grouped into trading books. A book is the unit for limits, P&amp;L reporting and, under FRTB, regulatory treatment (Module 18).</p>
+
+<h2 id="quoting">Quoting and skewing</h2>
+<p>When a client asks for a price, the trader starts from a mid derived from live market data (curves, surfaces, spot) and adds a spread. The spread depends on:</p>
+<ul>
+<li><strong>Size</strong>: larger trades move the market more and are harder to hedge (Module 1's price impact).</li>
+<li><strong>Liquidity of the instrument</strong>: a benchmark ACGB is quoted much tighter than an off-the-run corporate bond.</li>
+<li><strong>Risk</strong>: volatility and how long it will take to hedge.</li>
+<li><strong>Client</strong>: relationship, credit quality and how informed their flow tends to be.</li>
+</ul>
+<p>Traders also {{g:skew-quote|skew}} their quotes to manage inventory. A dealer already long a bond who wants to reduce it lowers both bid and ask: the lower ask attracts buyers, the lower bid discourages more sellers. Electronic pricing engines do this automatically across thousands of quotes, using live market data from the same sources the market data platform snaps at day end.</p>
+
+<h2 id="hedging">Hedging</h2>
+<p>Dealers earn the spread; they do not want to bet on direction. So they hedge:</p>
+<ul>
+<li><strong>Direct hedges</strong>: an offsetting trade in the same instrument, when available.</li>
+<li><strong>Proxy hedges</strong>: bond futures or swaps against bonds; index CDS against single-name credit; spot against forwards. The leftover difference is {{g:basis-risk|basis risk}}.</li>
+<li><strong>Portfolio (macro) hedging</strong>: a swap book with thousands of trades is hedged on its net sensitivity per curve bucket (DV01 by tenor), not trade by trade.</li>
+<li><strong>Dynamic hedging</strong>: option books are delta hedged continuously because delta changes as the market moves (gamma).</li>
+</ul>
+<p>The sensitivities used to size hedges come from the same models and market data as the end-of-day risk. If a curve point is wrong, hedges are wrong too.</p>
+
+<h2 id="inventory">Inventory and its costs</h2>
+<p>Inventory is not free. Holding bonds requires funding (often through repo), uses balance sheet (which banks are limited in through leverage and capital rules), and attracts regulatory capital for market risk. Inventory also earns or costs {{g:carry|carry}}: a bond's coupon income minus its funding cost. Desks have limits on positions and sensitivities, and the size of inventory a bank is willing to hold determines how much liquidity it can offer clients, especially in stressed markets.</p>
+
+<h2 id="flow-vs-mm">Client flow, market making and proprietary risk</h2>
+<table>
+<thead><tr><th>Activity</th><th>What it is</th><th>Where the money comes from</th></tr></thead>
+<tbody>
+<tr><td>Client flow (agency-like)</td><td>Executing client trades and hedging them quickly, with little residual risk</td><td>Spread and fees</td></tr>
+<tr><td>Market making</td><td>Quoting two-way prices and holding inventory to provide liquidity</td><td>Spread, net of hedging costs and inventory losses</td></tr>
+<tr><td>Proprietary risk-taking</td><td>Positions taken on the bank's own views, unrelated to clients</td><td>Being right about direction</td></tr>
+</tbody></table>
+<p>Since 2008, regulators have pushed banks towards client flow and market making. The US Volcker Rule bans most proprietary trading by banks; other jurisdictions, including Australia, rely more on capital requirements, risk appetite and supervision. In practice the line between market making and proprietary risk is drawn by limits, inventory ageing and the link between positions and client demand.</p>
+
+<h2 id="pnl">P&amp;L and P&amp;L explain</h2>
+<p>Daily {{g:pnl|P&amp;L}} for a book is:</p>
+<div class="formula">P&amp;L<sub>today</sub> = MTM<sub>today</sub> &minus; MTM<sub>yesterday</sub> + cash flows received &minus; cash flows paid<span class="where">MTM = mark-to-market value of all positions, computed with the golden end-of-day market data.</span></div>
+<p>Banks then split the P&amp;L into its causes, a {{g:pnl-explain|P&amp;L explain}} (or attribution): new trades, carry and time decay, the effect of each market move through the book's sensitivities, and what is left, the unexplained residual. A small residual means the risk measures describe the book well. A large residual means the risk measures are wrong, a trade was booked wrongly, or the market data is wrong.</p>
+<div class="example"><h4>Explaining one day's P&amp;L on a hedged bond position</h4>
+<p>A desk holds A$50m of a 3-year bond (DV01 A$13,616 per bp) hedged with a A$50m 3-year pay-fixed swap at 4.20% against BBSW at 4.00% (DV01 A$13,915 per bp). Today the bond's yield falls 3 bp, the 3-year swap rate falls 4 bp, and the desk sells A$20m of another bond to a client at 0.02 above mid.</p>
+<table class="calc"><thead><tr><th>Component</th><th>Calculation</th><th class="num">A$</th></tr></thead><tbody>
+<tr><td>Bond: yield &minus;3 bp</td><td>3 &times; 13,616</td><td class="num">+40,848</td></tr>
+<tr><td>Swap: rate &minus;4 bp (pay-fixed loses)</td><td>&minus;4 &times; 13,915</td><td class="num">&minus;55,658</td></tr>
+<tr><td>Carry: bond coupon accrual</td><td>50m &times; 5% / 365</td><td class="num">+6,849</td></tr>
+<tr><td>Carry: swap (pay 4.20%, receive 4.00%)</td><td>50m &times; (4.00% &minus; 4.20%) / 365</td><td class="num">&minus;274</td></tr>
+<tr><td>New trade: client sale</td><td>20m &times; 0.02 / 100</td><td class="num">+4,000</td></tr>
+<tr class="total"><td>Explained</td><td></td><td class="num">&minus;4,235</td></tr>
+<tr><td>Reported by full revaluation</td><td>From the trading system</td><td class="num">&minus;4,400</td></tr>
+<tr><td>Unexplained</td><td>Reported &minus; explained</td><td class="num">&minus;165</td></tr>
+</tbody></table>
+<p>The hedge mostly worked: the loss comes from the bond yield falling 1 bp less than swaps (the bond cheapened against swaps, a spread move). Now suppose the market data platform had published yesterday's swap curve by mistake. The swap line would show zero, and the desk would report a profit of about <strong>+A$51,400</strong>. Tomorrow, when the curve is fixed, it would lose it again. Phantom P&amp;L like this is often how a stale curve is first noticed, and it is why the P&amp;L explain is an important downstream control on market data.</p></div>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>P&amp;L explain residuals are a free, high-value data quality signal. A residual concentrated in one book and one risk factor on one day points directly at a suspect market data point. Feed residual reports back into the platform's exception process.</p></div>
+
+<h2 id="independence">Why traders do not set their own end-of-day prices</h2>
+<p>Traders' pay depends on P&amp;L, and P&amp;L depends on prices. A trader marking their own illiquid positions has an incentive (conscious or not) to mark favourably, especially when a position is losing. Several of the largest trading losses in history (Module 16) involved positions marked by the people who traded them. The principle is therefore that end-of-day prices come from an independent function: the market data platform and, for verification, product control. Traders may submit marks as one source among many, but they do not decide the golden price.</p>
+
+<!--TAKEAWAYS
+- Desks quote a mid from live market data plus a spread that depends on size, liquidity, risk and client, and skew quotes to manage inventory.
+- Dealers hedge directly, with proxies (leaving basis risk), and at portfolio level by curve bucket; option books hedge dynamically.
+- Inventory costs funding, balance sheet and capital, and earns or costs carry.
+- Regulation has pushed banks towards client flow and market making and away from proprietary trading.
+- Daily P&amp;L is the change in mark-to-market plus cash flows; P&amp;L explain attributes it to new trades, carry and market moves, leaving an unexplained residual.
+- Stale or wrong market data creates phantom P&amp;L that reverses later; residuals are a useful data quality signal. End-of-day prices must be independent of traders.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: A dealer is long too much of a bond and wants to reduce it. How should it skew its quote, and why?
+A: Lower both bid and ask. A lower ask attracts buyers (reducing inventory); a lower bid discourages further sellers.
+Q: What is basis risk in hedging a corporate bond with a government bond future?
+A: The risk that the corporate bond and the future do not move together, for example if the corporate's credit spread changes while government yields do not.
+Q: A book's MTM was A$12.4m yesterday and A$12.1m today, and it received a A$0.5m coupon. What is today's P&amp;L?
+A: 12.1 &minus; 12.4 + 0.5 = +A$0.2m.
+Q: Why would a stale swap curve show up as a profit or loss that reverses the next day?
+A: Positions are valued at the stale curve today, so the market move that really happened is missing from today's P&amp;L. When the correct curve is used tomorrow, two days of moves appear at once, reversing the error.
+Q: What could cause a large unexplained P&amp;L residual, besides bad market data?
+A: Wrongly booked or missing trades, incorrect sensitivities or risk models (for example missing gamma or cross effects), cash flows not captured, or model changes.
+Q: Why should traders not set the end-of-day prices for their own positions?
+A: Their P&amp;L and pay depend on those prices, creating an incentive to mark favourably; independent pricing is a basic control against mismarking and hidden losses.
+QUIZ-->
+
+<!--PLATFORM
+ref: Book hierarchy and desk ownership, mapping of instruments to books, which curves and surfaces each book uses, snap per book (regional close).
+mkt: Live data for quoting (not usually the platform's job) and end-of-day golden prices for valuation.
+der: MTM values, sensitivities, P&amp;L and P&amp;L explain components, unexplained residuals.
+key: Golden data used for P&amp;L must be identical for every book valued at the same snap: one curve version per curve ID per snap per date.
+units: P&amp;L in reporting currency; sensitivities per bp (rates, spreads), per % (spot), per vol point.
+checks: Residual P&amp;L thresholds per book feed back as data quality signals; reconciliation that every book used the published version of each curve; large P&amp;L moves cross-checked against the day's biggest market data changes.
+errors: Stale curves creating phantom P&amp;L; different books using different snaps or versions of the same curve; late corrections not propagated to all consumers.
+consumers: Front office P&amp;L, product control (daily P&amp;L sign-off), risk (sensitivities), management reporting. A data error that creates phantom P&amp;L can lead to wrong hedging decisions and must be explained in the P&amp;L sign-off.
+PLATFORM-->
+
+<!--READING
+https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules | ASIC: Market integrity rules | conduct obligations on market participants
+https://www.bis.org/basel_framework/standard/MAR.htm | Basel Framework: MAR | trading desk definitions and P&amp;L attribution under FRTB
+https://www.apra.gov.au/standards/aps-116 | APRA APS 116 | market risk management requirements for Australian banks
+READING-->
+
+<!--TERMS
+desk | Trading desk | A group of traders managing a defined set of products and books, the unit for limits and, under FRTB, for model approval.
+book | Trading book (book) | A grouping of positions used for P&amp;L, limits and risk reporting. Distinct from "the trading book" as a regulatory boundary (Module 18).
+skew-quote | Skewing a quote | Shifting both bid and ask up or down to attract trades that reduce (or avoid increasing) the dealer's inventory.
+basis-risk | Basis risk | The risk that a hedge and the position it hedges do not move together.
+carry | Carry | The income from holding a position (coupon, interest) minus its funding cost, over a period with no market move.
+pnl | Profit and loss (P&amp;L) | The change in value of positions plus cash flows over a period, usually computed daily.
+pnl-explain | P&amp;L explain (attribution) | Splitting daily P&amp;L into new trades, carry, and the effects of each market move, leaving an unexplained residual.
+sales-credit | Sales credit (day-one P&amp;L) | Profit recognised on a new client trade from the difference between the trade price and the mid at trade time.
+xva | XVA | Collective name for valuation adjustments to derivatives: CVA (counterparty credit), DVA, FVA (funding), KVA (capital), MVA (margin).
+volcker | Volcker Rule | The US rule restricting banks from proprietary trading, with exemptions for market making and hedging.
+TERMS-->

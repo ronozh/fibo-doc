@@ -1,0 +1,267 @@
+<!--SUMMARY
+Basel III market risk and why FRTB replaced Basel 2.5; the trading/banking book boundary; the standardised approach (SbM, DRC, RRAO); the internal models approach (ES with liquidity horizons, desks, backtesting, PLAT, RFET, NMRF); data requirements; APRA APS 116 status dated 28 November 2026; US, EU and UK timelines; BCBS 239, CPS 230 and CPS 234.
+SUMMARY-->
+<!--BRIEF
+Market risk capital × 12.5 gives risk-weighted assets, so the calculation method matters commercially. FRTB replaced Basel 2.5 with a stricter trading/banking book boundary, a sensitivities-based standardised approach (plus default risk charge and residual risk add-on) and an internal models approach based on stressed 97.5% Expected Shortfall scaled by liquidity horizons, approved desk by desk.
+Each desk must pass backtesting and the P&L attribution test, and each risk factor needs enough real price observations or becomes non-modellable with a stressed add-on; failing desks fall back to the standardised approach. Data quality, lineage, observability evidence and consistency between front office and risk are prerequisites. As at 28 November 2026, APRA's APS 116 remains pre-FRTB and a simplified FRTB consultation is planned for the first half of 2027.
+BRIEF-->
+<p class="lead">Regulatory capital is the reason market data quality is a board-level topic. Under the Basel Committee's Fundamental Review of the Trading Book (FRTB), whether a bank may use its own models, and so how much capital it needs, depends directly on the quality, observability and lineage of its market data. This module explains the framework, what it demands of data, and where Australia stands.</p>
+
+<div class="callout warn"><span class="callout-title">Dated statement</span><p>Regulatory status in this module is as at <strong>28 November 2026</strong>, based on the APRA, European Commission and Bank of England pages linked below. Market risk regulation is still changing in every jurisdiction. Check the primary sources before relying on any date.</p></div>
+
+<h2 id="why-capital">Why banks hold capital for market risk</h2>
+<p>Capital (mainly shareholders' equity) is the buffer that absorbs losses so that depositors and other creditors do not. Regulators set minimum capital as a percentage of {{g:rwa|risk-weighted assets (RWA)}}. For market risk, the bank computes a capital requirement directly and converts it to RWA by multiplying by 12.5 (the reciprocal of 8%). So A$100 million of market risk capital requirement is A$1.25 billion of RWA, which needs real equity behind it at the bank's target capital ratio.</p>
+<p>Every dollar of capital has a cost (shareholders expect a return), so the method used to compute the requirement matters commercially. That is why banks care so much about whether they may use internal models.</p>
+
+<h2 id="basel-to-frtb">From Basel 2.5 to FRTB</h2>
+<ul>
+<li><strong>1996 Market Risk Amendment.</strong> Banks could use internal Value-at-Risk models: 10-day 99% VaR, multiplied by at least 3. Others used a simple standardised method.</li>
+<li><strong>2008.</strong> Trading book losses far exceeded VaR estimates. VaR calibrated to calm years missed the crisis; illiquid credit positions could not be exited in 10 days; banks had moved credit assets into the trading book, where capital was lower.</li>
+<li><strong>{{g:basel25|Basel 2.5}} (2009).</strong> A quick repair: added stressed VaR (VaR calibrated to a crisis period), an incremental risk charge for default and migration risk, and specific rules for correlation trading. Capital roughly tripled, but the framework became a patchwork.</li>
+<li><strong>{{g:frtb|FRTB}}.</strong> A full redesign, published by the Basel Committee in January 2016 and revised in January 2019 (now the MAR chapters of the Basel Framework). Its main changes:
+<ul>
+<li>A stricter boundary between trading and banking books.</li>
+<li>Expected Shortfall at 97.5% replacing VaR, calibrated to a stress period and scaled by liquidity horizons.</li>
+<li>Model approval at the level of each trading desk, with backtesting and a P&amp;L attribution test per desk.</li>
+<li>Risk factors must prove they are "modellable" with real price observations; those that cannot attract a separate, conservative capital charge.</li>
+<li>A more risk-sensitive standardised approach, which is the credible fallback for any desk that fails the model tests.</li>
+</ul></li>
+</ul>
+
+<h2 id="boundary">The trading book and banking book boundary</h2>
+<p>The {{g:trading-book-regulatory|trading book}} holds instruments held for trading: for resale in the short term, to profit from short-term price moves, to lock in arbitrage, or to hedge those positions. Everything else (loans, the bank's own investment portfolio held to maturity, most of treasury's ALM hedges) sits in the {{g:banking-book|banking book}}, where credit risk and interest rate risk in the banking book (IRRBB, in Australia APS 117) apply instead.</p>
+<p>FRTB tightens the boundary:</p>
+<ul>
+<li>Presumptive lists: some instruments are presumed to be in the trading book (for example instruments held as accounting trading assets, listed equities, instruments from underwriting, options and net short credit or equity positions); moving them needs supervisory approval.</li>
+<li>Reclassification is rare, needs approval, and cannot produce a capital benefit.</li>
+<li>Risk transferred between the books by {{g:irt|internal risk transfers (IRT)}}, for example the treasury hedging banking book rate risk through the trading desk, must follow strict rules.</li>
+</ul>
+
+<h2 id="sa">The standardised approach</h2>
+<p>The FRTB {{g:sa|standardised approach (SA)}} has three parts.</p>
+<h3 id="sbm">1. The sensitivities-based method (SbM)</h3>
+<p>Take the bank's sensitivities (Module 17) to prescribed risk factors in seven risk classes, multiply each by a prescribed risk weight, and aggregate using prescribed correlations.</p>
+<table>
+<thead><tr><th>Risk class</th><th>Example risk factors</th></tr></thead>
+<tbody>
+<tr><td>General interest rate risk (GIRR)</td><td>Each currency's curve at 10 tenors (3 months to 30 years), inflation, cross-currency basis</td></tr>
+<tr><td>Credit spread risk (CSR): non-securitisation</td><td>Issuer spread curves at 5 tenors, by sector and rating bucket</td></tr>
+<tr><td>CSR: securitisation (non-correlation trading, and correlation trading portfolio)</td><td>Tranche spreads</td></tr>
+<tr><td>Equity</td><td>Spot prices, repo rates</td></tr>
+<tr><td>Commodity</td><td>Prices by commodity bucket and delivery tenor</td></tr>
+<tr><td>Foreign exchange</td><td>Spot rates against the reporting currency</td></tr>
+</tbody></table>
+<p>For each class there are three charges: <strong>delta</strong> (first-order sensitivity), <strong>vega</strong> (option volatility sensitivity) and <strong>curvature</strong> (extra loss from large moves in option positions). Capital is computed under three correlation scenarios (low, medium, high) and the highest result is used.</p>
+<div class="example"><h4>A GIRR delta charge with an offsetting hedge</h4>
+<p>A desk has an AUD PV01 of +A$100,000 at the 5-year tenor and &minus;A$80,000 at the 10-year tenor. FRTB defines the sensitivity as the PV01 divided by 0.0001, and AUD is one of the "specified currencies" whose GIRR risk weights are divided by &radic;2: the 5- and 10-year weight becomes 1.1% / &radic;2 = 0.778% (equivalent to a 78 bp shock).</p>
+<ol class="steps">
+<li>Weighted sensitivity at 5 years: 100,000 &times; 10,000 &times; 0.778% = <strong>A$7.78m</strong>.</li>
+<li>At 10 years: &minus;80,000 &times; 10,000 &times; 0.778% = <strong>&minus;A$6.22m</strong>.</li>
+<li>Correlation between the tenors: max(e<sup>&minus;3% &times; |10 &minus; 5| / 5</sup>, 40%) = e<sup>&minus;0.03</sup> = 0.970.</li>
+<li>Bucket charge = &radic;(7.78<sup>2</sup> + 6.22<sup>2</sup> + 2 &times; 0.970 &times; 7.78 &times; (&minus;6.22)) = <strong>A$2.30m</strong> (medium scenario).</li>
+<li>Without offset the two would add to A$14.0m. The prescribed correlation recognises most, but not all, of the hedge.</li>
+</ol>
+<p>The SbM is formulaic, but it needs accurate sensitivities to exactly the prescribed tenors, mapped to the prescribed buckets (currency, issuer sector and rating, commodity type). Wrong reference data (a wrong sector or rating) puts a position in the wrong bucket with the wrong risk weight.</p></div>
+<h3 id="drc">2. The default risk charge (DRC)</h3>
+<p>Jump-to-default risk for bonds, CDS and equities: the loss if an issuer defaults suddenly, using prescribed default risk weights by rating and loss-given-default by seniority, with limited offsetting between long and short positions.</p>
+<h3 id="rrao">3. The residual risk add-on (RRAO)</h3>
+<p>A simple charge for risks the other two miss: 1.0% of gross notional for instruments with exotic underlyings (for example longevity or weather) and 0.1% for other residual risks (for example options with complex payoffs such as path-dependence).</p>
+
+<h2 id="ima">The internal models approach</h2>
+<h3 id="why-ima">Why banks want it</h3>
+<p>The {{g:ima|internal models approach (IMA)}} lets a bank compute capital from its own risk models, which recognise its actual hedges and diversification and use its own calibrated volatilities. For well-hedged, liquid desks the result is usually materially lower and more risk-sensitive than the SA; industry studies (such as ISDA's analysis linked below) have found the SA can produce substantially higher capital for many desks. The IMA also aligns capital with how the bank actually manages risk. The price is very demanding requirements, set and tested desk by desk.</p>
+<h3 id="es-lh">Expected Shortfall with liquidity horizons</h3>
+<p>The core measure is 97.5% Expected Shortfall over a 10-day base horizon, calibrated to the most severe 12-month stress period for the bank's portfolio (going back to 2007), and scaled up for risk factors that take longer to exit. Each risk factor is assigned a {{g:liquidity-horizon|liquidity horizon}} of 10, 20, 40, 60 or 120 days (for example 10 days for major-currency interest rates and FX, longer for credit spreads, volatilities and less liquid factors).</p>
+<div class="formula">ES = &radic;[ ES<sub>T</sub>(P)<sup>2</sup> + &Sigma;<sub>j&ge;2</sub> ( ES<sub>T</sub>(P, j) &times; &radic;((LH<sub>j</sub> &minus; LH<sub>j&minus;1</sub>) / T) )<sup>2</sup> ]<span class="where">T = 10 days; ES<sub>T</sub>(P) = 10-day ES shocking all risk factors; ES<sub>T</sub>(P, j) = 10-day ES shocking only factors with liquidity horizon at least LH<sub>j</sub>.</span></div>
+<div class="example"><h4>Scaling ES for liquidity horizons</h4>
+<p>A desk's 10-day ES shocking all factors is A$10m; shocking only factors with horizons of at least 20, 40, 60 and 120 days gives A$6m, A$4m, A$2m and A$1m.</p>
+<ol class="steps">
+<li>Scale factors: 20 &minus; 10 = 10 days &rarr; &radic;1 = 1; 40 &minus; 20 = 20 &rarr; &radic;2; 60 &minus; 40 = 20 &rarr; &radic;2; 120 &minus; 60 = 60 &rarr; &radic;6.</li>
+<li>Squares: 10<sup>2</sup> = 100; (6 &times; 1)<sup>2</sup> = 36; (4&radic;2)<sup>2</sup> = 32; (2&radic;2)<sup>2</sup> = 8; (1 &times; &radic;6)<sup>2</sup> = 6.</li>
+<li>ES = &radic;(100 + 36 + 32 + 8 + 6) = &radic;182 = <strong>A$13.49m</strong>.</li>
+</ol>
+<p>The longer horizons add 35% to the base. A wrong liquidity horizon (reference data) changes capital directly.</p></div>
+<p>The full IMA capital combines this ES (computed with and without diversification across risk classes), a charge for non-modellable risk factors, and a separately modelled default risk charge, with a multiplier of at least 1.5 that rises with backtesting exceptions.</p>
+
+<h3 id="desks">Desk-level approval</h3>
+<p>Under FRTB, a {{g:trading-desk-frtb|trading desk}} is a defined group of traders with a clear business strategy, risk limits and reporting. Model approval is granted desk by desk. Each approved desk must keep passing two tests; a desk that fails moves to the SA, even if the rest of the bank stays on the IMA.</p>
+
+<h3 id="backtesting-frtb">Backtesting at desk level</h3>
+<p>Each desk's 1-day VaR at 99% and 97.5% is compared with its actual and hypothetical P&amp;L over the last 250 days. More than 12 exceptions at 99%, or more than 30 at 97.5%, and the desk must use the SA. Bank-wide backtesting continues to drive the capital multiplier.</p>
+
+<h3 id="plat">The P&amp;L attribution test (PLAT)</h3>
+<p>The {{g:plat|P&amp;L attribution test}} checks that the risk model sees the same world as the front-office pricing. Each day, compare:</p>
+<ul>
+<li>{{g:hpl|Hypothetical P&amp;L (HPL)}}: the desk's P&amp;L from revaluing yesterday's positions with today's market data, using front-office pricing models.</li>
+<li>{{g:rtpl|Risk-theoretical P&amp;L (RTPL)}}: the same P&amp;L as computed by the risk model, using only the risk factors and data the risk model uses.</li>
+</ul>
+<p>Two statistics over the last 250 days decide the zone: the Spearman rank correlation between HPL and RTPL, and the Kolmogorov-Smirnov distance between their distributions.</p>
+<table>
+<thead><tr><th>Zone</th><th>Spearman correlation</th><th>Kolmogorov-Smirnov statistic</th><th>Consequence</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>above 0.80</td><td>and below 0.09</td><td>Desk stays on IMA</td></tr>
+<tr><td>Amber</td><td>between</td><td>between</td><td>Stays on IMA with a capital surcharge</td></tr>
+<tr><td>Red</td><td>below 0.70</td><td>or above 0.12</td><td>Desk moves to the SA</td></tr>
+</tbody></table>
+<div class="callout dp"><span class="callout-title">Market data angle: PLAT is a data consistency test</span><p>The most common cause of PLAT failure is not the maths but the data: risk and front office using different snaps, different curve versions, different proxies or different interpolation. If front office values AUD swaps on a Sydney-close curve and risk uses a London-snap history, HPL and RTPL diverge every day. A single golden source, used by both, with the same snap and version, is the strongest PLAT control there is.</p></div>
+
+<h3 id="rfet">The risk factor eligibility test (RFET)</h3>
+<p>A risk factor may be used in the ES model only if it is {{g:modellable|modellable}}: there is enough evidence of real trading in it. The {{g:rfet|risk factor eligibility test}} requires, for each risk factor (or the bucket it maps to), either:</p>
+<ul>
+<li>at least 24 {{g:rpo|real price observations}} in the previous 12 months, with no 90-day period containing fewer than 4; or</li>
+<li>at least 100 real price observations in the previous 12 months.</li>
+</ul>
+<p>A real price observation is a price at which the bank traded, a verifiable price of an actual transaction between other parties, or a committed (executable) quote. Observations can come from vendors if the vendor provides evidence (timestamps, transaction details) and the data are auditable. Observations are counted per bucket of the curve or surface, so the bucketing choice matters.</p>
+<div class="example"><h4>Counting observations</h4>
+<ol class="steps">
+<li>An issuer's 7-year CDS had 30 observations last year, all between January and June. Count passes the 24 threshold, but from July to December there are 90-day windows with fewer than 4. <strong>Fails.</strong></li>
+<li>Another issuer had exactly two observations every month, spread through the year: 24 in total, and every 90-day window contains at least 4 (since every window of about three months contains about six). <strong>Passes.</strong></li>
+<li>A liquid swap pillar with hundreds of observations: <strong>passes</strong> on the second criterion.</li>
+</ol></div>
+<h3 id="nmrf">Non-modellable risk factors</h3>
+<p>Risk factors that fail the RFET are {{g:nmrf|non-modellable risk factors (NMRF)}}. They cannot be in the ES model. Each gets its own stressed capital add-on, a stressed expected shortfall (SES) computed with an extreme scenario, and the add-ons are aggregated with little or no diversification. For banks with many illiquid credit names or exotic volatilities, NMRF charges can dominate IMA capital, sometimes making the IMA hardly worthwhile for a desk.</p>
+<h3 id="fail">What failing means</h3>
+<p>A desk that fails backtesting or lands in the PLAT red zone moves to the SA, usually with a significant capital increase, and must pass the tests again for a period before returning. Because the consequence is a capital step-change, banks monitor these tests daily and treat anything that threatens them, especially data issues, as urgent.</p>
+
+<h2 id="data-requirements">Data requirements: why the market data platform is critical to keeping IMA</h2>
+<table>
+<thead><tr><th>Requirement</th><th>What the market data platform must provide</th></tr></thead>
+<tbody>
+<tr><td>Data quality</td><td>Accurate, complete daily risk factor values with documented checks and exception handling</td></tr>
+<tr><td>History back to 2007</td><td>Long, clean series to identify the stress period and calibrate stressed ES, with documented proxies for factors that did not exist</td></tr>
+<tr><td>Lineage</td><td>For any risk factor value, the source, the snap, the transformations, the rule versions and any manual override</td></tr>
+<tr><td>Auditability</td><td>Bitemporal history: what was used on a given date, and what was corrected afterwards and why</td></tr>
+<tr><td>Observability evidence</td><td>Real price observations with timestamps, sources and transaction or quote type, mapped to risk factors and buckets, for the RFET</td></tr>
+<tr><td>Consistency</td><td>The same golden data used by front-office pricing (HPL) and risk (RTPL), to pass PLAT</td></tr>
+<tr><td>Timeliness</td><td>Data ready in time for the daily risk run and capital calculation</td></tr>
+</tbody></table>
+<p>In short: under FRTB the market data platform is part of the capital model. A gap in its evidence can turn a risk factor non-modellable; an inconsistency between its consumers can push a desk into the PLAT red zone; a bad historical value can distort the stress calibration.</p>
+
+<h2 id="australia">Australia: APRA APS 116 and its current status</h2>
+<p>As at 28 November 2026:</p>
+<ul>
+<li><strong>The standard in force.</strong> APRA's market risk standard is APS 116 Capital Adequacy: Market Risk. The current version commenced on 1 January 2025. It is still the pre-FRTB framework: a standard method, or an APRA-approved internal model approach based on VaR, with Basel 2.5 elements such as stressed VaR, together with requirements for trading book policy and prudent valuation. The marked-up December 2024 version of APS 116 (linked below) shows APRA's amendments to that existing standard; it does not implement FRTB.</li>
+<li><strong>Guidance.</strong> APG 116 Market Risk (dated 2012) remains APRA's practice guide.</li>
+<li><strong>FRTB plans.</strong> APRA's roadmap for capital and liquidity reforms (published 16 March 2026) says APRA intends to consult on a <em>simplified</em> version of FRTB. It does not plan to implement the non-modellable risk factor framework or the modelled approach for default risk capital; it plans to significantly streamline internal risk transfer rules; it is considering streamlining the P&amp;L attribution test and trading desk requirements; and it intends to repurpose parts of its existing traded market risk framework, particularly the "Risks Not in VaR" (RNIV) framework.</li>
+<li><strong>Timing.</strong> APRA's Corporate Plan 2026&ndash;27 (August 2026) says it intends to consult on the simplified FRTB in the second half of 2026&ndash;27 (that is, between January and June 2027). The effective date is "to be determined". APRA's earlier target dates for FRTB (2025, then 2026) have passed without implementation.</li>
+</ul>
+<div class="callout dp"><span class="callout-title">What this means for an Australian market data platform today</span><p>The VaR-based internal model under the current APS 116 still needs clean histories, backtesting and independent valuation, so everything in Modules 16 and 17 applies now. For FRTB, design for the full Basel requirements (observability evidence, lineage, PLAT-grade consistency) even though APRA's version will be simpler: offshore branches and subsidiaries may face other regimes, the RNIV framework already demands evidence about risks the VaR model does not capture, and the data capabilities take years to build.</p></div>
+
+<h2 id="other-jurisdictions">United States, European Union and United Kingdom</h2>
+<table>
+<thead><tr><th>Jurisdiction</th><th>Status at 28 November 2026 (check the sources)</th></tr></thead>
+<tbody>
+<tr><td>European Union</td><td>The European Commission used a delegated act to postpone the FRTB own funds requirements by a further year, to 1 January 2027; banks continue on the existing approaches meanwhile. Further adjustments have been discussed.</td></tr>
+<tr><td>United Kingdom</td><td>The Prudential Regulation Authority's policy statement PS1/26 (January 2026) implements the Basel 3.1 rules from 1 January 2027, with the FRTB internal models approach from 1 January 2028.</td></tr>
+<tr><td>United States</td><td>The 2023 "Basel III endgame" proposal, which included FRTB, was not finalised. Revised proposals were issued in 2026; at the time of writing we could not confirm that a final rule had been adopted. Check the Federal Reserve and the other banking agencies.</td></tr>
+</tbody></table>
+<p>The Basel Committee's own implementation date for FRTB was 1 January 2023. Differences in national timing are a level-playing-field concern that has driven several of the delays above.</p>
+
+<h2 id="related">Related frameworks</h2>
+<ul>
+<li><strong>{{g:bcbs239|BCBS 239}}</strong> (Principles for effective risk data aggregation and risk reporting, 2013): 14 principles covering governance, data architecture and IT infrastructure, accuracy and integrity, completeness, timeliness, adaptability, and the accuracy and clarity of risk reports. Expected of systemically important banks. A market data platform with documented lineage, controls and reconciliation is a direct implementation of these principles for market data.</li>
+<li><strong>{{g:cps230|APRA CPS 230 Operational Risk Management}}</strong> (in force from 1 July 2025): requires banks to identify critical operations, set tolerance levels for disruption, maintain business continuity, and manage material service providers. End-of-day valuation and risk may be (or support) critical operations, and market data vendors may be material service providers, so the market data platform needs resilience plans for a vendor outage.</li>
+<li><strong>{{g:cps234|APRA CPS 234 Information Security}}</strong> (in force from 1 July 2019): requires information security capability proportionate to threats, controls over information assets (including those managed by third parties), testing, and notification to APRA of material incidents within 72 hours. The platform's data and its vendor connections are in scope.</li>
+<li><strong>APRA CPG 235 Managing Data Risk</strong> (2013): practice guidance on data quality, data validation and data risk management, directly relevant to market data controls.</li>
+<li><strong>Record keeping</strong>: the bank must be able to reproduce valuations and risk figures for audit and supervision. Financial records generally must be kept for at least seven years under the Corporations Act; market conduct and trade reporting rules set their own retention periods. Set the platform's retention to meet the longest applicable requirement in the bank's records policy.</li>
+</ul>
+
+<!--TAKEAWAYS
+- Market risk capital &times; 12.5 = RWA; the method used to compute it is commercially important.
+- FRTB replaced the Basel 2.5 patchwork with a stricter trading/banking book boundary, ES with liquidity horizons, desk-level model approval and a more risk-sensitive standardised approach.
+- The SA = sensitivities-based method (delta, vega, curvature across seven risk classes) + default risk charge + residual risk add-on; correct bucketing depends on reference data.
+- The IMA uses 97.5% stressed ES scaled by liquidity horizons, per approved desk, which must pass backtesting and the P&amp;L attribution test; risk factors must pass the RFET or become NMRFs with a stressed add-on. Failing desks fall back to the SA and capital rises.
+- Data quality, history, lineage, auditability, observability evidence and consistency between front office and risk are prerequisites for keeping IMA; PLAT is effectively a data consistency test.
+- As at 28 November 2026, APRA's APS 116 (in force from 1 January 2025) is still pre-FRTB; APRA plans to consult on a simplified FRTB (no NMRF framework, no modelled DRC) in the second half of 2026&ndash;27, with the effective date to be determined. The EU applies FRTB from 1 January 2027 and the UK the IMA from 1 January 2028; the US had not finalised its rules.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: A bank's market risk capital requirement is A$240m. What is the market risk RWA?
+A: 240 &times; 12.5 = A$3 billion.
+Q: Name three weaknesses of the pre-2009 framework that FRTB addresses.
+A: Any three: VaR ignored tail severity and was calibrated to calm periods; a 10-day horizon assumed everything could be exited quickly; the trading/banking book boundary allowed capital arbitrage; model approval was bank-wide rather than desk-level; the standardised approach was too crude to be a credible fallback; illiquid risk factors were modelled as if liquid.
+Q: Compute the liquidity-horizon-adjusted ES if ES(all) = 8, ES(LH&ge;20) = 4, ES(LH&ge;40) = 2 and no factors have longer horizons (A$m).
+A: &radic;(8<sup>2</sup> + (4 &times; 1)<sup>2</sup> + (2 &times; &radic;2)<sup>2</sup>) = &radic;(64 + 16 + 8) = &radic;88 = A$9.38m.
+Q: A desk's PLAT shows Spearman 0.83 and KS 0.10. Which zone, and what happens?
+A: Amber: Spearman is green but KS is between 0.09 and 0.12. The desk stays on the IMA with a capital surcharge.
+Q: A risk factor had 40 real price observations last year, but none in the 100 days before today. Does it pass the RFET?
+A: No. It has more than 24 but fewer than 100 observations, so the first criterion applies, and it fails because a 90-day period contains fewer than 4 observations.
+Q: Give two ways a market data issue (not a model issue) could push a desk into the PLAT red zone.
+A: Any two: front office and risk using different snaps or curve versions; different proxies or interpolation for the same risk factor; stale data in the risk model's history or today's values; corrections applied to one system but not the other.
+Q: What is the status of FRTB in Australia as at 28 November 2026?
+A: Not implemented. APS 116 in force from 1 January 2025 is still the pre-FRTB framework. APRA plans to consult on a simplified FRTB in the second half of 2026&ndash;27 (without the NMRF framework or modelled DRC), with the effective date to be determined.
+Q: How do CPS 230 and CPS 234 affect the design of the market data platform?
+A: CPS 230: the market data platform supports critical operations (valuation, risk, capital) and depends on material service providers (vendors), so it needs tolerance levels, continuity plans and vendor risk management. CPS 234: the platform's data and vendor connections must have appropriate information security controls, testing and incident notification.
+QUIZ-->
+
+<!--PLATFORM
+ref: Risk factor definitions and FRTB mapping (risk class, bucket, tenor, liquidity horizon), trading desk structure and book-to-desk mapping, issuer sector and rating for CSR and DRC buckets, regulatory product classifications (for RRAO), trading/banking book designation.
+mkt: Daily risk factor values from golden data; real price observations (own trades, verifiable third-party trades, committed quotes) with timestamps and sources.
+der: Sensitivities at prescribed tenors, RFET results per risk factor and bucket, stress period identification, ES and SES results, HPL and RTPL, PLAT statistics, backtesting exceptions.
+key: Risk factor ID + date for values; risk factor or bucket + observation timestamp + source for real price observations; desk + date for test results.
+units: As per the risk factor; capital in reporting currency; PLAT statistics dimensionless.
+checks: Same golden data and version used by front office and risk (reconciliation); RFET observation counts and 90-day gaps monitored with early warning; history completeness back to 2007; lineage present for every value used in capital; liquidity horizon and bucket assignments match reference data.
+errors: Snap or version mismatch between HPL and RTPL; observations double-counted or not verifiable; proxies undocumented; wrong sector or rating buckets; history gaps in the stress period.
+consumers: Regulatory capital (Pillar 1 market risk), market risk, finance, the regulator (APRA model approvals and reviews), internal and external audit. Data failures can cost a desk its model approval, raising capital.
+PLATFORM-->
+
+<!--READING
+https://www.bis.org/bcbs/publ/d457.htm | Basel Committee: Minimum capital requirements for market risk (January 2019) | the revised FRTB standard
+https://www.bis.org/basel_framework/standard/MAR.htm | Basel Framework: MAR (market risk) | consolidated chapters: SbM (MAR21), DRC (MAR22), RRAO (MAR23), IMA (MAR30&ndash;33)
+https://www.bis.org/basel_framework/chapter/RBC/25.htm | Basel Framework: RBC25 boundary between the banking book and trading book | the boundary rules
+https://www.apra.gov.au/standards/aps-116 | APRA: APS 116 Capital Adequacy: Market Risk | the standard in force from 1 January 2025
+https://www.apra.gov.au/sites/default/files/2024-12/Prudential%20Standard%20APS%20116%20Capital%20Adequacy%20-%20Market%20Risk%20%E2%80%93%20marked%20up.pdf | APRA: APS 116 marked-up version (December 2024) | amendments to the existing, pre-FRTB standard
+https://handbook.apra.gov.au/ppg/apg-116 | APRA: APG 116 Market Risk | practice guide (redirects to APRA's practice guide page)
+https://www.apra.gov.au/news-and-publications/apras-roadmap-capital-and-liquidity-reforms-authorised-deposit-taking | APRA: Roadmap for capital and liquidity reforms (16 March 2026) | plans for a simplified FRTB
+https://www.apra.gov.au/system/files/2026-08/2026-27%20Corporate%20Plan_0.pdf | APRA Corporate Plan 2026&ndash;27 (PDF) | consultation timing for market risk
+https://www.isda.org/a/Y78gE/Fundamental-Review-of-the-Trading-Book-Internal-Models-Approach-Adoption.pdf | ISDA: FRTB Internal Models Approach adoption (July 2024) | industry analysis of IMA adoption and capital impacts
+https://www.spglobal.com/market-intelligence/en/news-insights/research/frtb-ima-adopting-internal-model-approach | S&amp;P Global: FRTB: 6 reasons to consider adopting the Internal Model Approach | vendor perspective on IMA benefits and data challenges
+https://finance.ec.europa.eu/news/commission-proposes-postpone-one-additional-year-market-risk-prudential-requirements-under-basel-iii-2025-06-12_en | European Commission: postponement of FRTB to 1 January 2027 | EU timing
+https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-the-basel-3-1-final-rules-policy-statement | Bank of England PRA: PS1/26 Implementation of the Basel 3.1 final rules | UK timing, including FRTB IMA from 1 January 2028
+https://www.federalreserve.gov/ | Federal Reserve | US capital rule proposals and status
+https://www.bis.org/publ/bcbs239.htm | BCBS 239 | principles for risk data aggregation and risk reporting
+https://www.apra.gov.au/standards/cps-230 | APRA: CPS 230 Operational Risk Management | critical operations and service providers
+https://www.apra.gov.au/standards/cps-234 | APRA: CPS 234 Information Security | information security requirements
+https://www.apra.gov.au/practice-guides/cpg-235 | APRA: CPG 235 Managing Data Risk | data quality guidance
+READING-->
+
+<!--TERMS
+rwa | Risk-weighted assets (RWA) | The measure of risk to which minimum capital ratios apply. For market risk, RWA = capital requirement &times; 12.5.
+cet1 | Common Equity Tier 1 (CET1) | The highest-quality regulatory capital, mainly ordinary shares and retained earnings.
+basel25 | Basel 2.5 | The 2009 revisions to market risk capital: stressed VaR, the incremental risk charge and correlation trading rules.
+stressed-var | Stressed VaR | VaR calibrated to a 12-month period of significant stress, added to capital under Basel 2.5.
+frtb | Fundamental Review of the Trading Book (FRTB) | The Basel Committee's revised market risk capital framework (2016, revised 2019), now the MAR chapters of the Basel Framework.
+bcbs | Basel Committee on Banking Supervision (BCBS) | The international committee of bank supervisors, hosted by the Bank for International Settlements (BIS), that sets the Basel standards.
+mar | MAR | The market risk chapters of the consolidated Basel Framework, which contain the FRTB rules.
+trading-book-regulatory | Trading book (regulatory) | Positions held for trading intent or to hedge such positions, subject to market risk capital rules.
+banking-book | Banking book | Positions not in the trading book, such as loans and held-to-maturity investments, subject to credit risk and IRRBB rules.
+irrbb | Interest rate risk in the banking book (IRRBB) | The risk to earnings and economic value from rate changes in banking book positions; in Australia governed by APS 117.
+irt | Internal risk transfer (IRT) | A transfer of risk between the banking book and trading book, or between desks, recognised for capital only under strict conditions.
+sa | Standardised approach (SA) | FRTB's prescribed capital method: the sensitivities-based method plus the default risk charge and residual risk add-on.
+sbm | Sensitivities-based method (SbM) | FRTB SA component that applies prescribed risk weights and correlations to delta, vega and curvature sensitivities.
+girr | General interest rate risk (GIRR) | The FRTB risk class for interest rate curves, inflation and cross-currency basis.
+csr | Credit spread risk (CSR) | The FRTB risk classes for credit spreads: non-securitisation, securitisation (non-correlation trading) and correlation trading.
+curvature | Curvature risk | The FRTB charge for losses from large moves in option positions beyond those captured by delta.
+drc | Default risk charge (DRC) | The FRTB charge for jump-to-default risk on credit and equity positions.
+rrao | Residual risk add-on (RRAO) | The FRTB SA charge of 1.0% (exotic underlyings) or 0.1% (other residual risks) of gross notional.
+ima | Internal models approach (IMA) | FRTB's method allowing approved desks to compute capital with the bank's own ES model, subject to backtesting, PLAT and RFET.
+liquidity-horizon | Liquidity horizon | The time assumed to exit or hedge a risk factor in stress (10, 20, 40, 60 or 120 days under FRTB), used to scale ES.
+trading-desk-frtb | Trading desk (FRTB) | A group of traders with a defined strategy, limits and reporting; the unit for FRTB model approval and testing.
+plat | P&amp;L attribution test (PLAT, PLA) | The FRTB desk-level test comparing hypothetical P&amp;L with risk-theoretical P&amp;L using Spearman correlation and the Kolmogorov-Smirnov statistic.
+hpl | Hypothetical P&amp;L (HPL) | Daily P&amp;L from revaluing the previous day's positions with front-office pricing models and today's market data.
+rtpl | Risk-theoretical P&amp;L (RTPL) | Daily P&amp;L for the same positions as computed by the risk model with its own risk factors and data.
+rfet | Risk factor eligibility test (RFET) | The FRTB test of whether a risk factor has enough real price observations to be modellable: 24 in 12 months with at least 4 in every 90 days, or 100 in 12 months.
+rpo | Real price observation (RPO) | A verifiable price of an actual transaction or a committed quote, used to count observations in the RFET.
+modellable | Modellable risk factor | A risk factor that passes the RFET and may be included in the ES model.
+nmrf | Non-modellable risk factor (NMRF) | A risk factor that fails the RFET; capitalised with a separate stressed add-on rather than in ES.
+ses | Stressed expected shortfall (SES) | The stressed capital add-on calculated for each non-modellable risk factor.
+rniv | Risks not in VaR (RNIV) | APRA's existing framework requiring banks to identify and capitalise risks their VaR model does not capture.
+aps116 | APS 116 Capital Adequacy: Market Risk | APRA's prudential standard for market risk capital; the current version commenced 1 January 2025 and is pre-FRTB.
+apg116 | APG 116 Market Risk | APRA's practice guide on market risk management.
+bcbs239 | BCBS 239 | The Basel Committee's 2013 principles for effective risk data aggregation and risk reporting.
+cps230 | CPS 230 Operational Risk Management | APRA's standard, in force from 1 July 2025, on operational risk, critical operations, business continuity and service provider management.
+cps234 | CPS 234 Information Security | APRA's standard, in force from 1 July 2019, on information security capability, controls, testing and incident notification.
+cpg235 | CPG 235 Managing Data Risk | APRA's practice guide on data risk management and data quality.
+spearman | Spearman rank correlation | A correlation between the ranks of two series; used in the PLAT to compare HPL and RTPL.
+ks-test | Kolmogorov-Smirnov (KS) test | A statistic measuring the largest distance between two distributions; used in the PLAT to compare HPL and RTPL distributions.
+TERMS-->

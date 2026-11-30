@@ -1,0 +1,122 @@
+<article class="module home">
+<p class="kicker">Overview</p>
+<h1>Markets and market data: a tutorial for engineers</h1>
+<p class="meta"><span><!--TOTALS--></span></p>
+<p class="lead">This tutorial teaches a software engineer or architect, starting from zero business knowledge, what they need to design and run a bank's market data platform. The market data platform collects vendor market data (Bloomberg, LSEG, trading venues, brokers, internal systems), checks it, manages exceptions with maker-checker review, produces golden prices, and publishes them to the trading system, the quant platform, risk and regulatory capital.</p>
+
+<h2 id="who-for">Who this is for</h2>
+<p>This tutorial is written for data engineers and architects who are comfortable with Python, SQL and data platforms but have little formal finance training. It is for readers who want to understand the business well enough to make design decisions themselves: what the natural key of a price is, which checks make sense in which units, why a "bad" price is sometimes correct, and what breaks downstream when a price is wrong.</p>
+<p>Examples are Australian first (AUD, BBSW, AONIA, ASX, RBA, APRA, AOFM, Commonwealth and state government bonds), with US, UK and euro area equivalents (SOFR, SONIA, €STR, the Federal Reserve, the Bank of England, the European Central Bank) alongside.</p>
+
+<h2 id="how-to-use">How to use this tutorial</h2>
+<ul>
+<li><strong>Read in order the first time.</strong> Modules build on each other: Part A gives the vocabulary, Part B applies it to each asset class, Part C shows how the bank uses the data, and Part D turns it into the platform's daily operation. Part E builds the instrument reference attribute dictionary from FIBO, starting with fixed income.</li>
+<li><strong>One exception to the order:</strong> Module 13 (Options and volatility) is the general theory of options. Modules 8 (caps, floors and swaptions) and 9 (FX options) use it. If options are new to you, read sections 13.1 to 13.6 before the option parts of Modules 8 and 9.</li>
+<li><strong>Every module ends the same way:</strong> key takeaways, the glossary terms it introduced, a self-check quiz with hidden answers, a "What this means for a market data platform" box, and further reading with links to primary sources.</li>
+<li><strong>Use the widgets.</strong> They are small calculators that run in the page, offline. Change the inputs until the result stops surprising you.</li>
+<li><strong>Use it as a reference later.</strong> The <a href="glossary.html">global glossary</a> and the <a href="m23-capstone-cheat-sheets.html">cheat sheets</a> in Module 23 summarise every asset class on one page each. Dotted underlined words link to the glossary.</li>
+<li><strong>Switch language and depth.</strong> Use <strong>EN | 中文</strong> in the top bar to open the same page in the other language, and <strong>Full | Summary</strong> on any module to swap between the full text and a short summary with its key takeaways. Your choice of view is remembered. The <a href="summaries.html">summaries page</a> collects every module's summary on one page.</li>
+<li><strong>Keyboard:</strong> press <kbd>[</kbd> and <kbd>]</kbd> to go to the previous or next module.</li>
+</ul>
+
+<div class="callout warn"><span class="callout-title">Illustrative numbers only</span><p>Every number in this tutorial (rates, prices, volatilities, spreads) is illustrative and chosen to make the arithmetic clear. None of it is live or historical market data unless a source and date are given, and nothing here is investment, accounting or legal advice. Regulatory statements are dated where they appear; regulation is evolving, so check the linked primary sources.</p></div>
+
+<h2 id="learning-map">Learning map</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 400" role="img" aria-label="Learning map: Part A foundations feed Part B asset classes, which feed Part C uses of data, which feed Part D the market data platform in operation; Part E builds the instrument reference dictionary underneath">
+<defs><marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="box-a" x="10" y="20" width="170" height="290" rx="10"/>
+<text x="95" y="44" text-anchor="middle" class="lbl-b">A. Foundations</text>
+<text x="95" y="74" text-anchor="middle" class="lbl">1 Markets</text><text x="95" y="98" text-anchor="middle" class="lbl">2 Rates basics</text><text x="95" y="122" text-anchor="middle" class="lbl">3 Prices &amp; quotes</text><text x="95" y="146" text-anchor="middle" class="lbl">4 Market data</text>
+<text x="95" y="190" text-anchor="middle" class="lbl-s muted">vocabulary, conventions,</text><text x="95" y="206" text-anchor="middle" class="lbl-s muted">identifiers, vendors</text>
+<rect class="box-g" x="205" y="20" width="200" height="290" rx="10"/>
+<text x="305" y="44" text-anchor="middle" class="lbl-b">B. Asset classes</text>
+<text x="305" y="70" text-anchor="middle" class="lbl">5 Fixed income</text><text x="305" y="90" text-anchor="middle" class="lbl">6 Securitised</text><text x="305" y="110" text-anchor="middle" class="lbl">7 Money markets</text><text x="305" y="130" text-anchor="middle" class="lbl">8 Rates derivatives</text><text x="305" y="150" text-anchor="middle" class="lbl">9 FX</text><text x="305" y="170" text-anchor="middle" class="lbl">10 Equity</text><text x="305" y="190" text-anchor="middle" class="lbl">11 Commodities</text><text x="305" y="210" text-anchor="middle" class="lbl">12 Credit derivatives</text><text x="305" y="230" text-anchor="middle" class="lbl">13 Options &amp; volatility</text><text x="305" y="250" text-anchor="middle" class="lbl">14 OD (to be confirmed)</text>
+<text x="305" y="285" text-anchor="middle" class="lbl-s muted">13 underpins option parts of 8, 9, 10</text>
+<rect class="box-w" x="430" y="20" width="160" height="290" rx="10"/>
+<text x="510" y="44" text-anchor="middle" class="lbl-b">C. Uses of data</text>
+<text x="510" y="74" text-anchor="middle" class="lbl">15 Trading</text><text x="510" y="98" text-anchor="middle" class="lbl">16 Valuation &amp; IPV</text><text x="510" y="122" text-anchor="middle" class="lbl">17 Market risk</text><text x="510" y="146" text-anchor="middle" class="lbl">18 Capital &amp; FRTB</text><text x="510" y="170" text-anchor="middle" class="lbl">19 Other consumers</text><text x="510" y="194" text-anchor="middle" class="lbl">20 Surveillance</text>
+<rect class="box-v" x="615" y="20" width="135" height="290" rx="10"/>
+<text x="682" y="44" text-anchor="middle" class="lbl-b">D. The platform</text>
+<text x="682" y="74" text-anchor="middle" class="lbl">21 A day in</text><text x="682" y="90" text-anchor="middle" class="lbl">the life</text><text x="682" y="118" text-anchor="middle" class="lbl">22 Quality checks</text><text x="682" y="146" text-anchor="middle" class="lbl">23 Cheat sheets</text><text x="682" y="162" text-anchor="middle" class="lbl">&amp; glossary</text>
+<rect class="box" x="10" y="335" width="740" height="56" rx="10"/><text x="380" y="358" text-anchor="middle" class="lbl-b">E. Instrument reference data with FIBO</text><text x="380" y="378" text-anchor="middle" class="lbl">24 FIBO primer &#183; 25 Dictionary design &#183; 26&#8211;37 Dictionaries: fixed income, rates, FX, equity, credit, commodities</text>
+<path class="arrow" d="M180 165 H203" marker-end="url(#ahx)"/><path class="arrow" d="M405 165 H428" marker-end="url(#ahx)"/><path class="arrow" d="M590 165 H613" marker-end="url(#ahx)"/>
+</svg>
+<figcaption>Foundations feed the asset classes; the asset classes feed the uses of the data; everything comes together in the platform's daily operation. Part E underpins it all with the attribute dictionary for instrument reference data.</figcaption></figure>
+
+<h2 id="modules">Modules</h2>
+<!--MODULECARDS-->
+
+<h2 id="outline">Full outline</h2>
+<p>The table lists, for every module, the main sections, the worked examples and the interactive widgets. It doubles as a checklist against the curriculum.</p>
+<table>
+<thead><tr><th>Module</th><th>Main sections</th><th>Worked examples and widgets</th></tr></thead>
+<tbody>
+<tr><td><a href="m01-financial-markets.html">1 Markets</a></td><td>Why markets exist; primary vs secondary; exchange vs OTC; buy side vs sell side; brokers vs market makers (principal risk, inventory, spread, obligations and exemptions); banks vs proprietary trading firms; trade lifecycle; CCPs, collateral and margin; liquidity dimensions</td><td>Dealer round trip and loss from a rate move; futures variation margin; selling A$30m into an order book. Diagram: trade lifecycle</td></tr>
+<tr><td><a href="m02-interest-rate-basics.html">2 Rates basics</a></td><td>Time value of money; discounting; compounding conventions; simple vs compound vs continuous; day counts (ACT/365, ACT/360, 30/360, ACT/ACT); business day conventions; holiday calendars; settlement cycles (T+1, T+2)</td><td>Present value of A$1m; converting compounding frequencies; interest on A$1m under four day counts. Widget: day count and business day calculator</td></tr>
+<tr><td><a href="m03-prices-yields-quotes.html">3 Prices and quotes</a></td><td>Bid, mid, ask; quote types (price, yield, spread, discount margin, points, volatility); fair value vs traded vs evaluated price (BVAL); clean vs dirty price</td><td>3-year 5% bond at 6% and 4%; accrued interest on a semi-annual bond; one bond quoted five ways. Widget: bond price vs yield</td></tr>
+<tr><td><a href="m04-market-data-fundamentals.html">4 Market data</a></td><td>Reference vs market vs derived data; snaps by region and intraday; identifiers (ISIN, CUSIP, FIGI, Bloomberg ID, RIC, LEI); CFI (ISO 10962); FIBO, ISO 20022, FIX SecurityDefinition, ESMA FIRDS; vendors and licensing; how evaluated prices are built; why vendor data still needs checking</td><td>ISIN check digit; decoding a CFI code; one instrument across identifier systems. Diagram: vendor to golden to consumer</td></tr>
+<tr><td><a href="m05-fixed-income.html">5 Fixed income</a></td><td>Government (incl. inflation-linked, T-bills); semi-governments; SSA; financials (senior, subordinated, Tier 2, AT1, covered bonds); corporates (IG, HY); FRNs (BBSW term vs compounded overnight); zero, callable, putable, step-up, convertible; duration and convexity; accrued; credit spreads; taps, buybacks; on/off-the-run; why reference data is hardest</td><td>Duration and convexity of the 3-year bond; FRN after a mid-period rate shock; FRN after a credit spread shock; compounded AONIA coupon. Widgets: bond price vs yield, FRN rate shock</td></tr>
+<tr><td><a href="m06-securitised-products.html">6 Securitised products</a></td><td>ABS, RMBS, CMBS, auto, cards; SPVs, tranches, waterfall; pool factor; prepayment; WAL; agency vs non-agency MBS and 2008; covered bonds compared</td><td>Pool factor and outstanding face; a two-tranche waterfall with losses; WAL with prepayment. Diagram: securitisation structure</td></tr>
+<tr><td><a href="m07-money-markets.html">7 Money markets</a></td><td>Bank bills, NCDs, CP, Treasury Notes, repo, term deposits (why not tradable, FCS, depositor priority); discount vs coupon instruments; BBSW construction; RBA cash rate and OMO; who borrows and lends</td><td>Pricing a 90-day bank bill; discount vs yield; repo interest; bank bill futures</td></tr>
+<tr><td><a href="m08-interest-rate-derivatives.html">8 Rates derivatives</a></td><td>IRS; OIS; basis swaps; cross-currency swaps; FRAs; ASX futures; caps and floors; swaptions; curve construction: pillars, quoted vs fitted, bootstrapping, interpolation, discounting vs forecasting, multi-curve, LIBOR transition</td><td>Corporate pay-fixed AUD swap; bank receive-fixed ALM swap; dealer in the middle; bootstrapping discount factors; ASX 3-year futures price. Widget: yield curve pillars and interpolation. Diagram: swap cash flows</td></tr>
+<tr><td><a href="m09-foreign-exchange.html">9 FX</a></td><td>Spot, forwards and points, FX swaps, NDFs, options; quote conventions; covered interest parity; vol surface (ATM, RR, BF, delta conventions); smile and skew; AUD downside skew</td><td>AUD/USD forward points; AUD/USD 3M option from 9.5% vol; 25-delta to strike. Widgets: delta to strike, vol smile</td></tr>
+<tr><td><a href="m10-equity.html">10 Equity</a></td><td>Shares, indices, ETFs (NAV, creation/redemption); corporate actions and legitimate jumps; options and futures; implied volatility indices</td><td>Split adjustment; dividend drop; rights issue TERP; ETF premium to NAV</td></tr>
+<tr><td><a href="m11-commodities.html">11 Commodities</a></td><td>Agriculture; energy (incl. negative WTI 2020); environmental (ACCUs, LGCs, carbon); freight (FFAs); metals; contract months, expiry, roll; delivery; contango, backwardation; seasonality</td><td>Roll yield; contango carry; continuous series roll adjustment</td></tr>
+<tr><td><a href="m12-credit-derivatives.html">12 Credit derivatives</a></td><td>Single-name CDS; indices (iTraxx incl. Australia, CDX); benchmark curves; recovery; credit events; par spread vs upfront with fixed coupon</td><td>Spread from hazard rate and recovery; upfront from spread and coupon; CDS on a downgrade</td></tr>
+<tr><td><a href="m13-options-volatility.html">13 Options and volatility</a></td><td>Payoffs; historical vs implied vol; square-root-of-time; Black-Scholes, Black-76, Garman-Kohlhagen; replication; Greeks; delta as probability and delta-to-strike; smiles and surfaces; swaption cubes; arbitrage checks; QuantLib</td><td>Historical vol from returns; AUD/USD option; why the 25-delta put is cheaper. Widgets: option premium, square-root-of-time, vol smile</td></tr>
+<tr><td><a href="m14-od-tbc.html">14 OD</a></td><td>Stub: to be completed when the asset class is identified; onboarding checklist</td><td>&ndash;</td></tr>
+<tr><td><a href="m15-trading-market-making.html">15 Trading</a></td><td>Quoting, skewing, hedging, inventory, client flow vs market making, P&amp;L and its explanation</td><td>Daily P&amp;L explain for a bond and swap book</td></tr>
+<tr><td><a href="m16-valuation-ipv.html">16 Valuation and IPV</a></td><td>Mark-to-market vs mark-to-model; Level 1/2/3; prudent valuation; product control; why vendor prices cannot be trusted blindly; rogue trader and mismarking cases</td><td>IPV variance and threshold; a prudent valuation adjustment</td></tr>
+<tr><td><a href="m17-market-risk.html">17 Market risk</a></td><td>DV01, CS01, vega; VaR; Expected Shortfall; stress testing; risk factors; clean time series</td><td>Historical VaR on 10 scenarios; ES; what one bad price does to VaR</td></tr>
+<tr><td><a href="m18-regulatory-capital-frtb.html">18 Capital and FRTB</a></td><td>Basel III, Basel 2.5 and why FRTB; boundary; SA (SbM, DRC, RRAO); IMA (ES with liquidity horizons, desks, backtesting, PLAT, RFET, NMRF, fallback); data requirements; APRA APS 116 status (dated); US/EU/UK; BCBS 239, CPS 230, CPS 234</td><td>Liquidity-horizon scaling of ES; RFET count; PLAT zones</td></tr>
+<tr><td><a href="m19-other-consumers.html">19 Other consumers</a></td><td>Quant research and backtesting; curve building on the quant platform; collateral and margin; finance and product control; client valuation statements</td><td>Survivorship and look-ahead bias examples</td></tr>
+<tr><td><a href="m20-surveillance-conduct.html">20 Surveillance</a></td><td>Wash trades, spoofing, layering, front running, conflicts; ASIC market integrity rules; why accurate prices matter</td><td>Off-market trade detection</td></tr>
+<tr><td><a href="m21-day-in-the-life.html">21 A day in the life</a></td><td>Files land per snap; identifier resolution; raw store; stateless, contextual and curve-level checks; exceptions and maker-checker; golden price; staleness; publishing; audit; end-of-day export</td><td>Timeline of one business day; a golden-price decision traced end to end. Diagram: data flow</td></tr>
+<tr><td><a href="m22-data-quality-checks.html">22 Quality checks</a></td><td>Thresholds by asset class and unit; stale prices; cross-source; re-fetch from a second vendor; curve and surface shape; prioritisation by exposure; how operations handle exceptions</td><td>Threshold calibration from history; priority score</td></tr>
+<tr><td><a href="m23-capstone-cheat-sheets.html">23 Capstone</a></td><td>One-page cheat sheet per asset class; link to the global glossary</td><td>&ndash;</td></tr>
+<tr><td><a href="m24-fibo-primer.html">24 FIBO primer</a></td><td>What FIBO is (classes, properties, restrictions, individuals, IRIs); domains, modules and ontologies; Production versus Development; OMG Commons and LCC; reading FIBO with rdflib; coverage by asset class; what FIBO does not model</td><td>Reading the floating rate note class</td></tr>
+<tr><td><a href="m25-attribute-dictionary-design.html">25 Dictionary design</a></td><td>Purpose of instrument reference data; flat JSONB object and attribute catalog; flattenability; naming and units; tiers and platform uses; independent classification dimensions; applicability matrix; slowly changing values; shared keys; recording the FIBO match</td><td>Flattening the bond graph; catalog validation outline</td></tr>
+<tr><td><a href="m26-fixed-income-dictionary.html">26 Fixed income dictionary</a></td><td>Sub-types from FIBO's debt hierarchy; classification dimensions; Tier 1 keys; applicability matrix; Tier 1 checks; FIBO gaps (Tier 2 and 3 to follow)</td><td>The bank FRN and a bank bill as flat objects; what the catalog rejects</td></tr>
+<tr><td><a href="m27-fixed-income-tier2-tier3.html">27 Fixed income Tier 2 and 3</a></td><td>Tier 2 and Tier 3 keys in the same format as Tier 1; applicability; allowed values; repeating data, relationships and excluded market data</td><td>&ndash;</td></tr>
+<tr><td><a href="m28-rates-derivatives-dictionary.html">28&#8211;29 Rates derivatives dictionary</a> (<a href="m29-rates-derivatives-tier2-tier3.html">Tier 2 and 3</a>)</td><td>Generic versus dated instruments; leg convention; nine sub-types; Tier 1, 2 and 3 keys; baskets and contract calendars</td><td>The 5-year AUD swap rate; a 90-day bank bill future</td></tr>
+<tr><td><a href="m30-fx-dictionary.html">30&#8211;31 FX dictionary</a> (<a href="m31-fx-tier2-tier3.html">Tier 2 and 3</a>)</td><td>Base and quote currencies; five sub-types including NDF; option quote keys; delta, ATM and points conventions</td><td>AUD/USD 1-month forward points; a 25-delta risk reversal</td></tr>
+<tr><td><a href="m32-equity-dictionary.html">32&#8211;33 Equity dictionary</a> (<a href="m33-equity-tier2-tier3.html">Tier 2 and 3</a>)</td><td>Seven sub-types; underlying links; index return type; share data; corporate actions as events</td><td>An ordinary share and a listed call option</td></tr>
+<tr><td><a href="m34-credit-derivatives-dictionary.html">34&#8211;35 Credit derivatives dictionary</a> (<a href="m35-credit-derivatives-tier2-tier3.html">Tier 2 and 3</a>)</td><td>What defines a CDS curve; index series and version; standard coupon and quoting recovery</td><td>A 5-year senior bank CDS; an index CDS</td></tr>
+<tr><td><a href="m36-commodities-dictionary.html">36&#8211;37 Commodities dictionary</a> (<a href="m37-commodities-tier2-tier3.html">Tier 2 and 3</a>)</td><td>Group, type and product; unit of measure; swap pricing periods; delivery profile and notice dates</td><td>An electricity quarterly future; a crude oil swap</td></tr>
+</tbody></table>
+
+<h2 id="running-examples">Running examples</h2>
+<p>A few examples reappear across modules so that you can see one instrument from several angles.</p>
+<table>
+<thead><tr><th>Example</th><th>Terms (illustrative)</th><th>Appears in</th></tr></thead>
+<tbody>
+<tr><td>The 3-year 5% bond</td><td>A$100 face, 5% annual coupon, 3 years. Priced at yields of 5%, 6% and 4%.</td><td>Modules 3, 5, 17</td></tr>
+<tr><td>The bank FRN</td><td>3-year senior floating-rate note, quarterly coupon of 3-month BBSW + 100 bp</td><td>Modules 5, 7, 16</td></tr>
+<tr><td>Harbour Logistics</td><td>A fictional Australian company with a A$100m 3-year floating-rate loan at BBSW + 1.50%, hedged with a pay-fixed swap</td><td>Modules 8, 15</td></tr>
+<tr><td>The AUD/USD option</td><td>Spot 0.6500, 3 months, USD rate 4.30%, AUD rate 4.10%, ATM volatility 9.5%</td><td>Modules 9, 13, 17</td></tr>
+<tr><td>The market data day</td><td>One business day of files, checks, exceptions and publication</td><td>Modules 21, 22</td></tr>
+</tbody></table>
+
+<h2 id="widgets">Interactive widgets</h2>
+<ul>
+<li><a href="m02-interest-rate-basics.html#day-counts">Day count and business day calculator</a> (Module 2)</li>
+<li><a href="m03-prices-yields-quotes.html#price-yield">Bond price versus yield</a> (Module 3, again in Module 5)</li>
+<li><a href="m05-fixed-income.html#frn">FRN price after a rate or spread shock</a> (Module 5)</li>
+<li><a href="m08-interest-rate-derivatives.html#interpolation">Yield curve pillars and interpolation</a> (Module 8)</li>
+<li><a href="m09-foreign-exchange.html#delta-conventions">Delta to strike conversion</a> (Module 9)</li>
+<li><a href="m09-foreign-exchange.html#vol-surface">Volatility smile from risk reversals and butterflies</a> (Module 9, again in Module 13)</li>
+<li><a href="m13-options-volatility.html#black-scholes">Option premium versus volatility and strike</a> (Module 13)</li>
+<li><a href="m13-options-volatility.html#sqrt-time">Square-root-of-time volatility scaling</a> (Module 13)</li>
+</ul>
+
+<h2 id="conventions">Conventions used in these pages</h2>
+<ul>
+<li><strong>Acronyms</strong> are spelled out on first use in each module and defined in the <a href="glossary.html">glossary</a>.</li>
+<li><strong>Rates</strong> are per annum unless stated. "bp" means basis point (0.01%).</li>
+<li><strong>Prices</strong> of bonds are per 100 of face value unless stated.</li>
+<li><strong>Boxes:</strong> blue callouts give context; amber "beginner question" boxes answer the questions newcomers actually ask; green "worked example" boxes show arithmetic step by step; purple boxes connect the topic to the market data platform.</li>
+<li><strong>Offline:</strong> the site is plain HTML, one stylesheet and two small scripts. It needs no build step and no internet connection; external links are for further reading only.</li>
+<li><strong>Dates:</strong> regulatory status statements are dated 28 November 2026.</li>
+</ul>
+</article>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利率衍生品与收益率曲线 &middot; 市场数据教程</title>
+<meta name="description" content="附完整现金流的利率互换（企业、银行资产负债管理、交易商）、OIS、基差互换和交叉货币互换、远期利率协议、ASX 期货、利率上限、下限和互换期权；然后是曲线构建：支点、自举法、插值、多曲线框架和 LIBOR 转换。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 8</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m08-interest-rate-derivatives.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#irs">8.1 利率互换</a></li><li><a href="#ois-basis-xccy">8.2 OIS、基差互换与交叉货币互换</a></li><li><a href="#fra-futures">8.3 远期利率协议与期货</a></li><li><a href="#caps-swaptions">8.4 利率上限、下限与互换期权</a></li><li><a href="#curves">8.5 曲线构建</a></li><li><a href="#data-summary">8.6 报什么、什么在变，以及常见错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li class="current"><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 8</p><h1>利率衍生品与收益率曲线</h1><p class="meta only-full"><span>预计阅读时间：19 分钟</span> <span>&middot; 6,851 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>利率互换在一笔名义本金上交换固定利率与浮动利率支付。企业支付固定利率以锁定贷款成本（示例中全包成本为 5.70%）；银行收取固定利率，把固定利率融资转为浮动利率（BBSW + 25 个基点）；交易商居间撮合并对冲净风险。OIS、基差互换、交叉货币互换、远期利率协议、期货、利率上限、下限和互换期权构成完整的工具箱。</p>
+<p>曲线把少量报价转换为每个日期的贴现因子。互换曲线的支点直接来自报价，债券曲线的支点则来自拟合。自举法逐个支点求解，插值填补其间空白并影响远期利率和风险。自 2008 年起，银行使用 OIS 贴现曲线加上按指数划分的预测曲线；LIBOR 已被隔夜利率取代，而澳大利亚保留了经过改革的 BBSW。</p><h3>要点总结</h3><ul><li>IRS 在名义本金上交换固定与浮动支付。支付固定利率的互换把浮动利率贷款变为固定成本（Harbour 的全包成本 5.70%）；收取固定利率的互换把固定利率融资变为浮动（银行的 BBSW + 25 个基点）。</li><li>交易商居间撮合并对冲大量互换的净风险；其每日损益完全取决于互换曲线。</li><li>OIS 以复利隔夜利率为参考并决定贴现；基差互换和交叉货币互换把曲线联系起来；FRA 和期货锁定单个未来期间。</li><li>利率上限、下限和互换期权是利率期权，按期限、到期日、标的期限和行权利率以波动率报价。</li><li>互换曲线的支点是直接报价的工具；债券曲线的支点是拟合的输出。自举法逐个支点求解贴现因子；插值填补空白，并影响远期利率和风险。</li><li>自 2008 年起，银行使用贴现曲线（OIS）和按指数划分的独立预测曲线。LIBOR 已被隔夜无风险利率取代；澳大利亚在 AONIA 之外保留了经过改革的 BBSW。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">利率衍生品让借款人、放款人和银行无需转移任何本金就能重塑自己的利率风险敞口。它们是全球最大的衍生品市场，其报价是收益率曲线的原材料，而收益率曲线几乎为其他一切估值。本模块先讲产品，再讲如何用它们构建曲线。</p>
+
+<h2 id="irs"><span class="secno">8.1</span> 利率互换</h2>
+<p><a class="gl" href="glossary.html#irs" title="在约定期限内，就一笔名义本金交换固定利率与浮动利率支付的协议。名义本金本身不交换。">利率互换（IRS）</a>是在约定期限内，就同一名义本金交换固定利率支付和浮动利率支付的协议。名义本金本身从不交换，只用于计算利息。</p>
+<ul>
+<li><strong>支付方（payer）</strong>支付固定利率、收取浮动利率。利率上升时获益。</li>
+<li><strong>收取方（receiver）</strong>收取固定利率、支付浮动利率。利率下降时获益。</li>
+<li>使互换在起始时价值为零的固定利率就是<a class="gl" href="glossary.html#par-swap-rate" title="使新互换价值为零的固定利率；即各期限报出的利率。">平价互换利率</a>，即屏幕上报出的数字。</li>
+</ul>
+<p>澳元标准惯例：3 年及以内的互换按季度交换、浮动端为 3 个月 BBSW；更长期限的互换按半年交换、浮动端为 6 个月 BBSW。两端均使用 ACT/365 Fixed 和修正顺延。（美元互换现以复利 SOFR 为参考，英镑互换以复利 SONIA 为参考。）</p>
+
+<h3 id="corporate-swap">例 1：企业支付固定利率</h3>
+<div class="example"><h4>Harbour Logistics 锁定贷款成本</h4>
+<p>Harbour Logistics（一家虚构公司）有一笔 1 亿澳元、3 年期、利率为 3 个月 BBSW + 1.50%、按季重置的贷款。它担心利率上升，希望成本固定。于是它与一家银行签订 3 年期互换：Harbour 按季度、就 1 亿澳元<strong>支付固定利率 4.20%</strong>，<strong>收取 3 个月 BBSW</strong>。一个 91 天的季度对应年化比例 91/365 = 0.249315。</p>
+<table class="calc"><thead><tr><th>一个季度的现金流</th><th class="num">BBSW = 3.90% 时</th><th class="num">BBSW = 4.50% 时</th></tr></thead><tbody>
+<tr><td>支付贷款利息：1 亿 &times; (BBSW + 1.50%) &times; 0.249315</td><td class="num">&minus;1,346,301.37</td><td class="num">&minus;1,495,890.41</td></tr>
+<tr><td>支付互换固定端：1 亿 &times; 4.20% &times; 0.249315</td><td class="num">&minus;1,047,123.29</td><td class="num">&minus;1,047,123.29</td></tr>
+<tr><td>收取互换浮动端：1 亿 &times; BBSW &times; 0.249315</td><td class="num">+972,328.77</td><td class="num">+1,121,917.81</td></tr>
+<tr><td>互换净结算（只支付差额）</td><td class="num">&minus;74,794.52</td><td class="num">+74,794.52</td></tr>
+<tr class="total"><td>Harbour 的总成本</td><td class="num">&minus;1,421,095.89</td><td class="num">&minus;1,421,095.89</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>贷款支付的 BBSW 与互换收取的 BBSW 相互抵消。</li>
+<li>剩下的是互换固定利率 4.20% 加贷款利差 1.50% = <strong>5.70% 的全包成本</strong>：无论 BBSW 如何变化，每季度都是 1 亿 &times; 5.70% &times; 0.249315 = 1,421,095.89。</li>
+<li>实践中互换两端轧差，只交换差额。</li>
+</ol>
+<p>现在假设交易刚完成，3 年期互换利率就升至 4.70%。Harbour 在一笔现在需要 4.70% 的互换上只支付 4.20%：它的互换升值了。粗略地说，收益等于利率差乘以互换的年金（贴现后的季度年化比例之和，此处约 2.78 年）：0.50% &times; 2.78 &times; 1 亿 &asymp; <strong>139 万澳元</strong>。另一方的银行损失了同样的金额。这一盯市价值正是平台的互换曲线每晚决定的。</p></div>
+
+<h3 id="bank-alm-swap">例 2：银行为资产负债管理收取固定利率</h3>
+<p>银行需要管理资产与负债之间的利率错配，这称为<a class="gl" href="glossary.html#alm" title="管理银行资产与负债在利率、流动性和币种特征上的错配，常借助互换。">资产负债管理（ALM）</a>。常见情形是银行自己发行的固定利率债券。</p>
+<div class="example"><h4>银行把固定利率债券互换为浮动利率</h4>
+<p>银行发行 5 亿澳元、5 年期、固定票息 4.80%、每半年付息的优先级债券。其资产（企业贷款、浮动利率按揭）赚取的是浮动利率，因此固定利率负债在利率下降时会造成损失。银行签订一笔 5 年期互换：按半年、就 5 亿澳元<strong>收取固定利率 4.55%</strong>，<strong>支付 6 个月 BBSW</strong>。（为简化起见，每半年按恰好半年计。）</p>
+<table class="calc"><thead><tr><th>一个半年期的现金流（BBSW 4.10%）</th><th class="num">澳元</th></tr></thead><tbody>
+<tr><td>支付债券票息：5 亿 &times; 4.80% / 2</td><td class="num">&minus;12,000,000</td></tr>
+<tr><td>收取互换固定端：5 亿 &times; 4.55% / 2</td><td class="num">+11,375,000</td></tr>
+<tr><td>支付互换浮动端：5 亿 &times; 4.10% / 2</td><td class="num">&minus;10,250,000</td></tr>
+<tr class="total"><td>净成本</td><td class="num">&minus;10,875,000</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>支付的固定票息（4.80%）大部分被收取的固定利率（4.55%）抵消，每年剩下 0.25%。</li>
+<li>净成本为 6 个月 BBSW + 0.25%：(4.10% + 0.25%) &times; 5 亿 / 2 = 10,875,000。银行把固定利率融资转为 BBSW + 25 个基点的浮动利率融资，与其浮动利率资产相匹配。</li>
+</ol>
+<p>银行收取固定利率还有第二个 ALM 原因。其融资中很大一部分（几乎不付息的交易账户存款和股东权益）在利率变动时不会重新定价，表现得像固定利率融资。为了避免净利息收入随每次利率变动而波动，澳大利亚银行把这些余额投资于滚动的收取固定利率互换梯队（通常 3 至 5 年），称为“复制组合”。这些对冲规模很大，位于银行账簿中，这就是银行资金部是互换曲线主要使用方的原因。</p></div>
+
+<h3 id="dealer-swap">例 3：居中的交易商</h3>
+<p>与 Harbour 交易的交易商银行不想承担利率风险，于是寻找一笔对冲交易。</p>
+<figure class="figure">
+<svg viewBox="0 0 760 210" role="img" aria-label="互换现金流：企业向交易商支付固定利率 4.22% 并收取 BBSW；交易商向另一家银行支付固定利率 4.18% 并收取 BBSW">
+<defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ah8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker><marker id="ah8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-g"/></marker></defs>
+<rect class="box-a" x="20" y="70" width="170" height="70" rx="8"/><text x="105" y="98" text-anchor="middle" class="lbl-b">Harbour Logistics</text><text x="105" y="118" text-anchor="middle" class="lbl-s">支付固定（对冲贷款）</text>
+<rect class="box-w" x="295" y="70" width="170" height="70" rx="8"/><text x="380" y="98" text-anchor="middle" class="lbl-b">交易商</text><text x="380" y="118" text-anchor="middle" class="lbl-s">赚 4 个基点，风险持平</text>
+<rect class="box-g" x="570" y="70" width="170" height="70" rx="8"/><text x="655" y="98" text-anchor="middle" class="lbl-b">银行资金部 / 其他交易商</text><text x="655" y="118" text-anchor="middle" class="lbl-s">收取固定（ALM）</text>
+<path class="arrow-a" d="M190 88 H292" marker-end="url(#ah8a)"/><text x="241" y="80" text-anchor="middle" class="lbl-s">固定 4.22%</text>
+<path class="arrow-g" d="M293 124 H192" marker-end="url(#ah8g)"/><text x="241" y="142" text-anchor="middle" class="lbl-s">3 个月 BBSW</text>
+<path class="arrow-a" d="M465 88 H567" marker-end="url(#ah8a)"/><text x="516" y="80" text-anchor="middle" class="lbl-s">固定 4.18%</text>
+<path class="arrow-g" d="M568 124 H467" marker-end="url(#ah8g)"/><text x="516" y="142" text-anchor="middle" class="lbl-s">3 个月 BBSW</text>
+<text x="380" y="190" text-anchor="middle" class="lbl-s muted">对交易商而言，BBSW 一进一出相互抵消；它保留 4.22% &minus; 4.18% = 每年 4 个基点，1 亿澳元每年 40,000 澳元。</text>
+</svg>
+<figcaption>交易商居间撮合两笔互换。利率为示意。</figcaption></figure>
+<p>现实中两笔交易很少完全匹配（日期、名义本金或期限不同），所以交易商经营一个由大量互换组成的账簿，沿曲线逐个分段，用其他互换或期货对冲净风险。互换账簿的每日损益完全取决于市场数据平台发布的互换曲线。一笔 3 年期、1 亿澳元的互换 DV01 约为 27,800 澳元：3 年期互换利率出现 1 个基点的错误，就会让价值偏差这么多。</p>
+<div class="bq"><p class="bq-q">支付方和收取方，谁是对的？</p><p>在起始时谁都不对也都不错。平价互换利率的设定，使预期浮动支付（来自市场的远期曲线）与固定支付价值相等。此后，谁猜对了利率方向谁就获益。但大多数使用者是在对冲而不是押注：Harbour 想要确定性，银行想匹配其浮动利率资产。</p></div>
+
+<h2 id="ois-basis-xccy"><span class="secno">8.2</span> OIS、基差互换与交叉货币互换</h2>
+<ul>
+<li><a class="gl" href="glossary.html#ois" title="以固定利率交换复利隔夜利率（AONIA、SOFR、SONIA、€STR）的互换。用于反映政策预期和贴现。">隔夜指数互换（OIS）</a>在一个期间内以固定利率交换复利隔夜利率（澳元为 AONIA，美元为 SOFR，英镑为 SONIA）。OIS 利率反映市场对现金利率路径的预期，也是有抵押衍生品的贴现利率（见下文）。</li>
+<li><a class="gl" href="glossary.html#basis-swap" title="交换两个浮动利率（例如 3 个月与 6 个月 BBSW）的互换，以加在一端的利差报价。">基差互换</a>交换两个浮动利率，例如 3 个月 BBSW 对 6 个月 BBSW 加利差，或 3 个月 BBSW 对复利 AONIA 加利差。利差之所以存在，是因为不同指数包含的信用和期限溢价不同。它以基点报价，是曲线构建的独立输入。</li>
+<li><a class="gl" href="glossary.html#xccy" title="交换两种货币的利息，并在起始和到期时交换名义本金的互换。">交叉货币互换</a>交换两种货币的利息，并在起始和到期时交换名义本金本身。澳大利亚银行大量以美元和欧元融资，再通过这种方式换回澳元。其价格以<a class="gl" href="glossary.html#xccy-basis" title="加在交叉货币互换一端的利差，反映各币种融资的供求。">交叉货币基差</a>报价，即加在其中一端上的利差，反映各币种融资的供求。</li>
+</ul>
+
+<h2 id="fra-futures"><span class="secno">8.3</span> 远期利率协议与期货</h2>
+<p><a class="gl" href="glossary.html#fra" title="锁定未来单个期间利率的合约，在期间开始时按定盘值以现金结算。">远期利率协议（FRA）</a>锁定未来某一个期间的利率。“3x6” FRA 覆盖从现在起第 3 个月至第 6 个月的期间。在该期间开始时，把约定利率与定盘值（3 个月 BBSW）比较，差额以现金结算，并贴现到结算日。</p>
+<div class="example"><h4>3x6 FRA 的结算</h4>
+<p>一位借款人买入 5000 万澳元、利率 4.40% 的 3x6 FRA。三个月后，3 个月 BBSW 定盘为 4.60%，期间为 91 天。</p>
+<ol class="steps">
+<li>利率差：4.60% &minus; 4.40% = 0.20%。</li>
+<li>该期间的利息差：50,000,000 &times; 0.0020 &times; 91/365 = 24,931.51。</li>
+<li>由于在期间开始时支付，需按定盘利率贴现：24,931.51 / (1 + 0.046 &times; 91/365) = <strong>24,648.82 澳元</strong>，由借款人收取，抵消其借款成本的上升。</li>
+</ol></div>
+<p>交易所交易的期货用标准化合约和每日保证金完成同样的工作：</p>
+<table>
+<thead><tr><th>ASX 合约</th><th>报价方式</th><th>结算依据</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>30 天银行间现金利率期货</td><td>100 &minus; 当月平均现金利率</td><td>月平均现金利率</td><td>RBA 预期、OIS 曲线前端</td></tr>
+<tr><td>90 天银行票据期货</td><td>100 &minus; 收益率</td><td>到期时的 3 个月 BBSW（3、6、9、12 月周期加连续月份）</td><td>3 个月远期利率；BBSW 曲线前端</td></tr>
+<tr><td>3 年期国债期货</td><td>100 &minus; 收益率</td><td>以一篮子 ACGB 的平均收益率、套用到票息 6% 的名义债券上进行现金结算</td><td>对冲 2&ndash;4 年期利率风险</td></tr>
+<tr><td>10 年期国债期货</td><td>100 &minus; 收益率</td><td>原理相同，10 年期一篮子</td><td>对冲长端利率风险</td></tr>
+</tbody></table>
+<div class="example"><h4>为 ASX 3 年期国债期货价格估值</h4>
+<p>价格 96.20 表示收益率为 100 &minus; 96.20 = 3.80%。合约价值等于一只面值 10 万澳元、票息 6%（每半年 3%）、剩余 6 个半年的名义债券在该收益率下的价格。</p>
+<ol class="steps">
+<li>半年收益率 <var>i</var> = 3.80 / 200 = 0.019；每半年贴现因子 <var>v</var> = 1 / 1.019。</li>
+<li>价值 = 1,000 &times; [3 &times; (1 &minus; <var>v</var><sup>6</sup>) / <var>i</var> + 100 &times; <var>v</var><sup>6</sup>] = <strong>106,182.42 澳元</strong>。</li>
+<li>价格为 96.21（收益率 3.79%）时价值为 106,211.57 澳元，所以一个最小变动价位（0.01）约值 <strong>29.15 澳元</strong>。10 年期合约在收益率 4.40% 时一个最小变动价位约值 86 澳元。</li>
+</ol></div>
+<p>ASX 的期货结算价是市场数据平台的权威市场数据，也是澳元曲线中流动性最好的观测值之一。</p>
+
+<h2 id="caps-swaptions"><span class="secno">8.4</span> 利率上限、下限与互换期权</h2>
+<p>这些是利率期权。模块 13 讲解期权理论，这里介绍产品。</p>
+<ul>
+<li><a class="gl" href="glossary.html#cap" title="一系列期权（caplet），在每个重置日浮动利率高于行权利率时支付。">利率上限（cap）</a>由一系列期权（caplet，每个重置期一个）组成，在浮动利率高于行权利率时支付。持有 BBSW 贷款的借款人买入 5% 的利率上限后，最多支付 5% 加利差。如果某个 91 天季度 BBSW 定盘为 5.50%，名义本金 1 亿澳元，则该 caplet 支付 1 亿 &times; 0.50% &times; 91/365 = 124,657.53 澳元。</li>
+<li><a class="gl" href="glossary.html#floor" title="一系列期权（floorlet），在浮动利率低于行权利率时支付。">利率下限（floor）</a>与之相反：在利率低于行权利率时支付。浮息债投资者可能买入下限；借款人可能卖出下限来支付上限的费用（两者组合即利率区间，collar）。</li>
+<li><a class="gl" href="glossary.html#swaption" title="在未来某日按约定固定利率进入利率互换的期权。支付方互换期权赋予支付固定利率的权利，收取方互换期权赋予收取固定利率的权利。">互换期权（swaption）</a>是在未来某日按约定固定利率进入互换的期权。<strong>支付方互换期权</strong>赋予支付固定利率的权利（利率上升时有价值）；<strong>收取方互换期权</strong>赋予收取固定利率的权利。互换期权以到期期限和标的互换期限描述：“1y5y”或“1y&times;5y”是 1 年后到期、标的为 5 年期互换的期权。</li>
+</ul>
+<p>利率上限、下限和互换期权以波动率而非价格报价。利率市场越来越多地以每年基点表示的“正态”波动率而不是百分比（对数正态）波动率报价，因为利率可能接近零甚至为负。利率上限按期限和行权利率报价；互换期权按到期期限与标的期限组成的网格（“矩阵”）报价，再加上行权利率维度（“立方”）。网格中的每一点都是市场数据平台的一个键。</p>
+
+<h2 id="curves"><span class="secno">8.5</span> 曲线构建</h2>
+<p>收益率曲线为某一币种、某一类利率在未来每个日期给出贴现因子（或零息利率）。市场只对少数几个期限的少数工具报价，曲线构建把这些报价转化为一条连续的曲线。</p>
+<h3 id="pillars">支点：报价支点与拟合支点</h3>
+<p><a class="gl" href="glossary.html#pillar" title="曲线与市场数据挂钩的期限：互换曲线直接对应报价，债券曲线则是拟合模型的输出。">支点</a>是曲线与市场数据挂钩的期限。有两种截然不同的情况：</p>
+<ul>
+<li><strong>互换曲线：支点直接来自报价。</strong>市场对标准期限（1、2、3、4、5、7、10、15、20、30 年）报出平价互换利率，短端另有存款利率或 BBSW 定盘值以及期货或 FRA。每个报价都是流动性好的标准工具。曲线构建时要精确复现每个报价，因此每个支点对应一个报价，市场数据平台逐个检查这些报价。</li>
+<li><strong>债券曲线：支点来自拟合。</strong>政府债券的到期日和票息不规则，每只都有自己的特点（新券溢价、回购特殊性）。不存在“5 年期 ACGB”的报价，只有比如 4.4 年和 5.6 年后到期的债券。因此要同时用许多债券收益率拟合一条平滑曲线（例如样条或 Nelson-Siegel-Svensson 模型），使定价误差最小。拟合得到的 5 年期点是拟合的输出，而不是观测值；个别债券不会恰好落在曲线上。</li>
+</ul>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>对于互换曲线，市场数据平台验证输入报价，曲线是这些报价的确定性变换。对于债券曲线，市场数据平台验证债券价格，而拟合曲线需要自己的检查：每只债券的拟合残差（偏离曲线很远的债券要么定价错误，要么有特殊性），以及拟合曲线的平滑度。</p></div>
+
+<h3 id="bootstrapping">自举法</h3>
+<p><a class="gl" href="glossary.html#bootstrapping" title="从短到长逐个支点求解贴现因子、使每个报价工具都被精确复现的曲线构建方法。">自举法（bootstrapping）</a>从短到长、一次一个支点地求解贴现因子，依次使用每个报价工具和已经求得的贴现因子。</p>
+<div class="example"><h4>由三个年付平价互换利率自举</h4>
+<p>为使计算清晰，假设固定端按年支付，平价互换利率为 4.00%（1 年）、4.20%（2 年）和 4.35%（3 年）。平价互换的固定端加上名义本金偿还的价值恰好为 1（相当于一只平价债券），因此对于 <var>n</var> 年期平价利率 <var>s</var>：<var>s</var> &times; (DF<sub>1</sub> + &hellip; + DF<sub><var>n</var></sub>) + DF<sub><var>n</var></sub> = 1。</p>
+<ol class="steps">
+<li>1 年：1.04 &times; DF<sub>1</sub> = 1，所以 DF<sub>1</sub> = 1 / 1.04 = <strong>0.961538</strong>。</li>
+<li>2 年：0.042 &times; DF<sub>1</sub> + 1.042 &times; DF<sub>2</sub> = 1，所以 DF<sub>2</sub> = (1 &minus; 0.042 &times; 0.961538) / 1.042 = <strong>0.920936</strong>。</li>
+<li>3 年：0.0435 &times; (DF<sub>1</sub> + DF<sub>2</sub>) + 1.0435 &times; DF<sub>3</sub> = 1，所以 DF<sub>3</sub> = (1 &minus; 0.0435 &times; 1.882474) / 1.0435 = <strong>0.879839</strong>。</li>
+<li>零息利率（年复利），<var>z</var> = DF<sup>&minus;1/<var>n</var></sup> &minus; 1：4.0000%、4.2042%、4.3596%。由于曲线向上倾斜，零息利率高于平价利率。</li>
+<li>第 2 年至第 3 年的隐含 1 年期远期利率为 DF<sub>2</sub> / DF<sub>3</sub> &minus; 1 = <strong>4.67%</strong>。</li>
+</ol>
+<p>验证：把这三个贴现因子代回 3 年期平价互换，恰好得到 4.35%。真实的澳元曲线用季度和半年日程、精确日期和多得多的工具做同样的事；QuantLib 等程序库实现了这一过程。</p></div>
+
+<h3 id="interpolation">支点之间的插值</h3>
+<p>支点之间的曲线由插值方法决定。这一选择比初学者想象的更重要：</p>
+<ul>
+<li><strong>零息利率线性插值</strong>：简单且局部，但远期利率在每个支点处跳变。</li>
+<li><strong>平坦远期</strong>（贴现因子对数的线性插值）：支点之间远期利率恒定；稳健，常用于贴现曲线。</li>
+<li><strong>三次样条</strong>：平滑，但一个支点的变化会波及整条曲线，而且可能过冲。</li>
+<li><strong>单调或单调凸方法</strong>：平滑且不过冲；在生产中广泛使用。</li>
+</ul>
+<div class="widget" data-widget="yield-curve"></div>
+<p>插值还解释了市场数据团队常遇到的一个意外：如果插值方法是非局部的，一个错误的支点报价可能改变期限与该支点相距甚远的交易的价值。而错误的支点在远期曲线上最为明显，这就是远期利率平滑度是有用的曲线级检查的原因。</p>
+
+<h3 id="multi-curve">贴现曲线与预测曲线：多曲线框架</h3>
+<p>2008 年以前，银行每个币种只用一条基于 LIBOR 工具构建的曲线，既用来预测浮动利率，也用来贴现现金流。金融危机打破了这一做法。隔夜利率与 3 个月或 6 个月银行间利率之间的利差，原本接近于零，变得很大且波动，因为期限银行间拆借明显带有信用和流动性风险。单一曲线再也无法同时为所有工具正确定价。</p>
+<p>业界转向<a class="gl" href="glossary.html#multi-curve" title="用 OIS 曲线贴现、每个浮动指数期限使用独立预测曲线，并以基差相互联系。">多曲线框架</a>：</p>
+<ul>
+<li>一条<strong>贴现曲线</strong>，通常是 OIS 曲线（澳元为 AONIA），因为有抵押衍生品就所交付的现金抵押品赚取隔夜利率。这称为“OIS 贴现”或 CSA 贴现。</li>
+<li>每个指数期限一条<strong>预测（投影）曲线</strong>：3 个月 BBSW 曲线、6 个月 BBSW 曲线等，每条曲线的构建都使以该指数为标的的互换在用 OIS 曲线贴现时恰好为平价。基差互换报价把它们联系起来。</li>
+<li>对于以另一种货币作抵押的交易，使用经交叉货币基差调整的曲线。</li>
+</ul>
+<p>所以“澳元曲线”实际上是一组相互依赖的曲线。对市场数据平台而言，这意味着更多的输入报价（OIS 利率、基差、交叉货币基差）和依赖关系：一个错误的 AONIA OIS 报价会改变贴现曲线，进而改变每一笔有抵押澳元互换的价值。</p>
+
+<h3 id="libor-transition">LIBOR 转换</h3>
+<p>LIBOR（伦敦银行间同业拆借利率）每天根据报价行对自身借款成本的估计而非实际交易确定。在 2012 年的操纵丑闻以及其所衡量的无担保银行间市场萎缩之后，监管机构推动转向基于交易的隔夜无风险利率：</p>
+<ul>
+<li>大多数 LIBOR 期限于 2021 年 12 月 31 日终止。主要美元 LIBOR 期限于 2023 年 6 月 30 日终止，临时性的“合成”美元 LIBOR 于 2024 年 9 月 30 日终止。英镑合成 LIBOR 于 2024 年 3 月终止。</li>
+<li>替代利率：SOFR（美元）、SONIA（英镑）、€STR（欧元，EURIBOR 以改革后的方法继续存在）、TONA（日元）、SARON（瑞士法郎）。</li>
+<li>存量合同改用后备利率。ISDA 2020 年 IBOR 后备议定书把后备利率定义为期末复利隔夜利率加固定的利差调整（五年历史差值中位数）。</li>
+<li>澳大利亚采取“多利率”方式：BBSW 经过改革（自 2018 年起基于交易）并予以保留，与 AONIA 并存，合同中约定由 BBSW 后备至复利 AONIA。</li>
+</ul>
+<p>对市场数据平台而言，这一转换意味着停用旧指数和曲线、引入新指数和曲线（SOFR、SONIA 及其期限变体）、处理期末复利惯例，并为风险和审计保留已停用指数的历史数据。</p>
+
+<h2 id="data-summary"><span class="secno">8.6</span> 报什么、什么在变，以及常见错误</h2>
+<table>
+<thead><tr><th>产品</th><th>报价</th><th>自然键</th></tr></thead>
+<tbody>
+<tr><td>IRS</td><td>平价互换利率，%</td><td>币种 + 指数 + 期限（远期起始的还需起始日）</td></tr>
+<tr><td>OIS</td><td>固定利率，%</td><td>币种 + 隔夜指数 + 期限</td></tr>
+<tr><td>基差互换</td><td>利差，基点</td><td>指数对 + 期限</td></tr>
+<tr><td>交叉货币基差</td><td>利差，基点</td><td>货币对 + 期限</td></tr>
+<tr><td>FRA</td><td>利率，%</td><td>指数 + 起始 x 结束</td></tr>
+<tr><td>期货</td><td>100 &minus; 利率</td><td>合约 + 到期月份</td></tr>
+<tr><td>利率上限和下限</td><td>波动率（正态基点或对数正态 %）</td><td>指数 + 期限 + 行权利率</td></tr>
+<tr><td>互换期权</td><td>波动率</td><td>币种 + 到期期限 + 标的期限 + 行权利率（或 ATM）</td></tr>
+</tbody></table>
+<p>常见错误：曲线其余部分已经变动而某个支点报价陈旧；报价对应了错误的指数（3 个月与 6 个月 BBSW，或把 OIS 误当作 IRS）；同一利率分别以百分比和小数存储；把期货价格存为利率；把正态波动率当作对数正态波动率（60 个基点的正态波动率与 15% 的对数正态波动率可能描述相近的风险，混用是严重错误）；以及用漏掉某个假日的节假日日历构建曲线。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>IRS 在名义本金上交换固定与浮动支付。支付固定利率的互换把浮动利率贷款变为固定成本（Harbour 的全包成本 5.70%）；收取固定利率的互换把固定利率融资变为浮动（银行的 BBSW + 25 个基点）。</li><li>交易商居间撮合并对冲大量互换的净风险；其每日损益完全取决于互换曲线。</li><li>OIS 以复利隔夜利率为参考并决定贴现；基差互换和交叉货币互换把曲线联系起来；FRA 和期货锁定单个未来期间。</li><li>利率上限、下限和互换期权是利率期权，按期限、到期日、标的期限和行权利率以波动率报价。</li><li>互换曲线的支点是直接报价的工具；债券曲线的支点是拟合的输出。自举法逐个支点求解贴现因子；插值填补空白，并影响远期利率和风险。</li><li>自 2008 年起，银行使用贴现曲线（OIS）和按指数划分的独立预测曲线。LIBOR 已被隔夜无风险利率取代；澳大利亚在 AONIA 之外保留了经过改革的 BBSW。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#arrc">替代参考利率委员会（Alternative Reference Rates Committee, ARRC）</a></li><li><a href="glossary.html#annuity">年金（annuity, 互换）</a></li><li><a href="glossary.html#alm">资产负债管理（asset-liability management, ALM）</a></li><li><a href="glossary.html#basis-swap">基差互换（basis swap）</a></li><li><a href="glossary.html#bond-futures">国债期货（bond futures, ASX）</a></li><li><a href="glossary.html#bootstrapping">自举法（bootstrapping）</a></li><li><a href="glossary.html#cap">利率上限（cap）</a></li><li><a href="glossary.html#collar">利率区间（collar）</a></li><li><a href="glossary.html#xccy-basis">交叉货币基差（cross-currency basis）</a></li><li><a href="glossary.html#xccy">交叉货币互换（cross-currency swap）</a></li><li><a href="glossary.html#euribor">EURIBOR</a></li><li><a href="glossary.html#expiry-tenor">到期期限与标的期限（expiry and tenor, 互换期权）</a></li><li><a href="glossary.html#fallback">后备利率（fallback rate）</a></li><li><a href="glossary.html#fitted-curve">拟合曲线（fitted curve）</a></li><li><a href="glossary.html#floor">利率下限（floor）</a></li><li><a href="glossary.html#forward-rate">远期利率（forward rate）</a></li><li><a href="glossary.html#fra">远期利率协议（forward rate agreement, FRA）</a></li><li><a href="glossary.html#ibor">IBOR</a></li><li><a href="glossary.html#irs">利率互换（interest rate swap, IRS）</a></li><li><a href="glossary.html#interpolation">插值（interpolation）</a></li><li><a href="glossary.html#libor">LIBOR</a></li><li><a href="glossary.html#lognormal-vol">对数正态（Black）波动率（lognormal volatility）</a></li><li><a href="glossary.html#multi-curve">多曲线框架（multi-curve framework）</a></li><li><a href="glossary.html#normal-vol">正态波动率（normal volatility）</a></li><li><a href="glossary.html#ois-discounting">OIS（CSA）贴现（OIS discounting）</a></li><li><a href="glossary.html#ois">隔夜指数互换（overnight index swap, OIS）</a></li><li><a href="glossary.html#par-swap-rate">平价互换利率（par swap rate）</a></li><li><a href="glossary.html#payer-receiver">支付方与收取方（payer and receiver, 互换）</a></li><li><a href="glossary.html#pillar">支点（pillar）</a></li><li><a href="glossary.html#replicating-portfolio">复制组合（replicating portfolio）</a></li><li><a href="glossary.html#rfr">无风险利率（risk-free rate, RFR）</a></li><li><a href="glossary.html#swaption">互换期权（swaption）</a></li><li><a href="glossary.html#tick-value">最小变动价位价值（tick value）</a></li><li><a href="glossary.html#yield-curve">收益率曲线（yield curve）</a></li><li><a href="glossary.html#zero-rate">零息利率（zero rate）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>Harbour 就 1 亿澳元支付固定利率 4.20%、收取 BBSW。某个 92 天的季度 BBSW 为 4.80%。互换净支付是多少？由谁支付？</p><details><summary>显示答案</summary><div class="answer">(4.80% &minus; 4.20%) &times; 100,000,000 &times; 92/365 = 151,232.88 澳元，由银行支付给 Harbour（BBSW 高于固定利率，所以 Harbour 收款）。</div></details></li>
+<li><p>为什么拥有大量不付息存款的银行会在互换中收取固定利率？</p><details><summary>显示答案</summary><div class="answer">这些存款在利率变动时不会重新定价，表现得像固定利率融资。通过收取固定利率的互换（复制组合）进行投资，可以锁定稳定回报，使净利息收入免受利率下降影响。</div></details></li>
+<li><p>由 3.00%（1 年）和 3.50%（2 年）的年付平价利率自举求 DF<sub>2</sub>。</p><details><summary>显示答案</summary><div class="answer">DF<sub>1</sub> = 1/1.03 = 0.970874。DF<sub>2</sub> = (1 &minus; 0.035 &times; 0.970874) / 1.035 = 0.933352。</div></details></li>
+<li><p>为什么互换曲线的支点是“报价的”，而债券曲线的支点是“拟合的”？</p><details><summary>显示答案</summary><div class="answer">互换在标准期限交易，所以每个支点都是曲线必须精确复现的流动报价工具。债券到期日不规则且各有特点，在标准期限上恰好没有报价；只能用许多债券拟合一条平滑曲线，支点数值是拟合的输出。</div></details></li>
+<li><p>支付方互换期权与收取方互换期权有何区别？“2y10y”是什么意思？</p><details><summary>显示答案</summary><div class="answer">支付方互换期权是进入支付固定利率互换的权利；收取方互换期权是收取固定利率的权利。“2y10y”是 2 年后到期、标的为 10 年期互换的期权。</div></details></li>
+<li><p>为什么银行从每个币种一条曲线转向独立的贴现曲线和预测曲线？</p><details><summary>显示答案</summary><div class="answer">2008 年后，隔夜利率与期限银行间利率之间的利差变得很大且波动，单一曲线无法为不同指数的工具正确定价。有抵押交易就抵押品赚取隔夜利率，所以用 OIS 曲线贴现，而每个浮动指数需要自己的预测曲线。</div></details></li>
+<li><p>一份 ASX 3 年期国债期货从 96.20 变为 96.15。收益率是上升还是下降？变动多少？200 手多头大约亏损多少？</p><details><summary>显示答案</summary><div class="answer">收益率上升 5 个基点（从 3.80% 升至 3.85%）。按每个最小变动价位约 29 澳元计算，亏损约为 5 &times; 29 &times; 200 &asymp; 29,000 澳元。</div></details></li>
+<li><p>请给出两个理由，说明一个错误的 10 年期互换报价为什么可能改变一笔 6 年期互换的价值。</p><details><summary>显示答案</summary><div class="answer">6 年期利率由 5 年和 7 年支点插值得到，但如果采用非局部插值（样条），10 年期支点会直接影响它；而且自举是顺序进行的，错误的支点会扭曲后续期限所用的贴现因子和远期利率，在某些方法下还会影响相邻期限。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">各币种和指数的互换惯例（付息频率、计息天数惯例、营业日惯例、日历、重置延迟、即期延迟）；曲线定义（每个支点使用的工具、插值方法、贴现曲线、依赖关系）；期货合约规格；期权报价惯例（正态或对数正态波动率）。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">存款利率和定盘值、期货结算价、FRA 利率、各期限平价互换利率、OIS 利率、基差、交叉货币基差、利率上限/下限和互换期权波动率。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">自举得到的贴现因子和零息利率、各指数的远期曲线、拟合的债券曲线及残差、分段互换 DV01、插值得到的波动率曲面和立方。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">曲线报价：曲线 ID（币种 + 指数 + 工具类型）+ 期限 + 快照 + 日期。拟合债券曲线点：曲线 ID + 期限（输出）。互换期权波动率：币种 + 到期期限 + 标的期限 + 行权利率（或相对 ATM 的偏移）+ 快照 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">利率以 % 表示（或小数：保持一致），利差以基点表示，期货以价格点（100 &minus; 利率）表示，波动率以每年基点（正态）或 %（对数正态）表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">以基点计的每个支点日间变动（例如流动性好的澳元互换期限在非议息日为 10 至 15 个基点）；曲线形状（没有不合理的拐折；远期利率在区间内；不出现不合理的负远期利率）；期货与互换和定盘值一致；基差在历史范围内；债券曲线的拟合残差；波动率曲面的套利检查（模块 13）；同一工具两家经纪商报价在容差内。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">支点陈旧；指数期限错误；百分比与小数混淆；期货价格存为利率；正态与对数正态波动率混用；节假日日历错误；依赖曲线的构建顺序错误或使用了不同快照。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统（所有利率交易的估值和损益）、量化平台（曲线构建和分析）、资金部 ALM 和资金转移定价、市场风险（曲线点是核心风险因子）、FRTB GIRR 敏感度、CCP 保证金核对。一个错误的支点会给依赖该曲线的每笔交易定错价。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.asx.com.au/content/dam/asx/participants/derivatives-market/ird/asx24-contract-specifications.pdf" rel="noopener">ASX 24 合约规格</a>——银行票据、现金利率和国债期货（英文）</li>
+<li><a href="https://www.asx.com.au/content/dam/asx/participants/derivatives-market/ird/ird-pricing-guide.pdf" rel="noopener">ASX：利率衍生品定价指南</a>——期货定价公式与最小变动价位价值（英文）</li>
+<li><a href="https://www.rba.gov.au/statistics/cash-rate/" rel="noopener">RBA：现金利率</a>——OIS 所用的 AONIA 历史（英文）</li>
+<li><a href="https://www.newyorkfed.org/arrc" rel="noopener">替代参考利率委员会（ARRC）</a>——美国从 LIBOR 向 SOFR 的转换（英文）</li>
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a>——2020 年 IBOR 后备议定书和互换定义（英文）</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib 文档</a>——开源的曲线自举与插值（英文）</li>
+<li><a href="https://www.bankofengland.co.uk/markets/sonia-benchmark" rel="noopener">英格兰银行：SONIA</a>——英镑 LIBOR 的替代利率（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m07-money-markets.html"><small>上一章</small>模块 7: 货币市场</a><a class="next" href="m09-foreign-exchange.html"><small>下一章</small>模块 9: 外汇</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets.js"></script>
+</body>
+</html>

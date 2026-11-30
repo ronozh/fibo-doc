@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>估值与独立价格核验 &middot; 市场数据教程</title>
+<meta name="description" content="盯市与盯模型；第一、二、三层级公允价值层级；独立价格核验与产品控制；审慎估值；为什么不能简单信任供应商价格；以及违规交易员案例在陈旧和错误估值方面的教训。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-c">第三部分：银行如何使用数据</a> <span>&rsaquo;</span> <span aria-current="page">模块 16</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m16-valuation-ipv.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#mtm-mtmodel">16.1 盯市与盯模型</a></li><li><a href="#hierarchy">16.2 公允价值层级：第一、二、三层级</a></li><li><a href="#product-control">16.3 产品控制与独立价格核验</a></li><li><a href="#prudent-valuation">16.4 审慎估值</a></li><li><a href="#vendor-trust">16.5 为什么银行不能简单信任供应商价格</a></li><li><a href="#rogue-traders">16.6 违规交易员与错误估值案例的教训</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li class="current"><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第三部分：银行如何使用数据 &middot; 模块 16</p><h1>估值与独立价格核验</h1><p class="meta only-full"><span>预计阅读时间：11 分钟</span> <span>&middot; 3,994 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>价格可观测时，头寸按市场价格估值（盯市），否则按模型估值（盯模型）。第一、二、三层级公允价值层级按输入的可观测程度对估值分类，第三层级需要额外披露和准备金。</p>
+<p>产品控制部门签核损益、执行独立价格核验（差异 = 输入差 &times; 敏感度）、计提估值准备并作出审慎估值调整，这些都需要来源数量、离散度和陈旧性等信息，而不仅仅是一个黄金价格。供应商价格仍需核验；澳大利亚国民银行的外汇期权亏损、2008 年瑞士信贷以及“伦敦鲸”等错误估值案例表明，受交易员影响的、陈旧的或位于价差有利边缘的估值会掩盖亏损。</p><h3>要点总结</h3><ul><li>价格可观测时头寸盯市估值，否则盯模型估值；可靠性取决于模型输入的可观测程度。</li><li>第一、二、三层级按重要输入的可观测程度对公允价值分类；第三层级需要额外披露、准备金和首日损益限制。</li><li>产品控制部门签核损益、执行独立价格核验、计提估值准备并确定公允价值层级；IPV 差异 = 输入差 &times; 敏感度。</li><li>审慎估值针对价格不确定性、平仓成本、模型风险和集中度作出调整；其输入是来源数量、离散度和陈旧性。</li><li>供应商价格需要核验：供应商免除责任、共享贡献者、使用模型，也会出错。</li><li>违规交易员和错误估值案例（澳大利亚国民银行、瑞士信贷、伦敦鲸）显示了受交易员影响的、陈旧的或位于价差边缘的估值的危险。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">银行公布的利润、它的资本以及交易员的奖金，都建立在它每晚为头寸确定的价值之上。因此估值由独立于交易员的职能部门控制，而市场数据平台是其主要的证据来源。本模块讲解该职能部门做什么，以及为什么它需要市场数据平台保存来源、历史和审计轨迹，而不仅仅是一个“正确”的价格。</p>
+
+<h2 id="mtm-mtmodel"><span class="secno">16.1</span> 盯市与盯模型</h2>
+<ul>
+<li><a class="gl" href="glossary.html#mark-to-market" title="按当前可观测的市场价格为头寸估值。">盯市</a>：按可观测的市场价格为头寸估值，例如按收盘价为 ASX 上市股票估值，或按结算价为期货合约估值。</li>
+<li><a class="gl" href="glossary.html#mark-to-model" title="在没有直接市场价格时，用以市场数据为输入的模型为头寸估值。">盯模型</a>：用以市场数据为输入的模型估值，例如用自举曲线为互换估值，用波动率曲面为期权估值，用利差曲线为低流动性债券估值。银行的大部分衍生品是盯模型估值的。</li>
+</ul>
+<p>两者之间是一个连续谱，而非非此即彼。使用流动性好、直接报价的互换利率进行盯模型估值的互换，几乎和市场价格一样可靠；而使用外推波动率校准的模型来估值的 20 年期奇异期权则不然。</p>
+
+<h2 id="hierarchy"><span class="secno">16.2</span> 公允价值层级：第一、二、三层级</h2>
+<p>会计准则（IFRS 13，在澳大利亚采纳为 AASB 13；美国为 ASC 820）要求银行按输入的可观测程度对公允价值计量进行分类，并在财务报表中披露合计数。</p>
+<table>
+<thead><tr><th>层级</th><th>定义</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#level1" title="来自相同工具在活跃市场中未经调整报价的公允价值。">第一层级</a></td><td>相同工具在活跃市场中未经调整的报价</td><td>上市股票；交易所交易期货；新券政府债券</td></tr>
+<tr><td><a class="gl" href="glossary.html#level2" title="来自第一层级报价以外的可观测输入（如曲线和可比价格）的公允价值。">第二层级</a></td><td>第一层级报价以外、可直接或间接观测的输入</td><td>以流动曲线估值的普通互换；外汇远期；大多数以交易商报价或可比债券定价的公司债；有波动率报价的平值期权</td></tr>
+<tr><td><a class="gl" href="glossary.html#level3" title="很大程度上依赖不可观测输入的公允价值。">第三层级</a></td><td>某个重要输入不可观测</td><td>使用外推波动率或相关性的长期或奇异期权；低流动性证券化产品；困境债务；私募股权</td></tr>
+</tbody></table>
+<p>层级由对估值有重要影响的输入中最不可观测的那一个决定。第三层级头寸受到额外审查：敏感度披露、模型准备金，以及（根据 IFRS 9）新的第三层级交易产生的利润，除非有可观测输入支持，一般不能在首日确认。</p>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>可观测性是市场数据的一种属性。要给头寸分级，财务部门需要知道每个输入在估值日或其附近是否有真实报价或成交、有多少、来自哪里。为每个数据点保存来源数量、报价类型和陈旧性的市场数据平台可以直接提供这些证据；只保存黄金价格的平台则做不到。</p></div>
+
+<h2 id="product-control"><span class="secno">16.3</span> 产品控制与独立价格核验</h2>
+<p><a class="gl" href="glossary.html#product-control" title="独立于前台、负责官方损益、独立价格核验、准备金和公允价值层级的财务职能部门。">产品控制</a>（也称估值控制）是负责交易业务官方损益和资产负债表价值的财务职能部门。它独立于前台，通常向首席财务官汇报。其核心工作包括：</p>
+<ol>
+<li><strong>每日损益签核</strong>：审核并解释每个交易台的损益（模块 15）。</li>
+<li><strong><a class="gl" href="glossary.html#ipv" title="定期把用于估值的价格和输入与独立来源比较，并对超出容差的差异进行调整。">独立价格核验（IPV）</a></strong>：把用于估值的价格和模型输入与独立来源比较，至少每月一次（对流动性好、金额重大的头寸每天进行），并修正超出容差的差异。</li>
+<li><strong>估值调整与准备金</strong>：买卖价差（平仓）准备、模型风险准备、集中度和流动性准备、首日损益递延。</li>
+<li><strong>公允价值分级</strong>与披露。</li>
+<li>用于监管资本的<strong>审慎估值</strong>（见下文）。</li>
+</ol>
+<p>如果前台提供自己的日终估值，IPV 就检验这些估值。如果市场数据平台直接向估值环节提供独立的黄金价格，IPV 就检验这些来源的质量以及剩余由交易员估值的输入（通常是低流动性的那些）。无论哪种情况，证据都在市场数据平台中。</p>
+<div class="example"><h4>债券和波动率的 IPV 差异</h4>
+<p><strong>债券。</strong>交易台持有 4000 万澳元某州政府债券，估值为 101.20。三个独立来源给出 100.80、100.85 和 100.90，共识价为 100.85。该流动性类别的 IPV 价格容差为 0.25。</p>
+<ol class="steps">
+<li>差额 = 101.20 &minus; 100.85 = 0.35，超出 0.25 的容差。</li>
+<li>差异 = 0.35 / 100 &times; 40,000,000 = <strong>140,000 澳元</strong>高估。</li>
+<li>产品控制部门对该交易台损益入账 &minus;140,000 澳元的调整，并要求交易台解释其估值。</li>
+</ol>
+<p><strong>波动率。</strong>某互换期权账簿以 92 个基点的 1y10y 正态波动率估值，经纪商共识为 88 个基点。该账簿对这一点的 Vega 为每 1 个基点正态波动率 25,000 澳元。</p>
+<ol class="steps">
+<li>差额 = 4 个基点的波动率。</li>
+<li>差异 = 4 &times; 25,000 = <strong>100,000 澳元</strong>。</li>
+</ol>
+<p>IPV 差异等于价格或输入的差额乘以头寸对它的敏感度。这就是 IPV 既需要市场数据、又需要风险敏感度的原因。</p></div>
+
+<h2 id="prudent-valuation"><span class="secno">16.4</span> 审慎估值</h2>
+<p>公允价值是最佳估计，而监管机构还想知道它可能错得有多离谱。巴塞尔框架的<a class="gl" href="glossary.html#prudent-valuation" title="考虑估值不确定性、通过减少资本的调整对头寸保守估值的监管要求（巴塞尔 CAP50；欧盟 AVA）。">审慎估值</a>指引（CAP50 章）要求银行拥有稳健的估值体系，并对流动性较差的头寸作出调整。欧盟把这一点明确为从资本中扣除的额外估值调整（AVA）。在澳大利亚，APRA 的市场风险标准（APS 116）要求把交易账簿头寸的审慎估值做法纳入交易账簿政策。</p>
+<p>估值不确定性的典型来源，每项都是单独的调整：</p>
+<ul>
+<li><strong>市场价格不确定性</strong>：各来源之间合理价格的范围。</li>
+<li><strong>平仓成本</strong>：退出时需支付的买卖价差。</li>
+<li><strong>模型风险</strong>：合理的替代模型或校准所得价值的范围。</li>
+<li><strong>集中头寸</strong>：规模太大、无法按报价退出的头寸。</li>
+<li>其他：未赚取的信用利差、融资成本、未来管理成本。</li>
+</ul>
+<div class="example"><h4>市场价格不确定性调整</h4>
+<p>同样是 4000 万澳元的债券头寸，按共识中间价 100.85 估值。独立来源的范围为 100.80 至 100.90。银行的方法把审慎价值定为有 90% 把握能够退出的价位，此处估计为 100.80。</p>
+<ol class="steps">
+<li>调整 = (100.85 &minus; 100.80) / 100 &times; 40,000,000 = <strong>20,000 澳元</strong>。</li>
+<li>来源离散度越大，调整越大。只有一个陈旧来源的头寸会被计提很大的调整，或者需要专家判断的价格区间。</li>
+</ol></div>
+<p>输入同样是市场数据：来源数量、离散度和数据的新旧程度。</p>
+
+<h2 id="vendor-trust"><span class="secno">16.5</span> 为什么银行不能简单信任供应商价格</h2>
+<div class="bq"><p class="bq-q">既然我们花钱买最好的供应商，为什么还要检查它们的价格？</p><ul>
+<li>供应商合同免除了其责任。签署财务报表和监管报表的是银行，而不是供应商。</li>
+<li>监管机构和审计师要求银行证明自己进行了独立核验并理解其估值输入，而不是把这一判断外包出去。</li>
+<li>供应商往往使用相同的交易商贡献数据，所以两家供应商一致的证据力度比看上去弱。供应商甚至可能使用银行自己贡献的报价。</li>
+<li>评估价是模型，可能在快速变动的市场中滞后，或跟随糟糕的可比工具（模块 4）。</li>
+<li>供应商也会出错：陈旧值、映射错误、单位错误、遗漏公司行动。</li>
+<li>对于低流动性头寸，银行可能掌握比供应商更好的信息（自身成交、客户询价）。</li>
+</ul></div>
+
+<h2 id="rogue-traders"><span class="secno">16.6</span> 违规交易员与错误估值案例的教训</h2>
+<p>历史上几起最大的交易亏损中，价格之所以错误，是因为与之有利害关系的人设定或影响了它们，或者没有人检查它们是否在变化。</p>
+<table>
+<thead><tr><th>案例</th><th>发生了什么</th><th>市场数据方面的教训</th></tr></thead>
+<tbody>
+<tr><td>澳大利亚国民银行，外汇期权，2004 年</td><td>四名交易员的亏损扩大到约 3.6 亿澳元。普华永道和 APRA 的调查发现，亏损是通过虚假交易以及利用头寸重估流程的漏洞而被隐藏的，而反复出现的超限也未得到处理。</td><td>重估输入必须独立于交易员，控制措施必须对发现的问题采取行动。此后 APRA 加强了对银行市场风险实践的监管。</td></tr>
+<tr><td>瑞士信贷，2008 年</td><td>结构性信用交易员在市场下跌时高估了次级抵押贷款支持债券头寸的价值；该行减记约 26.5 亿美元，几名资深交易员后来承认伪造价格。</td><td>低流动性头寸需要独立来源和价格区间，而不是交易员估值；市场下跌时错误估值的动机最强。</td></tr>
+<tr><td>摩根大通“伦敦鲸”，2012 年</td><td>首席投资办公室的信用衍生品组合亏损约 62 亿美元。美国参议院调查发现，头寸按买卖价差内的有利价位而非中间价估值，低估了亏损，而估值控制小组未能有效质疑这些估值。</td><td>在价差内估值可能在大额头寸上掩盖巨额亏损；IPV 必须检验估值在价差中的位置，集中度调整也很重要。</td></tr>
+<tr><td>巴林银行（1995 年）、法国兴业银行（2008 年）、瑞银（2011 年）</td><td>未经授权的头寸被隐藏在错误账户中或用虚假交易抵销；损失分别约为 8.27 亿英镑、49 亿欧元和 23 亿美元。</td><td>主要不是价格错误，但属于同一类控制：把头寸、交易和损益与市场数据进行独立核对，并调查“过于平滑”的损益。</td></tr>
+</tbody></table>
+<p>有两种模式值得在设计时考虑：停止变化的价格（陈旧估值与错误估值一样能有效地掩盖亏损），以及始终处于区间有利边缘的估值。市场数据平台可以从其历史数据中发现这两种模式。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>价格可观测时头寸盯市估值，否则盯模型估值；可靠性取决于模型输入的可观测程度。</li><li>第一、二、三层级按重要输入的可观测程度对公允价值分类；第三层级需要额外披露、准备金和首日损益限制。</li><li>产品控制部门签核损益、执行独立价格核验、计提估值准备并确定公允价值层级；IPV 差异 = 输入差 &times; 敏感度。</li><li>审慎估值针对价格不确定性、平仓成本、模型风险和集中度作出调整；其输入是来源数量、离散度和陈旧性。</li><li>供应商价格需要核验：供应商免除责任、共享贡献者、使用模型，也会出错。</li><li>违规交易员和错误估值案例（澳大利亚国民银行、瑞士信贷、伦敦鲸）显示了受交易员影响的、陈旧的或位于价差边缘的估值的危险。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#ava">额外估值调整（additional valuation adjustment, AVA）</a></li><li><a href="glossary.html#close-out-cost">平仓成本（close-out cost）</a></li><li><a href="glossary.html#concentration-adjustment">集中度调整（concentration adjustment）</a></li><li><a href="glossary.html#consensus-price">共识价格（consensus price）</a></li><li><a href="glossary.html#day-one-pnl">首日损益递延（day-one P&amp;L deferral）</a></li><li><a href="glossary.html#fair-value-hierarchy">公允价值层级（fair value hierarchy）</a></li><li><a href="glossary.html#ipv">独立价格核验（independent price verification, IPV）</a></li><li><a href="glossary.html#ipv-variance">IPV 差异（IPV variance）</a></li><li><a href="glossary.html#level1">第一层级（Level 1）</a></li><li><a href="glossary.html#level2">第二层级（Level 2）</a></li><li><a href="glossary.html#level3">第三层级（Level 3）</a></li><li><a href="glossary.html#mark-to-market">盯市（mark-to-market, MTM）</a></li><li><a href="glossary.html#mark-to-model">盯模型（mark-to-model）</a></li><li><a href="glossary.html#product-control">产品控制（product control, 估值控制）</a></li><li><a href="glossary.html#prudent-valuation">审慎估值（prudent valuation）</a></li><li><a href="glossary.html#valuation-reserve">估值准备（valuation reserve, 调整）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>按公允价值层级分类：一只 ASX 上市股票；一笔 5 年期澳元互换；一个价值取决于外推的长期波动率和相关性的 25 年期 USD/JPY 期权。</p><details><summary>显示答案</summary><div class="answer">第一层级；第二层级（互换曲线输入可观测）；第三层级（重要输入不可观测）。</div></details></li>
+<li><p>某交易员把 2500 万澳元某债券估值为 98.60，独立共识价为 98.20，容差为 0.30。IPV 差异是多少？是否超出容差？</p><details><summary>显示答案</summary><div class="answer">差额 0.40，超出 0.30 的容差。差异 = 0.40 / 100 &times; 25,000,000 = 100,000 澳元高估。</div></details></li>
+<li><p>为什么 IPV 除了市场数据还需要风险敏感度？</p><details><summary>显示答案</summary><div class="answer">输入差额的财务影响等于差额乘以头寸对该输入的敏感度（例如对某个波动率点的 Vega、对某个曲线点的 DV01）。</div></details></li>
+<li><p>请给出三个银行不能简单依赖顶级供应商价格的理由。</p><details><summary>显示答案</summary><div class="answer">任意三个：供应商免除责任；监管机构和审计师要求独立核验；供应商共享贡献者，所以一致性只是弱证据；评估价是可能滞后的模型；供应商错误（陈旧、映射、单位）；银行对低流动性头寸可能掌握更好的信息。</div></details></li>
+<li><p>伦敦鲸案例表明哪种市场数据模式可能掩盖亏损？</p><details><summary>显示答案</summary><div class="answer">把大额头寸按买卖价差内的有利价位而非中间价估值。每个估值看起来都说得过去，但在规模巨大的头寸上，差额非常大。</div></details></li>
+<li><p>为什么一个从不变化的价格是一种风险，即使它最初设定时是正确的？</p><details><summary>显示答案</summary><div class="answer">陈旧的价格不再反映市场变动，所以在价格更新之前亏损（或收益）都被掩盖。陈旧性检查会把价格的变动与相关市场的变动进行比较。</div></details></li>
+<li><p>市场价格不确定性调整需要哪些市场数据？</p><details><summary>显示答案</summary><div class="answer">每个输入的全部独立价格（来源数量、各自数值和离散度）、它们的报价类型以及新旧程度或陈旧性。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">各产品的公允价值层级政策；按产品和流动性类别的 IPV 容差；头寸与其所依赖的市场数据输入之间的映射。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">每个输入的全部独立来源价格（而不仅是黄金价格），附报价类型和时间戳。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">共识值、离散度和区间、来源数量、陈旧性指标、每个输入的可观测性标志、IPV 差异、准备金和审慎估值调整。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">与底层价格的键相同，另加估值日和 IPV 周期（每日、月末）。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">与输入相同；差异和准备金以报告币种表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">覆盖率（有独立来源的头寸占比）；超出容差；交易员估值与独立来源之间持续单边的差异；陈旧输入；单一来源输入；层级与可观测性证据一致。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">黄金价格源自交易员自己的估值；所谓独立来源其实来自同一贡献者；共识陈旧；高估了可观测性。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">产品控制（IPV、准备金、损益签核）、财务（公允价值层级、披露）、监管资本（审慎估值）、审计。如果市场数据平台无法提供来源证据，银行可能不得不计提更多准备，或把更多头寸归入第三层级。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" rel="noopener">IFRS 13 公允价值计量</a>——公允价值层级与披露要求（英文）</li>
+<li><a href="https://www.bis.org/basel_framework/chapter/CAP/50.htm" rel="noopener">巴塞尔框架：CAP50 审慎估值指引</a>——对低流动性头寸估值的监管期望（英文）</li>
+<li><a href="https://www.apra.gov.au/standards/aps-116" rel="noopener">APRA APS 116 资本充足：市场风险</a>——包括交易账簿政策和审慎估值要求（英文）</li>
+<li><a href="https://www.apra.gov.au/practice-guides/apg-116" rel="noopener">APRA APG 116 市场风险</a>——市场风险管理实践指引（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m15-trading-market-making.html"><small>上一章</small>模块 15: 交易与做市</a><a class="next" href="m17-market-risk.html"><small>下一章</small>模块 17: 市场风险</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

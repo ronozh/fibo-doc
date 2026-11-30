@@ -1,0 +1,183 @@
+<!--SUMMARY
+Agriculture, energy (including negative oil and power prices), environmental certificates (ACCUs, LGCs, carbon allowances), freight and metals; futures months, expiry and roll; delivery and quality; contango, backwardation and seasonality.
+SUMMARY-->
+<!--BRIEF
+Commodities are physical, so prices depend on delivery location, timing, quality and storage, follow seasons and can even be negative (WTI in April 2020, Australian electricity often). Most risk trades through futures on CME, ICE, LME, SGX and ASX, while price reporting agencies and the Baltic Exchange assess many physical prices.
+Futures curves are in contango when storage is ample and backwardation when supply is tight, and rolling positions creates roll yield. The price key is a specific contract month; continuous series are derived data with a documented roll rule. Environmental certificates (ACCUs, LGCs, carbon allowances) and freight are thin, policy- or event-driven markets with unusual units.
+BRIEF-->
+<p class="lead">Commodities are physical things that must be grown, mined, stored and shipped. That physical reality shapes their prices in ways bonds and currencies never experience: prices depend on where and when delivery happens, they follow seasons, and they can even go negative. For the market data platform, commodities bring many units, many contract months, and price sources unlike those of other asset classes.</p>
+
+<h2 id="who">Who trades commodities and why</h2>
+<ul>
+<li><strong>Producers</strong> (farmers, miners, oil and gas producers, generators) sell forward to lock in revenue.</li>
+<li><strong>Consumers</strong> (airlines, manufacturers, energy retailers, food processors) buy forward to fix costs.</li>
+<li><strong>Traders and merchants</strong> move physical goods between places and times and profit from price differences.</li>
+<li><strong>Investors</strong> buy commodity indices or futures for diversification or inflation protection.</li>
+<li><strong>Banks</strong> provide hedges to clients (a wheat farmer, a coal miner, an energy retailer) and offset them on exchanges, and finance commodity inventories.</li>
+</ul>
+<p>Most commodity price risk is traded through {{g:futures|futures}} on exchanges: CME Group (NYMEX for energy, COMEX for metals, CBOT for grains), ICE (Brent crude, European gas, softs, Newcastle coal), the London Metal Exchange (LME), Singapore Exchange (SGX, including iron ore), and ASX (Australian electricity and environmental products). Physical prices for many grades and locations are assessed by price reporting agencies such as S&amp;P Global Platts and Argus, which are a separate licensed data source.</p>
+
+<h2 id="sub-classes">The sub-classes</h2>
+<table>
+<thead><tr><th>Sub-class</th><th>Examples</th><th>Main venues and benchmarks</th><th>Usual unit</th></tr></thead>
+<tbody>
+<tr><td>Agriculture: grains</td><td>Wheat, corn, soybeans, canola</td><td>CBOT (CME), Euronext</td><td>US cents per bushel (CBOT); per tonne elsewhere</td></tr>
+<tr><td>Agriculture: softs and livestock</td><td>Sugar, coffee, cocoa, cotton, cattle; wool</td><td>ICE US, CME</td><td>US cents per pound; per tonne</td></tr>
+<tr><td>Energy: crude oil and products</td><td>WTI, Brent, Dubai; diesel (gasoil), jet fuel, gasoline</td><td>NYMEX WTI, ICE Brent, Platts assessments in Singapore</td><td>US$ per barrel; per tonne for some products</td></tr>
+<tr><td>Energy: natural gas and LNG</td><td>Henry Hub (US), TTF (Europe), JKM (Asian LNG)</td><td>NYMEX, ICE Endex, Platts</td><td>US$ or &euro; per MMBtu or per MWh</td></tr>
+<tr><td>Energy: power</td><td>Electricity by region, base load and peak</td><td>ASX Australian electricity futures (NSW, VIC, QLD, SA), EEX in Europe</td><td>Currency per MWh</td></tr>
+<tr><td>Environmental</td><td>ACCUs, LGCs, Safeguard Mechanism Credits, EU carbon allowances, New Zealand Units</td><td>Brokers (OTC), ASX, ICE Endex, EEX</td><td>Currency per certificate (per tonne CO<sub>2</sub>-e or per MWh)</td></tr>
+<tr><td>Freight</td><td>Dry bulk (Capesize, Panamax, Supramax), tankers</td><td>Baltic Exchange route assessments; FFAs cleared at SGX, EEX</td><td>US$ per day (time charter) or per tonne; tankers in Worldscale points</td></tr>
+<tr><td>Base metals</td><td>Copper, aluminium, nickel, zinc, lead, tin</td><td>LME, COMEX copper, Shanghai Futures Exchange</td><td>US$ per tonne</td></tr>
+<tr><td>Precious metals</td><td>Gold, silver, platinum, palladium</td><td>LBMA auction prices, COMEX futures</td><td>US$ per troy ounce</td></tr>
+<tr><td>Bulk (Australian exports)</td><td>Iron ore (62% Fe fines), thermal and coking coal</td><td>SGX iron ore futures, ICE Newcastle coal futures</td><td>US$ per dry metric tonne or per tonne</td></tr>
+</tbody></table>
+
+<h3 id="energy">Energy, and the day oil went negative</h3>
+<p>The NYMEX WTI crude oil contract is physically delivered at Cushing, Oklahoma. In April 2020, COVID-19 lockdowns collapsed demand while production continued, and storage at Cushing approached full. Holders of the May 2020 contract who could not take delivery had to sell before expiry, and there were almost no buyers with storage. On 20 April 2020 the May contract settled at <strong>&minus;US$37.63 per barrel</strong>: sellers paid buyers to take oil.</p>
+<p>Lessons for a market data platform:</p>
+<ul>
+<li>Never hard-code "price must be positive" for commodities. Australian wholesale electricity (the National Electricity Market) regularly has negative spot prices in the middle of sunny days when rooftop and utility solar output exceeds demand.</li>
+<li>Models that assume prices are lognormal (always positive) fail. CME moved its options pricing for affected energy contracts to a model that allows negative prices (Bachelier, a normal model) shortly afterwards.</li>
+<li>The front contract can disconnect from the next one near expiry. On that day the June WTI contract stayed positive, about US$20.</li>
+</ul>
+
+<h3 id="environmental">Environmental markets</h3>
+<ul>
+<li>{{g:accu|Australian Carbon Credit Units (ACCUs)}} are issued by the Clean Energy Regulator for projects that reduce or remove emissions; one ACCU represents one tonne of carbon dioxide equivalent. Demand comes from companies covered by the Safeguard Mechanism (which also issues Safeguard Mechanism Credits) and from voluntary buyers.</li>
+<li>{{g:lgc|Large-scale generation certificates (LGCs)}} are created under the Renewable Energy Target: one LGC per megawatt-hour of eligible renewable electricity. Electricity retailers must surrender them each year. Small-scale technology certificates (STCs) cover rooftop solar.</li>
+<li>Internationally, EU Emissions Trading System allowances (EUAs) are the largest carbon market; New Zealand has its own (NZUs).</li>
+</ul>
+<p>These markets are smaller and less liquid than oil or metals. Much trading is OTC through brokers, and price sources are broker assessments and exchange settlements; the Clean Energy Regulator publishes quarterly market reports. Prices can jump on policy announcements. For an Australian bank providing hedges to energy companies, these are real risk factors with thin data.</p>
+
+<h3 id="freight">Freight</h3>
+<p>Freight prices are the cost of shipping goods by sea. The Baltic Exchange publishes daily assessments of standard routes and vessel types, from panels of shipbrokers. One of the best known is C5, the Capesize route carrying iron ore from Western Australia to China. {{g:ffa|Forward freight agreements (FFAs)}} are cash-settled contracts on the average of a route assessment over a month or quarter, cleared at exchanges such as SGX and EEX. Freight is volatile (rates can double or halve in weeks) and quoted in unusual units: US$ per day for time-charter equivalents, US$ per tonne for voyage routes, and Worldscale points for tankers.</p>
+
+<h3 id="metals">Metals</h3>
+<p>The LME has a distinctive structure: instead of monthly contracts only, it trades daily "prompt dates" out to three months, then weekly and monthly dates further out. The benchmark is "3-months" (the prompt three months ahead) and "cash" (two days ahead). In March 2022 a short squeeze sent LME nickel above US$100,000 per tonne in hours; the LME suspended trading and cancelled trades executed that morning. Even exchange prices can be annulled after the fact, and the market data platform must be able to correct history.</p>
+<p>Gold and silver benchmark prices are set by LBMA electronic auctions in London. Iron ore, Australia's largest export, is traded through SGX futures on a 62% iron content index, with Chinese exchanges also important.</p>
+
+<h2 id="futures-structure">Contract months, expiry, delivery and quality</h2>
+<p>A commodity futures contract specifies exactly what is delivered, where and when:</p>
+<ul>
+<li><strong>Contract month</strong>, identified by a letter code: F (Jan), G (Feb), H (Mar), J (Apr), K (May), M (Jun), N (Jul), Q (Aug), U (Sep), V (Oct), X (Nov), Z (Dec). "CLZ6" is NYMEX WTI crude for December 2026.</li>
+<li><strong>Last trading day</strong> and, for physically delivered contracts, first notice day, after which holders of long positions may receive delivery notices.</li>
+<li><strong>Delivery location</strong>: WTI at Cushing; LME metals in approved warehouses; power in a specific grid region. The same commodity in a different place is a different price (a "location basis").</li>
+<li><strong>Quality</strong>: crude grade (density, sulphur), iron ore iron content, wheat protein. Different grades trade at differentials to the benchmark.</li>
+<li><strong>Settlement</strong>: physical delivery (WTI, LME metals) or cash settlement against an index (Brent, iron ore, freight, ASX electricity).</li>
+</ul>
+<p>A {{g:futures-curve|futures curve}} lists prices for each contract month. Unlike a bond yield curve, which is built from the same kind of instrument at different maturities, each point on a commodity curve is a separate contract with its own liquidity, which is usually highest in the nearest months.</p>
+
+<h2 id="contango">Spot versus futures: contango, backwardation and carry</h2>
+<p>Why would oil for delivery in six months cost more or less than oil today? Because holding a physical commodity has costs and benefits:</p>
+<div class="formula"><var>F</var> &asymp; <var>S</var> &times; (1 + <var>r</var> &times; <var>t</var>) + storage costs &minus; convenience yield<span class="where">S = spot price; r = interest rate; t = time to delivery; convenience yield = the benefit of having the physical good on hand (avoiding a shortage).</span></div>
+<ul>
+<li>{{g:contango|Contango}}: futures above spot, rising with maturity. Typical when inventories are ample: you are paid to store.</li>
+<li>{{g:backwardation|Backwardation}}: futures below spot. Typical when supply is tight: having the barrel now is worth more than having it later.</li>
+</ul>
+<div class="example"><h4>Roll yield in contango</h4>
+<p>An investor holds the front-month crude contract at US$70.00. The next month trades at US$71.20 (contango). Before expiry, the investor rolls: sells the front at 70.00 and buys the next at 71.20.</p>
+<ol class="steps">
+<li>If spot stays at 70.00, the new contract converges down to 70.00 by its expiry.</li>
+<li>The investor loses 71.20 &minus; 70.00 = <strong>US$1.20 per barrel per month</strong>, about 1.7%, even though the spot price never moved.</li>
+<li>In backwardation the roll earns money instead. This "roll yield" is why commodity index returns can differ greatly from spot price changes.</li>
+</ol></div>
+
+<h2 id="roll-continuous">Rolling and continuous series</h2>
+<p>Each contract expires. Risk models and quants want a long continuous price history, so they splice contracts together into a {{g:continuous-series|continuous series}} ("first nearby", "second nearby"). At each roll the price jumps from one contract to the next, which is not a market move.</p>
+<div class="example"><h4>Adjusting a continuous series at the roll</h4>
+<p>On the roll date the expiring contract is at 70.00 and the next at 71.20.</p>
+<ol class="steps">
+<li>Unadjusted series: jumps from 70.00 to 71.20, a fake +1.7% "return".</li>
+<li>Difference (back) adjustment: add 1.20 to all earlier prices. Returns are correct in dollar terms, but old prices are shifted, and can even become negative in long histories.</li>
+<li>Ratio adjustment: multiply earlier prices by 71.20 / 70.00 = 1.01714. Percentage returns are preserved; levels are shifted.</li>
+</ol>
+<p>Store the individual contracts as the source of truth and build continuous series as derived data, documenting the roll rule (for example "roll 5 business days before last trading day").</p></div>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>The natural key of a commodity futures price is the specific contract (exchange + product + delivery month), not "crude oil". Generic tickers such as "front month" change their meaning on roll dates; if the market data platform stores a generic ticker's price as one time series, it will contain jumps at every roll and a check will flag them. Resolve generics to specific contracts at ingestion.</p></div>
+
+<h2 id="seasonality">Seasonality</h2>
+<p>Many commodity curves have predictable seasonal shapes: northern hemisphere natural gas is dearer for winter months; Australian electricity futures for summer quarters (heat waves) and winter evenings; grains around harvest; gasoline in the US driving season. Two consequences for checks: comparing adjacent contract months can show large legitimate differences, and a curve-smoothness check designed for interest rates would wrongly flag a seasonal curve. Checks should compare each contract with its own history, or with the same month in previous years.</p>
+
+<h2 id="data">Reference data, daily data and errors</h2>
+<ul>
+<li><strong>Reference:</strong> exchange, product code, contract month, last trading day, first notice day, settlement type, delivery location, quality specification, contract size, price unit and currency, tick size, holiday calendar of the exchange.</li>
+<li><strong>Daily:</strong> settlement prices per contract, option volatilities per contract and strike, physical assessments from price reporting agencies, freight route assessments, certificate prices.</li>
+<li><strong>Derived:</strong> continuous series, forward curves interpolated to calendar dates, seasonal adjustments, location and quality differentials.</li>
+</ul>
+<p>Typical errors: unit confusion (CBOT grains in cents per bushel stored as dollars; US$ per tonne versus per pound); wrong contract month after a generic ticker rolled; expired contracts still expected; negative prices rejected; settlement prices from different exchanges' close times compared; cancelled exchange trades (LME nickel) not reflected in history; illiquid back months carried flat for weeks.</p>
+
+<!--TAKEAWAYS
+- Commodities are physical: prices depend on delivery location, timing, quality and storage, and follow seasons.
+- Most risk trades through futures (CME, ICE, LME, SGX, ASX); many physical prices come from price reporting agencies and the Baltic Exchange.
+- Prices can be negative (WTI in April 2020, Australian electricity often). Checks and models must allow it where it is possible.
+- Futures curves are in contango (futures above spot) when storage is ample and in backwardation when supply is tight; rolling creates roll yield.
+- The price key is a specific contract month. Continuous series are derived data with a documented roll and adjustment rule.
+- Environmental (ACCUs, LGCs, carbon) and freight markets are thin and policy- or event-driven, with unusual units.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Gold spot is US$2,500 per ounce (illustrative), the 6-month interest rate is 4.3% and storage is negligible. What is the approximate 6-month futures price?
+A: 2,500 &times; (1 + 0.043 &times; 0.5) = 2,500 &times; 1.0215 = US$2,553.75. Gold usually trades close to full carry because it is plentiful and cheap to store.
+Q: Why did the May 2020 WTI contract settle at a negative price?
+A: It is physically delivered at Cushing, where storage was nearly full and demand had collapsed. Holders who could not take delivery had to sell before expiry, and with almost no buyers able to store oil they paid others to take it.
+Q: What does "CLZ6" mean, and why is the contract month part of the price key?
+A: NYMEX WTI crude oil (CL) for December (Z) 2026 (6). Each month is a separate contract with its own price; a generic "crude oil" price would mix contracts and jump at every roll.
+Q: A crude curve is: front 75.00, second 74.10, third 73.30. Is it in contango or backwardation, and what does that say about the market?
+A: Backwardation (later months cheaper). Supply is tight relative to demand; holding oil now is worth more than holding it later (a high convenience yield).
+Q: A continuous series rolls from a contract at 50.00 into one at 52.00. Using ratio adjustment, what happens to a historical price of 40.00?
+A: It is multiplied by 52.00 / 50.00 = 1.04, becoming 41.60.
+Q: Why would a curve-smoothness check designed for interest rates generate false alarms on an Australian electricity futures curve?
+A: Electricity has strong seasonality: summer quarters (and some winter periods) are much dearer than shoulder seasons, so the curve zigzags legitimately. Checks should compare each quarter with its own history or prior-year equivalent.
+Q: Give three unit errors that are specific to commodities.
+A: Any three: CBOT grains in cents per bushel read as dollars; per pound vs per tonne; per barrel vs per tonne for oil products; per MMBtu vs per MWh for gas; Worldscale points vs US$ per tonne for tankers; per troy ounce vs per gram; currency (US$ vs A$).
+QUIZ-->
+
+<!--PLATFORM
+ref: Exchange and product code, contract month, last trading day, first notice day, settlement type, delivery location and quality, contract size, price unit and currency, tick size, exchange calendar, roll rules for continuous series.
+mkt: Daily settlement price per contract, option vols per contract and strike, price reporting agency assessments, Baltic route assessments, broker quotes for environmental certificates.
+der: Continuous (rolled) series, calendar-date forward curves, seasonal and location differentials, implied convenience yields.
+key: Contract (exchange + product + delivery month) + snap + date. Physical assessment: assessment code (grade + location + timing) + date. Option vol: contract + strike + date.
+units: Varies widely: US$/bbl, US$/MMBtu, A$/MWh, US cents/bushel, US$/t, US$/troy oz, US$/day, Worldscale points. Always store unit and currency explicitly.
+checks: Day-on-day % move by product with wider thresholds near expiry and for thin markets; negative values allowed only where possible (power, some energy); expired contracts removed; curve compared with prior-year seasonal shape rather than smoothness; settlement price present after exchange close; option vols arbitrage-free per contract.
+errors: Unit and currency confusion, generic tickers stored as a single series, roll jumps treated as moves, negative prices rejected, cancelled exchange trades not reflected, illiquid back months carried flat.
+consumers: The trading system (commodity hedges for clients), market risk and FRTB commodity risk class, collateral (commodity financing), credit risk on commodity clients. A wrong front-month roll misstates exposure and creates fake P&amp;L and VaR spikes.
+PLATFORM-->
+
+<!--READING
+https://www.ice.com/ | ICE | Brent, European gas, Newcastle coal and softs contract specifications
+https://www.lme.com/ | London Metal Exchange | prompt date structure and official prices
+https://www.cmegroup.com/ | CME Group | NYMEX, COMEX and CBOT contract specifications, including WTI
+https://www.balticexchange.com/ | Baltic Exchange | freight route assessments and indices
+https://cer.gov.au/ | Clean Energy Regulator | ACCUs, LGCs, the Safeguard Mechanism and quarterly carbon market reports
+https://www.asx.com.au/ | ASX | Australian electricity and environmental futures
+READING-->
+
+<!--TERMS
+commodity | Commodity | A physical good traded in bulk, such as oil, gas, electricity, metals, grains or certificates representing environmental attributes.
+futures | Futures contract | An exchange-traded agreement to buy or sell a standard quantity at a set price on a future date, with daily margining through a CCP.
+contract-month | Contract month | The delivery or settlement month of a futures contract, often coded by a letter (F Jan, G Feb, H Mar, J Apr, K May, M Jun, N Jul, Q Aug, U Sep, V Oct, X Nov, Z Dec).
+first-notice-day | First notice day | The first day on which holders of long physically delivered futures may be notified of delivery.
+physical-cash-settlement | Physical vs cash settlement | Physical settlement delivers the commodity; cash settlement pays the difference against a reference price or index.
+futures-curve | Futures curve | Prices of successive contract months of a futures product.
+contango | Contango | A futures curve in which later months are priced above earlier months or spot.
+backwardation | Backwardation | A futures curve in which later months are priced below earlier months or spot.
+convenience-yield | Convenience yield | The benefit of holding the physical commodity rather than a futures contract, which lowers futures prices relative to spot.
+roll | Roll | Closing a position in an expiring contract and opening one in a later contract.
+roll-yield | Roll yield | The gain or loss from rolling futures positions, caused by the shape of the curve rather than spot price changes.
+continuous-series | Continuous (rolled) series | A long price history built by splicing successive contracts, with a documented roll date rule and adjustment method.
+pra | Price reporting agency (PRA) | A firm, such as S&amp;P Global Platts or Argus, that assesses physical commodity prices for specific grades and locations.
+wti-brent | WTI and Brent | The main crude oil benchmarks: West Texas Intermediate (NYMEX, delivered at Cushing, Oklahoma) and Brent (ICE, cash settled).
+nem | National Electricity Market (NEM) | The wholesale electricity market of eastern and southern Australia, operated by AEMO (the Australian Energy Market Operator), where spot prices can be negative.
+accu | Australian Carbon Credit Unit (ACCU) | A certificate issued by the Clean Energy Regulator representing one tonne of carbon dioxide equivalent reduced or removed.
+lgc | Large-scale generation certificate (LGC) | A certificate representing one megawatt-hour of eligible renewable electricity under the Renewable Energy Target.
+smc | Safeguard Mechanism Credit (SMC) | A credit issued to Safeguard-covered facilities that emit below their baseline, tradable to facilities above it.
+eua | EU Allowance (EUA) | A permit to emit one tonne of CO<sub>2</sub>-equivalent under the EU Emissions Trading System.
+ffa | Forward freight agreement (FFA) | A cash-settled contract on the future average of a Baltic Exchange freight route assessment.
+lme | London Metal Exchange (LME) | The main exchange for base metals, with daily prompt dates out to three months.
+lbma | LBMA Gold and Silver Prices | The London benchmark prices for gold and silver set in electronic auctions, administered under the London Bullion Market Association's framework.
+location-basis | Location (and quality) basis | The price difference between the same commodity at different delivery points or grades.
+seasonality | Seasonality | Predictable patterns in commodity prices by time of year, such as higher winter gas prices.
+lng | Liquefied natural gas (LNG) | Natural gas cooled to liquid form for shipping; Asian LNG prices are benchmarked by JKM.
+gas-benchmarks | Gas benchmarks (Henry Hub, TTF, JKM) | The main natural gas price benchmarks: Henry Hub (US), TTF (Netherlands, the European benchmark) and JKM (Japan-Korea Marker for Asian LNG).
+sgx-eex | SGX and EEX | Singapore Exchange (iron ore, freight and Asian derivatives) and the European Energy Exchange (power, gas, carbon, freight).
+TERMS-->

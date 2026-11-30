@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality checks by asset class &middot; Market Data Tutorial</title>
+<meta name="description" content="Sensible thresholds by asset class and unit, calibrated from history; staleness; cross-source comparison; re-fetching from a second vendor; curve and surface sh">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-d">Part D: Bringing it together</a> <span>&rsaquo;</span> <span aria-current="page">Module 22</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m22-data-quality-checks.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#principles">22.1 Principles</a></li><li><a href="#thresholds">22.2 Thresholds by asset class</a></li><li><a href="#stale">22.3 Stale prices</a></li><li><a href="#cross-source">22.4 Cross-source comparison</a></li><li><a href="#refetch">22.5 Re-fetching flagged prices from a second vendor</a></li><li><a href="#shape">22.6 Curve and surface shape checks</a></li><li><a href="#prioritisation">22.7 Prioritisation by downstream importance and exposure</a></li><li><a href="#operations">22.8 How operations teams actually handle exceptions</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li class="current"><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part D: Bringing it together &middot; Module 22</p><h1>Data quality checks by asset class</h1><p class="meta only-full"><span>Estimated reading time: 13 min</span> <span>&middot; 2,435 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Good checks flag real problems and stay quiet otherwise. Check each value in its most stable unit (basis points for yields and spreads, vol points for volatility, percent for FX and equities) with thresholds scaled to recent volatility and a floor, and use context: peers, benchmarks, other sources and known events such as central bank decisions, corporate actions and rolls.</p>
+<p>Staleness is clearest when a value is flat while related markets moved. Cross-source checks need normalisation and truly independent sources; a second vendor can be queried only for flagged items. Curve and surface checks catch errors invisible point by point. Exceptions should be prioritised by sensitivity × suspected error, and checks tuned to avoid an approve-all culture.</p><h3>Key takeaways</h3><ul><li>Check in the most stable unit (bp for yields and spreads, vol points for vols, % for FX and equities) and scale thresholds to recent volatility with a floor.</li><li>Use context: peers, benchmarks, sector curves, other sources and known events (RBA days, corporate actions, rolls).</li><li>Staleness is strongest when a value is flat while related markets moved; track vendor timestamps and flat runs.</li><li>Cross-source checks need normalisation and independent sources; re-fetch from a second vendor on exception to keep costs proportional.</li><li>Curve and surface checks (forward smoothness, fit residuals, arbitrage) catch errors invisible point by point; report the culprit input.</li><li>Prioritise exceptions by sensitivity &times; suspected error &times; consumer weight; measure and tune checks to avoid an approve-all culture.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">A check is only useful if it flags real problems and stays quiet otherwise. This module turns everything learned about each asset class into concrete checks: in which unit, with what threshold, against what context, and in what order an operations team should look at the results.</p>
+
+<h2 id="principles"><span class="secno">22.1</span> Principles</h2>
+<ul>
+<li><strong>Check in the most stable unit.</strong> Yields and spreads in bp, volatilities in vol points, FX and equities in percent, bond prices in price points only when no better unit exists. A corporate bond is better checked on its spread than its price (Module 3).</li>
+<li><strong>Scale thresholds to volatility.</strong> A fixed threshold is too tight in a volatile week and too loose in a calm one. Use a multiple of recent volatility with a floor.</li>
+<li><strong>Use context.</strong> Compare a value with what related markets did today, not just with itself yesterday.</li>
+<li><strong>Know legitimate jumps in advance.</strong> RBA decision days, data releases, corporate actions, rolls, resets, index rebalances, holidays.</li>
+<li><strong>Prioritise by impact.</strong> An exception's importance is the size of the possible error times the exposure that depends on it.</li>
+<li><strong>Measure the checks themselves.</strong> False positive rates, override rates and missed errors (found later by P&amp;L explain or IPV) tell you which thresholds to tune.</li>
+</ul>
+
+<h2 id="thresholds"><span class="secno">22.2</span> Thresholds by asset class</h2>
+<p>The values below are illustrative starting points for a day-on-day change check at the end-of-day snap in normal markets. Every bank calibrates its own from history and reviews them regularly.</p>
+<table>
+<thead><tr><th>Data</th><th>Unit</th><th>Review if day-on-day change exceeds (illustrative)</th><th>Other key checks</th></tr></thead>
+<tbody>
+<tr><td>Government bond yields (ACGB, UST)</td><td>bp</td><td>10&ndash;15 bp, or 3&ndash;4 &times; recent daily volatility</td><td>Cross-source 1&ndash;2 bp; move vs futures-implied move; fitted curve residual</td></tr>
+<tr><td>Semi-government and SSA</td><td>bp of spread to ACGB</td><td>3&ndash;5 bp of spread change</td><td>Spread vs peers of same issuer; cross-source</td></tr>
+<tr><td>Bank and corporate bonds</td><td>bp of spread (or price points if distressed)</td><td>10&ndash;25 bp of spread, or residual vs sector move above 3 &times; volatility</td><td>Staleness vs sector; evaluated price quality score; issuer curve consistency</td></tr>
+<tr><td>FRNs</td><td>DM bp or price</td><td>5&ndash;10 bp DM, or 0.25 price</td><td>Current coupon = fixing + margin; reset date applied</td></tr>
+<tr><td>Securitised</td><td>Price points or DM</td><td>1 price point, or 10&ndash;20 bp DM</td><td>Pool factor date and monotonicity; price per current face</td></tr>
+<tr><td>BBSW, AONIA, SOFR fixings</td><td>bp</td><td>Exact match with administrator; change over 10 bp outside policy days needs review</td><td>Published on business days only; correct tenor</td></tr>
+<tr><td>Money market yields</td><td>bp</td><td>10 bp (wider on RBA days)</td><td>Yield vs discount quote type; tenor ordering</td></tr>
+<tr><td>Swap and OIS pillars</td><td>bp</td><td>5&ndash;10 bp, scaled by volatility</td><td>Cross-broker 0.5&ndash;1 bp; forward smoothness; consistency with futures and fixings</td></tr>
+<tr><td>Basis and cross-currency basis</td><td>bp</td><td>2&ndash;5 bp</td><td>Within historical range; smooth by tenor</td></tr>
+<tr><td>FX spot (major pairs)</td><td>%</td><td>1.5&ndash;2% (more for emerging market pairs)</td><td>Triangulation within a few pips; snap time consistency</td></tr>
+<tr><td>FX forward points</td><td>Implied yield bp</td><td>10 bp change in implied yield differential</td><td>Points smooth across tenors; unit and sign</td></tr>
+<tr><td>FX option vols</td><td>Vol points</td><td>ATM 1&ndash;2 vol points; RR and BF 0.5 vol points</td><td>Arbitrage checks; RR sign convention; term structure smooth</td></tr>
+<tr><td>Swaption and cap vols</td><td>Normal bp vol (or % lognormal)</td><td>5&ndash;10 bp of normal vol</td><td>Vol type; smooth across matrix; arbitrage on strikes</td></tr>
+<tr><td>Equities (large cap)</td><td>%</td><td>10&ndash;15%, unless a corporate action or trading halt explains it</td><td>Corporate action calendar; volume; index consistency</td></tr>
+<tr><td>Equity indices</td><td>%</td><td>3&ndash;5%</td><td>Futures fair value; volatility index consistency</td></tr>
+<tr><td>Commodity futures (front months)</td><td>%</td><td>5&ndash;10% (wider for power, freight, near expiry)</td><td>Contract month correct; negatives only where possible; seasonal shape</td></tr>
+<tr><td>CDS spreads</td><td>bp and relative %</td><td>The larger of 25 bp or 15&ndash;20% of the spread</td><td>Curve shape; index vs constituents; doc clause and seniority</td></tr>
+</tbody></table>
+<div class="example"><h4>Calibrating a threshold from history</h4>
+<p>The 10-year ACGB yield's recent daily changes have an exponentially weighted volatility of 6.2 bp. The rule is: review if |change| &gt; max(floor, <var>k</var> &times; &sigma;), with floor 5 bp and <var>k</var> = 3, and <var>k</var> = 4.5 on RBA decision and major data release days.</p>
+<ol class="steps">
+<li>Normal day threshold = max(5, 3 &times; 6.2) = <strong>18.6 bp</strong>. Today's move of 21 bp is flagged.</li>
+<li>On an RBA decision day the threshold is max(5, 4.5 &times; 6.2) = <strong>27.9 bp</strong>, so the same 21 bp move would not be flagged; it would be expected.</li>
+<li>In a calm month when volatility drops to 1.4 bp, 3 &times; 1.4 = 4.2 bp is below the floor, so the threshold is <strong>5 bp</strong>, preventing a flood of alerts for normal noise.</li>
+</ol>
+<p>Using robust volatility estimates (for example the median absolute deviation of changes, scaled) stops one past spike, perhaps itself a data error, from widening the threshold for weeks.</p></div>
+
+<h2 id="stale"><span class="secno">22.3</span> Stale prices</h2>
+<ul>
+<li><strong>Unchanged value</strong> for N business days (N depends on liquidity: 1 for liquid FX and government bonds, perhaps 3 to 5 for illiquid corporate bonds).</li>
+<li><strong>Unchanged while context moved</strong>: the strongest signal. A bond flat for three days while its sector curve moved 10 bp is almost certainly stale; one flat while the sector was also flat probably is not.</li>
+<li><strong>Source timestamp older than the snap</strong>: many vendors provide a "last updated" time; a value whose last update is days old is stale even if it changed recently.</li>
+<li><strong>Flat lines in history</strong>: runs of zero change, which understate risk (Module 17).</li>
+</ul>
+
+<h2 id="cross-source"><span class="secno">22.4</span> Cross-source comparison</h2>
+<p>When two or more sources exist, comparing them is the most powerful single check, provided the sources are truly comparable:</p>
+<ul>
+<li>Normalise first: same side (mid), same quote type (clean price or yield, spot delta or forward delta), same unit, same snap time as far as possible.</li>
+<li>Tolerance in the stable unit: 1 to 2 bp for government yields, a few pips for FX spot, 0.5 vol points for liquid ATM vols.</li>
+<li>With three or more sources, use the median and flag outliers (for example by more than 3 robust standard deviations from the median).</li>
+<li>Beware dependence: two vendors repackaging the same broker are one source, not two.</li>
+</ul>
+
+<h2 id="refetch"><span class="secno">22.5</span> Re-fetching flagged prices from a second vendor</h2>
+<p>Licensing every instrument from two vendors is expensive. A common pattern is to license a primary source broadly and request a second source only for exceptions:</p>
+<ol>
+<li>A value fails a check.</li>
+<li>The market data platform automatically sends a per-security request to the second vendor (for example a Bloomberg Data License request for the flagged ISINs only), or to a dealer quote service.</li>
+<li>The response arrives within minutes and is stored as raw data from that source, with its own snap time.</li>
+<li>If it agrees with the original value, the exception is downgraded (probably a real move). If it disagrees and agrees with context, it becomes the proposed golden value for the analyst to confirm.</li>
+</ol>
+<p>This keeps costs proportional to problems, and gives the analyst evidence before they open the exception.</p>
+
+<h2 id="shape"><span class="secno">22.6</span> Curve and surface shape checks</h2>
+<table>
+<thead><tr><th>Object</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td>Swap and OIS curves</td><td>Bootstrapping converges and reprices inputs; forward rates within plausible bounds and without isolated spikes (second differences); consistency between OIS, BBSW 3M and 6M curves via basis; consistency with futures</td></tr>
+<tr><td>Government bond curves</td><td>Fit residuals per bond (outliers are mispriced or special); fitted curve smooth; on-the-run vs off-the-run spread within range</td></tr>
+<tr><td>Credit curves</td><td>Upward sloping for healthy names; inversion flags distress (real or data); survival probabilities decreasing</td></tr>
+<tr><td>FX forward curve</td><td>Points smooth across tenors; implied yields consistent with money market curves</td></tr>
+<tr><td>Volatility surfaces and cubes</td><td>Positive vols; call spread, butterfly and calendar no-arbitrage (Module 13); smile smoothness; ATM term structure smooth; consistency of broker quote conventions</td></tr>
+<tr><td>Commodity curves</td><td>Contract months complete; compared with seasonal shape from prior years rather than smoothness</td></tr>
+</tbody></table>
+<p>Curve-level failures should point back to an input: report which pillar or quote most improves the shape if removed, so the analyst knows where to look.</p>
+
+<h2 id="prioritisation"><span class="secno">22.7</span> Prioritisation by downstream importance and exposure</h2>
+<p>On a volatile day there may be hundreds of exceptions and an hour before cut-off. Work them in order of potential impact, not arrival.</p>
+<div class="formula">priority &asymp; |sensitivity of the bank's positions to the value| &times; |suspected error| &times; consumer weight</div>
+<div class="example"><h4>Three exceptions, one hour to cut-off</h4>
+<table class="calc"><thead><tr><th>Exception</th><th>Suspected error</th><th>Exposure</th><th class="num">Potential impact</th></tr></thead><tbody>
+<tr><td>Illiquid corporate bond spread</td><td>8 bp</td><td>DV01 A$2,000 per bp</td><td class="num">A$16,000</td></tr>
+<tr><td>AUD 10-year swap pillar</td><td>1.5 bp</td><td>Bank-wide DV01 to that pillar A$900,000 per bp</td><td class="num">A$1,350,000</td></tr>
+<tr><td>AUD/USD 3-month ATM vol</td><td>0.8 vol points</td><td>Vega A$40,000 per vol point</td><td class="num">A$32,000</td></tr>
+</tbody></table>
+<p>The swap pillar comes first by far, even though its error is the smallest in raw terms: thousands of trades and the FRTB GIRR sensitivities depend on it. Weight also by consumer: anything feeding regulatory capital or a CCP margin reconciliation is more urgent than a value used only for a monthly report.</p></div>
+<p>To compute exposure the market data platform needs a regular feed of sensitivities by risk factor from risk (it does not need positions themselves). A daily "exposure map" is a cheap, valuable addition.</p>
+
+<h2 id="operations"><span class="secno">22.8</span> How operations teams actually handle exceptions</h2>
+<ul>
+<li><strong>Daily rhythm.</strong> Before the snap: review known events (RBA day, holidays, corporate actions, rolls, index changes) and pre-approve expected exceptions where policy allows. After the snap: triage by priority, work high-impact items first, bulk-handle low-risk known patterns with logging.</li>
+<li><strong>Investigation toolkit.</strong> Side-by-side sources, the related market's move, news, the instrument's reference data and corporate actions, the history chart, and a one-click re-fetch.</li>
+<li><strong>Evidence and reason codes</strong> on every resolution, so patterns can be analysed later.</li>
+<li><strong>Vendor challenges</strong> for wrong vendor values, tracked to closure; repeated errors feed vendor performance reviews.</li>
+<li><strong>Root cause and tuning.</strong> Weekly review of the noisiest rules (high false positive rate) and of misses found by P&amp;L explain, IPV or consumers; thresholds changed through a governed process with versioning.</li>
+<li><strong>Watch the humans too.</strong> High override rates, one analyst approving unusually many items, or overrides clustering on one desk's instruments are control signals. Rotate checkers.</li>
+<li><strong>Key metrics:</strong> exceptions per snap by severity, time to resolve, items unresolved at cut-off, false positive rate per rule, overrides by reason, stale values by age, late files by vendor, downstream incidents traced to data.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">The approve-all trap</span><p>If 95% of exceptions are false positives, analysts learn to approve everything, and the real error is approved along with the noise. The cure is not more diligence but better checks: context-aware thresholds, known-event suppression, and automatic second sources, so that what reaches a person is worth a person's time.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Check in the most stable unit (bp for yields and spreads, vol points for vols, % for FX and equities) and scale thresholds to recent volatility with a floor.</li><li>Use context: peers, benchmarks, sector curves, other sources and known events (RBA days, corporate actions, rolls).</li><li>Staleness is strongest when a value is flat while related markets moved; track vendor timestamps and flat runs.</li><li>Cross-source checks need normalisation and independent sources; re-fetch from a second vendor on exception to keep costs proportional.</li><li>Curve and surface checks (forward smoothness, fit residuals, arbitrage) catch errors invisible point by point; report the culprit input.</li><li>Prioritise exceptions by sensitivity &times; suspected error &times; consumer weight; measure and tune checks to avoid an approve-all culture.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#approve-all-trap">Approve-all trap</a></li><li><a href="glossary.html#exposure-map">Exposure map</a></li><li><a href="glossary.html#false-positive-rate">False positive rate</a></li><li><a href="glossary.html#known-event-calendar">Known-event calendar</a></li><li><a href="glossary.html#mad">Median absolute deviation (MAD)</a></li><li><a href="glossary.html#second-source">Second source (re-fetch)</a></li><li><a href="glossary.html#threshold">Threshold (tolerance)</a></li><li><a href="glossary.html#volatility-scaled-threshold">Volatility-scaled threshold</a></li><li><a href="glossary.html#z-score">Z-score</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>Why is a corporate bond better checked on spread than on yield or price?</p><details><summary>Show answer</summary><div class="answer">Its yield moves mostly with the government or swap curve, which says little about the bond itself. The spread isolates the issuer-specific part, so an unusual spread move is more likely to be a real error or real news.</div></details></li>
+<li><p>A swap pillar's recent volatility is 4 bp a day; the rule is max(3 bp, 3.5 &times; &sigma;). What is the threshold, and is a 12 bp move flagged?</p><details><summary>Show answer</summary><div class="answer">max(3, 14) = 14 bp. A 12 bp move is not flagged.</div></details></li>
+<li><p>Three sources give a 5-year semi yield of 4.512%, 4.515% and 4.561%. What does a median-based outlier check suggest?</p><details><summary>Show answer</summary><div class="answer">The median is 4.515%. The first two agree within 0.3 bp; the third is 4.6 bp away, an outlier to investigate (or exclude from golden selection).</div></details></li>
+<li><p>Two vendors agree on a bond price, but both are wrong. How can that happen?</p><details><summary>Show answer</summary><div class="answer">Both may draw on the same underlying contributor or model (for example the same broker or dealer quote, or the same comparable bonds), so their agreement is not independent evidence.</div></details></li>
+<li><p>Rank by priority: a 3 bp error on a corporate spread with CS01 A$5,000; a 0.5 vol error on an FX vol with vega A$80,000; a 2 bp error on a swap pillar with DV01 A$300,000.</p><details><summary>Show answer</summary><div class="answer">Swap pillar A$600,000; FX vol A$40,000; corporate spread A$15,000. Work the swap pillar first.</div></details></li>
+<li><p>What is the "approve-all trap", and what is the best remedy?</p><details><summary>Show answer</summary><div class="answer">When most exceptions are false positives, analysts approve everything and real errors slip through. The remedy is better checks (context-aware and volatility-scaled thresholds, known-event suppression, automatic second sources) so fewer, more meaningful exceptions reach people.</div></details></li>
+<li><p>Name two signals that the people working exceptions, rather than the data, may need attention.</p><details><summary>Show answer</summary><div class="answer">Any two: unusually high override rates; one analyst approving far more than peers; overrides concentrated on one desk's instruments; maker and checker pairs that always work together; overrides without evidence.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Rule catalogue (rule, unit, parameters, version, owner); thresholds per asset class and liquidity tier; known-event calendar (RBA meetings, data releases, corporate actions, rolls, holidays); peer and benchmark mappings; source dependency map; consumer weights.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Values from all sources, including second-vendor re-fetches.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Volatility estimates (EWMA and robust), contextual expectations (peer and benchmark moves), staleness ages, cross-source statistics, curve and surface diagnostics, exposure map (sensitivities by risk factor from risk), priority scores.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Check results keyed by raw value and rule version; exceptions by key + rule + date; exposure map by risk factor + date.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Every rule declares its unit; thresholds in bp, vol points, %, pips or price points as appropriate.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Meta-checks on the checks: false positive rate per rule, missed errors found downstream, override rates by user and desk, unresolved items at cut-off.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Fixed thresholds in volatile markets, checks in the wrong unit, dependent sources treated as independent, missing event calendars, prioritisation by arrival time, approve-all behaviour.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">Operations (the main users), product control, risk, audit and regulators reviewing data controls (BCBS 239, CPG 235). Good checks protect every downstream consumer at the lowest operational cost.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.apra.gov.au/practice-guides/cpg-235" rel="noopener">APRA: CPG 235 Managing Data Risk</a> &mdash; data validation and quality controls</li>
+<li><a href="https://www.bis.org/publ/bcbs239.htm" rel="noopener">BCBS 239</a> &mdash; accuracy, completeness and timeliness principles</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib documentation</a> &mdash; independent curve and surface rebuilds for shape checks</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m21-day-in-the-life.html"><small>Previous</small>Module 21: A day in the life of the market data platform</a><a class="next" href="m23-capstone-cheat-sheets.html"><small>Next</small>Module 23: Capstone: cheat sheets</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!--SUMMARY
+The interest rate derivatives dictionary derived from FIBO: nine sub-types from FIBO's swap, futures and option classes, generic versus dated instruments, the leg convention, the Tier 1 keys and their applicability.
+SUMMARY-->
+<!--BRIEF
+A market data platform holds the rate instruments it prices, not swap trades: generic quotes defined by tenor and conventions (the 5-year AUD swap rate), listed futures, and option volatility quotes. FIBO's swap taxonomy is Production content, so all nine sub-types map to FIBO classes: IRS, OIS, BASIS_SWAP, XCCY_SWAP, FRA, RATE_FUTURE, BOND_FUTURE, CAP_FLOOR and SWAPTION.
+Two ideas carry the design. The is_generic flag says whether an instrument is a rolling, constant-tenor quote identified by tenor, or a dated contract identified by dates. Leg keys describe both sides of a swap without nesting: leg 1 is the quoted leg and leg 2 the reference leg, each with its floating index and tenor.
+The 25 Tier 1 keys cover identity, the generic flag and tenors, leg indices and currencies, futures contract identity, option payoff and strike, and the quote convention.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers the sub-types, dimensions, Tier 1 keys and applicability matrix. The Tier 2 and Tier 3 keys and the data kept outside the flat object are in <a href="m29-rates-derivatives-tier2-tier3.html">Module 29</a>. The tables are generated from <code>fibo-dictionary/data/ird_keys.ini</code>.</p></div>
+<p class="lead">Module 8 explained swaps, FRAs, futures, caps and swaptions as markets. This module describes them as data, using the rules of Module 25 and the shared keys defined there.</p>
+
+<h2 id="what-is-priced">What the platform holds</h2>
+<p>A bank's trading system holds thousands of swap trades, each with its own dates and notional. The market data platform does not. It holds the <em>instruments it prices</em>, which are much fewer:</p>
+<ul>
+<li><strong>Generic quotes</strong>: the 5-year AUD swap rate, the 3s6s basis at 10 years, the 1-year AONIA OIS rate. They are identified by a tenor, and their dates roll forward every day. These are {{g:generic-instrument|generic instruments}}.</li>
+<li><strong>Dated contracts</strong>: the December 90-day bank bill future, the March 3-year bond future. They have fixed dates and expire.</li>
+<li><strong>Option volatility quotes</strong>: the 1-year into 5-year at-the-money swaption, the 3-year cap. These are also generic, and they are grouped into volatility surfaces (Module 13).</li>
+</ul>
+<p>The <code>is_generic</code> key separates the first and third groups from the second. A generic instrument needs a <code>tenor</code> and must not have a <code>maturity_date</code>. A dated one is the opposite.</p>
+
+<h2 id="sub-types">Sub-types</h2>
+{{dict:ird:subtypes}}
+<p>FIBO's swap classes are detailed and Production content, so every sub-type has a FIBO class. Rate futures and bond futures are separate sub-types because bond futures have a deliverable basket and a notional coupon. Caps and floors share a sub-type because they have the same keys, with <code>option_type</code> telling them apart. Inflation swaps, zero coupon swaps and options on futures are in FIBO or listed on exchanges and can be added as values later.</p>
+
+<h2 id="legs">The leg convention</h2>
+<p>A swap has two legs, and the dictionary keeps the object flat by giving each leg its own keys rather than nesting them. The rule is fixed:</p>
+<ul>
+<li><strong>Leg 1</strong> is the leg whose rate or spread is quoted: the fixed leg of an IRS or OIS, the spread leg of a basis swap.</li>
+<li><strong>Leg 2</strong> is the reference leg: the floating leg of an IRS, the overnight leg of an OIS, the rate a cap or FRA settles against, the floating leg of a swaption's underlying swap.</li>
+</ul>
+<p>A leg with no floating index is a fixed leg. AUD swaps show why the index tenor matters: tenors up to three years are quoted against 3-month BBSW, and longer tenors against 6-month BBSW, so <code>leg2_float_index_tenor</code> decides which curve a quote builds.</p>
+<table>
+<thead><tr><th>Dimension</th><th>Key</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><code>sub_type</code></td><td>Nine sub-types</td></tr>
+<tr><td>Rolling or dated</td><td><code>is_generic</code></td><td>true / false</td></tr>
+<tr><td>Reference rate</td><td><code>leg1_float_index</code>, <code>leg2_float_index</code> and their tenors</td><td>FIBO benchmark codes such as AUD-BBSW, AUD-AONIA</td></tr>
+<tr><td>Currency</td><td><code>currency</code>, or <code>leg1_currency</code> and <code>leg2_currency</code></td><td>ISO 4217</td></tr>
+<tr><td>Option payoff</td><td><code>option_type</code></td><td>CAP, FLOOR, PAYER, RECEIVER, STRADDLE</td></tr>
+<tr><td>Strike</td><td><code>strike_type</code></td><td>ATM, ABSOLUTE, ATM_OFFSET_BP</td></tr>
+</tbody></table>
+
+<h2 id="tier1">Tier 1 keys</h2>
+{{dict:ird:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:ird:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>The 5-year AUD swap rate</h4>
+<pre><code>{
+  "asset_class": "INTEREST_RATE_DERIVATIVE",
+  "instrument_type": "SWAP",
+  "sub_type": "IRS",
+  "name": "AUD IRS 5Y v 6M BBSW",
+  "status": "ACTIVE",
+  "currency": "AUD",
+  "is_generic": true,
+  "tenor": "5Y",
+  "leg2_float_index": "AUD-BBSW",
+  "leg2_float_index_tenor": "6M",
+  "quote_convention": "RATE_PERCENT"
+}</code></pre>
+<p>No dates: the 5-year swap starting at spot is a different contract every day, but always the same instrument for the platform. Leg 1 is fixed, so it has no floating index.</p>
+</div>
+<div class="example"><h4>A 90-day bank bill future</h4>
+<pre><code>{
+  "asset_class": "INTEREST_RATE_DERIVATIVE",
+  "instrument_type": "FUTURE",
+  "sub_type": "RATE_FUTURE",
+  "name": "ASX 90 DAY BANK BILL FUTURE DEC 2026",
+  "status": "ACTIVE",
+  "currency": "AUD",
+  "contract_code": "IR",
+  "contract_month": "2026-12",
+  "expiry_date": "2026-12-10",
+  "underlying_index": "AUD-BBSW",
+  "tenor": "3M",
+  "quote_convention": "INDEX_100_MINUS_RATE"
+}</code></pre>
+<p>The expiry date is illustrative. The exchange is a Tier 2 key (<code>primary_exchange_mic</code>) that makes the contract code unique. A price of 95.835 means an implied 3-month rate of 4.165%.</p>
+</div>
+
+<h2 id="gaps">FIBO gaps</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No generic (rolling) instrument</td><td><code>is_generic</code>, <code>tenor</code>, <code>forward_start_tenor</code> (market data practice)</td></tr>
+<tr><td>No exchange contract specifications</td><td>Contract code, month, size and tick keys; bond future notional coupon and term (exchange specifications)</td></tr>
+<tr><td>No payer or receiver, no straddle, no relative strike</td><td><code>option_type</code> and <code>strike_type</code> NON_FIBO values</td></tr>
+<tr><td>No quote conventions such as 100 minus yield or normal volatility</td><td><code>quote_convention</code> values</td></tr>
+<tr><td>No cross-currency notional exchange type, no definitions version</td><td><code>notional_exchange</code>, <code>rate_definitions_version</code> (Tier 2 and 3)</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- The platform holds the rate instruments it prices, not trades: generic tenor quotes, dated listed futures and option volatility quotes.
+- is_generic decides identity: generic instruments have a tenor and no maturity date; dated ones have dates.
+- Nine sub-types map to FIBO Production classes: IRS, OIS, BASIS_SWAP, XCCY_SWAP, FRA, RATE_FUTURE, BOND_FUTURE, CAP_FLOOR and SWAPTION.
+- Leg 1 is the quoted leg and leg 2 the reference leg; a leg without a floating index is fixed.
+- The leg 2 index and its tenor decide which curve a quote builds, for example 3M against 6M BBSW in AUD.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why does the 5-year AUD swap rate have no maturity_date?
+A: It is a generic instrument: a new 5-year swap starts at spot every day, so it is identified by its tenor and its dates roll daily.
+Q: In a 3s6s AUD basis swap, which leg is leg 1?
+A: The leg whose spread is quoted, usually the 3-month BBSW leg; leg 2 is the 6-month BBSW reference leg.
+Q: Which keys tell a cap from a floor, and a payer from a receiver swaption?
+A: option_type: CAP or FLOOR for CAP_FLOOR, and PAYER, RECEIVER or STRADDLE for SWAPTION.
+Q: Why are rate futures and bond futures different sub-types?
+A: Bond futures have a deliverable basket and a notional coupon and term; rate futures settle on a benchmark rate. They need different keys.
+Q: An OIS quote arrives with leg2_float_index_tenor = 3M. What is wrong?
+A: The OIS reference leg is an overnight index such as AUD-AONIA, which has no term; the tenor key applies only to term rates.
+QUIZ-->
+
+<!--PLATFORM
+ref: Generic quotes are described by tenor, leg indices and conventions; futures by contract code, month and exchange; option quotes by expiry, underlying tenor and strike.
+mkt: Swap, OIS and FRA rates, basis spreads, futures prices, implied volatilities and fixings are market data.
+der: Zero rates, discount factors and forward rates are curve outputs built from these quotes.
+key: Generic: sub-type, currency, leg indices and tenors, tenor and forward start. Futures: contract code, exchange and month. Options: add expiry tenor, option type and strike.
+units: Rates in percent, spreads in basis points, ASX futures as 100 minus the rate, volatilities in normal basis points or lognormal percent.
+checks: Curve-shape and neighbour checks need leg indices and tenors; futures checks need expiry and roll dates; option checks need strike type.
+errors: A 6M BBSW quote tagged 3M, an OIS tagged with a term index, a generic quote with a stale maturity date, futures prices read as yields.
+consumers: Curve building on the quant platform, trading-system revaluation and market risk all depend on quotes landing on the right curve.
+PLATFORM-->
+
+<!--READING
+m08-interest-rate-derivatives.html | Module 8: Interest rate derivatives and curves | the instruments and curve building
+m25-attribute-dictionary-design.html | Module 25: Designing a flat instrument attribute dictionary | the rules and the shared keys
+m29-rates-derivatives-tier2-tier3.html | Module 29: Interest rate derivatives Tier 2 and Tier 3 | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwap | FIBO: interest rate swap | the class behind the swap sub-types
+READING-->
+
+<!--TERMS
+generic-instrument | Generic instrument | A rolling, constant-tenor quote such as the 5-year swap rate, identified by its tenor; its dates move forward every day.
+leg-convention | Leg convention (dictionary) | The rule that leg 1 of a two-leg instrument is the leg whose rate or spread is quoted and leg 2 is the reference leg.
+TERMS-->

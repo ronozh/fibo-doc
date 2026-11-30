@@ -1,0 +1,69 @@
+<!--SUMMARY
+The equity keys beyond Tier 1: secondary identifiers, share class and counts, listing date, industry sector, derivative contract terms, receipt ratio, and specialist preferred share and fund terms, plus the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds secondary identifiers (FIGI, CUSIP, CFI), share class, shares outstanding, listing date and industry sector for securities, the contract size, tick, last trading date, settlement type and exercise style of listed derivatives, and the receipt ratio of depositary receipts.
+Tier 3 holds SEDOL and FISN, votes per share, free float, the preferred dividend rate and cumulative flag, and the open-ended flag for funds.
+Corporate actions, index constituents, listings and identifier history are child tables; the issuer, underlying share and index, and fund manager are relationships; prices, index levels, NAVs and analytics are excluded.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>The equity keys beyond Tier 1, in the same format as <a href="m32-equity-dictionary.html#tier1">Module 32</a>, generated from the same dictionary file.</p></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+{{dict:eq:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+{{dict:eq:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:eq:matrix23}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:eq:repeating}}
+<h3 id="relationships">Relationships</h3>
+{{dict:eq:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:eq:excluded}}
+
+<!--TAKEAWAYS
+- Tier 2 adds secondary identifiers, share class and counts, listing date and industry sector for securities, and contract terms for listed derivatives.
+- shares_outstanding is slowly changing and versioned in the object; it changes with buybacks, placements and splits.
+- Industry codes are stored as scheme and code; the licensed scheme descriptions are not copied.
+- Corporate actions are event data in a child table; they explain legitimate price jumps and adjust option contracts.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why are corporate actions a child table rather than keys?
+A: There are many per security over time (dividends, splits, rights issues), each with its own dates and ratios, so they are one-to-many event data.
+Q: An option's contract_size changes from 100 to 105 after a bonus issue. How is that recorded?
+A: As a new version of the option's reference record; contract size is a static term that only changes through a corporate action adjustment.
+Q: Why is industry_sector stored as "scheme:code"?
+A: Several classification schemes exist and are licensed; storing the scheme with the code keeps the meaning unambiguous without copying licensed descriptions.
+Q: Which key tells a check how many shares one depositary receipt represents?
+A: receipt_ratio.
+Q: Is an ETF's daily NAV a reference attribute?
+A: No, it is market data (a daily value), excluded from the dictionary and compared with the ETF price by checks.
+QUIZ-->
+
+<!--PLATFORM
+ref: 14 Tier 2 and 7 Tier 3 equity keys for identifiers, share data, sector, derivative contract terms and preferred and fund terms.
+mkt: Prices, index levels, NAVs and volumes are market data.
+der: Market capitalisation, free-float weights and dividend yield are derived from share counts and prices.
+key: Corporate actions by instrument and ex-date; constituents by index, instrument and effective date.
+units: Share counts as numbers of shares; tick sizes in price units; receipt ratio in shares per receipt.
+checks: Split and dividend adjustments before move checks, NAV against price, receipt against underlying times ratio.
+errors: Missed corporate actions, share counts not updated after placements, receipts checked without the ratio.
+consumers: Index tracking, market risk and corporate action processing depend on these keys and events.
+PLATFORM-->
+
+<!--READING
+m32-equity-dictionary.html | Module 32: Equity attribute dictionary | sub-types and Tier 1
+m10-equity.html | Module 10: Equity | corporate actions and legitimate jumps
+https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/CorporateAction | FIBO: corporate action | the event behind the corporate actions table
+READING-->
+
+<!--TERMS
+shares-outstanding | Shares outstanding | The number of shares or fund units currently on issue; it changes with buybacks, placements and splits.
+receipt-ratio | Receipt ratio | The number of underlying shares represented by one depositary receipt.
+TERMS-->

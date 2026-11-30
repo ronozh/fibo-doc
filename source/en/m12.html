@@ -1,0 +1,169 @@
+<!--SUMMARY
+Single-name CDS and indices (iTraxx including iTraxx Australia, CDX); CDS curves by tenor; recovery rates; credit events and ISDA determinations; par spread versus upfront with a fixed coupon.
+SUMMARY-->
+<!--BRIEF
+A credit default swap pays the protection buyer notional times one minus recovery if the reference entity suffers a credit event; the buyer pays a running premium. Spread is roughly (1 − recovery) × hazard rate, so 120 bp with 40% recovery implies about 2% a year default intensity.
+Since 2009 contracts pay standard coupons plus an upfront payment, converted with the ISDA Standard Model. Curves are specific to entity, seniority, currency and documentation clause, and most names have no liquid CDS, so generic proxy curves matter. CDX and iTraxx indices, including iTraxx Australia, roll every six months. Credit events are decided by Determinations Committees and settled through auctions.
+BRIEF-->
+<p class="lead">A credit default swap is insurance against a company or government defaulting. CDS spreads are the purest market price of credit risk available, which makes them important inputs to valuation, counterparty risk and capital, even for banks that trade few of them. They also come with a dense set of conventions that the market data platform must respect.</p>
+
+<h2 id="single-name">Single-name CDS</h2>
+<p>In a {{g:cds|credit default swap (CDS)}}, the protection buyer pays a regular premium to the protection seller. If the {{g:reference-entity|reference entity}} (say, a company) suffers a {{g:credit-event|credit event}} such as bankruptcy before maturity, the seller pays the buyer the loss on a defined amount of the entity's debt: notional &times; (1 &minus; recovery rate).</p>
+<ul>
+<li><strong>Who buys protection:</strong> banks hedging loans or counterparty exposure (a bank's credit valuation adjustment (CVA) desk buys CDS to hedge the risk that derivative counterparties default); investors hedging bonds; hedge funds expressing a negative view.</li>
+<li><strong>Who sells protection:</strong> investors wanting credit exposure without buying bonds (no funding needed), dealers, insurers.</li>
+<li>The buyer does not need to own the debt. CDS on a name can therefore be larger than the debt outstanding.</li>
+</ul>
+<p>Terms are standardised under the ISDA Credit Derivatives Definitions: quarterly premium dates on the 20th of March, June, September and December (the "IMM dates"), ACT/360 premium accrual, standard maturities on those dates, and standard fixed coupons (below). Five years is by far the most liquid tenor.</p>
+
+<h2 id="pricing">What the spread means: the credit triangle</h2>
+<p>A simple, useful approximation links the CDS spread to the market's implied default probability:</p>
+<div class="formula"><var>spread</var> &asymp; (1 &minus; <var>R</var>) &times; <var>&lambda;</var><span class="where">R = recovery rate (fraction of the debt recovered after default); &lambda; = hazard rate (annual probability of default, given survival so far).</span></div>
+<div class="example"><h4>From spread to default probability</h4>
+<ol class="steps">
+<li>A company's 5-year CDS trades at 120 bp a year; assume 40% recovery.</li>
+<li>Hazard rate &lambda; &asymp; 0.0120 / (1 &minus; 0.40) = <strong>2.0% a year</strong>.</li>
+<li>Probability of surviving 5 years &asymp; e<sup>&minus;0.02 &times; 5</sup> = 0.905, so a 9.5% implied probability of default within 5 years.</li>
+</ol>
+<p>These are "risk-neutral" probabilities: they include a risk premium and are usually higher than historical default rates. That is fine for pricing, which is what they are used for.</p></div>
+<p>The market standard for converting between spreads, upfront amounts and hazard rates is the ISDA CDS Standard Model, an open-source implementation that all dealers use so that quotes convert identically.</p>
+
+<h2 id="quoting">Par spread versus upfront plus fixed coupon</h2>
+<p>Before 2009, each CDS paid its own "par spread": the premium that made the contract worth zero at inception. That produced thousands of contracts with different coupons, which could not be netted or cleared easily. The "Big Bang" protocols of 2009 standardised coupons:</p>
+<ul>
+<li>North American contracts pay a fixed coupon of 100 bp or 500 bp. European contracts use a set of standard coupons (25, 100, 300, 500, 750 and 1,000 bp). Asia-Pacific and Australian contracts mostly use 100 bp (and 500 bp for riskier names).</li>
+<li>Because the fixed coupon is not the fair spread, the two sides exchange an {{g:upfront|upfront payment}} at the start to compensate.</li>
+<li>Dealers may still quote a "conventional" par spread; the ISDA model converts it to the upfront. Riskier names (and the CDX High Yield index) are quoted directly as an upfront or price.</li>
+</ul>
+<div class="example"><h4>Upfront from a spread</h4>
+<p>A name's 5-year CDS is quoted at 250 bp, but the standard coupon is 100 bp. Recovery 40%; risky annuity (RPV01: the present value of 1 bp a year paid until default or maturity, in years) about 4.06.</p>
+<ol class="steps">
+<li>The buyer will pay only 100 bp a year instead of the fair 250 bp: a shortfall of 150 bp a year.</li>
+<li>Upfront &asymp; (2.50% &minus; 1.00%) &times; 4.06 = <strong>6.09% of notional</strong>, paid by the protection buyer at the start.</li>
+<li>On A$10m: about <strong>A$609,000</strong> upfront, plus 100 bp a year (A$100,000) running.</li>
+</ol>
+<p>If the quoted spread were below the coupon (say 60 bp against 100 bp), the seller would pay the buyer upfront instead.</p></div>
+<div class="example"><h4>A CDS position after a downgrade</h4>
+<p>A bank bought A$10m of 5-year protection at a spread of 120 bp. The name is downgraded and the spread widens to 200 bp. The risky annuity at the new spread is about 4.15.</p>
+<ol class="steps">
+<li>The protection the bank holds now costs 200 bp; the bank effectively pays 120 bp.</li>
+<li>Gain &asymp; (2.00% &minus; 1.20%) &times; 4.15 &times; 10,000,000 = <strong>A$332,000</strong> for the protection buyer, and an equal loss for the seller.</li>
+<li>CS01 (value change per 1 bp) is about 4.15 &times; 0.0001 &times; 10m = A$4,150.</li>
+</ol></div>
+
+<h2 id="curves">CDS curves by tenor and generic curves</h2>
+<p>For each reference entity, CDS are quoted at several maturities (6 months, 1, 2, 3, 4, 5, 7 and 10 years), forming a {{g:cds-curve|CDS curve}}. A curve is specific to:</p>
+<ul>
+<li>the reference entity (identified by a Reference Entity Database code and ideally its LEI);</li>
+<li>the seniority of the reference obligation (senior unsecured, subordinated);</li>
+<li>the currency of the contract;</li>
+<li>the documentation clause, which sets which kinds of restructuring count as a credit event (in industry shorthand CR, MR, MM or XR for full, modified, modified-modified and no restructuring).</li>
+</ul>
+<p>Most entities in a bank's books have no liquid CDS at all. For them, banks build {{g:generic-cds-curve|generic (proxy) CDS curves}} by sector, region and rating (for example "Australian A-rated industrials, senior, 5 years"), from liquid names and indices. Proxy curves are central to counterparty credit risk (CVA) and to FRTB, which asks how risk factors without real observations are handled (Module 18).</p>
+
+<h2 id="indices">CDS indices: iTraxx and CDX</h2>
+<p>A {{g:cds-index|CDS index}} is a standard portfolio of single-name CDS traded as one contract. Indices are far more liquid than most single names and are the main tool for hedging broad credit risk.</p>
+<table>
+<thead><tr><th>Index</th><th>Constituents</th><th>Quote</th></tr></thead>
+<tbody>
+<tr><td>CDX North America Investment Grade</td><td>125 North American investment grade names</td><td>Spread</td></tr>
+<tr><td>CDX North America High Yield</td><td>100 high yield names</td><td>Price (100 minus upfront)</td></tr>
+<tr><td>iTraxx Europe (Main) and Crossover</td><td>125 European investment grade names; Crossover holds sub-investment grade names</td><td>Spread</td></tr>
+<tr><td>iTraxx Asia ex-Japan, iTraxx Japan</td><td>Asian investment grade names</td><td>Spread</td></tr>
+<tr><td>{{g:itraxx-australia|iTraxx Australia}}</td><td>Investment grade Australian entities (banks, miners, infrastructure, retailers and others)</td><td>Spread; standard coupon 100 bp</td></tr>
+</tbody></table>
+<p>The indices are administered by S&amp;P Global (formerly IHS Markit). Every six months (March and September) a new <strong>series</strong> is launched with an updated list of names; the newest is "on-the-run" and most liquid. Older series keep trading. When a constituent defaults, the index continues with a reduced notional (the index factor falls) and the defaulted name is settled separately.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>An index price key must include the series and version (which changes after a default), not just "iTraxx Australia 5Y". On roll dates the on-the-run series changes; a generic "on-the-run" ticker will jump from one series to another, which is not a market move.</p></div>
+
+<h2 id="recovery">Recovery rates</h2>
+<p>The {{g:recovery-rate|recovery rate}} is the fraction of face value creditors get back after a default. CDS quotes assume a standard recovery (typically 40% for senior unsecured and 20% to 25% for subordinated debt) for converting between spread and upfront. The actual recovery in a real default is set after the event by an auction (next section), and is often very different: from close to zero to over 90%.</p>
+<p>Recovery is market data in its own right (quoted for some distressed names and in recovery swaps), and reference data as a convention per contract. Mixing the assumed and the actual recovery is a common modelling error.</p>
+
+<h2 id="credit-events">Credit events and ISDA determinations</h2>
+<p>The ISDA definitions list the credit events a contract covers. The main ones:</p>
+<ul>
+<li><strong>Bankruptcy</strong>: insolvency, administration, liquidation.</li>
+<li><strong>Failure to pay</strong>: missing a payment on borrowed money beyond a grace period.</li>
+<li><strong>Restructuring</strong>: changing the debt's terms to the detriment of holders (reduced coupon or principal, postponed payments, subordination), depending on the documentation clause.</li>
+<li>For sovereigns: <strong>repudiation or moratorium</strong>, and obligation acceleration. For some financial entities: <strong>governmental intervention</strong> (for example a bail-in).</li>
+</ul>
+<p>Whether a credit event has happened is decided by a {{g:determinations-committee|Credit Derivatives Determinations Committee}}, a panel of dealers and buy-side firms operating under ISDA rules. If it decides yes, an {{g:cds-auction|auction}} among dealers sets a final price for the defaulted debt, and every CDS on that entity is cash settled at (100 &minus; final price). Determinations, auction results and succession events (when an entity merges or splits and the CDS moves to a successor) are published publicly.</p>
+<div class="bq"><p class="bq-q">Why does a CDS spread jump before a default?</p><p>Because the market prices the risk before the event. As default becomes likely, the spread widens sharply and the contract switches to being quoted as an upfront or price close to the expected loss. A huge CDS move on one name is often real news, not a data error, and the market data platform should route it to a person for confirmation rather than reject it.</p></div>
+
+<h2 id="data">Reference data, daily data and errors</h2>
+<ul>
+<li><strong>Reference:</strong> reference entity (with RED code, LEI, sector, country), seniority, currency, documentation clause, standard coupon, recovery assumption, index series and version and constituents, index factor, succession history.</li>
+<li><strong>Daily:</strong> par or conventional spreads per tenor, upfronts, index spreads or prices, (for distressed names) recovery quotes.</li>
+<li><strong>Derived:</strong> hazard rate curves, survival probabilities, generic proxy curves, CS01s.</li>
+</ul>
+<p>Typical errors: wrong documentation clause or seniority mapped to a curve; quotes with different recovery assumptions compared; spread and upfront mixed; stale quotes for illiquid names (many single names are quoted rarely, so vendors publish composites that may barely move); an index generic ticker rolling series; defaulted entities still being priced as if alive; succession events not applied.</p>
+
+<!--TAKEAWAYS
+- A CDS pays the buyer notional &times; (1 &minus; recovery) if the reference entity has a credit event; the buyer pays a running premium.
+- Spread &asymp; (1 &minus; recovery) &times; hazard rate: 120 bp with 40% recovery implies about 2% a year default intensity.
+- Since 2009 contracts pay standard fixed coupons (100 or 500 bp in North America and mostly in Asia-Pacific) with an upfront payment for the difference to the fair spread, converted with the ISDA Standard Model.
+- Curves are specific to entity, seniority, currency and documentation clause. Most names have no liquid CDS, so generic proxy curves by sector and rating matter.
+- CDX and iTraxx (including iTraxx Australia) indices roll every six months; the key must include series and version.
+- Credit events are decided by ISDA Determinations Committees; auctions set the final settlement price.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: A 5-year CDS trades at 300 bp with 40% assumed recovery. What hazard rate does that imply?
+A: 0.03 / 0.6 = 5% a year.
+Q: The standard coupon is 100 bp and the quoted spread is 60 bp with a risky annuity of 4.4. Who pays upfront and roughly how much on A$20m?
+A: The spread is below the coupon, so the protection buyer overpays each year and the seller pays upfront: (1.00% &minus; 0.60%) &times; 4.4 = 1.76% of notional, about A$352,000.
+Q: Why were standard fixed coupons introduced in 2009?
+A: To make contracts on the same name fungible, so they can be netted and centrally cleared, instead of every trade having its own par spread.
+Q: List the four attributes, besides tenor, that define which CDS curve a quote belongs to.
+A: Reference entity, seniority, currency and documentation (restructuring) clause.
+Q: What happens to an iTraxx index position when one constituent defaults?
+A: The defaulted name is settled separately (via the auction), and the index continues with the remaining names at a reduced notional: the index factor falls and a new version of the series is created.
+Q: A single-name CDS on an Australian company widens from 150 bp to 900 bp in a day. Should the market data platform reject the quote?
+A: Not automatically. Large moves can be real ahead of a default or restructuring. The check should raise an exception for a person to confirm against news, other sources and the bond market, rather than reject it.
+Q: Why do banks need generic CDS curves by sector and rating?
+A: Most counterparties and issuers have no liquid CDS. Banks need a credit spread for each of them to compute CVA, to value credit-risky positions and to measure credit spread risk, so they map them to proxy curves built from liquid names and indices.
+QUIZ-->
+
+<!--PLATFORM
+ref: Reference entity (RED code, LEI, sector, country, rating), seniority, currency, documentation clause, standard coupon, recovery assumption, IMM maturity schedule, index series, version, constituents and weights, index factor, succession events.
+mkt: Par or conventional spreads per tenor, upfronts and prices, index quotes, recovery quotes for distressed names, auction final prices.
+der: Hazard rate curves, survival probabilities, proxy curves by sector, region and rating, CS01s, conversion between spread and upfront.
+key: Single name: entity + seniority + currency + doc clause + tenor + snap + date. Index: index family + series + version + tenor + snap + date.
+units: Spread in bp per annum; upfront in % of notional (or price = 100 &minus; upfront); recovery in %.
+checks: Day-on-day spread change in bp and in % (relative moves matter: +20 bp is huge for a 40 bp name, small for a 900 bp name); curve monotonicity broadly upward for healthy names (inversion signals distress); consistency between single names and index; spread vs upfront conversion consistent with the stated coupon and recovery; staleness (unchanged composite for many days).
+errors: Wrong doc clause or seniority, recovery mismatch, spread/upfront confusion, stale composites, series roll treated as a move, defaulted names still priced, missed successions.
+consumers: The trading system (CDS valuation), CVA desk and counterparty credit risk, market risk and FRTB credit spread risk (including proxy treatment and NMRF where applicable), default risk charge, finance. A wrong proxy curve misprices CVA for every counterparty mapped to it.
+PLATFORM-->
+
+<!--READING
+https://www.cdsdeterminationscommittees.org/ | Credit Derivatives Determinations Committees | credit event decisions and auction results
+https://www.isda.org/ | ISDA | Credit Derivatives Definitions and the CDS Standard Model
+https://www.bis.org/basel_framework/standard/MAR.htm | Basel Framework: MAR | credit spread risk and default risk in FRTB
+READING-->
+
+<!--TERMS
+cds | Credit default swap (CDS) | A contract in which the protection buyer pays a premium and the seller pays the loss on a reference entity's debt if a credit event occurs.
+reference-entity | Reference entity | The company or government whose credit events trigger a CDS.
+credit-event | Credit event | An event defined in the ISDA definitions that triggers a CDS: bankruptcy, failure to pay, restructuring, repudiation or moratorium, governmental intervention.
+hazard-rate | Hazard rate | The instantaneous probability of default per year, given survival so far; implied from CDS spreads.
+credit-triangle | Credit triangle | The approximation spread &asymp; (1 &minus; recovery) &times; hazard rate.
+upfront | Upfront payment | The amount paid at the start of a standardised CDS to compensate for the difference between the fixed coupon and the fair spread.
+standard-coupon | Standard coupon (CDS) | The fixed running premium for standardised CDS contracts, such as 100 or 500 bp.
+rpv01 | Risky annuity (RPV01) | The present value of 1 bp a year paid until default or maturity; converts spread differences into upfront amounts.
+isda-standard-model | ISDA CDS Standard Model | The open-source model used market-wide to convert CDS spreads to upfronts and hazard rates consistently.
+imm-dates | IMM dates (CDS) | 20 March, June, September and December: standard CDS premium and maturity dates.
+cds-curve | CDS curve | CDS spreads by maturity for one entity, seniority, currency and documentation clause.
+doc-clause | Documentation clause (CR, MR, MM, XR) | The restructuring definition applied to a CDS contract (full, modified, modified-modified or no restructuring), part of the curve's identity.
+red-code | RED code | The identifier of a reference entity and obligation in S&amp;P Global's Reference Entity Database, used for CDS.
+generic-cds-curve | Generic (proxy) CDS curve | A CDS curve for a sector, region and rating, built from liquid names and indices and used for entities without liquid CDS.
+cds-index | CDS index (iTraxx, CDX) | A tradable standard portfolio of single-name CDS, such as CDX or iTraxx.
+itraxx-australia | iTraxx Australia | A CDS index of investment grade Australian entities, administered by S&amp;P Global, with series rolling every six months.
+index-series | Index series and version | A CDS index's constituent list (series, renewed every six months) and its revision after a default (version).
+index-factor | Index factor | The fraction of an index's original notional still outstanding after constituent defaults.
+recovery-rate | Recovery rate | The fraction of face value recovered by creditors after a default; assumed by convention for quoting and set by auction for settlement.
+determinations-committee | Credit Derivatives Determinations Committee (DC) | A committee of dealers and buy-side firms, operating under ISDA rules, that decides whether a credit event or succession event has occurred.
+cds-auction | CDS auction | The process run after a credit event to set the final price of the defaulted debt for cash settlement of all CDS on the entity.
+succession-event | Succession event | A merger, demerger or similar change after which a CDS references a successor entity.
+cva | Credit valuation adjustment (CVA) | The reduction in the value of derivatives to reflect the risk that the counterparty defaults; uses counterparty credit spreads.
+cdx | CDX | The family of North American (and emerging market) CDS indices, including CDX North America Investment Grade and High Yield.
+TERMS-->

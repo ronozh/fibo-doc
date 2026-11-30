@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期权与波动率 &middot; 市场数据教程</title>
+<meta name="description" content="期权收益结构；历史波动率与隐含波动率；时间平方根换算；Black-Scholes、Black-76 和 Garman-Kohlhagen 模型；复制；希腊字母；Delta 作为概率；微笑、曲面与互换期权波动率立方；套利检查；QuantLib。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 13</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m13-options-volatility.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#payoffs">13.1 收益结构</a></li><li><a href="#hist-implied">13.2 历史波动率与隐含波动率</a></li><li><a href="#sqrt-time">13.3 时间平方根换算</a></li><li><a href="#black-scholes">13.4 Black-Scholes、Black-76 与 Garman-Kohlhagen</a></li><li><a href="#replication">13.5 复制：为什么方向不进入价格</a></li><li><a href="#greeks">13.6 希腊字母，以及 Delta 作为概率</a></li><li><a href="#smiles-surfaces">13.7 微笑、偏斜与曲面</a></li><li><a href="#swaption-cube">13.8 互换期权波动率立方</a></li><li><a href="#arbitrage-checks">13.9 无套利检查</a></li><li><a href="#quantlib">13.10 QuantLib：开源参考程序库</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li class="current"><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 13</p><h1>期权与波动率</h1><p class="meta only-full"><span>预计阅读时间：14 分钟</span> <span>&middot; 5,025 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>期权收益为 max(S &minus; K, 0) 或 max(K &minus; S, 0)。历史波动率由过去的收益率计算；隐含波动率从期权价格反推，由于它可比且变动缓慢，市场以它报价。波动率随时间的平方根换算：年化 9.5% 约等于每天 0.6%。</p>
+<p>Black-Scholes、Black-76、Garman-Kohlhagen 和 Bachelier 模型基于同一思想，复制原理表明，进入价格的只有波动率，而不是预期方向。希腊字母说明一个头寸依赖哪些市场数据，Delta 近似表示期权到期时处于实值的概率。波动率曲面和互换期权立方必须通过垂直价差、蝶式和日历套利检查；QuantLib 是开源的参考程序库。</p><h3>要点总结</h3><ul><li>期权收益为 max(S &minus; K, 0) 或 max(K &minus; S, 0)；到期前的价值是内在价值加时间价值。</li><li>历史波动率由过去的收益率计算；隐含波动率从期权价格反推，由于它可比且变动缓慢，市场以它报价。</li><li>由于独立收益率的方差相加，波动率随时间的平方根换算：年化 9.5% 约等于每天 0.6%、十天 1.9%。</li><li>Black-Scholes、Black-76（远期、利率上限、互换期权）、Garman-Kohlhagen（外汇）和 Bachelier（正态）是同一思想的变体；复制原理表明预期方向不进入价格，只有波动率进入。</li><li>希腊字母（Delta、Gamma、Vega、Theta）告诉你头寸依赖哪些市场数据。Delta 近似表示到期处于实值的概率。</li><li>曲面（微笑、偏斜、期限结构、互换期权立方）必须通过垂直价差、蝶式和日历套利检查。QuantLib 是开源参考实现。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">期权出现在每个资产类别中：外汇期权、利率上限和互换期权、股票期权、商品期权。各处的理论都相同，它解释了为什么市场数据平台存储的是波动率而不是期权价格，以及为什么波动率曲面需要其他数据都不需要的检查。本模块提供直觉，以及刚好足以读懂定价程序库的公式。</p>
+
+<h2 id="payoffs"><span class="secno">13.1</span> 收益结构</h2>
+<p><a class="gl" href="glossary.html#option" title="赋予持有人在到期日或之前以固定行权价买入或卖出标的资产的权利而非义务的合约。">期权</a>赋予持有人在到期日（欧式）或到期日之前（美式）以固定行权价 <var>K</var> 买入（<a class="gl" href="glossary.html#call" title="以行权价买入标的资产的期权。">看涨期权</a>）或卖出（<a class="gl" href="glossary.html#put" title="以行权价卖出标的资产的期权。">看跌期权</a>）标的资产的权利而非义务。买方预先支付期权费。</p>
+<div class="formula">看涨期权到期收益 = max(<var>S</var><sub>T</sub> &minus; <var>K</var>, 0) &nbsp;&nbsp;&nbsp;&nbsp; 看跌期权到期收益 = max(<var>K</var> &minus; <var>S</var><sub>T</sub>, 0)</div>
+<ul>
+<li>如果现在行权就能获得赔付（看涨期权：即期高于行权价），期权就是<a class="gl" href="glossary.html#moneyness" title="期权行权价与当前价格的距离：实值（现在行权有赔付）、平值或虚值。">实值（ITM）</a>；即期接近行权价时为平值（ATM）；否则为虚值（OTM）。</li>
+<li>买方的损失以期权费为限，卖方的损失则可能很大。这种不对称正是期权的意义所在：期权出售对某一方向的保护，同时保留另一方向的上涨空间。</li>
+<li>到期前的价值 = 内在价值（现在行权能得到的赔付）+ 时间价值（到期前变得更有价值的可能性）。</li>
+</ul>
+
+<h2 id="hist-implied"><span class="secno">13.2</span> 历史波动率与隐含波动率</h2>
+<p><a class="gl" href="glossary.html#volatility" title="资产收益率的标准差，通常年化。衡量价格波动幅度。">波动率</a>以收益率的标准差（通常年化）衡量价格的波动幅度。波动率有两种，混淆它们是经典错误。</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#historical-vol" title="由过去价格收益率计算的波动率。">历史（已实现）波动率</a></strong>由过去的价格计算，是你已有数据的统计量。</li>
+<li><strong><a class="gl" href="glossary.html#implied-vol" title="使定价模型复现期权市场价格的波动率；市场对预期波动幅度的定价。">隐含波动率</a></strong>是代入期权定价模型后能复现期权市场价格的波动率。它是市场对未来不确定性的定价，也是期权市场报出的数值。</li>
+</ul>
+<div class="example"><h4>由六个收盘价计算历史波动率</h4>
+<p>AUD/USD 收盘价：0.6500、0.6530、0.6505、0.6542、0.6520、0.6551（示意）。</p>
+<ol class="steps">
+<li>每日对数收益率 ln(P<sub>t</sub> / P<sub>t&minus;1</sub>)：+0.4605%、&minus;0.3836%、+0.5672%、&minus;0.3369%、+0.4743%。</li>
+<li>这五个收益率的样本标准差：每天 <strong>0.4736%</strong>。</li>
+<li>按 252 个交易日的平方根年化：0.4736% &times; 15.875 = 每年 <strong>7.52%</strong>。</li>
+</ol>
+<p>五个收益率远远不足以令人信服；实际估计使用 20 至 250 天的数据，有时会给近期数据更大权重（指数加权移动平均）。重点在于方法：收益率、标准差、按 &radic;时间换算。</p></div>
+<div class="bq"><p class="bq-q">为什么报波动率而不是期权价格？</p><p>期权费取决于即期价格、行权价、期限、利率和波动率。即期价格每秒都在变，即使市场对风险的看法没有任何变化，期权费也每秒都在变。隐含波动率剔除了所有机械因素，只留下市场真正在定价的东西：预期的波动幅度。它在不同行权价、到期日和标的之间可比，而且变动缓慢，所以交易商可以报价、比较和存储它。任何人都可以用标准公式把它换算回期权费。</p></div>
+
+<h2 id="sqrt-time"><span class="secno">13.3</span> 时间平方根换算</h2>
+<p>波动率按年报价，但风险需要按一天、十天或一个月计算。换算使用时间的平方根。</p>
+<p><strong>推导。</strong>假设每日收益率 <var>r</var><sub>1</sub>、<var>r</var><sub>2</sub>、&hellip;、<var>r</var><sub><var>n</var></sub> 相互独立，各自的方差为 &sigma;<sub>d</sub><sup>2</sup>。<var>n</var> 天的收益率是它们的和（对数收益率严格成立）。独立变量之和的方差等于各自方差之和：</p>
+<div class="formula">Var(<var>r</var><sub>1</sub> + &hellip; + <var>r</var><sub><var>n</var></sub>) = <var>n</var> &times; &sigma;<sub>d</sub><sup>2</sup> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &sigma;<sub><var>n</var></sub> = &sigma;<sub>d</sub> &times; &radic;<var>n</var></div>
+<p>方差随时间线性增长，所以标准差随时间的平方根增长。随机变动会部分相互抵消：有些天上涨，有些天下跌。</p>
+<div class="example"><h4>换算 9.5% 的年化波动率</h4>
+<ol class="steps">
+<li>每日：9.5% / &radic;252 = 9.5% / 15.875 = <strong>0.598%</strong>。AUD/USD 为 0.6500 时，一个标准差的日变动为 0.6500 &times; 0.598% &asymp; <strong>39 点</strong>。</li>
+<li>十天：0.598% &times; &radic;10 = <strong>1.89%</strong>。（线性换算会错误地得到 5.98%。）</li>
+<li>一个月：9.5% &times; &radic;(1/12) = <strong>2.74%</strong>。</li>
+<li>反过来，每日 0.60% 的波动率 &times; &radic;252 = 每年 9.52%。</li>
+</ol>
+<p>这一规则假设收益率独立且方差恒定。真实收益率存在波动率聚集和厚尾，所以 &radic;时间只是近似；在巴塞尔 2.5 下监管机构接受用它把 1 天 VaR 换算为 10 天，FRTB 也用它把预期短缺换算到各流动性期限（模块 18）。</p></div>
+<div class="widget" data-widget="sqrt-time"></div>
+
+<h2 id="black-scholes"><span class="secno">13.4</span> Black-Scholes、Black-76 与 Garman-Kohlhagen</h2>
+<p><a class="gl" href="glossary.html#black-scholes" title="1973 年提出的期权定价模型，假设价格服从波动率恒定的对数正态分布；由即期价格、行权价、期限、利率和波动率为欧式期权定价。">Black-Scholes 模型</a>（1973 年）为欧式期权定价，假设标的服从波动率恒定的随机游走（价格服从对数正态分布）、连续交易且没有交易成本。</p>
+<div class="formula"><var>C</var> = <var>S</var> &times; N(<var>d</var><sub>1</sub>) &minus; <var>K</var> &times; e<sup>&minus;<var>rT</var></sup> &times; N(<var>d</var><sub>2</sub>)
+<br><var>d</var><sub>1</sub> = [ln(<var>S</var>/<var>K</var>) + (<var>r</var> + &frac12;&sigma;<sup>2</sup>)<var>T</var>] / (&sigma;&radic;<var>T</var>), &nbsp;&nbsp; <var>d</var><sub>2</sub> = <var>d</var><sub>1</sub> &minus; &sigma;&radic;<var>T</var>
+<span class="where">C = 看涨期权价值；S = 即期价格；K = 行权价；r = 利率；T = 距到期年数；&sigma; = 波动率；N = 标准正态累积分布函数。看跌期权价值 P = K e<sup>&minus;rT</sup> N(&minus;d2) &minus; S N(&minus;d1)。</span></div>
+<p>不用微积分的直觉理解：</p>
+<ul>
+<li>N(<var>d</var><sub>2</sub>) 是（在定价测度下）期权到期时处于实值的概率。<var>K</var>e<sup>&minus;<var>rT</var></sup>N(<var>d</var><sub>2</sub>) 是你预期要支付的行权价的现值。</li>
+<li><var>S</var>N(<var>d</var><sub>1</sub>) 是在你行权的情景中预期收到的资产的现值。</li>
+<li>&sigma;&radic;<var>T</var> 即期权存续期内的波动率，是关键量：它越大，结果范围越宽；由于下跌损失有上限，更宽的范围总会增加价值。</li>
+</ul>
+<p>两个变体覆盖了银行的大部分期权：</p>
+<table>
+<thead><tr><th>模型</th><th>标的</th><th>公式</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#black76" title="应用于远期或期货价格的 Black-Scholes 模型；用于期货期权、利率上限、下限和互换期权。">Black-76</a></td><td>远期或期货价格 <var>F</var></td><td><var>C</var> = e<sup>&minus;<var>rT</var></sup> [<var>F</var>N(<var>d</var><sub>1</sub>) &minus; <var>K</var>N(<var>d</var><sub>2</sub>)]，以 <var>F</var> 代替 <var>S</var>，且 <var>d</var><sub>1</sub> 中没有漂移项</td><td>期货期权、利率上限和下限（以远期利率为标的）、互换期权（以远期互换利率为标的）、商品期权</td></tr>
+<tr><td>Garman-Kohlhagen</td><td>有两个利率的外汇即期</td><td><var>C</var> = <var>S</var>e<sup>&minus;<var>r</var><sub>f</sub><var>T</var></sup>N(<var>d</var><sub>1</sub>) &minus; <var>K</var>e<sup>&minus;<var>r</var><sub>d</sub><var>T</var></sup>N(<var>d</var><sub>2</sub>)</td><td>外汇期权（模块 9）</td></tr>
+</tbody></table>
+<p>对于接近零或为负的利率，市场使用 <a class="gl" href="glossary.html#bachelier" title="标的按正态分布的绝对量变动、允许负值的期权模型；波动率以基点报价。">Bachelier（正态）模型</a>，其中利率按绝对量变动，波动率以基点报价。模块 9 的 AUD/USD 示例（波动率 9.5% 时期权费 121.9 点）使用的是 Garman-Kohlhagen 模型，可以用下面的交互工具探索。</p>
+<div class="widget" data-widget="option-premium"></div>
+
+<h2 id="replication"><span class="secno">13.5</span> 复制：为什么方向不进入价格</h2>
+<p>期权定价中最令人惊讶的结论是：价格并不取决于市场预期上涨还是下跌。原因在于<a class="gl" href="glossary.html#replication" title="用标的资产和现金构建能复现期权收益的组合；其成本就是期权价格。">复制</a>：期权的收益可以通过交易标的资产并借款来复制，复制的成本就是期权价格。</p>
+<div class="example"><h4>一步复制</h4>
+<p>一只股票现价 100，明天要么是 110，要么是 90。行权价为 100 的看涨期权支付 10 或 0。为简化起见，利率为零。</p>
+<ol class="steps">
+<li>买入 &Delta; 股并借入 <var>B</var>，使组合在两种状态下的收益都与看涨期权相同：110&Delta; &minus; <var>B</var> = 10，90&Delta; &minus; <var>B</var> = 0。</li>
+<li>两式相减：20&Delta; = 10，所以 &Delta; = <strong>0.5</strong> 股。于是 <var>B</var> = 90 &times; 0.5 = <strong>45</strong>。</li>
+<li>今天的成本：0.5 &times; 100 &minus; 45 = <strong>5</strong>。这就是看涨期权的价格。</li>
+<li>注意少了什么：上涨的概率。无论是 90% 还是 10%，组合的收益都与看涨期权完全相同，所以看涨期权必须值 5，否则就存在无风险利润。</li>
+</ol>
+<p>真正重要的是两个结果相距多远（110 与 90），也就是波动率。把它们拉开到 120 和 80，看涨期权就值 10。Black-Scholes 就是把这一论证推广到无穷多个微小步骤。</p></div>
+<p>这就是交易商把期权价格视为对冲成本的原因，也是价格中唯一包含的市场观点是波动率的原因。</p>
+
+<h2 id="greeks"><span class="secno">13.6</span> 希腊字母，以及 Delta 作为概率</h2>
+<p><a class="gl" href="glossary.html#greeks" title="期权价值对各输入的敏感度：Delta、Gamma、Vega、Theta、Rho。">希腊字母</a>衡量当某一个输入变化时期权价值如何变化。它们是管理期权头寸风险的方式，也告诉你每个头寸依赖哪些市场数据。</p>
+<table>
+<thead><tr><th>希腊字母</th><th>对什么敏感</th><th>平值 AUD/USD 看涨期权，1000 万澳元，3 个月，9.5%（示意）</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#delta" title="期权价值随标的价格变动的变化率，即对冲比率；也用于外汇和股票期权的行权价报价。">Delta</a>（&Delta;）</td><td>即期价格（一阶）</td><td>0.504：相当于持有 504 万澳元的澳元多头</td></tr>
+<tr><td><a class="gl" href="glossary.html#gamma" title="Delta 随标的价格的变化率；期权价值的曲率。">Gamma</a>（&Gamma;）</td><td>Delta 随即期价格的变化</td><td>即期上涨 1 个大数（0.01），Delta 约增加 0.128</td></tr>
+<tr><td><a class="gl" href="glossary.html#vega" title="隐含波动率变动一个点时期权价值的变化。">Vega</a></td><td>隐含波动率</td><td>每 1 个波动率点约 12,830 美元</td></tr>
+<tr><td><a class="gl" href="glossary.html#theta" title="在其他条件不变时，经过一天期权价值的变化；买入的期权通常为负。">Theta</a>（&Theta;）</td><td>时间流逝</td><td>每天约 &minus;670 美元</td></tr>
+<tr><td>Rho</td><td>利率</td><td>短期期权很小</td></tr>
+</tbody></table>
+<p>期权多头的 Gamma 和 Vega 为正、Theta 为负：持有人支付时间损耗，换取从价格波动中获益。卖出期权的做市商是 Gamma 空头：市场大幅波动时亏损，市场平静时赚取 Theta。</p>
+<p><strong>Delta 作为近似概率。</strong>看涨期权的远期 Delta 为 N(<var>d</var><sub>1</sub>)，到期处于实值的概率为 N(<var>d</var><sub>2</sub>)，略小一些。对于期限短、波动率适中的期权，两者很接近，所以交易员把 25 Delta 看涨期权理解为“大约有 25% 的机会到期处于实值”。对于模块 9 中 3 个月 25 Delta 澳元看涨期权，N(<var>d</var><sub>2</sub>) = 23.8%。这就是为什么 Delta 是描述期权虚值程度的自然方式，也是外汇和股票市场按 Delta 报价微笑的原因。把所报的 Delta 换算回行权价（从 N(<var>d</var><sub>1</sub>) 反解行权价）的逐步过程见模块 9。</p>
+
+<h2 id="smiles-surfaces"><span class="secno">13.7</span> 微笑、偏斜与曲面</h2>
+<p>如果 Black-Scholes 完全正确，同一标的和到期日的所有期权都会有相同的隐含波动率。但事实并非如此：</p>
+<ul>
+<li><strong>微笑</strong>：两侧的虚值期权隐含波动率都高于平值期权。真实收益率的尾部比正态分布假设的更厚。</li>
+<li><strong>偏斜</strong>：一侧更贵。股票指数和 AUD/USD 呈下行偏斜；避险货币则相反。</li>
+<li><strong>期限结构</strong>：隐含波动率还随到期日变化，往往向长期水平上升或下降，并在已知事件（选举、央行会议、财报）附近出现隆起。</li>
+</ul>
+<p>波动率曲面按到期日和行权价（或 Delta、价值状态）存储隐含波动率。从业者对曲面拟合模型，以便平滑且无套利地插值：股票用 SVI 参数化，利率用 <a class="gl" href="glossary.html#sabr" title="一种随机波动率模型（随机 alpha、beta、rho），广泛用于利率期权微笑的插值和外推。">SABR</a>，外汇则用由 ATM、RR 和 BF 构建的微笑模型。</p>
+<div class="widget" data-widget="vol-smile"></div>
+<p>即期变动时曲面如何移动本身就是一个建模选择。“粘性行权价”（sticky strike）假设每个行权价保持其波动率；“粘性 Delta”（sticky delta）假设微笑随即期平移。这一选择会改变 Delta，进而改变对冲和 VaR。</p>
+
+<h2 id="swaption-cube"><span class="secno">13.8</span> 互换期权波动率立方</h2>
+<p>互换期权波动率需要三个维度：期权到期期限（1 个月至 30 年）、标的互换期限（1 至 30 年）和行权利率。ATM 波动率构成<a class="gl" href="glossary.html#vol-cube" title="按到期期限和标的期限排列的 ATM 互换期权波动率（矩阵），再按行权利率扩展（立方）。">互换期权矩阵</a>（到期期限 &times; 标的期限）；加上行权利率偏移（例如 ATM &plusmn;25、50、100、200 个基点）就得到立方。一个典型的立方有数百到数千个点，但某一天经纪商只报其中一部分，其余通过插值或拟合得到，常常对每个到期期限—标的期限组合使用一个 SABR 模型。</p>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>把观测到的数据（矩阵上的经纪商报价和所报的行权利率偏移）与拟合得到的数据（完整立方和 SABR 参数）分开存储，并记录各属于哪一类。观测点可以与来源核对；拟合点需要模型层面的检查（拟合误差、套利、平滑度）。这一区分也用于 FRTB 的可建模性评估（模块 18）。</p></div>
+
+<h2 id="arbitrage-checks"><span class="secno">13.9</span> 无套利检查</h2>
+<p>波动率曲面不只是一张数字表：它必须对应于无法组合出无风险利润的期权价格。三项检查能发现大多数错误的曲面。</p>
+<table>
+<thead><tr><th>检查</th><th>条件</th><th>违反意味着什么</th></tr></thead>
+<tbody>
+<tr><td>垂直价差（单调性）</td><td>看涨期权价格随行权价上升而下降，降幅不超过贴现后的行权价差</td><td>买入较便宜的低行权价看涨期权、卖出较贵的高行权价看涨期权，就能无风险赚钱</td></tr>
+<tr><td><a class="gl" href="glossary.html#butterfly-arbitrage" title="期权价格对行权价的凸性被违反，等价于隐含概率密度为负。">蝶式</a>（凸性）</td><td>看涨期权价格对行权价是凸的：C(K&minus;h) &minus; 2C(K) + C(K+h) &ge; 0。等价地，隐含概率密度从不为负</td><td>蝶式价差（买一个低行权价、卖两个中间行权价、买一个高行权价）的成本低于零，而收益从不低于零</td></tr>
+<tr><td><a class="gl" href="glossary.html#calendar-arbitrage" title="总隐含方差随到期日减小、使期限较长的期权比期限较短的更便宜的情形。">日历</a></td><td>在相同（远期）价值状态下，总隐含方差 &sigma;<sup>2</sup>T 不随到期日减小</td><td>条款相同时，期限较长的期权反而比期限较短的便宜</td></tr>
+</tbody></table>
+<div class="example"><h4>一个日历套利</h4>
+<p>某曲面显示 1 个月 ATM 波动率为 12%，2 个月 ATM 波动率为 8%。</p>
+<ol class="steps">
+<li>1 个月的总方差：0.12<sup>2</sup> &times; 1/12 = 0.001200。</li>
+<li>2 个月的总方差：0.08<sup>2</sup> &times; 2/12 = 0.001067。</li>
+<li>方差随时间减小，若无套利这是不可能的：2 个月期权的价值低于 1 个月期权。要么 2 个月报价陈旧或错误，要么 1 个月包含一次性事件而 2 个月还没更新。应当标记它。</li>
+</ol></div>
+<p>当同时提供看涨和看跌期权价格时，看涨看跌平价关系（C &minus; P = 贴现远期价格减贴现行权价）是另一项检查。上面的波动率微笑工具在你每次移动滑块时都会运行蝶式检查，标记隐含密度变负或所报两翼交叉的设置，它的密度标签页还显示到期时 AUD/USD 的隐含分布。</p>
+
+<h2 id="quantlib"><span class="secno">13.10</span> QuantLib：开源参考程序库</h2>
+<p><a class="gl" href="glossary.html#quantlib" title="免费、开源的量化金融 C++ 程序库，提供 Python 绑定，实现了各类惯例、曲线和定价模型。">QuantLib</a> 是一个免费、开源的量化金融 C++ 程序库，并提供 Python 绑定。它实现了计息天数惯例、日历、曲线自举、插值、Black-Scholes、Garman-Kohlhagen、Black-76、Bachelier、SABR、CDS 定价等等。对市场数据平台团队而言，它是独立复算供应商或下游系统衍生数值、用于测试和检查的最简便途径。</p>
+<pre><code>import QuantLib as ql
+
+today = ql.Date(27, ql.November, 2026)
+ql.Settings.instance().evaluationDate = today
+dc = ql.Actual365Fixed()
+
+spot = ql.QuoteHandle(ql.SimpleQuote(0.6500))                       # AUD/USD
+usd = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.043, dc))  # 本币（报价货币）
+aud = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.041, dc))  # 外币（基础货币）
+vol = ql.BlackVolTermStructureHandle(
+    ql.BlackConstantVol(today, ql.NullCalendar(), 0.095, dc))
+
+process = ql.GarmanKohlagenProcess(spot, aud, usd, vol)
+expiry = today + ql.Period(91, ql.Days)
+option = ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call, 0.6503),
+                          ql.EuropeanExercise(expiry))
+option.setPricingEngine(ql.AnalyticEuropeanEngine(process))
+
+print(f"premium {option.NPV() * 1e4:.1f} USD pips, delta {option.delta():.3f}")
+# premium 121.9 USD pips, delta 0.505</code></pre>
+<p>（已在 QuantLib 1.44 上测试。注意类名拼写为“Kohlagen”。）</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>期权收益为 max(S &minus; K, 0) 或 max(K &minus; S, 0)；到期前的价值是内在价值加时间价值。</li><li>历史波动率由过去的收益率计算；隐含波动率从期权价格反推，由于它可比且变动缓慢，市场以它报价。</li><li>由于独立收益率的方差相加，波动率随时间的平方根换算：年化 9.5% 约等于每天 0.6%、十天 1.9%。</li><li>Black-Scholes、Black-76（远期、利率上限、互换期权）、Garman-Kohlhagen（外汇）和 Bachelier（正态）是同一思想的变体；复制原理表明预期方向不进入价格，只有波动率进入。</li><li>希腊字母（Delta、Gamma、Vega、Theta）告诉你头寸依赖哪些市场数据。Delta 近似表示到期处于实值的概率。</li><li>曲面（微笑、偏斜、期限结构、互换期权立方）必须通过垂直价差、蝶式和日历套利检查。QuantLib 是开源参考实现。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#bachelier">Bachelier（正态）模型</a></li><li><a href="glossary.html#black76">Black-76 模型</a></li><li><a href="glossary.html#black-scholes">Black-Scholes 模型</a></li><li><a href="glossary.html#butterfly-arbitrage">蝶式套利（butterfly arbitrage）</a></li><li><a href="glossary.html#calendar-arbitrage">日历套利（calendar arbitrage）</a></li><li><a href="glossary.html#call">看涨期权（call option）</a></li><li><a href="glossary.html#ewma">指数加权移动平均（exponentially weighted moving average, EWMA）</a></li><li><a href="glossary.html#gamma">Gamma</a></li><li><a href="glossary.html#greeks">希腊字母（Greeks）</a></li><li><a href="glossary.html#historical-vol">历史（已实现）波动率（historical volatility）</a></li><li><a href="glossary.html#implied-density">隐含概率密度（implied probability density）</a></li><li><a href="glossary.html#implied-vol">隐含波动率（implied volatility）</a></li><li><a href="glossary.html#intrinsic-value">内在价值与时间价值（intrinsic and time value）</a></li><li><a href="glossary.html#moneyness">价值状态（moneyness, ITM、ATM、OTM）</a></li><li><a href="glossary.html#option">期权（option）</a></li><li><a href="glossary.html#put">看跌期权（put option）</a></li><li><a href="glossary.html#put-call-parity">看涨看跌平价（put-call parity）</a></li><li><a href="glossary.html#quantlib">QuantLib</a></li><li><a href="glossary.html#replication">复制（replication）</a></li><li><a href="glossary.html#sabr">SABR 模型</a></li><li><a href="glossary.html#sqrt-time-rule">时间平方根规则（square-root-of-time rule）</a></li><li><a href="glossary.html#sticky-strike-delta">粘性行权价与粘性 Delta（sticky strike and sticky delta）</a></li><li><a href="glossary.html#svi">SVI</a></li><li><a href="glossary.html#vol-cube">互换期权矩阵与立方（swaption matrix and cube）</a></li><li><a href="glossary.html#theta">Theta</a></li><li><a href="glossary.html#vega">Vega</a></li><li><a href="glossary.html#volatility">波动率（volatility）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>某看涨期权行权价为 0.6600，到期时即期为 0.6550。它支付多少？同一行权价的看跌期权支付多少？</p><details><summary>显示答案</summary><div class="answer">看涨期权支付 max(0.6550 &minus; 0.6600, 0) = 0。看跌期权支付 max(0.6600 &minus; 0.6550, 0) = 每单位基础货币 0.0050（50 点）。</div></details></li>
+<li><p>某股票的日波动率为 1.5%。其年化波动率和 10 天波动率约为多少？</p><details><summary>显示答案</summary><div class="answer">年化：1.5% &times; &radic;252 &asymp; 23.8%。十天：1.5% &times; &radic;10 &asymp; 4.74%。</div></details></li>
+<li><p>在一步复制中，股票可能从 100 变为 120 或 80，行权价 100，利率为零。看涨期权价格是多少？</p><details><summary>显示答案</summary><div class="answer">&Delta; = (20 &minus; 0) / (120 &minus; 80) = 0.5；B = 0.5 &times; 80 = 40；价格 = 0.5 &times; 100 &minus; 40 = 10。</div></details></li>
+<li><p>为什么股票上涨的概率没有出现在期权价格中？</p><details><summary>显示答案</summary><div class="answer">因为期权可以由股票和借款组成的组合复制，该组合在每种结果下的收益完全相同；无论概率如何，其成本就是期权价格。只有结果的范围（波动率）才重要。</div></details></li>
+<li><p>要判断某交易台是否受到今天波动率曲面错误的影响，你会看哪些希腊字母？受即期错误影响呢？</p><details><summary>显示答案</summary><div class="answer">波动率曲面看 Vega（按到期日和行权价分段的 Vega 能准确显示哪些点重要）。即期看 Delta（较大变动时再看 Gamma）。</div></details></li>
+<li><p>3 个月波动率为 10%，6 个月波动率为 6%。是否存在日历套利？</p><details><summary>显示答案</summary><div class="answer">是。总方差：3 个月为 0.10<sup>2</sup> &times; 0.25 = 0.0025；6 个月为 0.06<sup>2</sup> &times; 0.5 = 0.0018。方差随时间减小，这是不允许的。</div></details></li>
+<li><p>微笑曲线上隐含概率密度为负说明了什么？哪项检查能发现它？</p><details><summary>显示答案</summary><div class="answer">蝶式套利：在该点看涨期权价格对行权价不是凸的。蝶式（凸性）检查能发现它。</div></details></li>
+<li><p>为什么 25 Delta 看涨期权到期处于实值的概率大约是 24% 而不是恰好 25%？</p><details><summary>显示答案</summary><div class="answer">Delta 是 N(d1)，而行权概率是 N(d2) = N(d1 &minus; &sigma;&radic;T)，略小一些。两者的差距随波动率和期限增大。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">各市场的期权惯例：模型（Black、Bachelier、Garman-Kohlhagen）、波动率类型（对数正态 % 或正态基点）、行权价表示方式（绝对值、Delta、价值状态、相对 ATM 的偏移）、ATM 定义、行权方式、到期截止时间、结算方式。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">按标的、到期日和行权价的隐含波动率（或价格）；ATM、RR 和 BF 的经纪商报价；互换期权矩阵和行权利率偏移；交易所期权结算价。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">拟合的曲面和立方、模型参数（SABR、SVI）、插值点、隐含密度、历史波动率和相关性、希腊字母。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">曲面点：曲面 ID（标的 + 波动率类型）+ 到期日 + 行权价或 Delta 标签（互换期权还需标的期限）+ 快照 + 日期。标记观测值与拟合值。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">波动率为年化 %（对数正态）或年化基点（正态）；到期日以期限或日期表示；行权价以标的单位或 Delta 表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">以波动率点计的日间变动（例如流动性好的 ATM 点超过 2 个波动率点需复核；两翼和临近事件的短期限放宽）；为正；垂直价差、蝶式和日历套利；在行权价和到期日之间平滑；与波动率指数一致；陈旧点（ATM 变动时却不变）。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">正态与对数正态波动率混用；误读 Delta 惯例或符号惯例；两翼陈旧；行权价存为 Delta 或反之；把拟合点当作观测值；到期日映射错误。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统（所有期权估值）、量化平台（曲面拟合和校准）、市场风险（VaR 中的 Vega 和波动率风险因子）、FRTB 的 Vega 和曲率资本以及波动率风险因子的 RFET、产品控制（模型准备金）。存在套利的曲面可能产生负的期权价值或严重错误的希腊字母。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.quantlib.org/" rel="noopener">QuantLib</a>——开源程序库主页（英文）</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib 文档</a>——参考手册与 Python 资源（英文）</li>
+<li><a href="https://www.cboe.com/tradable_products/vix/" rel="noopener">Cboe：VIX</a>——如何由期权价格计算隐含波动率指数（英文）</li>
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">巴塞尔框架：MAR</a>——Vega 和曲率风险如何计提资本（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m12-credit-derivatives.html"><small>上一章</small>模块 12: 信用衍生品</a><a class="next" href="m14-od-tbc.html"><small>下一章</small>模块 14: OD（待定）</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets.js"></script>
+</body>
+</html>

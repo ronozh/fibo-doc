@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总结：速查表 &middot; 市场数据教程</title>
+<meta name="description" content="按资产类别的单页速查表（子类别、关键参考字段、每日数据、报价单位、自然键、典型检查和错误）、市场数据平台的十条规则，以及通往总词汇表的链接。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-d">第四部分：融会贯通</a> <span>&rsaquo;</span> <span aria-current="page">模块 23</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m23-capstone-cheat-sheets.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#how-to-use">23.1 如何使用这些速查表</a></li><li><a href="#sheets-rates">23.2 固定收益、证券化产品与货币市场</a></li><li><a href="#sheets-derivs">23.3 利率衍生品、外汇与期权</a></li><li><a href="#sheets-other">23.4 股票、大宗商品与信用衍生品</a></li><li><a href="#ten-rules">23.5 市场数据平台的十条规则</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li class="current"><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第四部分：融会贯通 &middot; 模块 23</p><h1>总结：速查表</h1><p class="meta only-full"><span>预计阅读时间：13 分钟</span> <span>&middot; 4,752 字</span></p><p class="meta only-summary"><span>预计阅读时间：1 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>本教程浓缩为每个资产类别一张参考卡：子类别、关键参考字段、每日数据、报价单位、自然键、典型检查和典型错误，随后是市场数据平台的十条设计规则。任何价格的自然键都由工具、曲线点或曲面点，加上其来源、快照、日期、买卖方向和报价类型组成，每个阈值都必须以该值自身的单位表示。总词汇表收录了所有用到的术语。</p><h3>要点总结</h3><ul><li>每个资产类别都可以用相同的问题来概括：子类别、参考字段、每日数据、报价单位、自然键、检查和错误。</li><li>自然键总是包括来源、快照、日期、买卖方向和报价类型，再加上工具、曲线点或曲面点的身份。</li><li>各资产类别的单位不同，所以阈值必须以每个值自身的单位表示。</li><li>十条规则概括了市场数据平台背后的设计原则。</li><li>总词汇表收录了教程中用到的每个术语，并链接到引入它的模块。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">本模块把整个教程浓缩为参考卡，每个资产类别一张，供设计数据模型、编写检查或分诊异常时使用。每个术语的完整定义见<a href="glossary.html">总词汇表</a>。</p>
+
+<h2 id="how-to-use"><span class="secno">23.1</span> 如何使用这些速查表</h2>
+<p>每张速查表按相同顺序回答相同的问题：有哪些子类别，哪些字段是静态参考数据，每天到达什么数据、以什么单位，价格的自然键是什么，适用哪些检查，可能出现哪些错误。设计数据表时应首先阅读<a class="gl" href="glossary.html#natural-key" title="能唯一标识一条记录的业务属性组合，例如价格的工具 + 来源 + 快照 + 日期 + 买卖方向 + 报价类型。">自然键</a>和<a class="gl" href="glossary.html#grain" title="表中一行的详细程度：一个工具价格、一个曲线点或一个曲面点。">粒度</a>那一行。所有阈值都是示意的起点（模块 22）。</p>
+
+<h2 id="sheets-rates"><span class="secno">23.2</span> 固定收益、证券化产品与货币市场</h2>
+<div class="sheet"><h3 id="sheet-govt">政府和州政府债券</h3><dl>
+<dt>子类别</dt><dd>ACGB（国债）、通胀指数国债、短期国库券；州政府债券（TCorp、TCV、QTC、WATC、SAFA 等）；SSA 和袋鼠债；美国国债、英国国债、德国国债</dd>
+<dt>参考字段</dt><dd>ISIN、发行人、币种、票息及频率（ACGB 为半年）、到期日、计息天数（ACT/ACT ICMA）、除息天数、未偿金额（增发、回购）、TIB 的指数化条款</dd>
+<dt>每日数据</dt><dd>买/中/卖收益率（或价格）、交易场所可执行报价、期货结算价</dd>
+<dt>报价单位</dt><dd>ACGB 和州政府债券以收益率 %（半年复利）报价，价格按 RBA 公式计算；州政府债券也以相对 ACGB 的基点利差报价；美国国债价格以 1/32 报价</dd>
+<dt>自然键</dt><dd>工具 + 来源 + 快照 + 日期 + 买卖方向 + 报价类型</dd>
+<dt>典型检查</dt><dd>收益率变动 10&ndash;15 个基点或按波动率调整；州政府债券利差变动 3&ndash;5 个基点；跨来源 1&ndash;2 个基点；拟合曲线残差；价格与收益率往返换算</dd>
+<dt>典型错误</dt><dd>净价与全价混用；把 1/32 报价解析为小数；复利方式不一致；仍在等待已到期债券的数据；增发未反映在未偿金额中</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-credit-bonds">银行债和公司债</h3><dl>
+<dt>子类别</dt><dd>担保债券、高级无担保、二级资本、AT1（澳大利亚自 2027 年起逐步淘汰）；投资级和高收益公司债；固定利率、可赎回、利率递增、可转换</dd>
+<dt>参考字段</dt><dd>发行人和担保人 LEI、受偿顺序、抵押品或担保资产池、赎回/回售安排、票息条款、带日期的评级、行业、资本层级</dd>
+<dt>每日数据</dt><dd>来自交易商和评估服务、附质量评分的利差或价格；成交记录</dd>
+<dt>报价单位</dt><dd>相对互换（澳元）或国债（美元）的基点利差；每 100 面值的价格；收益率</dd>
+<dt>自然键</dt><dd>工具 + 来源 + 快照 + 日期 + 买卖方向 + 报价类型；发行人/行业利差曲线：曲线 ID + 期限</dd>
+<dt>典型检查</dt><dd>利差变动 10&ndash;25 个基点或相对行业的残差；相对行业的陈旧性；评估评分；发行人曲线一致性</dd>
+<dt>典型错误</dt><dd>评估价陈旧；新发行映射到旧债券；遗漏赎回；已违约债券按不含应计利息报价；代理曲线的受偿顺序错误</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-frn">浮动利率票据</h3><dl>
+<dt>子类别</dt><dd>基于 BBSW 的（定期利率，事先确定）以及隔夜复利的（AONIA、SOFR、SONIA；事后确定，带回溯期）</dd>
+<dt>参考字段</dt><dd>指数和期限、报价利差、重置日和付息日、重置滞后或回溯期、上限/下限、后备条款；带生效日期的当期票息</dd>
+<dt>每日数据</dt><dd>价格或贴现利差；定盘价</dd>
+<dt>报价单位</dt><dd>每 100 面值的价格或以基点表示的 DM</dd>
+<dt>自然键</dt><dd>工具 + 来源 + 快照 + 日期；当期票息：工具 + 计息期起始日</dd>
+<dt>典型检查</dt><dd>DM 变动 5&ndash;10 个基点；重置时票息 = 定盘价 + 利差；若 DM 不变，重置后价格接近面值</dd>
+<dt>典型错误</dt><dd>遗漏重置（票息陈旧、应计利息错误）；3 个月与 6 个月 BBSW 混淆；复利惯例错误</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-securitised">证券化产品</h3><dl>
+<dt>子类别</dt><dd>RMBS（优质、非标准）、ABS（汽车、信用卡、设备）、CMBS、CLO；机构与非机构 MBS</dd>
+<dt>参考字段</dt><dd>交易、分级、原始面值、指数和利差、法定最终到期日、赎回条款、受偿顺序；周期性数据：资产池因子、票息、CPR、拖欠、信用增级</dd>
+<dt>每日数据</dt><dd>按当前面值的价格或 DM，大多为评估价</dd>
+<dt>报价单位</dt><dd>每 100 当前面值的价格；相对 1 个月 BBSW 的 DM 基点（澳元 RMBS）；按 WAL 的利差</dd>
+<dt>自然键</dt><dd>分级 + 来源 + 快照 + 日期；因子：分级 + 因子日期</dd>
+<dt>典型检查</dt><dd>因子在 [0,1] 之间、不增加、日期为最近一次付款日；价格变动超过 1 个点；DM 10&ndash;20 个基点</dd>
+<dt>典型错误</dt><dd>因子陈旧；原始面值与当前面值混淆；把法定最终到期日当作到期日；分级错误</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-mm">货币市场与定盘价</h3><dl>
+<dt>子类别</dt><dd>银行承兑票据、NCD、商业票据、短期国库券、回购；定盘价 BBSW 1&ndash;6 个月、AONIA、SOFR、SONIA、&euro;STR；RBA 现金利率目标</dd>
+<dt>参考字段</dt><dd>报价基础（收益率或贴现率）、计息天数、日历、管理人和公布时间、后备条款</dd>
+<dt>每日数据</dt><dd>定盘价；各期限的票据和 NCD 收益率；回购利率；ASX 现金利率期货和银行票据期货</dd>
+<dt>报价单位</dt><dd>单利 % ACT/365F（澳元）；贴现率 ACT/360（美国国库券）；期货为 100 &minus; 利率</dd>
+<dt>自然键</dt><dd>指数 + 期限 + 定盘日期；通用利率：币种 + 期限 + 快照 + 日期</dd>
+<dt>典型检查</dt><dd>与管理人完全一致；营业日都有数据；期限排序；RBA 议息日放宽容差</dd>
+<dt>典型错误</dt><dd>前一天的定盘价；把贴现率存为收益率；期限错误；百分比与小数混淆</dd></dl></div>
+
+<h2 id="sheets-derivs"><span class="secno">23.3</span> 利率衍生品、外汇与期权</h2>
+<div class="sheet"><h3 id="sheet-irs">利率互换与曲线</h3><dl>
+<dt>子类别</dt><dd>IRS（澳元：3 年以内为按季的 3 个月 BBSW，3 年以上为按半年的 6 个月 BBSW）、OIS、基差互换、交叉货币互换、FRA、期货</dd>
+<dt>参考字段</dt><dd>各币种和指数的惯例；曲线定义（每个节点的工具、插值、贴现曲线、依赖关系）；期货规格</dd>
+<dt>每日数据</dt><dd>平价互换利率、OIS 利率、基差利差、交叉货币基差、期货结算价、存款利率和定盘价</dd>
+<dt>报价单位</dt><dd>利率用 %；利差用基点；期货为 100 &minus; 利率</dd>
+<dt>自然键</dt><dd>曲线 ID（币种 + 指数 + 工具类型）+ 期限 + 快照 + 日期</dd>
+<dt>典型检查</dt><dd>节点变动 5&ndash;10 个基点（按波动率调整）；跨经纪商 0.5&ndash;1 个基点；远期平滑；自举能复现输入价格；与期货一致</dd>
+<dt>典型错误</dt><dd>节点陈旧；指数期限错误；OIS 与 IRS 混淆；把期货价格存为利率；相互依赖的曲线来自不同快照</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-rates-vol">利率期权：利率上限、下限和互换期权</h3><dl>
+<dt>子类别</dt><dd>基于 BBSW 和隔夜利率的利率上限和下限；支付方和收取方互换期权；矩阵（到期期限 &times; 标的期限）和立方（&times; 行权价）</dd>
+<dt>参考字段</dt><dd>波动率类型（正态基点或对数正态 %）、模型（Bachelier、Black、SABR）、行权价表示方式（绝对值或相对 ATM 的偏移）、标的互换惯例</dd>
+<dt>每日数据</dt><dd>按到期期限和标的期限的 ATM 波动率；行权利率偏移；按期限和行权价的利率上限波动率</dd>
+<dt>报价单位</dt><dd>年化基点正态波动率（最常见）或对数正态 %</dd>
+<dt>自然键</dt><dd>币种 + 到期期限 + 标的期限 + 行权价（或 ATM 偏移）+ 快照 + 日期；标记观测值与拟合值</dd>
+<dt>典型检查</dt><dd>正态波动率变动 5&ndash;10 个基点；矩阵上平滑；行权价套利；观测值与拟合值的残差</dd>
+<dt>典型错误</dt><dd>正态与对数正态混用；把拟合点当作观测值；到期日映射错误</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-fx">外汇即期、远期、掉期和 NDF</h3><dl>
+<dt>子类别</dt><dd>即期、直接远期、外汇掉期、NDF；主要货币对、交叉货币对、新兴市场货币对</dd>
+<dt>参考字段</dt><dd>货币对、基础货币和报价货币、点值、即期交割滞后、结算日历、期限表、NDF 定盘来源和时间</dd>
+<dt>每日数据</dt><dd>即期买/中/卖价、各期限远期点、NDF 定盘价、WM/Reuters 定盘价</dd>
+<dt>报价单位</dt><dd>每单位基础货币的报价货币数量；远期点以点（pip）表示</dd>
+<dt>自然键</dt><dd>货币对 + 期限（即期或远期期限）+ 快照 + 日期</dd>
+<dt>典型检查</dt><dd>主要货币对即期变动 1.5&ndash;2%；三角换算相差几个点以内；远期点的隐含收益率检查；各期限远期点平滑</dd>
+<dt>典型错误</dt><dd>货币对方向颠倒；远期点的单位或符号错误；即期和远期点来自不同快照</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-fxvol">外汇期权与波动率曲面</h3><dl>
+<dt>子类别</dt><dd>普通看涨和看跌期权、报价曲面（ATM、25D 和 10D 的 RR 与 BF）、奇异期权（不在本教程范围内）</dd>
+<dt>参考字段</dt><dd>各货币对和期限的 Delta 惯例（即期、远期、经期权费调整）、ATM 定义（DNS 或 ATMF）、期权费币种、到期截止时间</dd>
+<dt>每日数据</dt><dd>各期限的 ATM、RR 和 BF；有时为基于行权价的波动率</dd>
+<dt>报价单位</dt><dd>年化波动率 %；RR 和 BF 以波动率点表示</dd>
+<dt>自然键</dt><dd>货币对 + 到期期限 + 报价类型（ATM、RR25、BF25、RR10、BF10）或 Delta 标签 + 快照 + 日期</dd>
+<dt>典型检查</dt><dd>ATM 变动 1&ndash;2 个波动率点；RR/BF 0.5；蝶式和日历套利；RR 符号一致</dd>
+<dt>典型错误</dt><dd>RR 符号惯例颠倒；ATM 惯例不一致；换算为行权价时 Delta 惯例错误；两翼陈旧</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-options">期权与波动率（跨资产汇总）</h3><dl>
+<dt>模型</dt><dd>Black-Scholes（即期）、Black-76（远期、利率上限、互换期权）、Garman-Kohlhagen（外汇）、Bachelier（正态）、SABR（微笑）</dd>
+<dt>参考字段</dt><dd>行权方式、到期日、行权价、波动率类型、模型、曲面定义</dd>
+<dt>每日数据</dt><dd>按到期日和行权价的隐含波动率或期权价格</dd>
+<dt>报价单位</dt><dd>波动率 %，正态波动率用基点</dd>
+<dt>自然键</dt><dd>曲面 ID + 到期日 + 行权价/Delta/价值状态（互换期权另加标的期限）+ 快照 + 日期</dd>
+<dt>典型检查</dt><dd>为正；垂直价差、蝶式和日历套利；平滑；与波动率指数一致</dd>
+<dt>典型错误</dt><dd>波动率类型混用；行权价与 Delta 混淆；陈旧点；存在套利的拟合曲面</dd></dl></div>
+
+<h2 id="sheets-other"><span class="secno">23.4</span> 股票、大宗商品与信用衍生品</h2>
+<div class="sheet"><h3 id="sheet-equity">股票、指数和 ETF</h3><dl>
+<dt>子类别</dt><dd>股票、指数（价格指数和全收益指数）、ETF、指数期货（SPI 200）、个股和指数期权、股息</dd>
+<dt>参考字段</dt><dd>ISIN、MIC、代码、币种、股份类别、指数成分、公司行动记录、股息安排</dd>
+<dt>每日数据</dt><dd>收市竞价价格、买/卖价、成交量、指数点位、期货结算价、波动率、已宣布的股息</dd>
+<dt>报价单位</dt><dd>每股的货币金额（注意 GBp 与 GBP）；指数点；波动率 %</dd>
+<dt>自然键</dt><dd>上市实体（ISIN + MIC + 币种）+ 快照 + 日期</dd>
+<dt>典型检查</dt><dd>大盘股变动 10&ndash;15%，除非能由公司行动解释；停牌；ETF 溢价/折价；期货公允价值</dd>
+<dt>典型错误</dt><dd>遗漏公司行动；头寸未随价格调整；价格指数与全收益指数混淆；两地上市的币种</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-commodities">大宗商品</h3><dl>
+<dt>子类别</dt><dd>农产品、能源（石油、天然气、电力）、环境类（ACCU、LGC、碳）、运费、基本金属和贵金属、铁矿石和煤炭</dd>
+<dt>参考字段</dt><dd>交易所、产品、合约月份、最后交易日和首个通知日、结算方式、交割地点和品质、合约规模、单位和币种</dd>
+<dt>每日数据</dt><dd>每份合约的结算价、期权波动率、PRA 评估价、波罗的海航线评估价、证书的经纪商报价</dd>
+<dt>报价单位</dt><dd>美元/桶、美元/MMBtu、澳元/MWh、美分/蒲式耳、美元/吨、美元/盎司、美元/天、Worldscale</dd>
+<dt>自然键</dt><dd>合约（交易所 + 产品 + 交割月份）+ 快照 + 日期</dd>
+<dt>典型检查</dt><dd>近月合约变动 5&ndash;10%（临近到期、电力和运费更宽）；只在可能出现负值时允许负值；与往年的季节性形态比较</dd>
+<dt>典型错误</dt><dd>单位和币种混淆；通用代码被存为单一序列；展期跳变被当作价格变动；已取消的交易</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-cds">信用衍生品</h3><dl>
+<dt>子类别</dt><dd>单一名称 CDS；CDX、iTraxx Europe、Crossover、Asia、Japan、Australia 指数；通用代理曲线</dd>
+<dt>参考字段</dt><dd>参考实体（RED 代码、LEI）、受偿顺序、币种、文件条款、标准票息、回收率假设、指数系列和版本、指数因子、承继事件</dd>
+<dt>每日数据</dt><dd>各期限利差、前端费、指数报价、困境名称的回收率报价、拍卖结果</dd>
+<dt>报价单位</dt><dd>年化基点；前端费 %（或价格）；回收率 %</dd>
+<dt>自然键</dt><dd>实体 + 受偿顺序 + 币种 + 文件条款 + 期限 + 快照 + 日期；指数：系列族 + 系列 + 版本 + 期限</dd>
+<dt>典型检查</dt><dd>25 个基点与相对 15&ndash;20% 中取较大者；曲线形态；指数与成分对比；利差与前端费一致</dd>
+<dt>典型错误</dt><dd>文件条款或受偿顺序不一致；回收率不一致；把系列展期当作价格变动；综合报价陈旧；已违约名称仍在定价</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-od">OD（待确定）</h3><dl>
+<dt>状态</dt><dd>待资产类别确定后完成（模块 14）。</dd></dl></div>
+
+<h2 id="ten-rules"><span class="secno">23.5</span> 市场数据平台的十条规则</h2>
+<ol>
+<li>没有单位、报价类型、买卖方向、来源、快照和日期的数字不是数据。</li>
+<li>绝不覆盖原始值；黄金值是指回原始值、有版本的决策。</li>
+<li>把参考数据、市场数据和衍生数据分开，并给曲线和曲面赋予各自的身份。</li>
+<li>同时存储业务时间和系统时间，使任何过去的状态都能复现。</li>
+<li>在最稳定的单位上检查，使用按波动率调整的阈值和情境。</li>
+<li>预料到合理的跳变：事件、公司行动、展期、重置和政策日。</li>
+<li>按敞口确定异常优先级，并在系统中强制执行制作者—复核者控制。</li>
+<li>以天数跟踪陈旧性，并把它提供给使用方。</li>
+<li>发布完整的、经过权限检查的、有版本的数据集，并让每个使用方使用同一版本。</li>
+<li>保留证据（来源、观测值、数据血缘）：估值、资本和监管机构都依赖它。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>每个资产类别都可以用相同的问题来概括：子类别、参考字段、每日数据、报价单位、自然键、检查和错误。</li><li>自然键总是包括来源、快照、日期、买卖方向和报价类型，再加上工具、曲线点或曲面点的身份。</li><li>各资产类别的单位不同，所以阈值必须以每个值自身的单位表示。</li><li>十条规则概括了市场数据平台背后的设计原则。</li><li>总词汇表收录了教程中用到的每个术语，并链接到引入它的模块。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#cheat-sheet">速查表（cheat sheet, 资产类别卡片）</a></li><li><a href="glossary.html#grain">粒度（grain）</a></li><li><a href="glossary.html#natural-key">自然键（natural key）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>外汇波动率报价的自然键是什么？必须附带哪些惯例字段？</p><details><summary>显示答案</summary><div class="answer">货币对 + 到期期限 + 报价类型（ATM、RR25、BF25、RR10、BF10）或 Delta 标签 + 快照 + 日期。它必须附带 Delta 惯例、ATM 定义、期权费币种和 RR 符号惯例。</div></details></li>
+<li><p>速查表中哪三个资产类别最常出现合理的大幅跳变？为什么？</p><details><summary>显示答案</summary><div class="answer">股票（拆股和分红等公司行动）、大宗商品（展期、到期效应、负价格、季节性）和信用衍生品（困境和信用事件）。FRN 和证券化产品在重置日和因子日期也会出现。</div></details></li>
+<li><p>为什么证券化票据资产池因子的键与其价格的键不同？</p><details><summary>显示答案</summary><div class="answer">因子是自某个付款日（因子日期）起适用的周期性数据，而价格是按快照和营业日作键的每日市场数据。用价格日期来标识因子会导致因子陈旧或过早生效。</div></details></li>
+<li><p>对下列各项，分别说出最稳定的检查单位：一只州政府债券、AUD/USD 即期、3 个月 AUD/USD ATM 波动率、一个 iTraxx Australia 报价。</p><details><summary>显示答案</summary><div class="answer">相对 ACGB 的基点利差；即期用百分比变动（或点）；波动率点；利差基点（并辅以相对度量）。</div></details></li>
+<li><p>十条规则中的哪几条可以防止陈旧的公司债价格掩盖亏损？如何防止？</p><details><summary>显示答案</summary><div class="answer">规则 5（情境：与行业曲线的变动比较）、规则 8（跟踪陈旧天数并传递给使用方）以及规则 10（保留来源上次变化时间的证据）。</div></details></li>
+<li><p>某下游团队索要“澳元互换曲线”。市场数据平台在交付之前必须回答哪些问题？</p><details><summary>显示答案</summary><div class="answer">哪个指数和哪条曲线（OIS 或 BBSW 3 个月或 6 个月预测曲线，还是贴现曲线）、哪个快照和日期、要输入还是已构建的曲线、哪个版本、如果是已构建的曲线则用哪种插值和惯例，以及该团队是否获得了底层来源的许可。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">每张速查表的参考字段都应放入带生效日期的工具、曲线和曲面主数据中。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">每张速查表的每日数据都应按来源和快照放入原始数据存储。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">曲线、曲面、换算后的单位、陈旧天数和黄金值都是衍生数据，有版本且为双时态。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">工具点：工具 + 来源 + 快照 + 日期 + 买卖方向 + 报价类型。曲线点：曲线 + 期限 + 快照 + 日期。曲面点：曲面 + 到期日 + 行权价或 Delta（+ 标的期限）+ 快照 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">如各速查表所列；随每个值存储。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">如各速查表所列；分层（无状态、情境、曲线或曲面），按波动率调整、考虑事件并按敞口确定优先级。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">如各速查表所列；反复出现的类别是单位和惯例、身份和映射、陈旧性、事件以及时间。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统、量化平台、市场风险、监管资本、产品控制和财务、抵押品、交易监控、量化研究和客户报告。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="glossary.html">总词汇表</a>——教程中的每个术语，并链接到引入它的模块</li>
+<li><a href="index.html#outline">完整大纲</a>——所有模块的地图</li>
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">巴塞尔框架：MAR</a>——依赖这些数据的资本规则（英文）</li>
+<li><a href="https://www.quantlib.org/" rel="noopener">QuantLib</a>——各类惯例、曲线和模型的开源参考实现（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m22-data-quality-checks.html"><small>上一章</small>模块 22: 按资产类别的数据质量检查</a><a class="next" href="m24-fibo-primer.html"><small>下一章</small>模块 24: 面向市场数据工程师的 FIBO</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

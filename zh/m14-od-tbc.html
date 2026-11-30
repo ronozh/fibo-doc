@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OD（待定） &middot; 市场数据教程</title>
+<meta name="description" content="为一个尚待确定的资产类别（“OD”）预留的占位模块，附有将来完成本模块时使用的清单。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 14</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m14-od-tbc.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#plan">14.1 本模块将如何完成</a></li><li><a href="#onboarding-checklist">14.2 把新资产类别接入市场数据平台的清单</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li class="current"><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 14</p><h1>OD（待定）</h1><p class="meta only-full"><span>预计阅读时间：3 分钟</span> <span>&middot; 803 字</span> <span>&middot; 占位</span></p><p class="meta only-summary"><span>预计阅读时间：1 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>本模块为一个尚待确定的资产类别（“OD”）预留位置。资产类别确定后，将按照与其他资产类别模块相同的结构编写。在此之前，它提供一份把任何新资产类别接入市场数据平台的清单：自然键与粒度、参考字段与每日字段、报价单位、数据来源与许可、快照时间、使用方、流动性，以及合理的大幅变动原因。</p><h3>要点总结</h3><ul><li>本模块是“OD”资产类别确定之前的占位。</li><li>它将采用与模块 5 至 13 相同的结构。</li><li>上面的接入清单适用于市场数据平台中的任何新资产类别。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<div class="callout warn"><span class="callout-title">占位：待完成</span><p>本模块为称作“OD”的资产类别预留。该资产类别尚未确定，所以本模块有意留空。资产类别确定后，将按照模块 5 至 13 的相同结构编写。</p></div>
+
+<h2 id="plan"><span class="secno">14.1</span> 本模块将如何完成</h2>
+<p>资产类别确定后，本模块将回答与其他每个资产类别模块相同的问题：</p>
+<ol>
+<li>它是什么，谁在使用它，为什么。</li>
+<li>子类别与分类维度（发行人或标的、收益结构、受偿顺序、抵押品、内嵌期权、期限）。</li>
+<li>哪些工具条款属于参考数据。</li>
+<li>每天变化的内容，以及如何报价（单位和惯例）。</li>
+<li>价格如何形成、来自哪里（交易所、交易商、经纪商、评估定价、内部模型）。</li>
+<li>关键的曲线和曲面。</li>
+<li>常见的数据错误。</li>
+<li>数值算例，以及在确有帮助时提供交互工具。</li>
+</ol>
+
+<h2 id="onboarding-checklist"><span class="secno">14.2</span> 把新资产类别接入市场数据平台的清单</h2>
+<p>在此之前，这份清单可用于把任何新的资产类别或产品接入市场数据平台。</p>
+<table>
+<thead><tr><th>问题</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td>价格的自然键和粒度是什么：一个工具、一个曲线点，还是一个曲面点？</td><td>决定数据模型、唯一性规则和检查设计</td></tr>
+<tr><td>哪些字段是静态参考数据，哪些是周期性数据（因子、重置），哪些是每日数据？</td><td>来源、变更流程和控制各不相同</td></tr>
+<tr><td>报价惯例和单位是什么？</td><td>决定每个阈值的单位</td></tr>
+<tr><td>有哪些来源（供应商、经纪商、交易所、内部），许可允许哪些用途？</td><td>黄金价格规则与权限</td></tr>
+<tr><td>适用哪些快照时间？</td><td>与在同一账簿中估值的其他资产类别保持一致</td></tr>
+<tr><td>哪些下游使用方需要它（交易系统、量化平台、风险、资本、财务），需要什么格式？</td><td>发布约定与优先级</td></tr>
+<tr><td>流动性如何，真实价格观测值出现得有多频繁？</td><td>公允价值层级、IPV 方法、FRTB 可建模性</td></tr>
+<tr><td>出现大幅变动的合理原因有哪些（事件、展期、重置）？</td><td>避免虚假异常</td></tr>
+</tbody></table>
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>本模块是“OD”资产类别确定之前的占位。</li><li>它将采用与模块 5 至 13 相同的结构。</li><li>上面的接入清单适用于市场数据平台中的任何新资产类别。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<p>暂无新术语。</p>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<p>本模块完成后将补充自测题。</p>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">资产类别确定后补充。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">待补充。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">待补充。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">待补充：确定粒度是工具、曲线点还是曲面点。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">待补充。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">待补充。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">待补充。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">待补充。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="index.html#outline">本教程完整大纲</a>——本模块在其中的位置</li>
+<li><a href="m22-data-quality-checks.html">模块 22：按资产类别的数据质量检查</a>——将要应用的检查框架</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m13-options-volatility.html"><small>上一章</small>模块 13: 期权与波动率</a><a class="next" href="m15-trading-market-making.html"><small>下一章</small>模块 15: 交易与做市</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

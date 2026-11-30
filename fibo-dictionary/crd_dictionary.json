@@ -1,0 +1,2136 @@
+{
+  "asset_class": "CRD",
+  "name": "Credit derivatives",
+  "generated_from": {
+    "fibo_tag": "master_2026Q3",
+    "fibo_commit": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
+  },
+  "sub_types": [
+    {
+      "code": "SINGLE_NAME_CDS",
+      "meaning": "Credit default swap on one reference entity, such as an Australian bank or corporate",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/SingleNameCreditDefaultSwap",
+          "label": "single name credit default swap",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "INDEX_CDS",
+      "meaning": "Credit default swap on a standard index of reference entities, such as iTraxx Australia",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/IndexCreditDefaultSwap",
+          "label": "index credit default swap",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/CreditDefaultSwapIndex",
+          "label": "credit default swap index",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "attr_key": "name",
+      "label": "Name",
+      "definition": "The human-readable name of the instrument, used for display and search. Example: ACGB 4.25 04/26 (an Australian government bond paying 4.25% and maturing in April 2026).",
+      "data_type": "text",
+      "unit_or_format": "free text, up to 200 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "yes",
+      "fibo_concept": "has name <https://www.omg.org/spec/Commons/Designators/hasName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has names on parties and short names on instruments (see fisn), but no generic instrument display name.",
+      "notes": "Not a key for matching. Identifiers (isin, figi, exchange_ticker) are used for resolution.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Every instrument must be findable on screens and in exception queues.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://www.omg.org/spec/Commons/Designators/hasName",
+          "label": "has name",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "asset_class",
+      "label": "Asset class",
+      "definition": "The broad market the instrument belongs to, which decides which dictionary applies to it. Example: FIXED_INCOME.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "FIXED_INCOME",
+          "meaning": "Debt securities: bonds, money market instruments, securitised products",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/DebtInstrument",
+              "label": "debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INTEREST_RATE_DERIVATIVE",
+          "meaning": "Derivatives whose payoff depends on interest rates: swaps, FRAs, rate futures, caps, floors, swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/InterestRateDerivative",
+              "label": "interest rate derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FOREIGN_EXCHANGE",
+          "meaning": "Exchange of one currency for another: spot, forwards, FX swaps, NDFs, FX options",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencyDerivative",
+              "label": "currency derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencySpotContract",
+              "label": "currency spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY",
+          "meaning": "Shares, equity indices, ETFs and equity derivatives",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/EquityInstrument",
+              "label": "equity instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "COMMODITY",
+          "meaning": "Physical goods and their derivatives: energy, metals, agriculture, environmental, freight",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/CommodityDerivative",
+              "label": "commodity derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Commodity",
+              "label": "commodity",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CREDIT_DERIVATIVE",
+          "meaning": "Contracts that transfer the credit risk of a reference entity: CDS and CDS indices",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/CreditDerivative",
+              "label": "credit derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MARKET_DATA_CONSTRUCT",
+          "meaning": "Priced entities that are not single instruments: curves, curve points, volatility surfaces, reference rates",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "Always CREDIT_DERIVATIVE in this dictionary.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no asset-class code list; the values follow FIBO's top-level instrument classes and the ISO 10962 (CFI) categories.",
+      "notes": "Promoted to a column because almost every collection rule, check rule and publishing group filters on it first.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "First filter of every rule.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "instrument_type",
+      "label": "Instrument type",
+      "definition": "The legal or contract form of the instrument, using the same codes in every asset class so that rules can target, for example, all futures. Example: FUTURE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "DEBT_SECURITY",
+          "meaning": "Tradable debt: bonds, notes, bills, CDs, CP, ABS / MBS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/TradableDebtInstrument",
+              "label": "tradable debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_SECURITY",
+          "meaning": "A share or depositary receipt",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Share",
+              "label": "share",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUND_UNIT",
+          "meaning": "A unit in a pooled fund, including ETFs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/FundUnit",
+              "label": "fund unit",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPOT",
+          "meaning": "A contract that settles for immediate delivery, such as FX spot",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/SpotContract",
+              "label": "spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD",
+          "meaning": "A privately negotiated contract to exchange something at a future date, including FX forwards and FRAs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/Forward",
+              "label": "forward",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUTURE",
+          "meaning": "An exchange-traded, standardised forward contract",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future",
+              "label": "future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SWAP",
+          "meaning": "An exchange of cash-flow streams, including IRS, OIS, cross-currency swaps, FX swaps and CDS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Swaps/Swap",
+              "label": "swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "OPTION",
+          "meaning": "A right but not an obligation to buy or sell, including caps, floors and swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option",
+              "label": "option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX",
+          "meaning": "A published index computed from a basket, such as an equity or credit index",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex",
+              "label": "reference index",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "REFERENCE_RATE",
+          "meaning": "A published rate or fixing, such as a benchmark interest rate or an FX fixing",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/ReferenceInterestRate",
+              "label": "reference interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CURVE",
+          "meaning": "A set of rates or prices by tenor or maturity, priced point by point",
+          "fibo": []
+        },
+        {
+          "code": "SURFACE",
+          "meaning": "A set of volatilities by expiry and strike or delta",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "Always SWAP.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values are FIBO top-level contract classes; CURVE and SURFACE have no FIBO class.",
+      "notes": "Derivable from sub_type; stored so that cross-asset rules (for example \"all futures\") do not need a per-asset-class mapping. A check keeps it consistent with sub_type.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Keeps cross-asset rules consistent.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument",
+          "label": "financial instrument",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "sub_type",
+      "label": "Sub-type",
+      "definition": "The primary instrument category within its asset class, which decides which keys are required. The allowed values are listed in each asset-class dictionary. Example: BOND.",
+      "data_type": "text",
+      "unit_or_format": "enum code (per asset class)",
+      "allowed_values": [
+        {
+          "code": "SINGLE_NAME_CDS",
+          "meaning": "Credit default swap on one reference entity, such as an Australian bank or corporate",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/SingleNameCreditDefaultSwap",
+              "label": "single name credit default swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX_CDS",
+          "meaning": "Credit default swap on a standard index of reference entities, such as iTraxx Australia",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/IndexCreditDefaultSwap",
+              "label": "index credit default swap",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/CreditDefaultSwapIndex",
+              "label": "credit default swap index",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values come from each asset class's FIBO class hierarchy; see the asset-class dictionary.",
+      "notes": "Only one primary dimension is encoded here. Other dimensions (coupon type, seniority, embedded options, collateral) are separate keys so that the code list does not multiply.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Decides required keys and check rules.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "status",
+      "label": "Lifecycle status",
+      "definition": "Where the instrument is in its life, which decides whether the platform should still collect, check and publish prices for it. Example: ACTIVE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRE_ISSUE",
+          "meaning": "Announced or priced but not yet issued (when-issued trading)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/WhenIssued",
+              "label": "when issued",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "ACTIVE",
+          "meaning": "Issued, outstanding and priced normally",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Active",
+              "label": "active",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SUSPENDED",
+          "meaning": "Trading halted on its exchange; still outstanding",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/TradingHalted",
+              "label": "trading halted",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MATURED",
+          "meaning": "Reached its maturity date and was repaid in full",
+          "fibo": []
+        },
+        {
+          "code": "REDEEMED",
+          "meaning": "Fully repaid or cancelled before maturity (called, bought back, exchanged)",
+          "fibo": []
+        },
+        {
+          "code": "EXPIRED",
+          "meaning": "A derivative or construct past its last trading or exercise date",
+          "fibo": []
+        },
+        {
+          "code": "DELISTED",
+          "meaning": "Removed from its exchange but may still exist and trade elsewhere",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasDelistingDate",
+              "label": "has delisting date",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "INACTIVE",
+          "meaning": "No longer maintained for any other reason (cancelled before issue, duplicate)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Inactive",
+              "label": "inactive",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "security lifecycle status <https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus>",
+      "fibo_maturity": "DEV",
+      "fibo_match": "NEAREST",
+      "source": "FIBO's lifecycle and trading statuses are Development content and split across several classes; MATURED, REDEEMED, EXPIRED and DELISTED are market practice.",
+      "notes": "A credit default is not a lifecycle status: a defaulted bond is still ACTIVE and still needs prices. Default is a separate fixed income key (in_default).",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Old index series and defaulted names leave scope.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus",
+          "label": "security lifecycle status",
+          "maturity": "DEV",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "currency",
+      "label": "Currency",
+      "definition": "The ISO 4217 currency in which the instrument is denominated and its prices are expressed. Example: AUD.",
+      "data_type": "text",
+      "unit_or_format": "ISO 4217 alpha-3",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "is denominated in <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn>; currency <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "For instruments with two currencies (FX pairs, cross-currency swaps) this key is not used; those dictionaries define leg or pair currency keys with the same ISO 4217 format. Redenominations are handled by versioning the instrument, not by editing this key.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "The same entity trades in several currencies with different spreads.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn",
+          "label": "is denominated in",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency",
+          "label": "currency",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "is_generic",
+      "label": "Generic",
+      "definition": "True when the instrument is a rolling, constant-tenor quote that is re-dated every day (the 5-year swap rate, the 1-month AUD/USD forward), rather than a contract with fixed dates. Example: true.",
+      "data_type": "bool",
+      "unit_or_format": "true / false",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Market data practice; FIBO models contracts, which always have dates.",
+      "notes": "When true, tenor is required and maturity_date must be empty; when false, maturity_date is required.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Benchmark quotes are identified by tenor, not dates.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "tenor",
+      "label": "Tenor",
+      "definition": "The length of a rolling (generic) instrument or of its underlying period, written as a tenor code. Example: 5Y for a 5-year swap rate.",
+      "data_type": "text",
+      "unit_or_format": "tenor code: ON, TN, SN, 1W, 1M, 3M, 6M, 1Y, 5Y, 10Y",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "Required when is_generic = true.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE|QUALITY_CHECK|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has tenor <https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines a tenor only on reference rates, with duration individuals (one month, five years); the code format is market practice.",
+      "notes": "Generic instruments are identified by tenor rather than dates: the 5Y swap is re-dated every day.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "C",
+        "INDEX_CDS": "C"
+      },
+      "justification": "Places the quote on the entity's credit curve.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasTenor",
+          "label": "has tenor",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "maturity_date",
+      "label": "Maturity date",
+      "definition": "The final scheduled date on which the instrument ends: final principal repayment for debt, termination date for swaps, settlement date for forwards. Example: 2033-11-21.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "Required when is_generic = false: the scheduled termination date (a standard quarterly date such as 20 December).",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|CLASSIFICATION_SCOPE|DISPLAY_SEARCH",
+      "promote_to_column": "yes",
+      "fibo_concept": "has maturity date <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasMaturityDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "The unadjusted contractual date. Options and futures use expiry and last trading date keys, defined in their dictionaries. Promoted because \"stop collecting after maturity\" and maturity-bucket scopes run on every load.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "C",
+        "INDEX_CDS": "C"
+      },
+      "justification": "Basic check for dated contracts.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasMaturityDate",
+          "label": "has maturity date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "quote_convention",
+      "label": "Quote convention",
+      "definition": "How the market normally quotes the instrument's price, which sets the unit of every price check. Example: YIELD_PERCENT for an Australian government bond.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRICE_PERCENT_OF_PAR",
+          "meaning": "Clean price per 100 of face value, e.g. 98.75",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/CleanPrice",
+              "label": "clean price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "YIELD_PERCENT",
+          "meaning": "Yield in percent per annum, e.g. 4.125",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/Yield",
+              "label": "yield",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "DISCOUNT_MARGIN_BP",
+          "meaning": "Floating-rate discount margin over the index in basis points, e.g. 85.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/Margin",
+              "label": "margin",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPREAD_BP",
+          "meaning": "Spread over a benchmark in basis points, e.g. 120",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/YieldSpread",
+              "label": "yield spread",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PRICE_PER_UNIT",
+          "meaning": "Price in currency per share, unit or contract, e.g. 101.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+              "label": "security price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "RATE_PERCENT",
+          "meaning": "A rate in percent, e.g. a swap rate of 4.0525",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/InterestRate",
+              "label": "interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX_100_MINUS_RATE",
+          "meaning": "100 minus a rate or yield, as for ASX bank bill, cash rate and bond futures, e.g. 95.835",
+          "fibo": []
+        },
+        {
+          "code": "FX_RATE",
+          "meaning": "Units of quote currency per one unit of base currency, e.g. 0.6512",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD_POINTS",
+          "meaning": "Forward minus spot, scaled by the pair's points factor, e.g. -12.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/CurrencyForwardRate",
+              "label": "currency forward rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "VOLATILITY_PERCENT",
+          "meaning": "Lognormal (Black) implied volatility in percent, e.g. 9.5",
+          "fibo": []
+        },
+        {
+          "code": "VOLATILITY_NORMAL_BP",
+          "meaning": "Normal (Bachelier) implied volatility in basis points per annum, e.g. 85",
+          "fibo": []
+        },
+        {
+          "code": "INDEX_POINTS",
+          "meaning": "Index level in points, e.g. 8250.4",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexValue",
+              "label": "has index value",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "UPFRONT_PERCENT",
+          "meaning": "Upfront payment in percent of notional, e.g. 2.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasUpFrontFee",
+              "label": "has up front fee",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "security price <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines price, yield, exchange-rate and index-value types but not a per-instrument quoting convention; futures, volatility and upfront conventions are market practice.",
+      "notes": "Prices can arrive in other conventions (for example a yield for a bond quoted in price); the platform converts and records which one was received. SPREAD_BP for most single names and investment-grade indices; UPFRONT_PERCENT for distressed names; PRICE_PERCENT_OF_PAR for some high-yield indices.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Spread and upfront quotes need different checks and conversions.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+          "label": "security price",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "standard_coupon_bp",
+      "label": "Standard coupon",
+      "definition": "The fixed running coupon paid by the protection buyer, in basis points per year; quotes are converted between spread and upfront using it. Example: 100.",
+      "data_type": "numeric",
+      "unit_or_format": "basis points per annum",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has contract price <https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/hasContractPrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has a contract price on a CDS; standard coupons (25, 100, 500, 1000) are market convention.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Needed to convert between spread and upfront quotes in checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/hasContractPrice",
+          "label": "has contract price",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "reference_entity_lei",
+      "label": "Reference entity LEI",
+      "definition": "The LEI of the entity whose credit events the CDS covers. Example: an illustrative 5493000EXAMPLEBANK00.",
+      "data_type": "text",
+      "unit_or_format": "ISO 17442, 20 characters",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "Required when the reference entity has an LEI (some sovereigns do not).",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has underlier <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier>; legal entity identifier <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LegalEntityIdentifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no reference entity class; the CDS underlier is used with the LEI. The concept follows the ISDA Credit Derivatives Definitions.",
+      "notes": "Changes only after a succession event (merger, demerger), which creates a new reference version.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "C",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Links the CDS to the issuer's bonds, rating and sector.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+          "label": "has underlier",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LegalEntityIdentifier",
+          "label": "legal entity identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "reference_entity_name",
+      "label": "Reference entity name",
+      "definition": "The legal name of the reference entity, copied from its legal entity record for search. Example: Example Bank Limited.",
+      "data_type": "text",
+      "unit_or_format": "free text",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has legal name <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "A denormalised copy, as for issuer_name.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Users search CDS by entity name.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName",
+          "label": "has legal name",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "reference_seniority",
+      "label": "Reference seniority",
+      "definition": "The rank of the reference entity's debt the CDS covers. Example: SENIOR_UNSECURED; SUBORDINATED for a bank's Tier 2 CDS.",
+      "data_type": "text",
+      "unit_or_format": "seniority values",
+      "allowed_values": [
+        {
+          "code": "SENIOR_SECURED",
+          "meaning": "Senior and backed by specific assets, including covered bonds",
+          "fibo": []
+        },
+        {
+          "code": "SENIOR_UNSECURED",
+          "meaning": "Senior, backed only by the issuer's general credit",
+          "fibo": []
+        },
+        {
+          "code": "SENIOR_NON_PREFERRED",
+          "meaning": "Senior but ranked below other senior debt for bail-in (some jurisdictions)",
+          "fibo": []
+        },
+        {
+          "code": "SUBORDINATED",
+          "meaning": "Ranked below senior debt, e.g. bank Tier 2",
+          "fibo": []
+        },
+        {
+          "code": "JUNIOR_SUBORDINATED",
+          "meaning": "Ranked below other subordinated debt, e.g. AT1 and hybrid securities",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has debt ranking <https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasDebtRanking>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has only a debt-ranking string on credit indices; ranks are the fixed income seniority values.",
+      "notes": "A separate key from seniority because it describes the referenced debt, not the CDS itself.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Senior and subordinated CDS on the same entity are different curves.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasDebtRanking",
+          "label": "has debt ranking",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "restructuring_clause",
+      "label": "Restructuring clause",
+      "definition": "Which restructuring events count as credit events and how deliverable obligations are limited. Example: MODIFIED_MODIFIED_RESTRUCTURING.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "NO_RESTRUCTURING",
+          "meaning": "Restructuring is not a credit event (XR)",
+          "fibo": []
+        },
+        {
+          "code": "MODIFIED_RESTRUCTURING",
+          "meaning": "Restructuring counts; deliverables limited by maturity (MR)",
+          "fibo": []
+        },
+        {
+          "code": "MODIFIED_MODIFIED_RESTRUCTURING",
+          "meaning": "Restructuring counts; looser maturity limits (MM)",
+          "fibo": []
+        },
+        {
+          "code": "FULL_RESTRUCTURING",
+          "meaning": "Restructuring counts with no maturity limits (CR)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "obligation restructuring <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents/ObligationRestructuring>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines restructuring as a credit event; the four clauses come from the ISDA Credit Derivatives Definitions (cited by name).",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Quotes with different clauses are different curves for the same entity.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents/ObligationRestructuring",
+          "label": "obligation restructuring",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "country_of_risk",
+      "label": "Country of risk",
+      "definition": "The ISO 3166-1 alpha-2 country whose economic and political conditions mainly drive the instrument's credit risk, usually the issuer's (or guarantor's) country of domicile. Example: AU.",
+      "data_type": "text",
+      "unit_or_format": "ISO 3166-1 alpha-2",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "country <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/Country>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no \"country of risk\" concept; the value domain is LCC's ISO 3166-1 countries. The derivation rule (domicile, guarantor, parent) is market practice.",
+      "notes": "Different from the country of issue (the ISIN prefix) and from the market of listing. Example: a US-dollar bond issued in London by an Australian bank has country_of_risk AU.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Scopes sovereign and regional credit checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://www.omg.org/spec/LCC/Countries/CountryRepresentation/Country",
+          "label": "country",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "index_family",
+      "label": "Index family",
+      "definition": "The name of the CDS index family. Example: iTraxx Australia.",
+      "data_type": "text",
+      "unit_or_format": "index family name",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "credit index <https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CreditIndex>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has credit indices but no family, series or version; families are defined by their administrators.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "R"
+      },
+      "justification": "With series and version, identifies the index contract.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CreditIndex",
+          "label": "credit index",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "index_series",
+      "label": "Index series",
+      "definition": "The series number of the index, which changes every six months when the constituents are rolled. Example: 44.",
+      "data_type": "int",
+      "unit_or_format": "series number",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Index administrator rules.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Different series are different instruments with different spreads.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "index_version",
+      "label": "Index version",
+      "definition": "The version of the series, which increases after a constituent defaults or has a succession event. Example: 1.",
+      "data_type": "int",
+      "unit_or_format": "version number",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Index administrator rules.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "R"
+      },
+      "justification": "A new version is a new instrument with fewer names.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "day_count_convention",
+      "label": "Day count convention",
+      "definition": "The rule for counting days and years when accruing interest and converting between price and yield. Example: ACT_ACT_ICMA for Australian government bonds.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "ACT_360",
+          "meaning": "Actual days / 360",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual360",
+              "label": "day-count convention actual/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_365_FIXED",
+          "meaning": "Actual days / 365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-Actual365Fixed",
+              "label": "day-count convention actual/365 fixed",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ICMA",
+          "meaning": "Actual / actual per coupon period (ICMA rule 251)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualICMA",
+              "label": "day-count convention actual/actual ICMA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "ACT_ACT_ISDA",
+          "meaning": "Actual / actual, splitting the period by calendar year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-ActualActualISDA",
+              "label": "day-count convention actual/actual ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_BOND_BASIS",
+          "meaning": "30/360 bond basis",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360BondBasis",
+              "label": "day-count convention 30/360 bond basis",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_360_US",
+          "meaning": "30/360 US (end-of-February rules)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30360US",
+              "label": "day-count convention 30/360 US",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360",
+          "meaning": "30E/360 (Eurobond basis)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360",
+              "label": "day-count convention 30E/360",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_E_360_ISDA",
+          "meaning": "30E/360 ISDA",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30E360ISDA",
+              "label": "day-count convention 30E/360 ISDA",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "THIRTY_365",
+          "meaning": "30/365",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention-30365",
+              "label": "day-count convention 30/365",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "day-count convention <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention>; has accrual basis <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasAccrualBasis>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Single-stream instruments only. Swaps and other multi-leg instruments use leg-prefixed keys (leg1_day_count_convention) with the same values. FIBO's nine conventions cover the Australian market; BUS_252 and ACT_365L would need NON_FIBO values if a market requiring them is added. Standard CDS use ACT_360.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Needed for spread-upfront conversion and accrual.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/DayCountConvention",
+          "label": "day-count convention",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasAccrualBasis",
+          "label": "has accrual basis",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "premium_payment_frequency",
+      "label": "Premium payment frequency",
+      "definition": "How often the protection buyer pays the coupon. Example: QUARTERLY.",
+      "data_type": "text",
+      "unit_or_format": "leg1_payment_frequency values",
+      "allowed_values": [
+        {
+          "code": "ANNUAL",
+          "meaning": "Once a year",
+          "fibo": []
+        },
+        {
+          "code": "SEMI_ANNUAL",
+          "meaning": "Twice a year",
+          "fibo": []
+        },
+        {
+          "code": "QUARTERLY",
+          "meaning": "Four times a year",
+          "fibo": []
+        },
+        {
+          "code": "MONTHLY",
+          "meaning": "Twelve times a year",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/Monthly",
+              "label": "monthly",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "AT_MATURITY",
+          "meaning": "One payment at maturity (short-dated OIS)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has interest payment frequency <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO's interest payment frequency, applied to the premium leg.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Needed for spread-upfront conversion.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasInterestPaymentFrequency",
+          "label": "has interest payment frequency",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "payment_calendar",
+      "label": "Payment calendar",
+      "definition": "The business-day calendar or calendars that decide when payments and settlements can happen, written as business centre codes joined by \"+\" in alphabetical order. Example: AUSY or AUSY+USNY.",
+      "data_type": "text",
+      "unit_or_format": "FpML business centre codes joined by \"+\"",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "business center code <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessCenters/BusinessCenterCode>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Code list: FpML business centre scheme. FIBO defines the concept but only a few individual centres.",
+      "notes": "One value per instrument (a combined calendar), so it stays flat. Multi-leg instruments use leg-prefixed keys.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Rolls standard payment dates.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessCenters/BusinessCenterCode",
+          "label": "business center code",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "business_day_convention",
+      "label": "Business day convention",
+      "definition": "The rule for moving a payment date that falls on a non-business day. Example: MODIFIED_FOLLOWING.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "FOLLOWING",
+          "meaning": "Move to the next business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayFollowing",
+              "label": "business day following",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "MODIFIED_FOLLOWING",
+          "meaning": "Next business day, unless that is in the next month, then the previous business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayModifiedFollowing",
+              "label": "business day modified following",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "PRECEDING",
+          "meaning": "Move to the previous business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayPreceding",
+              "label": "business day preceding",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "MODIFIED_PRECEDING",
+          "meaning": "Previous business day, unless that is in the previous month, then the next business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayModifiedPreceding",
+              "label": "business day modified preceding",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "NEAREST",
+          "meaning": "The nearest business day",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayNearest",
+              "label": "business day nearest",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "NONE",
+          "meaning": "No adjustment",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayNone",
+              "label": "business day none",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "business day convention <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayConvention>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Adjusts standard payment dates.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/BusinessDayConvention",
+          "label": "business day convention",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "settlement_type",
+      "label": "Settlement type",
+      "definition": "Whether the contract settles by delivering the underlying or by a cash payment. Example: CASH.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PHYSICAL",
+          "meaning": "The underlying is delivered",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/PhysicalSettlementTerms",
+              "label": "physical settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CASH",
+          "meaning": "A cash amount is paid instead of delivery",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/CashSettlementTerms",
+              "label": "cash settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has settlement terms <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "After a credit event most CDS settle through an auction (CASH); PHYSICAL remains possible.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Recorded for event processing and recovery checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms",
+          "label": "has settlement terms",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "quoting_recovery_rate",
+      "label": "Quoting recovery rate",
+      "definition": "The recovery rate assumed by convention when converting between spread and upfront quotes, in percent. Example: 40.",
+      "data_type": "numeric",
+      "unit_or_format": "percent",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Market standard contract conventions (40 for senior, 25 for subordinated, by region).",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Spread-upfront conversion depends on it.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "reference_entity_sector",
+      "label": "Reference entity sector",
+      "definition": "The kind of entity referenced, using the fixed income issuer sector values. Example: FINANCIAL.",
+      "data_type": "text",
+      "unit_or_format": "issuer_sector values",
+      "allowed_values": [
+        {
+          "code": "SOVEREIGN",
+          "meaning": "A national government or its treasury, e.g. a Commonwealth government bond",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/SovereignDebtInstrument",
+              "label": "sovereign debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/SovereignState",
+              "label": "sovereign state",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SUB_SOVEREIGN",
+          "meaning": "A state, provincial or municipal government or its borrowing authority (semi-government)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/MunicipalSecurity",
+              "label": "municipal security",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/RegionalSovereignty",
+              "label": "regional sovereignty",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SUPRANATIONAL",
+          "meaning": "An entity created by treaty between governments, e.g. a multilateral development bank",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/SupranationalEntity",
+              "label": "supranational entity",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "AGENCY",
+          "meaning": "A government-owned or government-sponsored agency that borrows in its own name",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentAgency",
+              "label": "government agency",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FINANCIAL",
+          "meaning": "A bank, insurer or other financial institution",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/FinancialInstitution",
+              "label": "financial institution",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CORPORATE",
+          "meaning": "A non-financial company",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/CorporateBond",
+              "label": "corporate bond",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPECIAL_PURPOSE_VEHICLE",
+          "meaning": "A trust or company set up only to issue securitised or structured notes",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/PoolBackedSecurities/StructuredFinanceInstrument",
+              "label": "structured finance instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "issuer <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Issuer>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Denormalised from the reference entity's legal entity record.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Sector check groups and sector curves.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Issuer",
+          "label": "issuer",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "reference_obligation_isin",
+      "label": "Reference obligation ISIN",
+      "definition": "The ISIN of the bond named as the reference obligation, when there is one. Example: an illustrative AU3CB0000000.",
+      "data_type": "text",
+      "unit_or_format": "ISO 6166",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "deliverable asset <https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/DeliverableObligation>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has deliverable assets but no reference obligation; the concept follows the ISDA definitions.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "O",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Links CDS to bond spreads for basis checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/DeliverableObligation",
+          "label": "deliverable asset",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "standard_terms",
+      "label": "Standard terms",
+      "definition": "The name of the standard contract terms the CDS trades under, which set default clauses for its region and entity type. Example: Standard Australia Corporate.",
+      "data_type": "text",
+      "unit_or_format": "standard terms name",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "SINGLE_NAME_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "ISDA standard terms supplements (cited by name).",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "R",
+        "INDEX_CDS": "-"
+      },
+      "justification": "Groups quotes that share conventions.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "index_factor",
+      "label": "Index factor",
+      "definition": "The fraction of the original index notional still outstanding after constituent defaults, in percent. Example: 100.",
+      "data_type": "numeric",
+      "unit_or_format": "percent of original notional",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Index administrator rules.",
+      "notes": "Changes only after a credit event, so it is kept in the object and versioned rather than in a dated table.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Prices and payments scale with it.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "is_on_the_run",
+      "label": "On the run",
+      "definition": "True for the most recent series of an index family. Example: true.",
+      "data_type": "bool",
+      "unit_or_format": "true / false",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Market practice; changes at each roll.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "R"
+      },
+      "justification": "Collection and publishing focus on the on-the-run series.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "isin",
+      "label": "ISIN",
+      "definition": "The 12-character International Securities Identification Number (ISO 6166): two-letter country code, nine-character national code and a check digit. Example: AU3TB0000192 (illustrative).",
+      "data_type": "text",
+      "unit_or_format": "ISO 6166, 12 characters, check digit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "Required when the index CDS has been assigned an ISIN.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "international securities identification number <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumber>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "The check digit and country prefix are validated on load. Exchange-traded derivatives and some CDS indices also carry ISINs; OTC derivatives and market data constructs normally do not.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "C"
+      },
+      "justification": "Resolves index CDS in feeds that carry ISINs.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumber",
+          "label": "international securities identification number",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "clearing_house",
+      "label": "Clearing house",
+      "definition": "The central counterparty that clears the contract or whose cleared prices a generic quote represents, as an LEI. Example: an illustrative 549300CCPEXAMPLE0000.",
+      "data_type": "text",
+      "unit_or_format": "ISO 17442, 20 characters",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "SINGLE_NAME_CDS|INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "central counterparty clearing house <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/CentralCounterpartyClearingHouse>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Cleared swap rates can differ between clearing houses (a CCP basis), so quotes are kept apart when it matters.",
+      "matrix": {
+        "SINGLE_NAME_CDS": "O",
+        "INDEX_CDS": "O"
+      },
+      "justification": "Only when cleared quotes differ by clearing house.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/CentralCounterpartyClearingHouse",
+          "label": "central counterparty clearing house",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "index_constituent_count",
+      "label": "Number of constituents",
+      "definition": "The number of reference entities in the index series at launch. Example: 25.",
+      "data_type": "int",
+      "unit_or_format": "count",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "CRD",
+      "applies_to_sub_types": "INDEX_CDS",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "basket of credit default swaps <https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/BasketOfCreditDefaultSwaps>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Index administrator rules.",
+      "notes": "",
+      "matrix": {
+        "SINGLE_NAME_CDS": "-",
+        "INDEX_CDS": "O"
+      },
+      "justification": "Display; the constituents themselves are repeating data.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/BasketOfCreditDefaultSwaps",
+          "label": "basket of credit default swaps",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    }
+  ],
+  "outside_flat_object": {
+    "repeating": [
+      {
+        "name": "index_constituents",
+        "holds": "Reference entities in an index series and version, with weights",
+        "stored": "index_constituent(instrument_id, reference_entity_lei, weight)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/BasketOfCreditDefaultSwaps",
+            "label": "basket of credit default swaps",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "credit_events",
+        "holds": "Credit and succession events affecting a reference entity, with auction results",
+        "stored": "credit_event(reference_entity_lei, event_type, event_date, auction_date)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents/CreditEvent",
+            "label": "credit event",
+            "maturity": "PROD",
+            "kind": "class"
+          },
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/SettlementAuction",
+            "label": "settlement auction",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "reference_entity",
+        "holds": "The entity whose credit is referenced: name, sector, country, parent",
+        "stored": "reference_entity_lei (Tier 1) to the legal entity table",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Underlier",
+            "label": "underlier",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "reference_obligation",
+        "holds": "The bond named in the contract",
+        "stored": "reference_obligation_isin (Tier 2) to fixed income instruments",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/DeliverableObligation",
+            "label": "deliverable asset",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "index_family_record",
+        "holds": "Series history, roll dates and administrator of an index family",
+        "stored": "index_family to an index-family table",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CreditIndex",
+            "label": "credit index",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "name": "par spreads and upfronts",
+        "holds": "The quotes",
+        "stored": "market data",
+        "fibo": []
+      },
+      {
+        "name": "index prices",
+        "holds": "Quoted index prices",
+        "stored": "market data",
+        "fibo": []
+      },
+      {
+        "name": "recovery rate quotes, hazard rates, survival probabilities",
+        "holds": "Curve outputs",
+        "stored": "derived data",
+        "fibo": []
+      },
+      {
+        "name": "auction final prices",
+        "holds": "Results of credit event auctions",
+        "stored": "event data (repeating), not instrument terms",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/SettlementAuction",
+            "label": "settlement auction",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "CS01",
+        "holds": "Risk analytics",
+        "stored": "derived data",
+        "fibo": []
+      }
+    ]
+  }
+}

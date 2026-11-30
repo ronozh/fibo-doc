@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>货币市场 &middot; 市场数据教程</title>
+<meta name="description" content="银行票据、可转让存单、商业票据、短期国库券、回购和定期存款；贴现率与收益率；BBSW 如何计算；RBA 现金利率、AONIA 与公开市场操作。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 7</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m07-money-markets.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#what">7.1 货币市场的作用</a></li><li><a href="#instruments">7.2 各类工具</a></li><li><a href="#discount-vs-coupon">7.3 贴现工具与附息工具</a></li><li><a href="#repo">7.4 回购：有担保的借款</a></li><li><a href="#cash-rate">7.5 RBA 现金利率、AONIA 与公开市场操作</a></li><li><a href="#bbsw">7.6 BBSW：银行票据互换利率如何计算</a></li><li><a href="#futures">7.7 货币市场期货与远期利率</a></li><li><a href="#who">7.8 谁借款、谁放款，市场数据平台看到什么</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li class="current"><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 7</p><h1>货币市场</h1><p class="meta only-full"><span>预计阅读时间：14 分钟</span> <span>&middot; 4,959 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>货币市场涵盖一年以内的借贷：银行票据、可转让存单、商业票据、短期国库券、回购和存款，均按单利定价。可转让存单是可交易的证券；定期存款是不可转让的合同，没有市场价格，但受存款保障和存款人优先保护。</p>
+<p>RBA 设定现金利率目标并公布现金利率（AONIA），它是澳大利亚的隔夜无风险利率，与 SOFR、SONIA 和 €STR 相对应。BBSW 由 ASX 根据上午时段内优质银行票据和可转让存单的成交计算，并设有后备方法，是大多数澳元互换和浮息债的浮动利率。注意报价基础：美国短期国库券的贴现率与收益率相差数个基点。</p><h3>要点总结</h3><ul><li>货币市场涵盖一年以内的借贷：银行票据、可转让存单、商业票据、短期国库券、回购和存款。澳大利亚按 ACT/365 以单利定价。</li><li>可转让存单和票据是有市场价格的可转让证券；定期存款是没有市场价格的不可转让合同，受 FCS 和存款人优先保护。</li><li>澳大利亚的贴现证券以收益率报价；美国国库券以贴现率报价。要记录是哪一种，因为两者相差数个基点。</li><li>回购是以证券为担保的贷款，折扣率保护放款方。RBA 的公开市场操作主要通过回购进行。</li><li>RBA 设定现金利率目标；公布的现金利率即 AONIA，是澳元隔夜无风险利率（对应 SOFR、SONIA、€STR）。</li><li>BBSW 由 ASX 根据上午窗口内优质银行票据和可转让存单的成交计算，并有 NBBO 和后备层级。它是大多数澳元互换和浮息债的浮动利率，并包含相对预期隔夜利率的银行信用溢价。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">货币市场是一年以内借贷发生的地方：隔夜、一周、三个月。它的利率是每条收益率曲线的基础，其中 BBSW 和 AONIA 两个利率是数万亿澳元贷款、债券和互换的参考利率。如果市场数据平台把它们弄错，下游几乎一切都会出错。</p>
+
+<h2 id="what"><span class="secno">7.1</span> 货币市场的作用</h2>
+<p>每个机构的现金流入和流出时间都不一致，货币市场填平这些缺口。</p>
+<ul>
+<li><strong>借款方：</strong>银行（为贷款组合提供短期融资）、政府（用短期国库券管理现金）、企业（商业票据）、交易商（通过回购为债券库存融资）。</li>
+<li><strong>放款方：</strong>货币市场基金、有闲置资金的企业财务部门、养老金基金的现金配置、州政府财政部门、其他银行，以及央行本身。</li>
+</ul>
+<p>货币市场工具期限短，通常质量高，在澳大利亚大多按 ACT/365 Fixed 以单利（模块 2）定价。</p>
+
+<h2 id="instruments"><span class="secno">7.2</span> 各类工具</h2>
+<table>
+<thead><tr><th>工具</th><th>发行人或交易方</th><th>形式</th><th>可否交易</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#bank-bill" title="由银行承兑、到期支付面值的短期贴现证券。在澳大利亚已基本被可转让存单取代。">银行票据</a></td><td>银行（作为承兑人）</td><td>贴现证券：到期支付面值，无票息</td><td>可以</td></tr>
+<tr><td><a class="gl" href="glossary.html#ncd" title="银行发行的可转让短期贴现证券。">可转让存单（NCD）</a></td><td>银行</td><td>贴现证券，通常期限为 1 至 6 个月。在澳大利亚，可转让存单已基本取代承兑票据，成为主要的银行短期票据</td><td>可以：“可转让”即可以转手</td></tr>
+<tr><td><a class="gl" href="glossary.html#cp" title="企业、银行等发行的无担保短期贴现债务；在澳大利亚称为本票（promissory notes）。">商业票据（CP）</a></td><td>企业、银行、SSA（在澳大利亚称为本票）</td><td>无担保贴现证券，期限从数天到一年</td><td>可以，但二级市场交易清淡</td></tr>
+<tr><td><a class="gl" href="glossary.html#treasury-note" title="AOFM 为现金管理发行、期限最长 12 个月的澳大利亚政府贴现证券。">短期国库券（Treasury Note）</a></td><td>澳大利亚联邦政府（AOFM）</td><td>贴现证券，期限最长 12 个月</td><td>可以</td></tr>
+<tr><td><a class="gl" href="glossary.html#repo" title="出售证券并约定日后以指定价格买回：经济实质是以该证券为担保的贷款。">回购协议（repo）</a></td><td>任意双方；RBA 用回购开展操作</td><td>出售证券并约定日后买回：一种有抵押的贷款</td><td>不可以：是双边合同</td></tr>
+<tr><td><a class="gl" href="glossary.html#term-deposit" title="依据不可转让合同、按固定利率和固定期限存放在银行的存款。没有市场价格。">定期存款</a></td><td>银行与存款人</td><td>按固定利率、固定期限的存款</td><td>不可以</td></tr>
+</tbody></table>
+<p>美国的对应工具：短期国库券、存单、商业票据，以及规模巨大的回购市场。英国：国库券、存单和金边债券回购。</p>
+
+<h3 id="term-deposits">为什么定期存款不能交易</h3>
+<div class="bq"><p class="bq-q">定期存款和可转让存单都是把钱借给银行三个月，为什么一个能卖、另一个不能？</p><p>可转让存单是为可转让而发行的证券：到期时谁持有谁就收款，因此可以卖给任何人，也有市场价格。定期存款是银行与具名存款人之间的私人合同，条款不允许存款人转让，所以没有二级市场，也没有市场价格。存款人要提前取钱，必须请求银行提前支取，通常需要提前通知（许多澳大利亚银行要求 31 天，这一做法与 APRA 的流动性规则有关），并接受较低的利率。对市场数据平台而言，定期存款不产生市场数据：它们按银行自身的融资曲线估值，而这属于衍生数据。</p></div>
+<p>存款享有债券和可转让存单所没有的保护：</p>
+<ul>
+<li><a class="gl" href="glossary.html#fcs" title="澳大利亚政府对每个 ADI 每位账户持有人最高 25 万澳元存款的保障，由 APRA 管理。">金融索赔计划（FCS）</a>是澳大利亚政府的存款保障，为每个授权存款机构（ADI）的每位账户持有人提供最高 25 万澳元的保障。</li>
+<li><a class="gl" href="glossary.html#depositor-priority" title="《银行法》规定：ADI 清盘时，澳大利亚境内的存款人优先于其他无担保债权人受偿。">存款人优先</a>：根据《银行法》，ADI 清盘时，澳大利亚境内的存款人优先于包括优先级债券持有人在内的其他无担保债权人受偿。这是银行优先级债券收益率高于存款利率的原因之一。</li>
+</ul>
+
+<h2 id="discount-vs-coupon"><span class="secno">7.3</span> 贴现工具与附息工具</h2>
+<p>贴现工具在到期前不支付任何款项，到期时支付面值。你以低于面值的价格买入，差额就是利息。附息工具（债券）则在存续期间支付利息。</p>
+<p>在澳大利亚，银行票据、可转让存单和短期国库券以收益率报价，价格据此计算：</p>
+<div class="formula"><var>P</var> = <span class="frac"><span><var>F</var></span><span>1 + <var>r</var> &times; <var>d</var> / 365</span></span><span class="where">P = 价格；F = 面值；r = 收益率（小数）；d = 距到期天数。</span></div>
+<div class="example"><h4>为 90 天银行票据定价</h4>
+<p>面值 1,000,000 澳元，距到期 90 天，收益率 4.35%。</p>
+<ol class="steps">
+<li>年化天数比例 = 90 / 365 = 0.246575。</li>
+<li>1 + 0.0435 &times; 0.246575 = 1.010726。</li>
+<li>价格 = 1,000,000 / 1.010726 = <strong>989,387.80 澳元</strong>（每 100 面值 98.9388）。</li>
+<li>90 天内赚取的利息 = 1,000,000 &minus; 989,387.80 = 10,612.20 澳元。</li>
+</ol></div>
+<p>美国的短期国库券报价方式不同，采用以面值为基础、按 360 天计的<strong>贴现率</strong>：<var>P</var> = <var>F</var> &times; (1 &minus; <var>d</var>&nbsp;&times;&nbsp;<var>t</var>/360)。贴现率 4.20% 的 91 天国库券定价为 98.9383。其货币市场收益率为 (100/98.9383 &minus; 1) &times; 360/91 = 4.245%，按 365 天计的债券等值收益率为 4.304%。同一个工具，三个数字：这是市场数据平台必须存储报价类型的又一个理由。</p>
+<div class="callout warn"><span class="callout-title">经典数据错误</span><p>把贴现率当作收益率存储。对于利率约 4% 的 3 个月期票据，两者相差约 5 个基点。这超过了大多数货币市场检查的容差，但又小到人眼看不出明显异常。</p></div>
+
+<h2 id="repo"><span class="secno">7.4</span> 回购：有担保的借款</h2>
+<p>在回购中，一方出售证券（例如 ACGB），并约定在指定日期以指定的更高价格买回。从经济实质看，这是以债券为担保的贷款，两个价格之差就是按<a class="gl" href="glossary.html#repo-rate" title="由回购中出售价与买回价之差隐含的利率。">回购利率</a>计算的利息。放款方用<a class="gl" href="glossary.html#haircut" title="抵押品价值高出借出现金的百分比，保护放款方免受抵押品贬值影响。">折扣率</a>（haircut）保护自己：借出的金额低于债券价值。</p>
+<div class="example"><h4>7 天期回购</h4>
+<ol class="steps">
+<li>一家交易商需要 1000 万澳元、为期 7 天，为其持有的债券融资。它向放款方交付市值 1020 万澳元的 ACGB，收到 1000 万澳元：折扣率为 2%（(10.2 &minus; 10.0) / 10.2 &asymp; 1.96%，通常称为 2%）。</li>
+<li>回购利率 3.85%，ACT/365：利息 = 10,000,000 &times; 0.0385 &times; 7/365 = <strong>7,383.56 澳元</strong>。</li>
+<li>7 天后，交易商偿还 10,007,383.56 澳元并收回债券。</li>
+</ol>
+<p>用到的市场数据：回购利率，以及交易期间用于计算抵押品价值和追加保证金的债券价格。如果债券价格下跌，放款方会要求追加抵押品。</p></div>
+<p>逆回购是从放款方角度看的同一笔交易。RBA 的公开市场操作主要通过回购进行（见下一节），所以回购是政策利率传导到市场的核心环节。</p>
+
+<h2 id="cash-rate"><span class="secno">7.5</span> RBA 现金利率、AONIA 与公开市场操作</h2>
+<p><a class="gl" href="glossary.html#cash-rate" title="澳大利亚银行间无担保隔夜贷款的利率。RBA 设定目标并公布实际利率（AONIA）。">现金利率</a>是银行之间无担保隔夜贷款的利率。银行相互隔夜拆借，以管理它们在 RBA 的外汇结算（ES）账户余额，这些账户用于银行之间的支付结算。</p>
+<ul>
+<li>RBA 设定<strong>现金利率目标</strong>。货币政策决定由 RBA 货币政策委员会作出，该委员会每年开会八次。</li>
+<li>RBA 每个营业日根据银行报告的交易计算并公布实际现金利率。这一公布的利率也称为 <a class="gl" href="glossary.html#aonia" title="RBA 对银行间隔夜现金利率的计量，每个营业日公布。是澳元隔夜无风险参考利率。">AONIA</a>（澳大利亚隔夜指数平均利率），是澳元隔夜无风险参考利率，相当于 SOFR（美国）、SONIA（英国）和 €STR（欧元区）。</li>
+<li>RBA 通过<a class="gl" href="glossary.html#omo" title="央行进行的交易（主要是回购和证券的直接买卖），用于管理结算余额的供给，使隔夜利率接近目标。">公开市场操作（OMO）</a>把现金利率维持在目标水平：买卖证券、开展回购以调节 ES 余额的供给，并通过常备便利让银行以围绕目标设定的利率向 RBA 借款或存款。自 2020 年以来 ES 余额大量增加，现金利率一直略低于目标。</li>
+</ul>
+<table>
+<caption>隔夜参考利率</caption>
+<thead><tr><th>币种</th><th>利率</th><th>管理机构</th><th>是否有担保</th><th>计息天数惯例</th></tr></thead>
+<tbody>
+<tr><td>AUD</td><td>AONIA（现金利率）</td><td>RBA</td><td>无担保</td><td>ACT/365F</td></tr>
+<tr><td>USD</td><td>SOFR（有担保隔夜融资利率）</td><td>纽约联邦储备银行</td><td>有担保（国债回购）</td><td>ACT/360</td></tr>
+<tr><td>GBP</td><td>SONIA（英镑隔夜指数平均利率）</td><td>英格兰银行</td><td>无担保</td><td>ACT/365F</td></tr>
+<tr><td>EUR</td><td>€STR（欧元短期利率）</td><td>欧洲中央银行</td><td>无担保</td><td>ACT/360</td></tr>
+</tbody></table>
+<p>市场对未来现金利率的预期体现在 ASX 30 天银行间现金利率期货和隔夜指数互换中（模块 8）。每个 RBA 议息日都是已知的、短端利率可能跳变的日子；检查应预期这些日子会有更大的变动。</p>
+
+<h2 id="bbsw"><span class="secno">7.6</span> BBSW：银行票据互换利率如何计算</h2>
+<p><a class="gl" href="glossary.html#bbsw" title="由 ASX 管理的澳大利亚优质银行 1 至 6 个月票据基准利率，根据上午定价窗口内的交易计算，设有 NBBO 和后备层级。是大多数澳元互换和浮息债的浮动利率。">BBSW</a>（银行票据互换利率）是澳大利亚银行短期票据的基准利率，公布 1、2、3、4、5 和 6 个月六个期限。它是大多数澳元利率互换和浮息债的浮动利率，因此是澳大利亚金融中最重要的数字之一。</p>
+<p>ASX 自 2017 年起管理 BBSW，并根据实际市场交易计算：</p>
+<ol>
+<li><strong>合格工具。</strong>由一组指定的“优质银行”（Prime Banks，即票据流动性最好的大型银行）发行、在标准期限区间内到期的银行票据和可转让存单。</li>
+<li><strong>定价窗口。</strong>在每个悉尼营业日上午的一个时间窗口内收集交易（按现行惯例为上午 8:30 至 10:00）。</li>
+<li><strong>计算顺序（瀑布）。</strong>首先，在成交量足够的前提下，计算每个期限合格交易的成交量加权平均价格（VWAP）（另有一种基于回归的替代方法）。如果成交量不足，第二层级使用各交易场所的全国最优买卖报价（NBBO）。若两者都不可行，还有进一步的后备层级。</li>
+<li><strong>公布。</strong>利率在窗口结束后不久、约悉尼时间上午 10:30 公布，并通过供应商（Bloomberg、LSEG 等）分发。</li>
+</ol>
+<p>BBSW 是“期限”利率：在第一天就锁定未来 1 至 6 个月的利率；由于它反映的是银行票据，所以包含一点银行信用溢价。这就是 3 个月 BBSW 通常高于未来 3 个月隔夜现金利率预期平均值的原因；两者之差就是 BBSW&ndash;OIS 利差，在银行承压时会扩大（2008 年大幅飙升，2020 年 3 月也曾短暂上升）。BBSW 是受 ASIC 监管的“重要金融基准”，互换和浮息债都有合同约定的后备机制：一旦 BBSW 停止，改用基于复利 AONIA 的利率。</p>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>BBSW 定盘值每个期限每天只有一个，来自唯一的权威管理机构。要检查的与其说是“是否合理”，不如说是“是否官方数值”：把供应商的数值与 ASX 公布值比对，确认日期和期限，并确保市场数据平台没有使用临时值或前一天的值。错误的定盘值会传导到当天每一笔浮息债票息和互换重置。</p></div>
+
+<h2 id="futures"><span class="secno">7.7</span> 货币市场期货与远期利率</h2>
+<p>ASX 90 天银行票据期货让交易员锁定未来某一期间的 3 个月利率。它以 100 减收益率报价：价格 95.70 表示 4.30%。到期时以 3 个月 BBSW 现金结算。ASX 30 天银行间现金利率期货对一个日历月的平均现金利率起同样作用。在美国，CME 的 SOFR 期货扮演同样角色。</p>
+<p>由于“100 减收益率”的价格在利率下跌时上升，银行票据期货头寸的表现就像票据：买入期货在利率下跌时获利。每 0.01 的变动对每手 100 万澳元的合约约值 24 澳元，并随利率水平略有变化（利率为 4.30% 时为 24.14 澳元）。</p>
+<p>由两个货币市场利率可以推出市场隐含的两者之间期间的利率。如果 90 天票据收益率为 4.35%、180 天可转让存单收益率为 4.50%，则 90 天后起始的 90 天隐含利率约为 4.60%：((1 + 0.045 &times; 180/365) / (1 + 0.0435 &times; 90/365) &minus; 1) &times; 365/90。这些远期利率是模块 8 中曲线构建的基础材料。</p>
+
+<h2 id="who"><span class="secno">7.8</span> 谁借款、谁放款，市场数据平台看到什么</h2>
+<table>
+<thead><tr><th>数据</th><th>来源</th><th>频率</th><th>键</th></tr></thead>
+<tbody>
+<tr><td>现金利率目标</td><td>RBA</td><td>在议息日变化</td><td>日期</td></tr>
+<tr><td>AONIA（公布的现金利率）</td><td>RBA</td><td>每个悉尼营业日</td><td>日期</td></tr>
+<tr><td>BBSW 1&ndash;6 个月</td><td>ASX</td><td>每个悉尼营业日上午</td><td>期限 + 日期</td></tr>
+<tr><td>各期限银行票据和可转让存单收益率</td><td>交易商、经纪商、供应商</td><td>日内，日终快照</td><td>发行人或通用 + 期限 + 快照 + 日期</td></tr>
+<tr><td>短期国库券收益率</td><td>交易商、AOFM 招标结果</td><td>每天；有招标时</td><td>ISIN + 快照 + 日期</td></tr>
+<tr><td>回购利率</td><td>交易商、经纪商、RBA 操作</td><td>每天</td><td>抵押品类型 + 期限 + 快照 + 日期</td></tr>
+<tr><td>银行票据期货和现金利率期货</td><td>ASX 结算价</td><td>每天</td><td>合约（月份）+ 日期</td></tr>
+<tr><td>定期存款利率</td><td>银行自身（内部）</td><td>调整时</td><td>产品 + 期限 + 生效日期</td></tr>
+</tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>货币市场涵盖一年以内的借贷：银行票据、可转让存单、商业票据、短期国库券、回购和存款。澳大利亚按 ACT/365 以单利定价。</li><li>可转让存单和票据是有市场价格的可转让证券；定期存款是没有市场价格的不可转让合同，受 FCS 和存款人优先保护。</li><li>澳大利亚的贴现证券以收益率报价；美国国库券以贴现率报价。要记录是哪一种，因为两者相差数个基点。</li><li>回购是以证券为担保的贷款，折扣率保护放款方。RBA 的公开市场操作主要通过回购进行。</li><li>RBA 设定现金利率目标；公布的现金利率即 AONIA，是澳元隔夜无风险利率（对应 SOFR、SONIA、€STR）。</li><li>BBSW 由 ASX 根据上午窗口内优质银行票据和可转让存单的成交计算，并有 NBBO 和后备层级。它是大多数澳元互换和浮息债的浮动利率，并包含相对预期隔夜利率的银行信用溢价。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#ib-futures">30 天银行间现金利率期货（30-day interbank cash rate futures）</a></li><li><a href="glossary.html#bank-bill-futures">90 天银行票据期货（90-day bank bill futures）</a></li><li><a href="glossary.html#adi">授权存款机构（authorised deposit-taking institution, ADI）</a></li><li><a href="glossary.html#bank-bill">银行票据（bank bill）</a></li><li><a href="glossary.html#bbsw">银行票据互换利率（bank bill swap rate, BBSW）</a></li><li><a href="glossary.html#bbsw-ois-spread">BBSW&ndash;OIS 利差（BBSW&ndash;OIS spread）</a></li><li><a href="glossary.html#cash-rate">现金利率（cash rate）</a></li><li><a href="glossary.html#cp">商业票据（commercial paper, CP）</a></li><li><a href="glossary.html#depositor-priority">存款人优先（depositor priority）</a></li><li><a href="glossary.html#discount-rate-quote">贴现率（报价基础）（discount rate, quote basis）</a></li><li><a href="glossary.html#estr">欧元短期利率（€STR）</a></li><li><a href="glossary.html#es-account">外汇结算账户（Exchange Settlement account, ES 账户）</a></li><li><a href="glossary.html#central-banks">美联储（Fed）、英格兰银行（BoE）、欧洲央行（ECB）</a></li><li><a href="glossary.html#fcs">金融索赔计划（Financial Claims Scheme, FCS）</a></li><li><a href="glossary.html#haircut">折扣率（haircut）</a></li><li><a href="glossary.html#money-market">货币市场（money market）</a></li><li><a href="glossary.html#nbbo">全国最优买卖报价（national best bid and offer, NBBO）</a></li><li><a href="glossary.html#ncd">可转让存单（negotiable certificate of deposit, NCD）</a></li><li><a href="glossary.html#omo">公开市场操作（open market operations, OMO）</a></li><li><a href="glossary.html#prime-bank">优质银行（Prime Bank）</a></li><li><a href="glossary.html#repo-rate">回购利率（repo rate）</a></li><li><a href="glossary.html#repo">回购协议（repurchase agreement, repo）</a></li><li><a href="glossary.html#sofr">有担保隔夜融资利率（SOFR）</a></li><li><a href="glossary.html#sonia">英镑隔夜指数平均利率（SONIA）</a></li><li><a href="glossary.html#term-deposit">定期存款（term deposit）</a></li><li><a href="glossary.html#treasury-note">短期国库券（Treasury Note）</a></li><li><a href="glossary.html#vwap">成交量加权平均价格（volume-weighted average price, VWAP）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>为面值 500 万澳元、60 天期、收益率 4.20% 的可转让存单定价。</p><details><summary>显示答案</summary><div class="answer">5,000,000 / (1 + 0.042 &times; 60/365) = 5,000,000 / 1.0069041 = 4,965,716 澳元。</div></details></li>
+<li><p>为什么定期存款没有市场价格，而可转让存单有？</p><details><summary>显示答案</summary><div class="answer">可转让存单是可以卖给任何人的可转让证券，因此有交易、有价格。定期存款是银行与存款人之间不可转让的合同，不能出售，只能经银行同意提前支取。</div></details></li>
+<li><p>一家交易商以折扣率 3% 回购 5000 万澳元州政府债券。它收到多少现金？为什么要有折扣率？</p><details><summary>显示答案</summary><div class="answer">约 5000 万澳元 &times; (1 &minus; 0.03) = 4850 万澳元（准确地说，现金 = 抵押品市值 &times; (1 &minus; 折扣率)）。折扣率保护放款方，防止借款方违约时抵押品价值下跌。</div></details></li>
+<li><p>什么是 AONIA？由谁管理？请说出其美元和英镑对应利率。</p><details><summary>显示答案</summary><div class="answer">AONIA 即澳大利亚隔夜指数平均利率，是 RBA 公布的银行间隔夜现金利率计量值，由 RBA 管理。美元对应 SOFR（纽约联储），英镑对应 SONIA（英格兰银行）。</div></details></li>
+<li><p>请描述 BBSW 计算瀑布的三个层级。</p><details><summary>显示答案</summary><div class="answer">第一，定价窗口内合格的优质银行票据和可转让存单交易的成交量加权平均（另有回归方法作为替代）。第二，成交量不足时，采用各交易场所的全国最优买卖报价。第三，一系列后备方法。</div></details></li>
+<li><p>为什么 3 个月 BBSW 通常高于 3 个月 OIS 利率（预期平均现金利率）？</p><details><summary>显示答案</summary><div class="answer">BBSW 反映的是银行期限票据，因此包含银行信用风险溢价和锁定资金 3 个月的溢价，而 OIS 只反映预期的隔夜利率。银行承压时两者差距扩大。</div></details></li>
+<li><p>某供应商给出的美元 3 个月国库券“收益率”为 4.20%，而你用另一来源 4.25% 做的收益率检查报出 5 个基点的差异。可能的原因是什么？</p><details><summary>显示答案</summary><div class="answer">一个来源可能报的是贴现率（4.20%），另一个报的是货币市场收益率（91 天期国库券约 4.25%）。它们是同一只国库券。请核对报价类型。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">票据、可转让存单、商业票据和短期国库券的工具条款（发行人、面值、发行日和到期日、报价基础：收益率或贴现率）；BBSW 各期限、AONIA、SOFR、SONIA、€STR 的利率指数定义（管理机构、公布时间、计息天数惯例、日历、后备机制）；RBA 议息日历。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">BBSW 1&ndash;6 个月定盘值、AONIA、现金利率目标、各期限票据和可转让存单收益率、按抵押品和期限的回购利率、ASX 期货结算价。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">贴现因子和货币市场曲线；隐含远期利率；BBSW&ndash;OIS 利差；由收益率计算的价格。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">定盘值：指数 + 期限 + 定盘日（+ 用于核验的来源）。通用票据利率：币种 + 期限 + 快照 + 日期。期货：合约代码 + 到期月份 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">收益率为年化 %、单利、ACT/365F（澳元）；美国国库券为 ACT/360 下的贴现率；期货为 100 减利率。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">每个悉尼营业日都有定盘值、节假日没有；供应商定盘值等于管理机构的官方数值；期限排序大体合理（除政策预期外，相邻 BBSW 期限之间很少出现大幅倒挂）；以基点计的日间变动，议息日容差放宽；期货价格在到期时与 BBSW 一致。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">使用了前一天或临时的定盘值；把贴现率存为收益率；期限映射错误（3 个月与 6 个月）；百分比与小数混淆；节假日沿用却标为新的定盘值。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统中每一笔澳元互换和浮息债的重置；量化平台和交易系统中的曲线构建（每条澳元曲线的前端）；资金部的资金转移定价；流动性报告。错误的 BBSW 定盘值会让整整一期的票息和互换支付都定错。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.asx.com.au/content/dam/asx/benchmarks/asx-bbsw-conventions.pdf" rel="noopener">ASX：BBSW 惯例与方法</a>——官方计算规则（英文）</li>
+<li><a href="https://www.rba.gov.au/statistics/cash-rate/" rel="noopener">RBA：现金利率</a>——公布的现金利率（AONIA）及目标历史（英文）</li>
+<li><a href="https://www.rba.gov.au/mkt-operations/" rel="noopener">RBA：国内市场操作</a>——RBA 如何实施政策，包括回购（英文）</li>
+<li><a href="https://www.apra.gov.au/financial-claims-scheme" rel="noopener">APRA：金融索赔计划</a>——25 万澳元存款保障（英文）</li>
+<li><a href="https://www.aofm.gov.au/securities/treasury-notes" rel="noopener">AOFM：短期国库券</a>——联邦政府的短期证券（英文）</li>
+<li><a href="https://www.asx.com.au/content/dam/asx/participants/derivatives-market/90-Day-bank-bill-futures-factsheet.pdf" rel="noopener">ASX：90 天银行票据期货简介</a>——合约规格（英文）</li>
+<li><a href="https://www.newyorkfed.org/markets/reference-rates/sofr" rel="noopener">纽约联储：SOFR</a>——美元隔夜参考利率（英文）</li>
+<li><a href="https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html" rel="noopener">欧洲央行：€STR</a>——欧元隔夜参考利率（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m06-securitised-products.html"><small>上一章</small>模块 6: 证券化产品</a><a class="next" href="m08-interest-rate-derivatives.html"><small>下一章</small>模块 8: 利率衍生品与收益率曲线</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

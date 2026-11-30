@@ -1,0 +1,2762 @@
+{
+  "asset_class": "EQ",
+  "name": "Equity",
+  "generated_from": {
+    "fibo_tag": "master_2026Q3",
+    "fibo_commit": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
+  },
+  "sub_types": [
+    {
+      "code": "COMMON_SHARE",
+      "meaning": "Ordinary share: a unit of ownership with voting and dividend rights",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CommonShare",
+          "label": "CommonShare",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "PREFERRED_SHARE",
+      "meaning": "Share with priority over ordinary shares for dividends and in a wind-up, usually without full voting rights",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShare",
+          "label": "preferred share",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "DEPOSITARY_RECEIPT",
+      "meaning": "Certificate traded in one market representing shares of a company listed in another",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/DepositaryReceipts/DepositaryReceipt",
+          "label": "depositary receipt",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "ETF",
+      "meaning": "Exchange-traded fund unit",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/ExchangeTradedFund",
+          "label": "exchange-traded fund",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "EQUITY_INDEX",
+      "meaning": "Equity index computed from a basket of shares, such as the S&P/ASX 200",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/EquityIndex",
+          "label": "equity index",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "EQUITY_OPTION",
+      "meaning": "Listed option on a share or an equity index",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/EquityOption",
+          "label": "equity option",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "code": "EQUITY_FUTURE",
+      "meaning": "Listed future on a share or an equity index, such as the SPI 200 future",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/EquityFuture",
+          "label": "equity future",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/IndexFuture",
+          "label": "index future",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "attr_key": "isin",
+      "label": "ISIN",
+      "definition": "The 12-character International Securities Identification Number (ISO 6166): two-letter country code, nine-character national code and a check digit. Example: AU3TB0000192 (illustrative).",
+      "data_type": "text",
+      "unit_or_format": "ISO 6166, 12 characters, check digit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "Indices and listed derivatives: required when the exchange or provider has assigned one.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "international securities identification number <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumber>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "The check digit and country prefix are validated on load. Exchange-traded derivatives and some CDS indices also carry ISINs; OTC derivatives and market data constructs normally do not.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "C",
+        "EQUITY_OPTION": "C",
+        "EQUITY_FUTURE": "C"
+      },
+      "justification": "The main identifier for listed securities in vendor and trade feeds.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumber",
+          "label": "international securities identification number",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "name",
+      "label": "Name",
+      "definition": "The human-readable name of the instrument, used for display and search. Example: ACGB 4.25 04/26 (an Australian government bond paying 4.25% and maturing in April 2026).",
+      "data_type": "text",
+      "unit_or_format": "free text, up to 200 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "yes",
+      "fibo_concept": "has name <https://www.omg.org/spec/Commons/Designators/hasName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has names on parties and short names on instruments (see fisn), but no generic instrument display name.",
+      "notes": "Not a key for matching. Identifiers (isin, figi, exchange_ticker) are used for resolution.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Every instrument must be findable on screens and in exception queues.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://www.omg.org/spec/Commons/Designators/hasName",
+          "label": "has name",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "asset_class",
+      "label": "Asset class",
+      "definition": "The broad market the instrument belongs to, which decides which dictionary applies to it. Example: FIXED_INCOME.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "FIXED_INCOME",
+          "meaning": "Debt securities: bonds, money market instruments, securitised products",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/DebtInstrument",
+              "label": "debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INTEREST_RATE_DERIVATIVE",
+          "meaning": "Derivatives whose payoff depends on interest rates: swaps, FRAs, rate futures, caps, floors, swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/InterestRateDerivative",
+              "label": "interest rate derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FOREIGN_EXCHANGE",
+          "meaning": "Exchange of one currency for another: spot, forwards, FX swaps, NDFs, FX options",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencyDerivative",
+              "label": "currency derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencySpotContract",
+              "label": "currency spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY",
+          "meaning": "Shares, equity indices, ETFs and equity derivatives",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/EquityInstrument",
+              "label": "equity instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "COMMODITY",
+          "meaning": "Physical goods and their derivatives: energy, metals, agriculture, environmental, freight",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/CommodityDerivative",
+              "label": "commodity derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Commodity",
+              "label": "commodity",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CREDIT_DERIVATIVE",
+          "meaning": "Contracts that transfer the credit risk of a reference entity: CDS and CDS indices",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/CreditDerivative",
+              "label": "credit derivative",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MARKET_DATA_CONSTRUCT",
+          "meaning": "Priced entities that are not single instruments: curves, curve points, volatility surfaces, reference rates",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "Always EQUITY in this dictionary.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no asset-class code list; the values follow FIBO's top-level instrument classes and the ISO 10962 (CFI) categories.",
+      "notes": "Promoted to a column because almost every collection rule, check rule and publishing group filters on it first.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "First filter of every rule.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "instrument_type",
+      "label": "Instrument type",
+      "definition": "The legal or contract form of the instrument, using the same codes in every asset class so that rules can target, for example, all futures. Example: FUTURE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "DEBT_SECURITY",
+          "meaning": "Tradable debt: bonds, notes, bills, CDs, CP, ABS / MBS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/TradableDebtInstrument",
+              "label": "tradable debt instrument",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_SECURITY",
+          "meaning": "A share or depositary receipt",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Share",
+              "label": "share",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUND_UNIT",
+          "meaning": "A unit in a pooled fund, including ETFs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/FundUnit",
+              "label": "fund unit",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPOT",
+          "meaning": "A contract that settles for immediate delivery, such as FX spot",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/SpotContract",
+              "label": "spot contract",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD",
+          "meaning": "A privately negotiated contract to exchange something at a future date, including FX forwards and FRAs",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/Forward",
+              "label": "forward",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FUTURE",
+          "meaning": "An exchange-traded, standardised forward contract",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future",
+              "label": "future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SWAP",
+          "meaning": "An exchange of cash-flow streams, including IRS, OIS, cross-currency swaps, FX swaps and CDS",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Swaps/Swap",
+              "label": "swap",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "OPTION",
+          "meaning": "A right but not an obligation to buy or sell, including caps, floors and swaptions",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option",
+              "label": "option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX",
+          "meaning": "A published index computed from a basket, such as an equity or credit index",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex",
+              "label": "reference index",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "REFERENCE_RATE",
+          "meaning": "A published rate or fixing, such as a benchmark interest rate or an FX fixing",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/ReferenceInterestRate",
+              "label": "reference interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CURVE",
+          "meaning": "A set of rates or prices by tenor or maturity, priced point by point",
+          "fibo": []
+        },
+        {
+          "code": "SURFACE",
+          "meaning": "A set of volatilities by expiry and strike or delta",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "EQUITY_SECURITY (shares and receipts), FUND_UNIT, INDEX, OPTION or FUTURE.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values are FIBO top-level contract classes; CURVE and SURFACE have no FIBO class.",
+      "notes": "Derivable from sub_type; stored so that cross-asset rules (for example \"all futures\") do not need a per-asset-class mapping. A check keeps it consistent with sub_type.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Lets cross-asset rules target all options or futures.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument",
+          "label": "financial instrument",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "sub_type",
+      "label": "Sub-type",
+      "definition": "The primary instrument category within its asset class, which decides which keys are required. The allowed values are listed in each asset-class dictionary. Example: BOND.",
+      "data_type": "text",
+      "unit_or_format": "enum code (per asset class)",
+      "allowed_values": [
+        {
+          "code": "COMMON_SHARE",
+          "meaning": "Ordinary share: a unit of ownership with voting and dividend rights",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CommonShare",
+              "label": "CommonShare",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PREFERRED_SHARE",
+          "meaning": "Share with priority over ordinary shares for dividends and in a wind-up, usually without full voting rights",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShare",
+              "label": "preferred share",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "DEPOSITARY_RECEIPT",
+          "meaning": "Certificate traded in one market representing shares of a company listed in another",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/DepositaryReceipts/DepositaryReceipt",
+              "label": "depositary receipt",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "ETF",
+          "meaning": "Exchange-traded fund unit",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/ExchangeTradedFund",
+              "label": "exchange-traded fund",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_INDEX",
+          "meaning": "Equity index computed from a basket of shares, such as the S&P/ASX 200",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/EquityIndex",
+              "label": "equity index",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_OPTION",
+          "meaning": "Listed option on a share or an equity index",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/EquityOption",
+              "label": "equity option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "EQUITY_FUTURE",
+          "meaning": "Listed future on a share or an equity index, such as the SPI 200 future",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/EquityFuture",
+              "label": "equity future",
+              "maturity": "PROD",
+              "kind": "class"
+            },
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/IndexFuture",
+              "label": "index future",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "financial instrument classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "Values come from each asset class's FIBO class hierarchy; see the asset-class dictionary.",
+      "notes": "Only one primary dimension is encoded here. Other dimensions (coupon type, seniority, embedded options, collateral) are separate keys so that the code list does not multiply.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Decides required keys and check rules.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassifier",
+          "label": "financial instrument classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "status",
+      "label": "Lifecycle status",
+      "definition": "Where the instrument is in its life, which decides whether the platform should still collect, check and publish prices for it. Example: ACTIVE.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRE_ISSUE",
+          "meaning": "Announced or priced but not yet issued (when-issued trading)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/WhenIssued",
+              "label": "when issued",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "ACTIVE",
+          "meaning": "Issued, outstanding and priced normally",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Active",
+              "label": "active",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SUSPENDED",
+          "meaning": "Trading halted on its exchange; still outstanding",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/TradingHalted",
+              "label": "trading halted",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "MATURED",
+          "meaning": "Reached its maturity date and was repaid in full",
+          "fibo": []
+        },
+        {
+          "code": "REDEEMED",
+          "meaning": "Fully repaid or cancelled before maturity (called, bought back, exchanged)",
+          "fibo": []
+        },
+        {
+          "code": "EXPIRED",
+          "meaning": "A derivative or construct past its last trading or exercise date",
+          "fibo": []
+        },
+        {
+          "code": "DELISTED",
+          "meaning": "Removed from its exchange but may still exist and trade elsewhere",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasDelistingDate",
+              "label": "has delisting date",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "INACTIVE",
+          "meaning": "No longer maintained for any other reason (cancelled before issue, duplicate)",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Inactive",
+              "label": "inactive",
+              "maturity": "DEV",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "security lifecycle status <https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus>",
+      "fibo_maturity": "DEV",
+      "fibo_match": "NEAREST",
+      "source": "FIBO's lifecycle and trading statuses are Development content and split across several classes; MATURED, REDEEMED, EXPIRED and DELISTED are market practice.",
+      "notes": "A credit default is not a lifecycle status: a defaulted bond is still ACTIVE and still needs prices. Default is a separate fixed income key (in_default).",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Delisted and suspended securities change collection and checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/SecurityLifecycleStatus",
+          "label": "security lifecycle status",
+          "maturity": "DEV",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "currency",
+      "label": "Currency",
+      "definition": "The ISO 4217 currency in which the instrument is denominated and its prices are expressed. Example: AUD.",
+      "data_type": "text",
+      "unit_or_format": "ISO 4217 alpha-3",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "yes",
+      "fibo_concept": "is denominated in <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn>; currency <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "For instruments with two currencies (FX pairs, cross-currency swaps) this key is not used; those dictionaries define leg or pair currency keys with the same ISO 4217 format. Redenominations are handled by versioning the instrument, not by editing this key.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "The unit of prices; dual-listed lines differ by currency.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn",
+          "label": "is denominated in",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency",
+          "label": "currency",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "exchange_ticker",
+      "label": "Exchange ticker",
+      "definition": "The short code that identifies the instrument on its primary exchange; it is unique only together with that exchange. Example: BHP (on XASX).",
+      "data_type": "text",
+      "unit_or_format": "exchange-defined, up to 16 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "EQUITY_INDEX: the index's published code (such as XJO) when there is one.",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "ID_RESOLUTION|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "ticker symbol <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Tickers can be reassigned after delisting, so always resolve with primary_exchange_mic and an as-of date.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "C",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "O"
+      },
+      "justification": "Exchange feeds identify securities by ticker.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol",
+          "label": "ticker symbol",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "primary_exchange_mic",
+      "label": "Primary exchange MIC",
+      "definition": "The ISO 10383 Market Identifier Code of the instrument's home exchange. Example: XASX.",
+      "data_type": "text",
+      "unit_or_format": "ISO 10383, 4 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has home exchange <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasHomeExchange>; market identifier <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Only for listed instruments. Other venues an instrument trades on are a repeating listing table.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Makes the ticker unique and scopes exchange snaps and calendars.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasHomeExchange",
+          "label": "has home exchange",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier",
+          "label": "market identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "issuer_lei",
+      "label": "Issuer LEI",
+      "definition": "The 20-character Legal Entity Identifier (ISO 17442) of the entity that issued the instrument; the issuer's name, sector, country and parent are held on that legal entity record. Example: 549300XYZ0EXAMPLE123 (illustrative).",
+      "data_type": "text",
+      "unit_or_format": "ISO 17442, 20 characters, check digits",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "Required when the issuer has an LEI. For an ETF, the fund (trust) that issues the units.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "yes",
+      "fibo_concept": "legal entity identifier <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LegalEntityIdentifier>; is issued by <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/isIssuedBy>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Relationship to the legal entity table. When the issuer has no LEI, the platform's own legal entity identifier is used instead; that link is a column, not a dictionary key. For CDS the reference entity is a separate relationship defined in the credit dictionary.",
+      "matrix": {
+        "COMMON_SHARE": "C",
+        "PREFERRED_SHARE": "C",
+        "DEPOSITARY_RECEIPT": "C",
+        "ETF": "C",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Links the security to its issuer for scope and corporate-action checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LegalEntityIdentifier",
+          "label": "legal entity identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/isIssuedBy",
+          "label": "is issued by",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "issuer_name",
+      "label": "Issuer name",
+      "definition": "The legal name of the issuer, copied from the legal entity record so that instruments can be searched and displayed by issuer. Example: Queensland Treasury Corporation.",
+      "data_type": "text",
+      "unit_or_format": "free text",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has legal name <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "A denormalised copy; the legal entity record is the source of truth.",
+      "notes": "Kept flat only for search and display. It is refreshed from the legal entity record when the issuer is renamed; it is never used to match.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Users search shares by company name.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName",
+          "label": "has legal name",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "country_of_risk",
+      "label": "Country of risk",
+      "definition": "The ISO 3166-1 alpha-2 country whose economic and political conditions mainly drive the instrument's credit risk, usually the issuer's (or guarantor's) country of domicile. Example: AU.",
+      "data_type": "text",
+      "unit_or_format": "ISO 3166-1 alpha-2",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "country <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/Country>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has no \"country of risk\" concept; the value domain is LCC's ISO 3166-1 countries. The derivation rule (domicile, guarantor, parent) is market practice.",
+      "notes": "Different from the country of issue (the ISIN prefix) and from the market of listing. Example: a US-dollar bond issued in London by an Australian bank has country_of_risk AU. For a depositary receipt, the country of the underlying company.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "O",
+        "EQUITY_INDEX": "O",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Scopes domestic and foreign equities.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://www.omg.org/spec/LCC/Countries/CountryRepresentation/Country",
+          "label": "country",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "quote_convention",
+      "label": "Quote convention",
+      "definition": "How the market normally quotes the instrument's price, which sets the unit of every price check. Example: YIELD_PERCENT for an Australian government bond.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRICE_PERCENT_OF_PAR",
+          "meaning": "Clean price per 100 of face value, e.g. 98.75",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/CleanPrice",
+              "label": "clean price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "YIELD_PERCENT",
+          "meaning": "Yield in percent per annum, e.g. 4.125",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/Yield",
+              "label": "yield",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "DISCOUNT_MARGIN_BP",
+          "meaning": "Floating-rate discount margin over the index in basis points, e.g. 85.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/Margin",
+              "label": "margin",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "SPREAD_BP",
+          "meaning": "Spread over a benchmark in basis points, e.g. 120",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/YieldSpread",
+              "label": "yield spread",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PRICE_PER_UNIT",
+          "meaning": "Price in currency per share, unit or contract, e.g. 101.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+              "label": "security price",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "RATE_PERCENT",
+          "meaning": "A rate in percent, e.g. a swap rate of 4.0525",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/InterestRate",
+              "label": "interest rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "INDEX_100_MINUS_RATE",
+          "meaning": "100 minus a rate or yield, as for ASX bank bill, cash rate and bond futures, e.g. 95.835",
+          "fibo": []
+        },
+        {
+          "code": "FX_RATE",
+          "meaning": "Units of quote currency per one unit of base currency, e.g. 0.6512",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate",
+              "label": "quoted exchange rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FORWARD_POINTS",
+          "meaning": "Forward minus spot, scaled by the pair's points factor, e.g. -12.5",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/CurrencyForwardRate",
+              "label": "currency forward rate",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "VOLATILITY_PERCENT",
+          "meaning": "Lognormal (Black) implied volatility in percent, e.g. 9.5",
+          "fibo": []
+        },
+        {
+          "code": "VOLATILITY_NORMAL_BP",
+          "meaning": "Normal (Bachelier) implied volatility in basis points per annum, e.g. 85",
+          "fibo": []
+        },
+        {
+          "code": "INDEX_POINTS",
+          "meaning": "Index level in points, e.g. 8250.4",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexValue",
+              "label": "has index value",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "UPFRONT_PERCENT",
+          "meaning": "Upfront payment in percent of notional, e.g. 2.35",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasUpFrontFee",
+              "label": "has up front fee",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "security price <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO defines price, yield, exchange-rate and index-value types but not a per-instrument quoting convention; futures, volatility and upfront conventions are market practice.",
+      "notes": "Prices can arrive in other conventions (for example a yield for a bond quoted in price); the platform converts and records which one was received. PRICE_PER_UNIT for securities, options and single-stock futures; INDEX_POINTS for indices and index futures.",
+      "matrix": {
+        "COMMON_SHARE": "R",
+        "PREFERRED_SHARE": "R",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "R",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Sets the unit of every price check.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+          "label": "security price",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "underlying_isin",
+      "label": "Underlying ISIN",
+      "definition": "The ISIN of the single security a derivative or receipt is based on. Example: an illustrative AU000000XYZ1 for an option on that share.",
+      "data_type": "text",
+      "unit_or_format": "ISO 6166",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "1",
+      "scope": "EQ",
+      "applies_to_sub_types": "DEPOSITARY_RECEIPT|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "EQUITY_OPTION and EQUITY_FUTURE: required when the underlying is a single share or ETF.",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has underlier <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "For a depositary receipt, the ordinary share it represents.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "C",
+        "EQUITY_FUTURE": "C"
+      },
+      "justification": "Options and futures are checked against their underlying's price.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+          "label": "has underlier",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "underlying_index",
+      "label": "Underlying index",
+      "definition": "The code of the index, benchmark rate or price series that the derivative's payoff depends on. Example: AUD-BBSW for a 90-day bank bill future; XJO for an S&P/ASX 200 index option.",
+      "data_type": "text",
+      "unit_or_format": "index or benchmark code (FIBO benchmark code for interest rates)",
+      "allowed_values": [],
+      "flattenability": "RELATIONSHIP",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "ETF|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "ETF: required when the fund tracks an index. Options and futures: required when the underlying is an index.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has underlier <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier>; reference index <https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Points to the index or rate record (an INDEX or REFERENCE_RATE instrument, or a FIBO benchmark individual). Single-security underlyings use underlying_isin instead.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "C",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "C",
+        "EQUITY_FUTURE": "C"
+      },
+      "justification": "Index derivatives are checked against the index level.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+          "label": "has underlier",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex",
+          "label": "reference index",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "index_return_type",
+      "label": "Index return type",
+      "definition": "What the index level includes besides price changes. Example: TOTAL_RETURN for an accumulation index.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PRICE",
+          "meaning": "Price changes only",
+          "fibo": []
+        },
+        {
+          "code": "TOTAL_RETURN",
+          "meaning": "Price changes plus reinvested gross dividends (accumulation index)",
+          "fibo": []
+        },
+        {
+          "code": "NET_TOTAL_RETURN",
+          "meaning": "Price changes plus dividends net of withholding tax",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "EQ",
+      "applies_to_sub_types": "EQUITY_INDEX",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Index provider methodologies.",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "R",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "A price index drops on ex-dividend dates; a total return index does not.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "expiry_date",
+      "label": "Expiry date",
+      "definition": "The last date on which an option can be exercised or a futures contract expires. Example: 2026-12-10.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has expiration date <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Check: no price after expiry; status moves to EXPIRED.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Stops collection after expiry.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasExpirationDate",
+          "label": "has expiration date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_code",
+      "label": "Contract code",
+      "definition": "The exchange's code for a futures or options product, shared by all its contract months. Example: YT for ASX 3-year bond futures.",
+      "data_type": "text",
+      "unit_or_format": "exchange-defined code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "EQUITY_OPTION: required when the exchange uses product codes for the option class.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|CLASSIFICATION_SCOPE|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "ticker symbol <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has ticker symbols for listings but no product (root) code; codes come from exchange specifications.",
+      "notes": "Unique only with primary_exchange_mic. Together with contract_month it identifies a listed contract.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "C",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Resolves exchange derivative feeds.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol",
+          "label": "ticker symbol",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_month",
+      "label": "Contract month",
+      "definition": "The delivery or expiry month that distinguishes one listed contract from the others in its product. Example: 2026-12.",
+      "data_type": "text",
+      "unit_or_format": "YYYY-MM",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "",
+      "fibo_maturity": "NON_FIBO",
+      "fibo_match": "NONE",
+      "source": "Exchange contract specifications.",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "O",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Identifies the futures contract and drives roll logic.",
+      "checkpoint": "",
+      "fibo": []
+    },
+    {
+      "attr_key": "option_type",
+      "label": "Option type",
+      "definition": "The payoff of the option, or of the standard option combination, that the instrument represents. Example: PAYER for a payer swaption.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "CALL",
+          "meaning": "Right to buy the underlying",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/CallOption",
+              "label": "call option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PUT",
+          "meaning": "Right to sell the underlying",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/PutOption",
+              "label": "put option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "PAYER",
+          "meaning": "Swaption: right to enter a swap paying fixed",
+          "fibo": []
+        },
+        {
+          "code": "RECEIVER",
+          "meaning": "Swaption: right to enter a swap receiving fixed",
+          "fibo": []
+        },
+        {
+          "code": "CAP",
+          "meaning": "Series of calls on a floating rate",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateCapOption",
+              "label": "interest rate cap option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "FLOOR",
+          "meaning": "Series of puts on a floating rate",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/InterestRateFloorOption",
+              "label": "interest rate floor option",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "STRADDLE",
+          "meaning": "A call plus a put at the same strike (the usual at-the-money volatility quote)",
+          "fibo": []
+        },
+        {
+          "code": "RISK_REVERSAL",
+          "meaning": "Call minus put at the same delta (an FX skew quote)",
+          "fibo": []
+        },
+        {
+          "code": "BUTTERFLY",
+          "meaning": "Average of call and put volatility minus ATM (an FX smile quote)",
+          "fibo": []
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION",
+      "condition": "CALL or PUT.",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "option <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has call and put options and cap and floor options; payer, receiver, straddle, risk reversal and butterfly are market practice.",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Calls and puts have different bounds and checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Option",
+          "label": "option",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "strike_type",
+      "label": "Strike type",
+      "definition": "How the option's strike is specified. Example: ATM for an at-the-money quote; ABSOLUTE for a listed option with a fixed strike.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "ABSOLUTE",
+          "meaning": "A fixed strike, given in strike",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice",
+              "label": "has exercise price",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        },
+        {
+          "code": "ATM",
+          "meaning": "At the money, by the market's ATM convention",
+          "fibo": []
+        },
+        {
+          "code": "ATM_OFFSET_BP",
+          "meaning": "ATM plus or minus an offset in basis points (rates), given in strike",
+          "fibo": []
+        },
+        {
+          "code": "DELTA",
+          "meaning": "Set by the option's delta (FX), given in strike_delta",
+          "fibo": []
+        },
+        {
+          "code": "MONEYNESS_PERCENT",
+          "meaning": "A percent of spot or forward (equity, commodity), given in strike",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikePercentageAmount",
+              "label": "has strike percentage amount",
+              "maturity": "PROD",
+              "kind": "property"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION",
+      "condition": "ABSOLUTE for listed options.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "strike price <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/StrikePrice>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO has a strike price, rate and percentage but no relative-strike concept; ATM, offset, delta and moneyness strikes are market practice.",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Kept for consistency with over-the-counter quotes.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/StrikePrice",
+          "label": "strike price",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "strike",
+      "label": "Strike",
+      "definition": "The strike of the option, in the unit implied by strike_type and the underlying's quote convention. Example: 4.25 (a rate in percent), 0.6500 (an FX rate) or 45.00 (a share price).",
+      "data_type": "numeric",
+      "unit_or_format": "per strike_type: underlying quote unit, basis points offset or percent moneyness",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "1",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION|QUALITY_CHECK|DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "has exercise price <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice>; has strike rate <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikeRate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Required when strike_type is ABSOLUTE, ATM_OFFSET_BP or MONEYNESS_PERCENT; empty for ATM and DELTA.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Identifies the listed option and bounds its price.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExercisePrice",
+          "label": "has exercise price",
+          "maturity": "PROD",
+          "kind": "property"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasStrikeRate",
+          "label": "has strike rate",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "figi",
+      "label": "FIGI",
+      "definition": "The 12-character Financial Instrument Global Identifier, an open identifier that can identify an instrument at listing (venue) level as well as globally. Example: BBG000BLNNH6.",
+      "data_type": "text",
+      "unit_or_format": "OMG FIGI, 12 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_INDEX|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION",
+      "promote_to_column": "no",
+      "fibo_concept": "financial instrument global identifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/FinancialInstrumentGlobalIdentifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "One instrument can have several FIGIs (composite, share class, venue level); store the composite-level FIGI here and venue-level FIGIs in the identifier table.",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "O",
+        "EQUITY_OPTION": "O",
+        "EQUITY_FUTURE": "O"
+      },
+      "justification": "Venue-level identifier for multi-listed securities.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/FinancialInstrumentGlobalIdentifier",
+          "label": "financial instrument global identifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "cusip",
+      "label": "CUSIP",
+      "definition": "The 9-character identifier for North American securities, assigned by the CUSIP Global Services numbering agency. Example: 912828U24.",
+      "data_type": "text",
+      "unit_or_format": "9 characters, check digit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "Required for North American securities.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION",
+      "promote_to_column": "no",
+      "fibo_concept": "Committee on Uniform Securities Identification Procedures (CUSIP) number <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/CommitteeOnUniformSecuritiesIdentificationProceduresNumber>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Required only for US and Canadian securities; it is also embedded in their ISIN.",
+      "matrix": {
+        "COMMON_SHARE": "C",
+        "PREFERRED_SHARE": "C",
+        "DEPOSITARY_RECEIPT": "C",
+        "ETF": "C",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Resolves North American securities.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/CommitteeOnUniformSecuritiesIdentificationProceduresNumber",
+          "label": "Committee on Uniform Securities Identification Procedures (CUSIP) number",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "cfi_code",
+      "label": "CFI code",
+      "definition": "The 6-letter ISO 10962 Classification of Financial Instruments code, whose letters describe the category, group and main attributes. Example: DBFTFB (a fixed-rate bond).",
+      "data_type": "text",
+      "unit_or_format": "ISO 10962, 6 letters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "financial instrument classification code <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassificationCode>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Used as a cross-check: the first two letters must agree with asset_class and sub_type (for example DB, DT, DC or DW for BOND).",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "O",
+        "EQUITY_FUTURE": "O"
+      },
+      "justification": "Cross-check of sub_type, voting and payment status.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/FinancialInstrumentClassificationCode",
+          "label": "financial instrument classification code",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "share_class",
+      "label": "Share class",
+      "definition": "The class name of the share when the issuer has more than one class. Example: A.",
+      "data_type": "text",
+      "unit_or_format": "issuer-defined",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|ETF",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH|CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has share class <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasShareClass>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Distinguishes classes that trade at different prices.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasShareClass",
+          "label": "has share class",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "shares_outstanding",
+      "label": "Shares outstanding",
+      "definition": "The number of shares or units currently on issue. Example: 5075000000.",
+      "data_type": "numeric",
+      "unit_or_format": "number of shares",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has shares outstanding <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharesOutstanding>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Kept in the object and versioned; changes with buybacks, placements and splits.",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Size and liquidity scopes; split checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharesOutstanding",
+          "label": "has shares outstanding",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "listing_date",
+      "label": "Listing date",
+      "definition": "The date the security was first listed on its primary exchange. Example: 2001-06-29.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has listing date <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasListingDate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "No price before listing; new listings get relaxed checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasListingDate",
+          "label": "has listing date",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "industry_sector",
+      "label": "Industry sector",
+      "definition": "The issuer's industry sector code in the classification scheme the platform uses, written as scheme and code. Example: ICB:30101010 (illustrative).",
+      "data_type": "text",
+      "unit_or_format": "scheme:code",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|EQUITY_INDEX",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE|PUBLISHING",
+      "promote_to_column": "no",
+      "fibo_concept": "industry sector classifier <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassifier>; industry classification benchmark classifier <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/IndustryClassificationBenchmarkClassifier>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Industry schemes are licensed by their owners; the code is stored, the scheme's descriptions are not. Indices may carry a sector for sector indices.",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "-",
+        "EQUITY_INDEX": "O",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Sector-level move checks and reporting.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassifier",
+          "label": "industry sector classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/IndustryClassificationBenchmarkClassifier",
+          "label": "industry classification benchmark classifier",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "contract_size",
+      "label": "Contract size",
+      "definition": "The quantity of the underlying in one contract, in the unit of the underlying. Example: 100 shares for an ASX equity option.",
+      "data_type": "numeric",
+      "unit_or_format": "units of the underlying (face value, shares, barrels, tonnes)",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has lot size <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/hasLotSize>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Can change after a corporate action on the underlying share (option contract adjustments); a new reference version records it.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Converts option and future prices to contract values.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/hasLotSize",
+          "label": "has lot size",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "tick_size",
+      "label": "Tick size",
+      "definition": "The smallest price change allowed by the exchange, in the quote convention's unit. Example: 0.005.",
+      "data_type": "numeric",
+      "unit_or_format": "quote convention unit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tick size <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasTickSize>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "A check flags prices that are not on the tick grid.",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Flags prices off the tick grid.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasTickSize",
+          "label": "has tick size",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "tick_value",
+      "label": "Tick value",
+      "definition": "The money value of one tick for one contract, in the contract currency. Example: 24.00.",
+      "data_type": "numeric",
+      "unit_or_format": "currency units per contract",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has tick value <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasTickValue>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Converts futures moves into money.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasTickValue",
+          "label": "has tick value",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "last_trading_date",
+      "label": "Last trading date",
+      "definition": "The last day an exchange-traded contract can be traded. Example: 2026-12-10.",
+      "data_type": "date",
+      "unit_or_format": "ISO 8601 date",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has last trading date and time <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasLastTradingDateTime>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "Often the same as expiry_date; differs for physically delivered futures.",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "O",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Drives roll to the next contract.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasLastTradingDateTime",
+          "label": "has last trading date and time",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "settlement_type",
+      "label": "Settlement type",
+      "definition": "Whether the contract settles by delivering the underlying or by a cash payment. Example: CASH.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "PHYSICAL",
+          "meaning": "The underlying is delivered",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/PhysicalSettlementTerms",
+              "label": "physical settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        },
+        {
+          "code": "CASH",
+          "meaning": "A cash amount is paid instead of delivery",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/Settlement/CashSettlementTerms",
+              "label": "cash settlement terms",
+              "maturity": "PROD",
+              "kind": "class"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE|QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has settlement terms <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "R"
+      },
+      "justification": "Single-stock contracts usually deliver; index contracts settle in cash.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/hasSettlementTerms",
+          "label": "has settlement terms",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "exercise_style",
+      "label": "Exercise style",
+      "definition": "When the holder may exercise the option. Example: EUROPEAN.",
+      "data_type": "text",
+      "unit_or_format": "enum code",
+      "allowed_values": [
+        {
+          "code": "EUROPEAN",
+          "meaning": "Only at expiry",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/EuropeanExerciseConvention",
+              "label": "European exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "AMERICAN",
+          "meaning": "Any time up to expiry",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/AmericanExerciseConvention",
+              "label": "American exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        },
+        {
+          "code": "BERMUDAN",
+          "meaning": "On a set of dates",
+          "fibo": [
+            {
+              "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/BermudanExerciseConvention",
+              "label": "Bermudan exercise convention",
+              "maturity": "PROD",
+              "kind": "individual"
+            }
+          ]
+        }
+      ],
+      "flattenability": "FLAT_ENUM",
+      "tier": "2",
+      "scope": "SHARED",
+      "applies_to_sub_types": "EQUITY_OPTION",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has exercise style <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExerciseStyle>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "R",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "American options carry an early-exercise bound in checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/hasExerciseStyle",
+          "label": "has exercise style",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "receipt_ratio",
+      "label": "Receipt ratio",
+      "definition": "The number of underlying shares represented by one depositary receipt. Example: 2.",
+      "data_type": "numeric",
+      "unit_or_format": "shares per receipt",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "2",
+      "scope": "EQ",
+      "applies_to_sub_types": "DEPOSITARY_RECEIPT",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has conversion ratio <https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/RightsAndWarrants/hasConversionRatio>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "NEAREST",
+      "source": "FIBO's conversion ratio is defined for rights and warrants; used here for receipts.",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "R",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Needed to check a receipt against its underlying share price.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/RightsAndWarrants/hasConversionRatio",
+          "label": "has conversion ratio",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "sedol",
+      "label": "SEDOL",
+      "definition": "The 7-character Stock Exchange Daily Official List code used mainly for UK and Irish listed securities. Example: 0263494.",
+      "data_type": "text",
+      "unit_or_format": "7 characters, check digit",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "Required for securities listed in the United Kingdom or Ireland.",
+      "change_frequency": "STATIC",
+      "platform_use": "ID_RESOLUTION",
+      "promote_to_column": "no",
+      "fibo_concept": "Stock Exchange Daily Official List (SEDOL) code <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/StockExchangeDailyOfficialListCode>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "C",
+        "PREFERRED_SHARE": "C",
+        "DEPOSITARY_RECEIPT": "C",
+        "ETF": "C",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Only for UK and Irish lines.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/StockExchangeDailyOfficialListCode",
+          "label": "Stock Exchange Daily Official List (SEDOL) code",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "fisn",
+      "label": "FISN",
+      "definition": "The ISO 18774 Financial Instrument Short Name: a standard abbreviated issuer name and description of up to 35 characters. Example: \"AUSTRALIA/4.25 BD 20260421\".",
+      "data_type": "text",
+      "unit_or_format": "ISO 18774, up to 35 characters",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "SHARED",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF|EQUITY_OPTION|EQUITY_FUTURE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "financial instrument short name <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/FinancialInstrumentShortName>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "O",
+        "EQUITY_FUTURE": "O"
+      },
+      "justification": "Standard short name; display only.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/FinancialInstrumentShortName",
+          "label": "financial instrument short name",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "votes_per_share",
+      "label": "Votes per share",
+      "definition": "The number of votes each share carries. Example: 1.",
+      "data_type": "numeric",
+      "unit_or_format": "votes",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "DISPLAY_SEARCH",
+      "promote_to_column": "no",
+      "fibo_concept": "number of votes per share <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/confersNumberOfVotesPerShare>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Governance data; not used by checks.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/confersNumberOfVotesPerShare",
+          "label": "number of votes per share",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "free_float_shares",
+      "label": "Free float",
+      "definition": "The number of shares available for public trading, excluding strategic holdings. Example: 4900000000.",
+      "data_type": "numeric",
+      "unit_or_format": "number of shares",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "EQ",
+      "applies_to_sub_types": "COMMON_SHARE|PREFERRED_SHARE|DEPOSITARY_RECEIPT|ETF",
+      "condition": "",
+      "change_frequency": "SLOWLY_CHANGING",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "has floating stock <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFloatingStock>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "O",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "O",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Liquidity analysis only.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFloatingStock",
+          "label": "has floating stock",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "preferred_dividend_rate",
+      "label": "Preferred dividend rate",
+      "definition": "The fixed dividend rate of a preferred share, in percent of its issue price per year. Example: 5.5.",
+      "data_type": "numeric",
+      "unit_or_format": "percent per annum",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "EQ",
+      "applies_to_sub_types": "PREFERRED_SHARE",
+      "condition": "Required when the preferred share pays a fixed dividend.",
+      "change_frequency": "STATIC",
+      "platform_use": "QUALITY_CHECK",
+      "promote_to_column": "no",
+      "fibo_concept": "has fixed dividend rate <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFixedDividendRate>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "C",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Yield checks on preferred shares only.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFixedDividendRate",
+          "label": "has fixed dividend rate",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "attr_key": "is_cumulative",
+      "label": "Cumulative",
+      "definition": "True when unpaid preferred dividends accumulate and must be paid before ordinary dividends. Example: true.",
+      "data_type": "bool",
+      "unit_or_format": "true / false",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "EQ",
+      "applies_to_sub_types": "PREFERRED_SHARE",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "cumulative preferred share <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CumulativePreferredShare>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "O",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "-",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Terms detail for preferred shares.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CumulativePreferredShare",
+          "label": "cumulative preferred share",
+          "maturity": "PROD",
+          "kind": "class"
+        }
+      ]
+    },
+    {
+      "attr_key": "is_open_ended",
+      "label": "Open-ended",
+      "definition": "True when the fund continuously creates and redeems units. Example: true for an ETF.",
+      "data_type": "bool",
+      "unit_or_format": "true / false",
+      "allowed_values": [],
+      "flattenability": "FLAT",
+      "tier": "3",
+      "scope": "EQ",
+      "applies_to_sub_types": "ETF",
+      "condition": "",
+      "change_frequency": "STATIC",
+      "platform_use": "CLASSIFICATION_SCOPE",
+      "promote_to_column": "no",
+      "fibo_concept": "is open ended <https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/isOpenEnded>",
+      "fibo_maturity": "PROD",
+      "fibo_match": "EXACT",
+      "source": "",
+      "notes": "",
+      "matrix": {
+        "COMMON_SHARE": "-",
+        "PREFERRED_SHARE": "-",
+        "DEPOSITARY_RECEIPT": "-",
+        "ETF": "O",
+        "EQUITY_INDEX": "-",
+        "EQUITY_OPTION": "-",
+        "EQUITY_FUTURE": "-"
+      },
+      "justification": "Distinguishes ETFs from listed closed-end funds.",
+      "checkpoint": "",
+      "fibo": [
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/isOpenEnded",
+          "label": "is open ended",
+          "maturity": "PROD",
+          "kind": "property"
+        }
+      ]
+    }
+  ],
+  "outside_flat_object": {
+    "repeating": [
+      {
+        "name": "corporate_actions",
+        "holds": "Dividends, splits, consolidations, rights issues and their dates and ratios",
+        "stored": "corporate_action(instrument_id, type, ex_date, pay_date, ratio, amount)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/CorporateAction",
+            "label": "corporate action",
+            "maturity": "PROD",
+            "kind": "class"
+          },
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Dividend",
+            "label": "dividend",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "index_constituents",
+        "holds": "The shares in an index with their weights or share counts, by date",
+        "stored": "index_constituent(index_id, instrument_id, weight, effective_date)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/BasketConstituent",
+            "label": "basket constituent",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "listings",
+        "holds": "Other venues and lines the security trades on",
+        "stored": "listing(instrument_id, mic, ticker, currency)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/Listing",
+            "label": "listing",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "identifier_history",
+        "holds": "ISIN, ticker and name changes with validity dates",
+        "stored": "identifier(instrument_id, scheme, value, valid_from, valid_to)",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrumentIdentifier",
+            "label": "financial instrument identifier",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "issuer",
+        "holds": "The company or fund that issued the security",
+        "stored": "issuer_lei (Tier 1) to the legal entity table",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Issuer",
+            "label": "issuer",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "underlying_security",
+        "holds": "The share behind an option, future or receipt",
+        "stored": "underlying_isin (Tier 1) to the equity instrument",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Underlier",
+            "label": "underlier",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "underlying_index",
+        "holds": "The index behind an ETF or index derivative",
+        "stored": "underlying_index (Tier 1) to the EQUITY_INDEX instrument",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/EquityIndex",
+            "label": "equity index",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "fund_manager",
+        "holds": "The manager of an ETF",
+        "stored": "on the fund's legal entity record",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/FundManager",
+            "label": "fund manager",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "name": "prices and volumes",
+        "holds": "Trades, quotes, closing and auction prices",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/SecurityPrice",
+            "label": "security price",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "index levels and divisors",
+        "holds": "Published index values",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexValue",
+            "label": "has index value",
+            "maturity": "PROD",
+            "kind": "property"
+          }
+        ]
+      },
+      {
+        "name": "ETF net asset value",
+        "holds": "Daily NAV per unit",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/CIVTemporal/FundsTemporal/FundPrice",
+            "label": "fund price",
+            "maturity": "DEV",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "market capitalisation, dividend yield",
+        "holds": "Values computed from price",
+        "stored": "derived data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/MarketCapitalization",
+            "label": "market capitalization",
+            "maturity": "PROD",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "implied volatilities and Greeks",
+        "holds": "Option analytics",
+        "stored": "market data or derived data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/OptionsGreek",
+            "label": "options greek",
+            "maturity": "DEV",
+            "kind": "class"
+          }
+        ]
+      },
+      {
+        "name": "futures settlement prices",
+        "holds": "Daily exchange settlement",
+        "stored": "market data",
+        "fibo": [
+          {
+            "iri": "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/FuturesTemporal/FuturesDailySettlementPrice",
+            "label": "futures daily settlement price",
+            "maturity": "DEV",
+            "kind": "class"
+          }
+        ]
+      }
+    ]
+  }
+}

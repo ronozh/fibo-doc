@@ -1,0 +1,75 @@
+<!--SUMMARY
+The interest rate derivative keys beyond Tier 1: leg conventions, spot lag and calendars, futures contract terms, swaption settlement and exercise, cross-currency notional exchange, bond future terms, and the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds the conventions needed to rebuild or reprice a quote: each leg's day count, payment frequency and rate method, the spot lag, calendars and business-day rule. It also holds the futures contract terms (exchange, size, tick, last trading date), swaption settlement and exercise style, the cross-currency notional exchange type, and the bond future's notional coupon and term.
+Tier 3 holds identifiers for listed contracts, the clearing house, the fixing lag and the definitions version.
+Bond future baskets, notional schedules and contract calendars are child tables; benchmark records and deliverable bonds are relationships; rates, prices, volatilities, curve outputs and fixings are excluded.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>The interest rate derivative keys beyond Tier 1, in the same format as <a href="m28-rates-derivatives-dictionary.html#tier1">Module 28</a>, generated from the same dictionary file.</p></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+<p>Conventions for repricing and curve building, futures contract terms, and option and cross-currency details.</p>
+{{dict:ird:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+{{dict:ird:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:ird:matrix23}}
+
+<h2 id="values">Allowed values</h2>
+{{dict:values:leg1_payment_frequency}}
+{{dict:values:notional_exchange}}
+{{dict:values:rate_definitions_version}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:ird:repeating}}
+<h3 id="relationships">Relationships</h3>
+{{dict:ird:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:ird:excluded}}
+
+<!--TAKEAWAYS
+- Tier 2 holds each leg's day count, payment frequency and rate method, plus spot lag, calendars and business-day rule: what is needed to rebuild a quote exactly.
+- Futures carry exchange, size, tick and last trading date in Tier 2; bond futures add their notional coupon and term.
+- Swaptions need settlement type and exercise style; cross-currency swaps need the notional exchange type.
+- Bond future baskets, notional schedules and contract calendars are child tables; rates, prices, volatilities and curve outputs are market or derived data.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why are leg day counts and payment frequencies Tier 2 rather than Tier 1?
+A: They are standard per currency and index and are needed to rebuild or reprice a quote, not to identify, scope or run basic checks on it.
+Q: What does notional_exchange = MTM_RESETTING mean for a cross-currency swap?
+A: One leg's notional is reset to the current FX rate each period, which gives a different basis level from a swap that exchanges principal only at start and end.
+Q: Where is the list of bonds deliverable into a bond future kept?
+A: In a child table (bond_future_basket), one row per bond with its conversion factor, because it is one-to-many.
+Q: Why is tick_value needed in addition to tick_size?
+A: tick_size is the smallest price step; tick_value turns a move of one tick into money per contract, which move checks and P&L explain use.
+Q: Are daily BBSW fixings stored on the swap instrument?
+A: No. They are market data of the reference rate, linked through the leg's floating index code.
+QUIZ-->
+
+<!--PLATFORM
+ref: 20 Tier 2 and 5 Tier 3 keys for conventions, futures terms, option and cross-currency details.
+mkt: Fixings, futures settlement prices and volatilities are market data, linked by index code or contract.
+der: Curves, DV01 and implied forwards are derived from the quotes and the Tier 2 conventions.
+key: Child tables are keyed by instrument (baskets, notional steps) or by contract code and month (contract calendar).
+units: Day counts and frequencies as enumerations; tick size in price points; tick value in currency per contract; notional coupon in percent.
+checks: Rebuilt-quote checks compare a quote with the curve repriced under the same conventions; roll checks use last trading dates.
+errors: Wrong leg day count after a convention change, a basket missing a bond, a contract calendar not rolled forward.
+consumers: Curve builders and the trading system need identical conventions, or the same quote gives different curves.
+PLATFORM-->
+
+<!--READING
+m28-rates-derivatives-dictionary.html | Module 28: Interest rate derivatives attribute dictionary | sub-types and Tier 1
+m08-interest-rate-derivatives.html | Module 8: Interest rate derivatives and curves | conventions and futures
+https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/IRSwaps/InterestRateSwapLeg | FIBO: interest rate swap leg | the leg terms behind the leg keys
+READING-->
+
+<!--TERMS
+notional-exchange | Notional exchange (cross-currency swap) | Whether and how principal is exchanged in a cross-currency swap: at start and end only, or reset to the current FX rate each period.
+bond-future-basket | Bond future basket | The list of bonds that can be delivered into a bond future, each with a conversion factor or weight.
+TERMS-->

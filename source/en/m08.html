@@ -1,0 +1,267 @@
+<!--SUMMARY
+Interest rate swaps with full cash flows (corporate, bank ALM, dealer), OIS, basis and cross-currency swaps, FRAs, ASX futures, caps, floors and swaptions; then curve construction: pillars, bootstrapping, interpolation, multi-curve and the LIBOR transition.
+SUMMARY-->
+<!--BRIEF
+Interest rate swaps exchange fixed for floating payments on a notional. A corporate pays fixed to lock its loan cost (5.70% all-in in the example); a bank receives fixed to turn fixed-rate funding into floating (BBSW + 25 bp); dealers intermediate and hedge the net risk. OIS, basis and cross-currency swaps, FRAs, futures, caps, floors and swaptions complete the toolkit.
+Curves turn a few quotes into discount factors for every date. Swap curve pillars are directly quoted; bond curve pillars are fitted. Bootstrapping solves pillar by pillar, interpolation fills the gaps and shapes forwards and risk. Since 2008 banks use an OIS discounting curve plus forecasting curves per index; LIBOR was replaced by overnight rates, while Australia kept a reformed BBSW.
+BRIEF-->
+<p class="lead">Interest rate derivatives let borrowers, lenders and banks reshape their exposure to rates without moving any principal. They are the largest derivatives market in the world, and their quotes are the raw material for the yield curves that value almost everything else. This module covers the products first, then how curves are built from them.</p>
+
+<h2 id="irs">Interest rate swaps</h2>
+<p>An {{g:irs|interest rate swap (IRS)}} is an agreement to exchange fixed-rate interest payments for floating-rate payments on the same notional amount for a set period. The notional is never exchanged; it is only used to calculate the interest.</p>
+<ul>
+<li>The <strong>payer</strong> pays fixed and receives floating. They benefit if rates rise.</li>
+<li>The <strong>receiver</strong> receives fixed and pays floating. They benefit if rates fall.</li>
+<li>The fixed rate that makes the swap worth zero at the start is the {{g:par-swap-rate|par swap rate}}, the number quoted on screens.</li>
+</ul>
+<p>Standard AUD conventions: swaps up to 3 years exchange quarterly payments against 3-month BBSW; longer swaps exchange semi-annual payments against 6-month BBSW. Both legs use ACT/365 Fixed and modified following. (USD swaps now reference compounded SOFR; GBP swaps compounded SONIA.)</p>
+
+<h3 id="corporate-swap">Example 1: a corporate pays fixed</h3>
+<div class="example"><h4>Harbour Logistics fixes its loan cost</h4>
+<p>Harbour Logistics (a fictional company) has a A$100 million 3-year loan at 3-month BBSW + 1.50%, reset quarterly. It worries that rates will rise and wants a fixed cost. It enters a 3-year swap with a bank: Harbour <strong>pays fixed 4.20%</strong> and <strong>receives 3-month BBSW</strong>, quarterly, on A$100m. A 91-day quarter has a year fraction of 91/365 = 0.249315.</p>
+<table class="calc"><thead><tr><th>Cash flow for one quarter</th><th class="num">If BBSW = 3.90%</th><th class="num">If BBSW = 4.50%</th></tr></thead><tbody>
+<tr><td>Loan interest paid: 100m &times; (BBSW + 1.50%) &times; 0.249315</td><td class="num">&minus;1,346,301.37</td><td class="num">&minus;1,495,890.41</td></tr>
+<tr><td>Swap fixed leg paid: 100m &times; 4.20% &times; 0.249315</td><td class="num">&minus;1,047,123.29</td><td class="num">&minus;1,047,123.29</td></tr>
+<tr><td>Swap floating leg received: 100m &times; BBSW &times; 0.249315</td><td class="num">+972,328.77</td><td class="num">+1,121,917.81</td></tr>
+<tr><td>Net swap settlement (only the difference is paid)</td><td class="num">&minus;74,794.52</td><td class="num">+74,794.52</td></tr>
+<tr class="total"><td>Total cost to Harbour</td><td class="num">&minus;1,421,095.89</td><td class="num">&minus;1,421,095.89</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>The BBSW paid on the loan and the BBSW received on the swap cancel out.</li>
+<li>What is left is the swap's fixed 4.20% plus the loan margin 1.50% = <strong>5.70% all-in</strong>: 100m &times; 5.70% &times; 0.249315 = 1,421,095.89 every quarter, whatever BBSW does.</li>
+<li>In practice the two swap legs are netted and only the difference changes hands.</li>
+</ol>
+<p>Now suppose that right after the trade, the 3-year swap rate rises to 4.70%. Harbour is paying 4.20% on a swap that would now cost 4.70%: its swap has gained value. Roughly, the gain is the rate difference times the swap's annuity (the sum of discounted quarterly year fractions, about 2.78 years here): 0.50% &times; 2.78 &times; 100m &asymp; <strong>A$1.39m</strong>. The bank on the other side has lost the same amount. This mark-to-market value is what the platform's swap curve determines every night.</p></div>
+
+<h3 id="bank-alm-swap">Example 2: a bank receives fixed for asset-liability management</h3>
+<p>Banks manage the interest rate mismatch between their assets and liabilities, known as {{g:alm|asset-liability management (ALM)}}. A common case is the bank's own fixed-rate bond issue.</p>
+<div class="example"><h4>The bank swaps a fixed-rate bond into floating</h4>
+<p>The bank issues a A$500m 5-year senior bond with a fixed 4.80% coupon, paid semi-annually. Its assets (business loans, variable rate mortgages) earn floating rates, so a fixed-rate liability would hurt if rates fell. The bank enters a 5-year swap: it <strong>receives fixed 4.55%</strong> and <strong>pays 6-month BBSW</strong>, semi-annually, on A$500m. (For simplicity each half-year is treated as exactly half a year.)</p>
+<table class="calc"><thead><tr><th>Cash flow for one half-year (BBSW 4.10%)</th><th class="num">A$</th></tr></thead><tbody>
+<tr><td>Bond coupon paid: 500m &times; 4.80% / 2</td><td class="num">&minus;12,000,000</td></tr>
+<tr><td>Swap fixed received: 500m &times; 4.55% / 2</td><td class="num">+11,375,000</td></tr>
+<tr><td>Swap floating paid: 500m &times; 4.10% / 2</td><td class="num">&minus;10,250,000</td></tr>
+<tr class="total"><td>Net cost</td><td class="num">&minus;10,875,000</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>The fixed coupon paid (4.80%) is mostly offset by the fixed rate received (4.55%), leaving 0.25% a year.</li>
+<li>The net cost is 6-month BBSW + 0.25%: (4.10% + 0.25%) &times; 500m / 2 = 10,875,000. The bank has turned fixed-rate funding into floating-rate funding at BBSW + 25 bp, matching its floating-rate assets.</li>
+</ol>
+<p>Banks also receive fixed for a second ALM reason. A large part of their funding (transaction accounts paying little or no interest, and shareholders' equity) does not reprice when rates move, so it behaves like fixed-rate funding. To stop net interest income swinging with every rate change, Australian banks invest these balances in a rolling ladder of receive-fixed swaps (typically 3 to 5 years), a "replicating portfolio". These hedges are large and sit in the banking book, which is why the bank's treasury is a major consumer of swap curves.</p></div>
+
+<h3 id="dealer-swap">Example 3: the dealer in the middle</h3>
+<p>The dealer bank that traded with Harbour does not want the rate risk. It looks for an offsetting trade.</p>
+<figure class="figure">
+<svg viewBox="0 0 760 210" role="img" aria-label="Swap cash flows: the corporate pays fixed 4.22% to the dealer and receives BBSW; the dealer pays fixed 4.18% to another bank and receives BBSW">
+<defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ah8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker><marker id="ah8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-g"/></marker></defs>
+<rect class="box-a" x="20" y="70" width="170" height="70" rx="8"/><text x="105" y="98" text-anchor="middle" class="lbl-b">Harbour Logistics</text><text x="105" y="118" text-anchor="middle" class="lbl-s">pays fixed (hedges loan)</text>
+<rect class="box-w" x="295" y="70" width="170" height="70" rx="8"/><text x="380" y="98" text-anchor="middle" class="lbl-b">Dealer</text><text x="380" y="118" text-anchor="middle" class="lbl-s">earns 4 bp, flat risk</text>
+<rect class="box-g" x="570" y="70" width="170" height="70" rx="8"/><text x="655" y="98" text-anchor="middle" class="lbl-b">Bank treasury / other dealer</text><text x="655" y="118" text-anchor="middle" class="lbl-s">receives fixed (ALM)</text>
+<path class="arrow-a" d="M190 88 H292" marker-end="url(#ah8a)"/><text x="241" y="80" text-anchor="middle" class="lbl-s">fixed 4.22%</text>
+<path class="arrow-g" d="M293 124 H192" marker-end="url(#ah8g)"/><text x="241" y="142" text-anchor="middle" class="lbl-s">3M BBSW</text>
+<path class="arrow-a" d="M465 88 H567" marker-end="url(#ah8a)"/><text x="516" y="80" text-anchor="middle" class="lbl-s">fixed 4.18%</text>
+<path class="arrow-g" d="M568 124 H467" marker-end="url(#ah8g)"/><text x="516" y="142" text-anchor="middle" class="lbl-s">3M BBSW</text>
+<text x="380" y="190" text-anchor="middle" class="lbl-s muted">BBSW in and out cancels for the dealer; it keeps 4.22% &minus; 4.18% = 4 bp a year on A$100m = A$40,000 a year.</text>
+</svg>
+<figcaption>A dealer intermediating two swaps. Rates are illustrative.</figcaption></figure>
+<p>In reality the two trades rarely match exactly (different dates, notionals or tenors), so the dealer runs a book of many swaps and hedges the net risk, bucket by bucket along the curve, with other swaps or with futures. The swap book's daily profit and loss depends entirely on the swap curve published by the market data platform. A 3-year A$100m swap has a DV01 of about A$27,800: a 1 bp error in the 3-year swap rate moves the value by that much.</p>
+<div class="bq"><p class="bq-q">Who is right, the payer or the receiver?</p><p>Neither, at the start. The par swap rate is set so that the expected floating payments (from the market's forward curve) are worth the same as the fixed payments. After that, whoever guessed the direction of rates gains. But most users are hedging, not betting: Harbour wanted certainty, the bank wanted to match its floating assets.</p></div>
+
+<h2 id="ois-basis-xccy">OIS, basis swaps and cross-currency swaps</h2>
+<ul>
+<li>An {{g:ois|overnight index swap (OIS)}} exchanges a fixed rate for the compounded overnight rate (AONIA in AUD, SOFR in USD, SONIA in GBP) over the period. OIS rates show the market's expected path of the cash rate, and they are the discount rates for collateralised derivatives (below).</li>
+<li>A {{g:basis-swap|basis swap}} exchanges two floating rates: for example 3-month BBSW against 6-month BBSW plus a spread, or 3-month BBSW against compounded AONIA plus a spread. The spread exists because the indices carry different credit and term premiums. It is quoted in bp and is a separate input to curve building.</li>
+<li>A {{g:xccy|cross-currency swap}} exchanges interest in two currencies and the notionals themselves at the start and the end. Australian banks raise large amounts of funding in USD and EUR and swap it back into AUD this way. The price is quoted as a {{g:xccy-basis|cross-currency basis}}, a spread on one leg, which reflects the supply and demand for each currency's funding.</li>
+</ul>
+
+<h2 id="fra-futures">FRAs and futures</h2>
+<p>A {{g:fra|forward rate agreement (FRA)}} fixes the rate for a single future period. A "3x6" FRA covers the period from 3 months to 6 months from now. At the start of that period, the agreed rate is compared with the fixing (3-month BBSW) and the difference is settled in cash, discounted to the settlement date.</p>
+<div class="example"><h4>A 3x6 FRA settlement</h4>
+<p>A borrower buys a A$50m 3x6 FRA at 4.40%. In three months, 3-month BBSW fixes at 4.60%; the period is 91 days.</p>
+<ol class="steps">
+<li>Rate difference: 4.60% &minus; 4.40% = 0.20%.</li>
+<li>Interest difference over the period: 50,000,000 &times; 0.0020 &times; 91/365 = 24,931.51.</li>
+<li>Paid at the start of the period, so discount it at the fixing: 24,931.51 / (1 + 0.046 &times; 91/365) = <strong>A$24,648.82</strong>, received by the borrower, offsetting the higher cost of its borrowing.</li>
+</ol></div>
+<p>Exchange-traded futures do the same job with standard contracts and daily margin:</p>
+<table>
+<thead><tr><th>ASX contract</th><th>Quoted as</th><th>Settles against</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>30-day interbank cash rate futures</td><td>100 &minus; average cash rate for the month</td><td>Monthly average cash rate</td><td>RBA expectations, OIS curve front end</td></tr>
+<tr><td>90-day bank bill futures</td><td>100 &minus; yield</td><td>3-month BBSW at expiry (March, June, September, December cycle plus serial months)</td><td>3-month forward rates; front of the BBSW curve</td></tr>
+<tr><td>3-year Treasury bond futures</td><td>100 &minus; yield</td><td>Cash settled using the average yield of a basket of ACGBs, applied to a notional 6% coupon bond</td><td>Hedging 2&ndash;4 year rate risk</td></tr>
+<tr><td>10-year Treasury bond futures</td><td>100 &minus; yield</td><td>Same principle, 10-year basket</td><td>Hedging long-end rate risk</td></tr>
+</tbody></table>
+<div class="example"><h4>Valuing an ASX 3-year bond futures price</h4>
+<p>The price 96.20 means a yield of 100 &minus; 96.20 = 3.80%. The contract value is the price of a notional A$100,000 bond with a 6% coupon (3% per half-year) and 6 half-years to maturity, at that yield.</p>
+<ol class="steps">
+<li>Half-yearly yield <var>i</var> = 3.80 / 200 = 0.019; discount factor per half-year <var>v</var> = 1 / 1.019.</li>
+<li>Value = 1,000 &times; [3 &times; (1 &minus; <var>v</var><sup>6</sup>) / <var>i</var> + 100 &times; <var>v</var><sup>6</sup>] = <strong>A$106,182.42</strong>.</li>
+<li>At 96.21 (yield 3.79%) the value is A$106,211.57, so one tick (0.01) is worth about <strong>A$29.15</strong>. For the 10-year contract a tick is worth about A$86 at a 4.40% yield.</li>
+</ol></div>
+<p>Futures settlement prices from ASX are authoritative market data for the market data platform, and they are among the most liquid observations of the AUD curve.</p>
+
+<h2 id="caps-swaptions">Caps, floors and swaptions</h2>
+<p>These are options on rates. Module 13 covers option theory; here are the products.</p>
+<ul>
+<li>A {{g:cap|cap}} is a series of options (caplets), one per reset period, that pay if the floating rate is above a strike. A borrower with a BBSW loan who buys a 5% cap pays at most 5% plus margin. If BBSW fixes at 5.50% for a 91-day quarter on A$100m, the caplet pays 100m &times; 0.50% &times; 91/365 = A$124,657.53.</li>
+<li>A {{g:floor|floor}} is the opposite: it pays if the rate falls below the strike. An investor in FRNs might buy one; a borrower might sell one to pay for a cap (the combination is a collar).</li>
+<li>A {{g:swaption|swaption}} is an option to enter a swap at a set fixed rate on a future date. A <strong>payer swaption</strong> gives the right to pay fixed (valuable if rates rise); a <strong>receiver swaption</strong> the right to receive fixed. Swaptions are described by expiry and the tenor of the underlying swap: a "1y5y" or "1y&times;5y" swaption is a 1-year option on a 5-year swap.</li>
+</ul>
+<p>Caps, floors and swaptions are quoted in volatility, not price. Rates markets increasingly quote "normal" volatility in basis points per year rather than percentage (lognormal) volatility, because rates can be near zero or negative. Caps are quoted by maturity and strike; swaptions in a grid of expiry by tenor (the "matrix"), and by strike as well (the "cube"). Each point in that grid is a market data platform key.</p>
+
+<h2 id="curves">Curve construction</h2>
+<p>A yield curve gives a discount factor (or zero rate) for every future date in one currency for one type of rate. The market only quotes a few instruments, at a few maturities. Curve construction turns those quotes into a continuous curve.</p>
+<h3 id="pillars">Pillars: quoted versus fitted</h3>
+<p>A {{g:pillar|pillar}} is a maturity at which the curve is pinned to market data. There are two very different situations:</p>
+<ul>
+<li><strong>Swap curves: pillars are directly quoted.</strong> The market quotes par swap rates for standard tenors (1, 2, 3, 4, 5, 7, 10, 15, 20, 30 years), plus deposits or BBSW fixings and futures or FRAs at the short end. Each quote is a liquid, standard instrument. The curve is built to reprice each one exactly, so each pillar corresponds to one quote, and the market data platform checks each quote.</li>
+<li><strong>Bond curves: pillars are fitted.</strong> Government bonds have irregular maturities and coupons, and each has its own quirks (on-the-run premium, repo specialness). There is no "5-year ACGB" quote; there are bonds maturing in, say, 4.4 and 5.6 years. So a smooth curve (for example a spline or a Nelson-Siegel-Svensson model) is fitted through many bond yields at once, minimising pricing errors. The fitted 5-year point is an output of the fit, not an observation. Individual bonds will not lie exactly on the curve.</li>
+</ul>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>For a swap curve, the market data platform validates the input quotes and the curve is a deterministic transformation of them. For a bond curve, the market data platform validates the bond prices, and the fitted curve needs its own checks: fit residuals per bond (a bond far from the curve is either mispriced or special), and smoothness of the fitted curve.</p></div>
+
+<h3 id="bootstrapping">Bootstrapping</h3>
+<p>{{g:bootstrapping|Bootstrapping}} solves for discount factors one pillar at a time, from short to long, using each quoted instrument in turn and the discount factors already found.</p>
+<div class="example"><h4>Bootstrapping from three annual par swap rates</h4>
+<p>To keep the arithmetic visible, assume annual fixed payments and par swap rates of 4.00% (1 year), 4.20% (2 years) and 4.35% (3 years). A par swap's fixed leg plus a notional repayment is worth exactly 1 (a par bond), so for an <var>n</var>-year par rate <var>s</var>: <var>s</var> &times; (DF<sub>1</sub> + &hellip; + DF<sub><var>n</var></sub>) + DF<sub><var>n</var></sub> = 1.</p>
+<ol class="steps">
+<li>1 year: 1.04 &times; DF<sub>1</sub> = 1, so DF<sub>1</sub> = 1 / 1.04 = <strong>0.961538</strong>.</li>
+<li>2 years: 0.042 &times; DF<sub>1</sub> + 1.042 &times; DF<sub>2</sub> = 1, so DF<sub>2</sub> = (1 &minus; 0.042 &times; 0.961538) / 1.042 = <strong>0.920936</strong>.</li>
+<li>3 years: 0.0435 &times; (DF<sub>1</sub> + DF<sub>2</sub>) + 1.0435 &times; DF<sub>3</sub> = 1, so DF<sub>3</sub> = (1 &minus; 0.0435 &times; 1.882474) / 1.0435 = <strong>0.879839</strong>.</li>
+<li>Zero rates (annual compounding), <var>z</var> = DF<sup>&minus;1/<var>n</var></sup> &minus; 1: 4.0000%, 4.2042%, 4.3596%. They sit above the par rates because the curve slopes upwards.</li>
+<li>The implied 1-year forward rate from year 2 to year 3 is DF<sub>2</sub> / DF<sub>3</sub> &minus; 1 = <strong>4.67%</strong>.</li>
+</ol>
+<p>Check: plugging the three discount factors back into the 3-year par swap gives exactly 4.35%. A real AUD curve does the same with quarterly and semi-annual schedules, exact dates, and many more instruments; libraries such as QuantLib implement it.</p></div>
+
+<h3 id="interpolation">Interpolation between pillars</h3>
+<p>Between pillars, the curve is determined by the interpolation method. The choice matters more than beginners expect:</p>
+<ul>
+<li><strong>Linear on zero rates</strong>: simple and local, but forward rates jump at every pillar.</li>
+<li><strong>Flat forward</strong> (linear on the log of discount factors): forward rates are constant between pillars; robust and common for discounting curves.</li>
+<li><strong>Cubic splines</strong>: smooth, but a change at one pillar ripples along the whole curve, and they can overshoot.</li>
+<li><strong>Monotone or monotone-convex methods</strong>: smooth without overshooting; widely used in production.</li>
+</ul>
+<div class="widget" data-widget="yield-curve"></div>
+<p>Interpolation also explains a common surprise for market data teams: a single bad pillar quote can change values of trades whose maturities are nowhere near that pillar, if the method is non-local. And a wrong pillar shows up most clearly in the forward curve, which is why forward-rate smoothness is a useful curve-level check.</p>
+
+<h3 id="multi-curve">Discounting versus forecasting curves: the multi-curve framework</h3>
+<p>Before 2008, banks used one curve per currency, built from LIBOR-based instruments, both to project floating rates and to discount cash flows. The crisis broke that. Spreads between overnight rates and 3-month or 6-month interbank rates, close to zero before, became large and volatile, because term interbank lending now carried visible credit and liquidity risk. A single curve could no longer reprice all instruments at once.</p>
+<p>The industry moved to a {{g:multi-curve|multi-curve framework}}:</p>
+<ul>
+<li>A <strong>discounting curve</strong>, usually the OIS curve (AONIA in AUD), because collateralised derivatives earn the overnight rate on the cash collateral posted against them. This is "OIS discounting" or CSA discounting.</li>
+<li>One <strong>forecasting (projection) curve per index tenor</strong>: a 3-month BBSW curve, a 6-month BBSW curve, and so on, each built so that swaps on that index reprice to par when discounted on the OIS curve. Basis swap quotes link them.</li>
+<li>For trades collateralised in another currency, curves adjusted for the cross-currency basis.</li>
+</ul>
+<p>So "the AUD curve" is really a family of curves that depend on each other. For the market data platform this means more input quotes (OIS rates, basis spreads, cross-currency basis), and dependencies: a bad AONIA OIS quote changes the discounting curve and therefore the value of every collateralised AUD swap.</p>
+
+<h3 id="libor-transition">The LIBOR transition</h3>
+<p>LIBOR (the London Interbank Offered Rate) was set daily from panel banks' estimates of their borrowing costs, not from transactions. After the 2012 manipulation scandals and the decline of the unsecured interbank market it measured, regulators led a move to transaction-based overnight risk-free rates:</p>
+<ul>
+<li>Most LIBOR settings ended on 31 December 2021. The main USD LIBOR settings ended on 30 June 2023, and the temporary "synthetic" USD LIBOR on 30 September 2024. GBP synthetic LIBOR ended in March 2024.</li>
+<li>Replacement rates: SOFR (USD), SONIA (GBP), €STR (EUR, with EURIBOR continuing under a reformed methodology), TONA (JPY), SARON (CHF).</li>
+<li>Existing contracts moved to fallback rates. The ISDA 2020 IBOR Fallbacks Protocol defined the fallback as the compounded overnight rate in arrears plus a fixed spread adjustment (the five-year historical median difference).</li>
+<li>Australia took a "multiple-rate approach": BBSW was reformed (transaction-based since 2018) and kept, with AONIA alongside it and contractual fallbacks from BBSW to compounded AONIA.</li>
+</ul>
+<p>For a market data platform, the transition meant retiring indices and curves, introducing new ones (SOFR, SONIA and their term variants), handling compounding-in-arrears conventions, and keeping historical data for discontinued indices for risk and audit.</p>
+
+<h2 id="data-summary">What is quoted, what changes, and typical errors</h2>
+<table>
+<thead><tr><th>Product</th><th>Quote</th><th>Natural key</th></tr></thead>
+<tbody>
+<tr><td>IRS</td><td>Par swap rate, %</td><td>Currency + index + tenor (+ start, if forward-starting)</td></tr>
+<tr><td>OIS</td><td>Fixed rate, %</td><td>Currency + overnight index + tenor</td></tr>
+<tr><td>Basis swap</td><td>Spread, bp</td><td>Index pair + tenor</td></tr>
+<tr><td>Cross-currency basis</td><td>Spread, bp</td><td>Currency pair + tenor</td></tr>
+<tr><td>FRA</td><td>Rate, %</td><td>Index + start x end</td></tr>
+<tr><td>Futures</td><td>100 &minus; rate</td><td>Contract + expiry month</td></tr>
+<tr><td>Caps and floors</td><td>Volatility (normal bp or lognormal %)</td><td>Index + maturity + strike</td></tr>
+<tr><td>Swaptions</td><td>Volatility</td><td>Currency + expiry + underlying tenor + strike (or ATM)</td></tr>
+</tbody></table>
+<p>Typical errors: a pillar quote stale while the rest of the curve moved; a quote for the wrong index (3M versus 6M BBSW, or OIS mistaken for IRS); the same rate stored in percent and in decimal; a futures price stored as a rate; normal volatility read as lognormal (a 60 bp normal vol and a 15% lognormal vol can describe similar risk; mixing them is a gross error); and curves built on a holiday calendar that misses a holiday.</p>
+
+<!--TAKEAWAYS
+- An IRS swaps fixed for floating payments on a notional. A pay-fixed swap turns a floating loan into a fixed cost (Harbour's 5.70% all-in); a receive-fixed swap turns fixed funding into floating (the bank's BBSW + 25 bp).
+- Dealers intermediate and hedge the net risk of many swaps; their daily P&amp;L depends entirely on the swap curves.
+- OIS reference compounded overnight rates and set discounting; basis and cross-currency swaps link curves; FRAs and futures fix single future periods.
+- Caps, floors and swaptions are options on rates, quoted in volatility by maturity, expiry, tenor and strike.
+- Swap curve pillars are directly quoted instruments; bond curve pillars are outputs of a fit. Bootstrapping solves discount factors pillar by pillar; interpolation fills the gaps and affects forwards and risk.
+- Since 2008, banks use a discounting curve (OIS) and separate forecasting curves per index. LIBOR has been replaced by overnight risk-free rates; Australia kept a reformed BBSW alongside AONIA.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Harbour pays fixed 4.20% and receives BBSW on A$100m. In a 92-day quarter BBSW is 4.80%. What is the net swap payment and who pays?
+A: (4.80% &minus; 4.20%) &times; 100,000,000 &times; 92/365 = A$151,232.88, paid by the bank to Harbour (Harbour receives because BBSW is above the fixed rate).
+Q: Why does a bank with large non-interest-bearing deposits receive fixed in swaps?
+A: Those deposits do not reprice when rates move, so they behave like fixed-rate funding. Investing them through receive-fixed swaps (a replicating portfolio) locks in a stable return and protects net interest income from falling rates.
+Q: Bootstrap DF<sub>2</sub> from par rates of 3.00% (1 year) and 3.50% (2 years), annual payments.
+A: DF<sub>1</sub> = 1/1.03 = 0.970874. DF<sub>2</sub> = (1 &minus; 0.035 &times; 0.970874) / 1.035 = 0.933352.
+Q: Why are swap curve pillars "quoted" and bond curve pillars "fitted"?
+A: Swaps trade at standard tenors, so each pillar is a liquid quoted instrument that the curve must reprice exactly. Bonds have irregular maturities and individual quirks, so there is no quote exactly at a standard tenor; a smooth curve is fitted through many bonds, and the pillar values are outputs of that fit.
+Q: What is the difference between a payer and a receiver swaption, and what does "2y10y" mean?
+A: A payer swaption is the right to enter a swap paying fixed; a receiver swaption the right to receive fixed. "2y10y" is an option expiring in 2 years on a 10-year swap.
+Q: Why did banks move from one curve per currency to separate discounting and forecasting curves?
+A: After 2008, spreads between overnight and term interbank rates became large and volatile, so one curve could not reprice instruments on different indices. Collateralised trades earn overnight rates on collateral, so they are discounted on the OIS curve, while each floating index needs its own projection curve.
+Q: A 3-year ASX bond future moves from 96.20 to 96.15. Did yields rise or fall, and by how much, and roughly what is the loss on 200 long contracts?
+A: Yields rose 5 bp (from 3.80% to 3.85%). At about A$29 per tick, the loss is roughly 5 &times; 29 &times; 200 &asymp; A$29,000.
+Q: Give two reasons a single bad 10-year swap quote might change the value of a 6-year swap.
+A: The 6-year rate is interpolated between the 5-year and 7-year pillars, but with non-local interpolation (splines) the 10-year pillar affects it directly; and bootstrapping is sequential, so a bad pillar distorts discount factors and forwards used for later and, with some methods, neighbouring maturities.
+QUIZ-->
+
+<!--PLATFORM
+ref: Swap conventions per currency and index (payment frequency, day count, business day convention, calendars, reset lag, spot lag); curve definitions (instruments used at each pillar, interpolation method, discounting curve, dependencies); futures contract specifications; option quote convention (normal or lognormal vol).
+mkt: Deposit rates and fixings, futures settlement prices, FRA rates, par swap rates by tenor, OIS rates, basis spreads, cross-currency basis, cap/floor and swaption volatilities.
+der: Bootstrapped discount factors and zero rates, forward curves per index, fitted bond curves and residuals, swap DV01 by bucket, interpolated vol surfaces and cubes.
+key: Curve quote: curve ID (currency + index + instrument type) + tenor + snap + date. Fitted bond curve point: curve ID + tenor (output). Swaption vol: currency + expiry + tenor + strike (or ATM offset) + snap + date.
+units: Rates in % (or decimal: be consistent), spreads in bp, futures in price points (100 &minus; rate), vols in bp per annum (normal) or % (lognormal).
+checks: Day-on-day change per pillar in bp (for example 10 to 15 bp for liquid AUD swap tenors outside RBA days); curve shape (no implausible kinks; forward rates within a band; no negative forward where implausible); futures consistent with swaps and fixings; basis spreads within historical range; fit residuals for bond curves; vol surface arbitrage checks (Module 13); same instrument from two brokers within tolerance.
+errors: Stale pillar; wrong index tenor; percent vs decimal; futures price stored as rate; normal vs lognormal vols mixed; holiday calendar errors; dependent curves built in the wrong order or from different snaps.
+consumers: The trading system (valuation and P&amp;L of all rates trades), the quant platform (curve building and analytics), treasury ALM and funds transfer pricing, market risk (curve points are core risk factors), FRTB GIRR sensitivities, CCP margin reconciliation. One bad pillar mis-values every trade that depends on that curve.
+PLATFORM-->
+
+<!--READING
+https://www.asx.com.au/content/dam/asx/participants/derivatives-market/ird/asx24-contract-specifications.pdf | ASX 24 contract specifications | bank bill, cash rate and bond futures
+https://www.asx.com.au/content/dam/asx/participants/derivatives-market/ird/ird-pricing-guide.pdf | ASX: Interest rate derivatives pricing guide | futures pricing formulas and tick values
+https://www.rba.gov.au/statistics/cash-rate/ | RBA: Cash rate | the AONIA history used for OIS
+https://www.newyorkfed.org/arrc | Alternative Reference Rates Committee (ARRC) | the US LIBOR transition to SOFR
+https://www.isda.org/ | ISDA | the 2020 IBOR Fallbacks Protocol and swap definitions
+https://www.quantlib.org/docs.shtml | QuantLib documentation | open-source curve bootstrapping and interpolation
+https://www.bankofengland.co.uk/markets/sonia-benchmark | Bank of England: SONIA | the sterling LIBOR replacement
+READING-->
+
+<!--TERMS
+irs | Interest rate swap (IRS) | An agreement to exchange fixed-rate for floating-rate interest payments on a notional amount for a set term. The notional is not exchanged.
+payer-receiver | Payer and receiver (swaps) | The payer pays fixed and receives floating; the receiver receives fixed and pays floating.
+par-swap-rate | Par swap rate | The fixed rate that makes a new swap worth zero; the rate quoted for each tenor.
+alm | Asset-liability management (ALM) | Managing the mismatch in interest rate, liquidity and currency profiles between a bank's assets and liabilities, often with swaps.
+replicating-portfolio | Replicating portfolio | A ladder of receive-fixed swaps (or fixed-rate assets) used to invest non-rate-sensitive funding such as transaction deposits and equity, stabilising net interest income.
+annuity | Annuity (swap) | The sum of discounted year fractions of a swap's fixed leg; value change per unit change in the fixed rate. DV01 = annuity &times; notional &times; 0.0001.
+ois | Overnight index swap (OIS) | A swap of a fixed rate against the compounded overnight rate (AONIA, SOFR, SONIA, €STR). Used for policy expectations and discounting.
+basis-swap | Basis swap | A swap exchanging two floating rates, such as 3-month vs 6-month BBSW, quoted as a spread on one leg.
+xccy | Cross-currency swap | A swap exchanging interest in two currencies and the notionals at the start and end.
+xccy-basis | Cross-currency basis | The spread added to one leg of a cross-currency swap, reflecting supply and demand for funding in each currency.
+fra | Forward rate agreement (FRA) | A contract fixing the interest rate for a single future period, cash-settled against the fixing at the start of the period.
+bond-futures | Bond futures (ASX) | ASX 3-year and 10-year Treasury bond futures, quoted as 100 minus yield, valued on a notional 6% coupon bond and cash settled on a basket's average yield.
+tick-value | Tick value | The change in a futures contract's value for the minimum price move (0.01 for ASX interest rate futures).
+cap | Cap | A series of options (caplets) paying when a floating rate exceeds a strike on each reset date.
+floor | Floor | A series of options (floorlets) paying when a floating rate falls below a strike.
+collar | Collar | A long cap combined with a short floor (or the reverse), limiting a floating rate to a range.
+swaption | Swaption | An option to enter an interest rate swap at a set fixed rate on a future date. Payer swaptions give the right to pay fixed, receiver swaptions to receive fixed.
+expiry-tenor | Expiry and tenor (swaption) | The option's time to expiry and the length of the underlying swap, written as e.g. 1y5y or 1y&times;5y.
+normal-vol | Normal volatility | Volatility of a rate in absolute terms, in basis points per year. Standard for rates options because rates can be near zero or negative.
+lognormal-vol | Lognormal (Black) volatility | Volatility as a percentage of the rate or price level, used in Black-Scholes and Black-76.
+yield-curve | Yield curve | A function giving the interest rate or discount factor for every maturity in a currency for a given type of rate.
+pillar | Pillar | A maturity at which a curve is tied to market data: directly to a quote for swap curves, or as an output of a fitted model for bond curves.
+bootstrapping | Bootstrapping | Building a curve by solving for discount factors one pillar at a time, short to long, so that each quoted instrument reprices exactly.
+interpolation | Interpolation | The rule for computing curve values between pillars (linear, flat forward, cubic spline, monotone). Affects forward rates and risk.
+zero-rate | Zero rate | The yield on a hypothetical zero-coupon bond maturing at a given date, equivalent to the discount factor for that date.
+forward-rate | Forward rate | The interest rate for a future period implied by today's curve.
+fitted-curve | Fitted curve | A smooth curve (spline, Nelson-Siegel-Svensson) fitted through many bond yields; its points are outputs and individual bonds have residuals.
+multi-curve | Multi-curve framework | Using an OIS curve for discounting and separate projection curves per floating index tenor, linked by basis spreads.
+ois-discounting | OIS (CSA) discounting | Discounting collateralised derivative cash flows at the overnight rate earned on the collateral.
+libor | LIBOR | The London Interbank Offered Rate, a panel-based benchmark discontinued between 2021 and 2024 and replaced by overnight risk-free rates.
+rfr | Risk-free rate (RFR) | An overnight reference rate based on transactions with minimal credit risk: SOFR (USD), SONIA (GBP), €STR (EUR), AONIA (AUD), TONA (JPY) and SARON (CHF).
+fallback | Fallback rate | The contractual replacement rate used if a reference rate is discontinued, such as compounded AONIA plus a spread adjustment for BBSW.
+ibor | IBOR | Interbank offered rates such as LIBOR, EURIBOR and BBSW: term rates for unsecured bank funding.
+euribor | EURIBOR | The euro interbank offered rate, a term rate that continues under a reformed hybrid methodology alongside €STR.
+arrc | Alternative Reference Rates Committee (ARRC) | The US committee convened by the Federal Reserve that led the transition from USD LIBOR to SOFR.
+TERMS-->

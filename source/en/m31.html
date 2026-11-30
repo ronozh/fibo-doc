@@ -1,0 +1,74 @@
+<!--SUMMARY
+The FX keys beyond Tier 1: spot lag and calendars, settlement type, NDF fixing terms, points scale, delta and ATM conventions, premium currency, exercise style, expiry cut and precision, and the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds the spot lag and joint calendars that fix value dates, the settlement type, the NDF fixing source and offset, the points scale that converts forward points to rates, and the option conventions (delta convention, ATM convention, premium currency, exercise style) that turn a quoted delta into a strike.
+Tier 3 holds the option expiry cut and the rate precision.
+Holiday and fixing calendars are child tables; pair conventions and fixing sources are relationships; rates, points, volatilities and fixings are excluded.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>The FX keys beyond Tier 1, in the same format as <a href="m30-fx-dictionary.html#tier1">Module 30</a>, generated from the same dictionary file.</p></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+{{dict:fx:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+{{dict:fx:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:fx:matrix23}}
+
+<h2 id="values">Allowed values</h2>
+{{dict:values:delta_convention}}
+{{dict:values:atm_convention}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:fx:repeating}}
+<h3 id="relationships">Relationships</h3>
+{{dict:fx:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:fx:excluded}}
+
+<!--TAKEAWAYS
+- Spot lag and joint calendars fix the value dates every forward point is counted from.
+- The points scale converts forward points into a rate difference; it differs by pair (10,000 for most, 100 for JPY pairs).
+- Delta convention, ATM convention and premium currency are needed to turn a quoted delta into a strike.
+- NDFs need a fixing source and fixing offset to be checked against the fixing they settle on.
+- Pair conventions are held once per pair and copied into the flat keys.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: A USD/JPY 1-month forward is quoted at -45 points. Which key tells you what that means as a rate?
+A: points_scale, which is 100 for JPY pairs: -45 points is -0.45 yen.
+Q: Why does the delta convention matter for a 25-delta quote?
+A: The same quoted delta gives different strikes under spot, forward and premium-adjusted conventions, so the surface would be built at the wrong strikes.
+Q: What do fixing_source and fixing_offset_days do for an NDF?
+A: They say which published fixing the NDF settles against and how many business days before settlement it is taken, so the NDF can be checked against that fixing.
+Q: Where are currency holidays kept?
+A: In a holiday calendar child table keyed by business centre; payment_calendar on the instrument names the centres to combine.
+Q: Why is expiry_cut only Tier 3?
+A: It matters only for pricing on the expiry day itself, not for identifying, scoping or routinely checking the quote.
+QUIZ-->
+
+<!--PLATFORM
+ref: 10 Tier 2 and 2 Tier 3 keys for value dates, settlement, NDF fixing and option conventions.
+mkt: Fixings and volatility quotes are market data; the conventions are how they are read.
+der: Strikes from deltas, outright forwards from points and implied yields are derived using these keys.
+key: Holiday calendars by business centre; fixing calendars by fixing source and date.
+units: Points scale as a divisor; deltas in percent; precision in decimal places.
+checks: Points-to-outright conversion, NDF against fixing, delta-to-strike conversion for surface checks.
+errors: Wrong points scale on JPY pairs, premium-adjusted deltas treated as unadjusted, missing USD holiday in a joint calendar.
+consumers: FX option pricing and the volatility surface builder depend on identical conventions.
+PLATFORM-->
+
+<!--READING
+m30-fx-dictionary.html | Module 30: Foreign exchange attribute dictionary | sub-types and Tier 1
+m09-foreign-exchange.html#delta-conventions | Module 9: Delta conventions | the widget behind the delta keys
+https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate | FIBO: quoted exchange rate | quote currency and quotation source
+READING-->
+
+<!--TERMS
+points-scale | Points scale | The divisor that converts FX forward points into a rate difference: 10,000 for most pairs, 100 for yen pairs.
+atm-convention | ATM convention (FX) | Which strike counts as at the money for an FX option quote: delta-neutral, forward or spot.
+TERMS-->

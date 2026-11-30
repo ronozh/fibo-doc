@@ -1,0 +1,262 @@
+<!--SUMMARY
+Reference, market and derived data; snapshots by region; identifiers and classification; industry data models; vendors, licensing and evaluated pricing; and why vendor data still needs checking.
+SUMMARY-->
+<!--BRIEF
+Market data work rests on three families of data: reference data (terms and conventions that change through events), market data (observed prices that change constantly) and derived data (calculated values). A price is only a fact with its snapshot, source, date, side and quote type.
+No single identifier covers everything, so ISIN, CUSIP, FIGI, Bloomberg tickers and RICs are mapped to one internal ID, while curves and surfaces need their own IDs. CFI, FIBO, ISO 20022, FIX and ESMA FIRDS are useful checklists for an instrument model. Vendor licences restrict use and redistribution, evaluated prices are vendor models, and vendor data contains stale values, mapping and unit errors, so it must be checked and its lineage kept.
+BRIEF-->
+<p class="lead">This module is the bridge from markets to data engineering. It gives you the categories, keys, identifiers and sources that every later module assumes, and explains why a bank that pays millions of dollars a year for vendor data still has to check every number.</p>
+
+<h2 id="three-kinds">Reference data, market data and derived data</h2>
+<p>Every value in the market data platform belongs to one of three families. Mixing them up is the most common design mistake.</p>
+<table>
+<thead><tr><th></th><th>{{g:reference-data|Reference data}}</th><th>{{g:market-data|Market data}}</th><th>{{g:derived-data|Derived data}}</th></tr></thead>
+<tbody>
+<tr><td>What</td><td>The static terms that define an instrument, entity or convention</td><td>Observed prices, rates and quotes</td><td>Values calculated from market and reference data</td></tr>
+<tr><td>Examples</td><td>Coupon, maturity date, currency, day count, issuer, seniority, call schedule, holiday calendars, index definitions</td><td>Bond yields, swap rates, FX spot, option volatilities, CDS spreads, share prices, fixings</td><td>Zero curves, discount factors, interpolated volatilities, accrued interest, spreads, returns, proxies</td></tr>
+<tr><td>Changes</td><td>Rarely, through events (issue, tap, call, rating change, corporate action)</td><td>Every day or every second</td><td>Whenever its inputs change</td></tr>
+<tr><td>Key</td><td>Instrument or entity identifier</td><td>Instrument (or curve point) + source + time + side</td><td>Output object + inputs + method version + time</td></tr>
+<tr><td>Typical error</td><td>A wrong term misprices the instrument forever</td><td>A wrong value misprices it for one day</td><td>A wrong method or input propagates to everything built on it</td></tr>
+</tbody></table>
+<div class="bq"><p class="bq-q">Is a credit rating reference data or market data?</p><p>It changes occasionally through an event (an upgrade or downgrade), so it is managed like reference data, with effective dates. The same is true of an FRN's current coupon: it changes at each reset, so it is "slowly changing" reference data derived from a market fixing. A useful test: if the value changes because of an event on the instrument, it is reference data with history; if it changes because the market moved, it is market data.</p></div>
+<p>The market data platform is mainly a market data system, but it cannot work without reference data. To check whether a bond's price is sensible you need its coupon and maturity; to compute accrued interest you need its day count and coupon dates; to route the price to a consumer you need its identifiers.</p>
+
+<h2 id="snaps">Snapshots: end of day by region, and intraday</h2>
+<p>Markets never close globally. Prices move continuously from Sydney's morning to New York's afternoon. "Today's price" therefore means "the price at a stated time", which is called a {{g:snap|snapshot (snap)}}.</p>
+<ul>
+<li><strong>End-of-day (EOD) snaps by region.</strong> An Australian bank typically needs a Sydney close snap for its Australian books (late afternoon Sydney time), and further snaps for books run in Asia, London and New York, each at its local close. Each region's books are valued at their own close.</li>
+<li><strong>Exchange settlement prices.</strong> Futures and listed options have an official daily settlement price set by the exchange at a defined time, which may differ from any vendor snap.</li>
+<li><strong>Benchmark fixings.</strong> Some rates are fixed at a stated time: BBSW is published by ASX on Sydney mornings; the WM/Reuters FX benchmark rates are fixed at 4 pm London.</li>
+<li><strong>Intraday snaps.</strong> Taken during the day for intraday risk, limit monitoring, price verification of trades and some client valuations.</li>
+</ul>
+<div class="callout warn"><span class="callout-title">Daylight saving traps</span><p>Sydney, London and New York change their clocks on different dates, and Sydney moves in the opposite direction from the northern hemisphere. A London 4 pm snap is 2 am, 3 am or 4 am in Sydney depending on the time of year. Schedule snaps in the market's local time zone and store timestamps in UTC with the time zone used. A snap scheduled in fixed UTC drifts by an hour twice a year.</p></div>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>The snap is part of the natural key of a price. "AUD/USD = 0.6512" is incomplete; "AUD/USD mid, LSEG, Sydney 5 pm snap, 2026-11-27" is a fact. Comparing a Sydney snap with a New York snap for the same instrument creates false breaks, because the market moved in between.</p></div>
+
+<h2 id="identifiers">Instrument and entity identifiers</h2>
+<p>There is no single identifier that covers every instrument. The market data platform needs a cross-reference ("xref") table that maps each vendor's identifiers to one internal instrument ID.</p>
+<table>
+<thead><tr><th>Identifier</th><th>Format</th><th>Issued by</th><th>Covers</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>{{g:isin|ISIN}}</td><td>12 characters: 2-letter country code, 9-character national code, 1 check digit (ISO 6166)</td><td>National numbering agencies (ASX for Australia), coordinated by ANNA</td><td>Securities: shares, bonds, many listed derivatives. Not most OTC derivatives</td><td>AU000000BHP4 (BHP Group Ltd ordinary shares)</td></tr>
+<tr><td>{{g:cusip|CUSIP}}</td><td>9 characters</td><td>CUSIP Global Services</td><td>US and Canadian securities; embedded in US ISINs</td><td>037833100 (Apple Inc. common stock; ISIN US0378331005)</td></tr>
+<tr><td>SEDOL</td><td>7 characters</td><td>London Stock Exchange</td><td>UK and international listings, per market</td><td>&ndash;</td></tr>
+<tr><td>{{g:figi|FIGI}}</td><td>12 characters starting "BBG"</td><td>Open standard (Object Management Group); Bloomberg is the registration authority</td><td>Securities and many instruments without ISINs; separate FIGIs per exchange listing, composite and share class. Free to use</td><td>Look up via OpenFIGI</td></tr>
+<tr><td>{{g:bbg-ticker|Bloomberg ticker}}</td><td>Ticker + exchange or pricing source + "yellow key"</td><td>Bloomberg</td><td>Everything on Bloomberg, including curves and indices</td><td>BHP AU Equity</td></tr>
+<tr><td>{{g:ric|RIC}}</td><td>Code + exchange suffix</td><td>LSEG (Refinitiv)</td><td>Everything on LSEG feeds</td><td>BHP.AX</td></tr>
+<tr><td>Exchange code</td><td>Short code</td><td>Each exchange</td><td>Listed securities and contracts</td><td>BHP on ASX</td></tr>
+<tr><td>{{g:lei|LEI}}</td><td>20 characters (ISO 17442)</td><td>Local operating units under GLEIF</td><td>Legal entities: issuers, counterparties, funds</td><td>Search at GLEIF</td></tr>
+<tr><td>{{g:upi|UPI}}</td><td>12 characters (ISO 4914)</td><td>ANNA Derivatives Service Bureau</td><td>OTC derivative products (product type, not individual trades), used in trade reporting</td><td>&ndash;</td></tr>
+</tbody></table>
+<div class="example"><h4>Checking an ISIN's check digit</h4>
+<p>The last character of an ISIN is a check digit computed with the Luhn algorithm, which catches most typing errors. Take AU000000BHP4.</p>
+<ol class="steps">
+<li>Convert letters to numbers (A = 10, B = 11, &hellip;, Z = 35) for the first 11 characters: A=10, U=30, then 0 0 0 0 0 0, then B=11, H=17, P=25. The digit string is <code>1030000000111725</code>.</li>
+<li>Starting from the rightmost digit, double every second digit (the 1st, 3rd, 5th&hellip; from the right): 5&rarr;10, 7&rarr;14, 1&rarr;2, 0&rarr;0, 0&rarr;0, 0&rarr;0, 0&rarr;0, 0&rarr;0. If a result has two digits, add them (10&rarr;1, 14&rarr;5).</li>
+<li>Add everything: doubled digits 1 + 5 + 2 + 0 + 0 + 0 + 0 + 0 = 8; undoubled digits 2 + 1 + 1 + 0 + 0 + 0 + 3 + 1 = 8; total = 16.</li>
+<li>Check digit = (10 &minus; (16 mod 10)) mod 10 = <strong>4</strong>. It matches the last character, so the ISIN is well formed.</li>
+</ol>
+<p>A check digit proves the string is well formed, not that the instrument exists or that it is the instrument you think it is.</p></div>
+<p>Identifier mapping is harder than it looks:</p>
+<ul>
+<li>One ISIN can trade on several exchanges and in several currencies, each with its own price. ISIN alone is not a price key for equities; you need ISIN plus exchange (MIC) plus currency, or a listing-level FIGI.</li>
+<li>Vendors sometimes assign provisional identifiers to new issues before the ISIN exists.</li>
+<li>Identifiers get reused or changed after corporate actions (mergers, name changes, share consolidations).</li>
+<li>Curves, volatility surfaces and indices have no ISIN. Each vendor names them differently, so the market data platform needs its own curve and surface identifiers mapped to each vendor's tickers.</li>
+</ul>
+
+<h2 id="classification">Classification: CFI and asset class taxonomies</h2>
+<p>The {{g:cfi|Classification of Financial Instruments (CFI)}} code, ISO 10962, is a six-letter code describing what kind of instrument something is. The first letter is the category, the second the group, and the last four are attributes that depend on the group. It is assigned together with the ISIN.</p>
+<div class="example"><h4>Decoding ESVUFR</h4>
+<table class="calc"><tbody>
+<tr><td>E</td><td>Category: equities</td></tr>
+<tr><td>S</td><td>Group: common or ordinary shares</td></tr>
+<tr><td>V</td><td>Voting right: voting</td></tr>
+<tr><td>U</td><td>Ownership or transfer restrictions: free (unrestricted)</td></tr>
+<tr><td>F</td><td>Payment status: fully paid</td></tr>
+<tr><td>R</td><td>Form: registered</td></tr>
+</tbody></table>
+<p>Ordinary shares listed on the ASX are typically ESVUFR. A fixed-rate bond starts with D (debt), B (bonds), F (fixed rate), followed by codes for guarantee or ranking, redemption type (for example fixed maturity, callable, perpetual) and form.</p></div>
+<p>CFI is useful as a cross-check (does the vendor's asset class agree with the CFI?) but too coarse to drive pricing. Banks also maintain their own product taxonomy aligned with their trading systems and with regulatory categories, such as the FRTB risk classes in Module 18.</p>
+
+<h2 id="industry-models">Industry data models and standards</h2>
+<p>You do not need to invent an instrument data model from scratch. Several public standards are useful as checklists of fields and definitions, even if you do not adopt them wholesale.</p>
+<table>
+<thead><tr><th>Standard</th><th>What it is</th><th>How it helps anyone designing a market data platform</th></tr></thead>
+<tbody>
+<tr><td>{{g:fibo|FIBO}} (Financial Industry Business Ontology)</td><td>An ontology published by the EDM Council (Enterprise Data Management Council) that defines financial concepts and their relationships in a formal, machine-readable way</td><td>Precise definitions for instruments, parties, contracts and their relationships; a reference when naming entities and attributes</td></tr>
+<tr><td>{{g:iso20022|ISO 20022}}</td><td>A methodology and catalogue of financial messages (payments, securities, trade services, reference data), increasingly the standard for payment and securities messaging</td><td>Standard data element names and code lists; relevant where the market data platform exchanges data with settlement or reporting systems</td></tr>
+<tr><td>{{g:fix|FIX}} SecurityDefinition</td><td>The Financial Information eXchange (FIX) protocol's message (message type "d") that describes an instrument's attributes between trading systems</td><td>A compact, widely implemented list of instrument fields; common in exchange and venue feeds</td></tr>
+<tr><td>{{g:firds|ESMA FIRDS}}</td><td>The European Securities and Markets Authority's Financial Instruments Reference Data System, collecting reference data on instruments traded in the EU under MiFIR</td><td>A regulator-defined minimum field set per instrument (ISIN, full name, CFI, issuer LEI, trading venue, currency, maturity, interest rate type and reference rate); free public data for many instruments</td></tr>
+</tbody></table>
+
+<h2 id="vendors">Vendors and licensing</h2>
+<p>Banks buy most market data from a few large vendors and many specialist sources.</p>
+<table>
+<thead><tr><th>Vendor</th><th>Main products relevant to a market data platform</th></tr></thead>
+<tbody>
+<tr><td>Bloomberg</td><td><strong>Data License</strong>: bulk and per-security request files for end-of-day prices, reference data and history, delivered by secure file transfer or API. <strong>B-PIPE</strong>: enterprise real-time feed. <strong>Terminal</strong>: the desktop product, licensed per user; data viewed on it is not licensed for loading into enterprise systems. <strong>BVAL</strong> evaluated prices.</td></tr>
+<tr><td>LSEG (formerly Refinitiv)</td><td><strong>DataScope Select</strong> for end-of-day, reference and evaluated pricing; real-time feeds; <strong>Workspace</strong> desktop; tick history.</td></tr>
+<tr><td>ION Group</td><td>Trading platforms and market connectivity, especially for fixed income and repo, which aggregate executable prices from electronic venues and dealers. </td></tr>
+<tr><td>Interdealer brokers (TP ICAP, BGC, Tradition)</td><td>Broker quotes and trades for swaps, FX options, credit and less liquid products, sold as data (for example TP ICAP's Parameta Solutions).</td></tr>
+<tr><td>Others</td><td>ICE Data Services and S&amp;P Global (evaluated pricing, CDS and index data); ASX (BBSW, futures settlement prices); the RBA (cash rate); exchanges' own feeds; Yieldbroker for Australian bond trading data.</td></tr>
+<tr><td>Internal</td><td>Traders' end-of-day marks; the bank's own executed trades; curves and surfaces built in the trading system or the quant platform.</td></tr>
+</tbody></table>
+<p>Licensing shapes the architecture as much as technology does:</p>
+<ul>
+<li><strong>Cost per security and per field group.</strong> Data License is charged by what you request, so requesting fields you do not use costs money.</li>
+<li><strong>Display versus {{g:non-display|non-display use}}.</strong> Showing data to a person and feeding it into automated processes (valuation, risk, algorithms) are licensed separately.</li>
+<li><strong>Redistribution.</strong> Sending vendor data to another system, legal entity or client may need extra rights.</li>
+<li><strong>Derived data.</strong> A curve built from vendor quotes may still carry the vendor's restrictions.</li>
+<li><strong>Audits.</strong> Vendors audit usage. The market data platform must be able to show where each value came from and who received it.</li>
+</ul>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Record the source and licence of every value, and enforce entitlements on publication. A golden price chosen from Bloomberg must only be published to consumers licensed for Bloomberg data. Lineage is not only good engineering; it is a contractual obligation.</p></div>
+
+<h2 id="evaluated-pricing">How vendors build evaluated prices</h2>
+<p>Most bonds do not trade every day. Vendors fill the gap with evaluated prices. The methods vary, but follow a common pattern:</p>
+<ol>
+<li><strong>Collect observations.</strong> Trades (from trade reporting such as TRACE in the US, from venues, and from contributors), executable and indicative dealer quotes, and new issue terms.</li>
+<li><strong>Clean them.</strong> Remove outliers, odd lots, stale quotes and trades that look off-market.</li>
+<li><strong>Price directly where possible.</strong> If the bond itself has enough recent, good-quality observations, use them, adjusted for time and size.</li>
+<li><strong>Otherwise price by comparison.</strong> Build a spread curve for the issuer, or for a sector and rating, from bonds that do trade, and read the bond's spread from that curve at its maturity. Adjust for differences (seniority, coupon, liquidity, embedded options).</li>
+<li><strong>Use models for complex structures</strong>: prepayment models for mortgage-backed securities (Module 6), option models for callable bonds.</li>
+<li><strong>Publish with metadata</strong>: snap time, bid/mid/ask, and a quality indicator (for example the BVAL score).</li>
+<li><strong>Handle challenges.</strong> Clients can challenge a price with evidence; the vendor reviews and may change it.</li>
+</ol>
+
+<h2 id="why-check">Why vendor data still needs checking</h2>
+<p>Vendors are good, but they are not responsible for your valuations. Their contracts disclaim liability for errors, regulators expect banks to verify prices independently (Module 16), and the volume of data guarantees some mistakes. Errors seen in practice include:</p>
+<table>
+<thead><tr><th>Error</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Stale values</td><td>An illiquid bond keeps yesterday's price for weeks because nothing new was observed</td></tr>
+<tr><td>Wrong instrument</td><td>A new issue mapped to an older bond of the same issuer; an identifier reused after a corporate action</td></tr>
+<tr><td>Scale and unit errors</td><td>UK shares priced in pence (GBp) read as pounds (GBP): a factor of 100. Percent versus decimal. Per 100 versus per 1</td></tr>
+<tr><td>Corporate actions not applied</td><td>A share split makes the price halve while the position system still has the old share count (Module 10)</td></tr>
+<tr><td>Contributor errors</td><td>A dealer types 4.25 instead of 4.52 on a contributed page</td></tr>
+<tr><td>Holiday propagation</td><td>On a local holiday, a vendor carries forward the previous price but labels it with today's date</td></tr>
+<tr><td>Model lag</td><td>An evaluated price follows a sector curve and misses news about the issuer</td></tr>
+<tr><td>Timing</td><td>Snap taken before an important release, or at a different time from the bank's other prices</td></tr>
+<tr><td>Missing data</td><td>Field not in the licence, request file malformed, delivery late</td></tr>
+</tbody></table>
+
+<h2 id="data-flow">The data flow from vendor to golden price to consumer</h2>
+<p>Putting it together, the market data platform sits between many sources and many consumers. Module 21 walks through one day of this flow in detail.</p>
+<figure class="figure">
+<svg viewBox="0 0 760 360" role="img" aria-label="Data flow: vendor sources into ingestion, identifier resolution and raw store, through checks and exceptions to golden prices, then published to consumers">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<text x="70" y="22" text-anchor="middle" class="lbl-b">Sources</text>
+<rect class="box-a" x="10" y="34" width="120" height="34" rx="6"/><text x="70" y="56" text-anchor="middle" class="lbl-s">Bloomberg DL</text>
+<rect class="box-a" x="10" y="76" width="120" height="34" rx="6"/><text x="70" y="98" text-anchor="middle" class="lbl-s">LSEG DSS</text>
+<rect class="box-a" x="10" y="118" width="120" height="34" rx="6"/><text x="70" y="140" text-anchor="middle" class="lbl-s">Venue data</text>
+<rect class="box-a" x="10" y="160" width="120" height="34" rx="6"/><text x="70" y="182" text-anchor="middle" class="lbl-s">Brokers</text>
+<rect class="box-a" x="10" y="202" width="120" height="34" rx="6"/><text x="70" y="224" text-anchor="middle" class="lbl-s">Exchanges, ASX, RBA</text>
+<rect class="box-a" x="10" y="244" width="120" height="34" rx="6"/><text x="70" y="266" text-anchor="middle" class="lbl-s">Internal marks</text>
+<rect class="box" x="160" y="60" width="130" height="66" rx="8"/><text x="225" y="86" text-anchor="middle" class="lbl-b">Ingest</text><text x="225" y="104" text-anchor="middle" class="lbl-s">land files per snap</text>
+<rect class="box" x="160" y="150" width="130" height="66" rx="8"/><text x="225" y="176" text-anchor="middle" class="lbl-b">Resolve IDs</text><text x="225" y="194" text-anchor="middle" class="lbl-s">xref + reference data</text>
+<rect class="box" x="160" y="240" width="130" height="66" rx="8"/><text x="225" y="266" text-anchor="middle" class="lbl-b">Raw store</text><text x="225" y="284" text-anchor="middle" class="lbl-s">immutable, by source</text>
+<path class="arrow" d="M130 120 L158 95" marker-end="url(#ah4)"/><path class="arrow" d="M225 126 V148" marker-end="url(#ah4)"/><path class="arrow" d="M225 216 V238" marker-end="url(#ah4)"/>
+<rect class="box-w" x="320" y="105" width="140" height="70" rx="8"/><text x="390" y="132" text-anchor="middle" class="lbl-b">Checks</text><text x="390" y="150" text-anchor="middle" class="lbl-s">stateless, context,</text><text x="390" y="165" text-anchor="middle" class="lbl-s">curve, cross-source</text>
+<rect class="box-b" x="320" y="215" width="140" height="70" rx="8"/><text x="390" y="242" text-anchor="middle" class="lbl-b">Exceptions</text><text x="390" y="260" text-anchor="middle" class="lbl-s">maker-checker review</text><text x="390" y="275" text-anchor="middle" class="lbl-s">override with reason</text>
+<path class="arrow" d="M290 262 L318 160" marker-end="url(#ah4)"/><path class="arrow" d="M390 175 V213" marker-end="url(#ah4)"/>
+<rect class="box-g" x="490" y="150" width="120" height="70" rx="8"/><text x="550" y="178" text-anchor="middle" class="lbl-b">Golden</text><text x="550" y="196" text-anchor="middle" class="lbl-s">one price per key,</text><text x="550" y="210" text-anchor="middle" class="lbl-s">versioned, audited</text>
+<path class="arrow" d="M460 140 L488 172" marker-end="url(#ah4)"/><path class="arrow" d="M460 250 L488 205" marker-end="url(#ah4)"/>
+<text x="690" y="22" text-anchor="middle" class="lbl-b">Consumers</text>
+<rect class="box-v" x="635" y="50" width="115" height="34" rx="6"/><text x="692" y="72" text-anchor="middle" class="lbl-s">Trading system</text>
+<rect class="box-v" x="635" y="95" width="115" height="34" rx="6"/><text x="692" y="117" text-anchor="middle" class="lbl-s">Quant platform</text>
+<rect class="box-v" x="635" y="140" width="115" height="34" rx="6"/><text x="692" y="162" text-anchor="middle" class="lbl-s">Market risk</text>
+<rect class="box-v" x="635" y="185" width="115" height="34" rx="6"/><text x="692" y="207" text-anchor="middle" class="lbl-s">Capital (FRTB)</text>
+<rect class="box-v" x="635" y="230" width="115" height="34" rx="6"/><text x="692" y="252" text-anchor="middle" class="lbl-s">Finance, IPV</text>
+<rect class="box-v" x="635" y="275" width="115" height="34" rx="6"/><text x="692" y="297" text-anchor="middle" class="lbl-s">Surveillance</text>
+<path class="arrow" d="M610 185 L633 67" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 112" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 157" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 202" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 247" marker-end="url(#ah4)"/><path class="arrow" d="M610 185 L633 292" marker-end="url(#ah4)"/>
+<text x="380" y="340" text-anchor="middle" class="lbl-s muted">Every step writes lineage: source file, rule versions, reviewer, timestamps. Consumers receive only what they are licensed for.</text>
+</svg>
+<figcaption>From vendor to golden price to consumer. The raw store keeps every source value unchanged; the golden store holds one approved value per key, with history.</figcaption></figure>
+<p>Two design principles follow from everything in this module:</p>
+<ul>
+<li><strong>Never overwrite raw data.</strong> Keep every value as received, with its source, snap and arrival time. The {{g:golden-price|golden price}} is a separate, versioned decision that points back to the raw values it used.</li>
+<li><strong>Make time explicit.</strong> Store both when a price applies (business date and snap) and when the market data platform learned or changed it. This {{g:bitemporal|bitemporal}} design lets you answer "what did we publish to the trading system at 7 pm last Tuesday?", which auditors and regulators will ask.</li>
+</ul>
+
+<!--TAKEAWAYS
+- Reference data defines instruments and conventions and changes through events; market data is observed prices that change constantly; derived data is calculated. Keep them separate.
+- A price is only a fact with its snapshot: instrument, source, snap time, business date, side and quote type.
+- No single identifier covers everything. Maintain a cross-reference from ISIN, CUSIP, FIGI, Bloomberg tickers and RICs to one internal ID, and give curves and surfaces their own IDs.
+- CFI codes, FIBO, ISO 20022, FIX SecurityDefinition and ESMA FIRDS are useful checklists for an instrument data model.
+- Vendor licences restrict use, redistribution and derived data. The market data platform must track lineage and enforce entitlements.
+- Evaluated prices are vendor models built from trades, quotes and comparables. Vendor data contains stale values, mapping errors, unit errors and missed corporate actions, so it must be checked.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Classify each as reference, market or derived data: a bond's maturity date; today's 5-year swap rate; a 7-year zero rate interpolated from the swap curve; an FRN's coupon for the current period.
+A: Maturity date: reference. 5-year swap rate: market. 7-year zero rate: derived. Current FRN coupon: reference data that changes at each reset (set from a market fixing), stored with effective dates.
+Q: Why is ISIN alone not enough as the key for a share price?
+A: The same ISIN can trade on several exchanges and in several currencies at different prices. The key needs the listing (exchange/MIC and currency) or a listing-level identifier such as an exchange-level FIGI.
+Q: Verify the check digit of US0378331005.
+A: Convert U=30, S=28: digits 3028037833100. From the right, double every second digit starting with the rightmost: 0&rarr;0, 1&rarr;2, 3&rarr;6, 7&rarr;14&rarr;5, 0&rarr;0, 2&rarr;4, 3&rarr;6; sum = 23. Undoubled: 0, 3, 8, 3, 8, 0 = 22. Total 45. Check digit = (10 &minus; 5) mod 10 = 5, which matches.
+Q: Why should the London end-of-day snap be scheduled in London local time rather than at a fixed UTC or Sydney time?
+A: Daylight saving changes on different dates in Sydney, London and New York. A snap fixed in UTC or Sydney time would drift by an hour relative to the London close twice a year.
+Q: Name three kinds of error you would expect in vendor data even from a top-tier vendor.
+A: Any three of: stale prices, wrong instrument mapping, unit or scale errors (pence vs pounds, percent vs decimal), corporate actions not applied, contributor typing errors, holiday carry-forward labelled as new, evaluated-price model lag, timing mismatch, missing fields.
+Q: Why does the market data platform need to know the licence attached to each value it publishes?
+A: Vendor licences restrict which systems, entities and uses (display or non-display, redistribution, derived data) are permitted. Publishing a value to an unlicensed consumer breaches the contract, and vendors audit usage.
+Q: What does a bitemporal design let you answer that a simple "latest price" table cannot?
+A: What value was believed or published at a past point in time, as distinct from the value that applies to a business date now. For example, what the trading system received at 7 pm last Tuesday before a later correction.
+QUIZ-->
+
+<!--PLATFORM
+ref: Instrument master (identifiers, CFI, issuer LEI, currency, terms), identifier cross-reference with validity dates, curve and surface definitions with vendor ticker mappings, holiday calendars, vendor licence and entitlement metadata.
+mkt: Raw vendor values exactly as received, per source, per snap, with arrival timestamps.
+der: Golden prices (a decision over raw values), converted units, interpolated points, proxies, quality scores.
+key: Price: internal instrument ID + source + snap + business date + side + quote type. Curve point: curve ID + tenor + snap + date. Surface point: surface ID + expiry + strike or delta (+ tenor for swaptions) + snap + date. Every row also carries system time for bitemporal history.
+units: Stored explicitly per value (price per 100, %, bp, pips, vol %); never inferred from the column name alone.
+checks: Identifier validity (ISIN check digit, length); xref uniqueness (one internal ID per vendor ID per date); every expected key present per snap; vendor asset class consistent with CFI; licence check on publication.
+errors: Stale, wrong mapping, unit and scale errors, unapplied corporate actions, contributor typos, holiday carry-forward, late or missing files.
+consumers: Every downstream system. Wrong reference data misprices an instrument until fixed; wrong mappings attach a correct price to the wrong instrument, which no price-level check can catch.
+PLATFORM-->
+
+<!--READING
+https://www.anna-web.org/ | ANNA: Association of National Numbering Agencies | ISIN and CFI governance
+https://www.openfigi.com/ | OpenFIGI | look up FIGIs and their mapping to other identifiers
+https://www.gleif.org/ | GLEIF: Global Legal Entity Identifier Foundation | LEI search and standard
+https://spec.edmcouncil.org/fibo/ | EDM Council: FIBO specification | the Financial Industry Business Ontology
+https://edmcouncil.org/frameworks/industry-models/fibo/ | EDM Council: FIBO overview | what FIBO is for
+https://www.fixtrading.org/ | FIX Trading Community | the FIX protocol including SecurityDefinition
+https://www.esma.europa.eu/ | ESMA | home of FIRDS and MiFIR reference data rules
+https://www.lseg.com/en/data-analytics | LSEG Data &amp; Analytics | vendor product overview
+https://iongroup.com/ | ION Group | vendor overview
+READING-->
+
+<!--TERMS
+reference-data | Reference data | Static or slowly changing data that defines instruments, entities and conventions: terms, identifiers, calendars, classifications. Changes through events, not market moves.
+market-data | Market data | Observed prices, rates, quotes, volatilities and fixings that change with the market.
+derived-data | Derived data | Values calculated from market and reference data, such as zero curves, interpolated volatilities, spreads and proxies.
+golden-price | Golden price (golden copy) | The single approved value for a key on a business date and snapshot, selected or derived from source values by documented rules and review, and published to consumers.
+snap | Snapshot (snap) | A capture of market data at a stated time, such as the Sydney end-of-day snap. Part of the natural key of a price.
+eod | End of day (EOD) | The official daily valuation point for a book or market, usually its local close.
+isin | International Securities Identification Number (ISIN) | A 12-character security identifier (ISO 6166): country code, national code, check digit. Issued by national numbering agencies (ASX in Australia).
+cusip | CUSIP | A 9-character identifier for US and Canadian securities, issued by CUSIP Global Services (originally the Committee on Uniform Securities Identification Procedures). Embedded in US ISINs.
+sedol | SEDOL | A 7-character identifier (Stock Exchange Daily Official List) issued by the London Stock Exchange, usually specific to a listing.
+figi | Financial Instrument Global Identifier (FIGI) | An open 12-character identifier (starting "BBG") with separate codes per listing, composite and share class. Bloomberg is the registration authority.
+bbg-ticker | Bloomberg ticker | Bloomberg's identifier: ticker plus exchange or pricing source plus "yellow key" (market sector), for example "BHP AU Equity".
+ric | Reuters Instrument Code (RIC) | LSEG's instrument identifier, a code plus exchange suffix, for example BHP.AX.
+lei | Legal Entity Identifier (LEI) | A 20-character identifier for legal entities (ISO 17442), coordinated by GLEIF. Used for issuers and counterparties.
+upi | Unique Product Identifier (UPI) | An identifier for OTC derivative product types (ISO 4914), issued by the ANNA Derivatives Service Bureau and used in trade reporting.
+mic | Market Identifier Code (MIC) | A 4-character code identifying an exchange or trading venue (ISO 10383), for example XASX for the ASX.
+nna | National numbering agency (NNA) | The body that issues ISINs (and CFI codes) for a country. ASX is Australia's NNA.
+cfi | Classification of Financial Instruments (CFI) | A six-letter code (ISO 10962) describing an instrument's category, group and attributes, for example ESVUFR for ordinary voting shares.
+fibo | Financial Industry Business Ontology (FIBO) | A formal ontology of financial concepts published by the EDM Council (Enterprise Data Management Council).
+iso20022 | ISO 20022 | An international standard methodology and catalogue for financial messages (payments, securities, reference data).
+fix | Financial Information eXchange (FIX) | A messaging protocol used between trading systems; its SecurityDefinition message (type "d") carries instrument attributes.
+firds | Financial Instruments Reference Data System (FIRDS) | ESMA's database of reference data for instruments traded in the EU, collected under MiFIR (the Markets in Financial Instruments Regulation).
+esma | European Securities and Markets Authority (ESMA) | The EU securities markets regulator.
+data-license | Bloomberg Data License | Bloomberg's bulk and per-security data product for end-of-day prices, reference data and history, delivered as files or via API.
+bpipe | Bloomberg B-PIPE | Bloomberg's enterprise real-time market data feed.
+dss | LSEG DataScope Select (DSS) | LSEG's platform for end-of-day prices, reference data and evaluated pricing delivered as files or via API.
+non-display | Non-display use | Use of market data by applications without a person viewing it (valuation, risk, algorithms). Licensed separately from display use.
+trace | TRACE | The US Financial Industry Regulatory Authority's Trade Reporting and Compliance Engine, which publishes US corporate and agency bond trades.
+xref | Identifier cross-reference (xref) | A mapping table from each vendor's identifiers to the bank's internal instrument, curve or surface ID, with validity dates.
+bitemporal | Bitemporal data | Data that records two times: when a fact applies (business or valid time) and when the system recorded or changed it (transaction time). Enables point-in-time audit.
+lineage | Data lineage | The record of where a value came from and every transformation and decision applied to it.
+anna | Association of National Numbering Agencies (ANNA) | The body coordinating the national numbering agencies that issue ISINs and CFI codes; its Derivatives Service Bureau issues UPIs.
+utc | Coordinated Universal Time (UTC) | The global time standard. Store timestamps in UTC together with the local time zone used for scheduling.
+TERMS-->

@@ -1,0 +1,225 @@
+<!--SUMMARY
+How to turn FIBO concepts into one flat key-value object per instrument: flattenability, naming and unit rules, tiers, independent classification dimensions, conditional applicability, slowly changing values and the shared keys used by every asset class.
+SUMMARY-->
+<!--BRIEF
+A market data platform is not a full security master. Its instrument reference data has four jobs: resolve vendor and trade identifiers to an instrument, classify and scope it, feed the quality checks, and support display and search.
+Each instrument's attributes are stored as one flat key-value object (PostgreSQL JSONB) validated by an attribute catalog. Every FIBO concept is assessed as FLAT, FLAT_ENUM, REPEATING (schedules go into child tables), RELATIONSHIP (keep only the identifier, such as issuer_lei) or NOT_REFERENCE (market data, excluded but listed).
+Keys follow strict rules: snake_case, ISO formats, explicit units, one meaning everywhere. Keys are tiered by need and classified on independent dimensions rather than one exploding sub-type. An applicability matrix states, per sub-type, whether each key is required, optional, conditional or not applicable. A set of shared keys is defined once for all asset classes.
+BRIEF-->
+<p class="lead">Module 24 showed what FIBO contains. This module turns it into a design: the rules that decide which FIBO concepts become keys, what the keys are called, how important each one is and when it is required. Module 26 applies the rules to fixed income.</p>
+
+<h2 id="purpose">What instrument reference data is for</h2>
+<p>A security master holds everything about an instrument for every purpose in the bank: settlement instructions, tax treatment, corporate action history, legal documents. A market data platform needs much less. It stores {{g:reference-data|reference data}} for four jobs only, and the dictionary is tiered by those jobs:</p>
+<table>
+<thead><tr><th>Platform use</th><th>Question it answers</th><th>Example keys</th></tr></thead>
+<tbody>
+<tr><td>ID_RESOLUTION</td><td>Which instrument does this vendor record or trade refer to?</td><td><code>isin</code>, <code>figi</code>, <code>exchange_ticker</code> with <code>primary_exchange_mic</code></td></tr>
+<tr><td>CLASSIFICATION_SCOPE</td><td>Which collection rules, check rules and publishing groups apply?</td><td><code>asset_class</code>, <code>sub_type</code>, <code>currency</code>, <code>issuer_sector</code></td></tr>
+<tr><td>QUALITY_CHECK</td><td>What does a check need to know to judge a price?</td><td><code>maturity_date</code>, <code>coupon_rate</code>, <code>quote_convention</code></td></tr>
+<tr><td>DISPLAY_SEARCH</td><td>How do people find and read the instrument?</td><td><code>name</code>, <code>issuer_name</code></td></tr>
+<tr><td>PUBLISHING</td><td>What do consumers need with the price, and where does it go?</td><td><code>status</code>, <code>quote_convention</code></td></tr>
+</tbody></table>
+<p>The storage pattern is simple. Each instrument has one row in an <code>instrument_reference</code> table, holding a few promoted columns plus one flat {{g:jsonb|JSONB}} object of attributes. An {{g:attribute-catalog|attribute catalog}} lists every allowed key with its type, format, allowed values and applicability, and every object is validated against it on load.</p>
+<pre><code>-- Illustrative, simplified
+create table instrument_reference (
+  instrument_id  bigint primary key,          -- platform identifier: a column, not an attribute
+  asset_class    text not null,               -- promoted copies of the most-used keys
+  sub_type       text not null,
+  status         text not null,
+  isin           text,
+  maturity_date  date,
+  attributes     jsonb not null,              -- the flat key-value object, validated by the catalog
+  valid_from     timestamptz not null,        -- versioning of the whole record
+  valid_to       timestamptz
+);
+create index on instrument_reference using gin (attributes);</code></pre>
+<p>Why flat? A one-level object can be validated key by key against the catalog. It can be indexed and queried with one operator (<code>attributes-&gt;&gt;'coupon_type' = 'FLOATING'</code>), and it can gain a key without a schema migration. As soon as values are nested or arrays appear, validation and querying get much harder, so one-to-many data goes into child tables instead.</p>
+
+<h2 id="flattenability">Flattenability: five outcomes for every FIBO concept</h2>
+<p>FIBO is a graph: a bond <em>has interest payment terms</em>, which <em>have an interest rate</em>, which <em>has a rate value</em>. The dictionary walks that graph and decides, for every concept on the way, how it can be stored. This is its {{g:flattenability|flattenability}}:</p>
+<table>
+<thead><tr><th>Outcome</th><th>Meaning</th><th>FIBO example</th><th>Stored as</th></tr></thead>
+<tbody>
+<tr><td>FLAT</td><td>One value per instrument</td><td><em>has maturity date</em></td><td><code>maturity_date</code> in the object</td></tr>
+<tr><td>FLAT_ENUM</td><td>One value from a {{g:controlled-vocabulary|controlled list}}, taken from FIBO individuals where they exist</td><td><em>has accrual basis</em> → <em>day-count convention</em> individuals</td><td><code>day_count_convention</code> in the object</td></tr>
+<tr><td>REPEATING</td><td>One-to-many</td><td><em>call feature</em> comprises <em>call schedule</em></td><td>A child table <code>call_schedule(instrument_id, call_date, call_price)</code></td></tr>
+<tr><td>RELATIONSHIP</td><td>Points to another entity</td><td><em>is issued by</em> → <em>issuer</em></td><td>Only <code>issuer_lei</code> in the object; the legal entity record holds the rest</td></tr>
+<tr><td>NOT_REFERENCE</td><td>Market data or analytics</td><td><em>debt yield to maturity</em>, <em>pool factor</em> (FIBO MD)</td><td>Excluded from the dictionary, but listed so the decision is visible</td></tr>
+</tbody></table>
+<figure class="figure">
+<svg viewBox="0 0 760 290" role="img" aria-label="Flattening part of FIBO's bond graph: coupon rate and day count become flat keys, the call schedule becomes a child table, the issuer becomes an identifier key, and yield is excluded as market data">
+<defs><marker id="ah25" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<text x="20" y="22" class="lbl-b">FIBO graph (simplified)</text>
+<rect class="box-a" x="20" y="120" width="90" height="40" rx="6"/><text x="65" y="145" text-anchor="middle" class="lbl-b">bond</text>
+<rect class="box" x="170" y="34" width="170" height="34" rx="6"/><text x="255" y="56" text-anchor="middle" class="lbl-s">coupon terms → rate value</text>
+<rect class="box" x="170" y="82" width="170" height="34" rx="6"/><text x="255" y="104" text-anchor="middle" class="lbl-s">accrual basis → day count</text>
+<rect class="box" x="170" y="130" width="170" height="34" rx="6"/><text x="255" y="152" text-anchor="middle" class="lbl-s">call feature → call schedule</text>
+<rect class="box" x="170" y="178" width="170" height="34" rx="6"/><text x="255" y="200" text-anchor="middle" class="lbl-s">is issued by → issuer</text>
+<rect class="box" x="170" y="226" width="170" height="34" rx="6"/><text x="255" y="248" text-anchor="middle" class="lbl-s">has yield → yield (MD)</text>
+<path class="arrow" d="M110 132 L168 51" marker-end="url(#ah25)"/><path class="arrow" d="M110 136 L168 99" marker-end="url(#ah25)"/><path class="arrow" d="M110 142 H168" marker-end="url(#ah25)"/><path class="arrow" d="M110 148 L168 195" marker-end="url(#ah25)"/><path class="arrow" d="M110 154 L168 243" marker-end="url(#ah25)"/>
+<text x="420" y="22" class="lbl-b">Outcome</text>
+<rect class="box-g" x="420" y="34" width="320" height="34" rx="6"/><text x="580" y="56" text-anchor="middle" class="lbl-s">FLAT: "coupon_rate": 4.25</text>
+<rect class="box-g" x="420" y="82" width="320" height="34" rx="6"/><text x="580" y="104" text-anchor="middle" class="lbl-s">FLAT_ENUM: "day_count_convention": "ACT_ACT_ICMA"</text>
+<rect class="box-w" x="420" y="130" width="320" height="34" rx="6"/><text x="580" y="152" text-anchor="middle" class="lbl-s">REPEATING: call_schedule child table</text>
+<rect class="box-v" x="420" y="178" width="320" height="34" rx="6"/><text x="580" y="200" text-anchor="middle" class="lbl-s">RELATIONSHIP: "issuer_lei": "549300..."</text>
+<rect class="box-b" x="420" y="226" width="320" height="34" rx="6"/><text x="580" y="248" text-anchor="middle" class="lbl-s">NOT_REFERENCE: excluded (it is market data)</text>
+<path class="arrow dash" d="M340 51 H418" marker-end="url(#ah25)"/><path class="arrow dash" d="M340 99 H418" marker-end="url(#ah25)"/><path class="arrow dash" d="M340 147 H418" marker-end="url(#ah25)"/><path class="arrow dash" d="M340 195 H418" marker-end="url(#ah25)"/><path class="arrow dash" d="M340 243 H418" marker-end="url(#ah25)"/>
+</svg>
+<figcaption>Walking FIBO's bond graph. Paths that end in one value become flat keys. Schedules become child tables, links to parties keep only an identifier, and market data is excluded.</figcaption></figure>
+<div class="bq"><p class="bq-q">Isn't the current coupon of an FRN reference data? It is a term of the bond.</p><p>It changes every reset, typically each quarter, and is set by a market fixing (BBSW plus the margin). The <em>margin</em> and the <em>index</em> are static terms, so they are reference keys. The coupon for the current period is a derived value from market data, so it is NOT_REFERENCE. The same reasoning excludes accrued interest and the day's pool factor.</p></div>
+
+<h2 id="naming">Naming, formats and units</h2>
+<p>Keys are read by people and machines for years, across asset classes, so the rules are strict:</p>
+<table>
+<thead><tr><th>Rule</th><th>Example</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>snake_case, vendor-neutral words</td><td><code>maturity_date</code></td><td>The later vendor mapping attaches to a stable key</td></tr>
+<tr><td>One key, one meaning, in every asset class</td><td><code>currency</code> always means the denomination currency</td><td>Cross-asset rules and reports stay correct</td></tr>
+<tr><td>ISO 8601 dates</td><td><code>2033-11-21</code></td><td>Unambiguous, sortable</td></tr>
+<tr><td>ISO 4217 currencies, ISO 3166-1 alpha-2 countries</td><td><code>AUD</code>, <code>AU</code></td><td>Shared code lists, validated</td></tr>
+<tr><td>Units stated explicitly; rates in the stated unit</td><td><code>coupon_rate</code> 4.25, "percent per annum"</td><td>A 0.0425 versus 4.25 mix-up is a hundredfold error</td></tr>
+<tr><td>Booleans true / false</td><td><code>is_perpetual</code> true</td><td>No "Y", "1" or "yes" variants</td></tr>
+<tr><td>Enumerated values in UPPER_SNAKE_CASE</td><td><code>MODIFIED_FOLLOWING</code></td><td>Easy to validate and to grep</td></tr>
+<tr><td>Leg prefixes for multi-leg instruments, same values as the single-stream key</td><td><code>leg1_day_count_convention</code></td><td>Keeps one meaning per key without nesting</td></tr>
+</tbody></table>
+
+<h2 id="tiers">Tiers, platform uses and promoted columns</h2>
+<p>Each key gets an {{g:attribute-tier|attribute tier}}, which says how much the platform depends on it:</p>
+<ul>
+<li><strong>Tier 1:</strong> needed by every instrument of the asset class for identifier resolution, classification and scope, display and search, and the basic checks. Each Tier 1 key carries a one-line justification. The target is 15 to 25 keys per asset class.</li>
+<li><strong>Tier 2:</strong> needed for common sub-types, for conditional checks and for publishing. Examples are embedded option flags, floating-rate reset terms, inflation index terms and settlement conventions.</li>
+<li><strong>Tier 3:</strong> specialist or rarely used terms that FIBO supports. They are listed only when real, never to pad the dictionary.</li>
+</ul>
+<p>Each key also lists its platform uses (from the table in section 25.1) and whether it is <strong>promoted to a column</strong>. Promoted keys are also stored as real indexed columns because almost every query filters or joins on them: asset class, sub-type, status, currency, ISIN, maturity date. The JSONB value stays the source; the column is a copy kept in sync.</p>
+
+<h2 id="dimensions">Independent classification dimensions</h2>
+<p>The tempting design is one long code list: <code>FIXED_SENIOR_CALLABLE_BOND</code>, <code>FLOATING_SUBORDINATED_BOND</code> and so on. It fails quickly. With 7 structural sub-types, 5 coupon types, 5 seniority levels and 4 yes/no features, the combinations run into the thousands. Every rule then has to list codes: "all floating rate instruments" becomes a list of dozens of values that someone must keep up to date.</p>
+<p>The dictionary instead uses one primary <code>sub_type</code> per asset class plus separate {{g:classification-dimension|classification dimensions}}, one key each:</p>
+<table>
+<thead><tr><th>Dimension</th><th>Key</th><th>Rule example</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><code>sub_type</code></td><td><code>sub_type = 'BILL'</code> uses discount-yield checks</td></tr>
+<tr><td>Interest</td><td><code>coupon_type</code></td><td><code>coupon_type = 'FLOATING'</code> requires a floating index</td></tr>
+<tr><td>Rank</td><td><code>seniority</code></td><td>Subordinated financials go to a separate spread check group</td></tr>
+<tr><td>Features</td><td><code>is_callable</code>, <code>inflation_linked</code>, <code>is_perpetual</code></td><td><code>inflation_linked = true</code> uses real-yield ranges</td></tr>
+</tbody></table>
+<p>FIBO itself models these as independent classes (a <em>callable bond</em>, a <em>floating rate note</em> and an <em>inflation-linked bond</em> are all separate subclasses of <em>bond</em>), so this design follows FIBO rather than fighting it. The <code>sub_type</code> values still come from FIBO's class hierarchy, cross-checked against the ISO 10962 {{g:cfi|CFI}} categories.</p>
+
+<h2 id="applicability">Conditional applicability</h2>
+<p>Not every key applies to every instrument. An {{g:applicability-matrix|applicability matrix}} records, for each key and each sub-type, one of four cells:</p>
+<table>
+<thead><tr><th>Cell</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>R</strong></td><td>Required</td><td><code>currency</code> for every bond</td></tr>
+<tr><td><strong>O</strong></td><td>Optional</td><td><code>seniority</code> for a bank bill (defaults to senior unsecured)</td></tr>
+<tr><td><strong>C</strong></td><td>Conditional: required when a stated condition holds</td><td><code>coupon_rate</code> when <code>coupon_type = FIXED</code>; <code>maturity_date</code> unless <code>is_perpetual = true</code></td></tr>
+<tr><td><strong>-</strong></td><td>Not applicable: must be absent</td><td><code>coupon_rate</code> for a bill</td></tr>
+</tbody></table>
+<p>The attribute catalog enforces the matrix when an object is loaded. In outline:</p>
+<pre><code>def validate(obj, catalog):
+    errors = []
+    sub = obj["sub_type"]
+    for key, rule in catalog.items():
+        cell = rule.matrix.get(sub, "-")
+        present = key in obj
+        if cell == "R" and not present:
+            errors.append(f"{key} is required for {sub}")
+        elif cell == "C" and rule.condition(obj) and not present:
+            errors.append(f"{key} is required when {rule.condition_text}")
+        elif cell == "-" and present:
+            errors.append(f"{key} does not apply to {sub}")
+        if present:
+            errors += rule.check_value(obj[key])     # type, format, allowed values, range
+    return errors</code></pre>
+<p>FIBO's restrictions are the starting point for the matrix: "some" points to R, "min 0" to O, and a restriction that only holds for a subclass (a <em>zero coupon bond</em> has <em>zero coupon terms</em>) points to C or -.</p>
+
+<h2 id="slowly-changing">Slowly changing values</h2>
+<p>Some reference values change, but not daily: a bond is tapped and its amount outstanding grows; a rating is upgraded; an issuer is renamed. These are marked SLOWLY_CHANGING ({{g:slowly-changing-attribute|slowly changing attributes}}), and each gets a storage decision:</p>
+<table>
+<thead><tr><th>Value</th><th>How it changes</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td>Lifecycle status</td><td>A few times in the instrument's life</td><td>In the object; record versioning keeps the history</td></tr>
+<tr><td>Amount outstanding</td><td>At taps, buybacks and partial redemptions</td><td>In the object, versioned; checks use the current value</td></tr>
+<tr><td>Issuer name, issuer sector</td><td>Renames, privatisations</td><td>A {{g:denormalisation|denormalised}} copy refreshed from the legal entity record</td></tr>
+<tr><td>Credit ratings</td><td>Several agencies, each changing independently</td><td>A repeating ratings table; at most a flat rating band in the object</td></tr>
+<tr><td>Pool factor, inflation index ratio</td><td>On a schedule (monthly or quarterly)</td><td>A dated table of its own; too regular for record versioning</td></tr>
+</tbody></table>
+<p>Versioning the whole record ({{g:bitemporal|bitemporal}} validity on <code>instrument_reference</code>) answers "what did we believe the terms were on that date?", which an audit of a past price check needs.</p>
+
+<h2 id="shared-keys">Shared keys</h2>
+<p>Some keys mean the same thing in every asset class and are defined once: identity (<code>isin</code>, <code>figi</code>), classification (<code>asset_class</code>, <code>instrument_type</code>, <code>sub_type</code>), lifecycle (<code>status</code>, <code>issue_date</code>, <code>maturity_date</code>), parties (<code>issuer_lei</code>) and conventions (<code>currency</code>, <code>day_count_convention</code>, <code>quote_convention</code>). Asset-class dictionaries reuse them and set only their tier, applicability and conditions. The table is generated from the dictionary files. "Tier" is the default tier, and "Used in" lists the asset classes expected to use the key.</p>
+{{dict:shared}}
+<p>The allowed values of two shared keys show how FIBO individuals are used. Every day-count convention is a FIBO Production individual:</p>
+{{dict:values:day_count_convention}}
+<p>The lifecycle status values are only partly in FIBO, and the ones that are come from Development content. The others are marked NON_FIBO:</p>
+{{dict:values:status}}
+
+<h2 id="fibo-match">Recording how each key relates to FIBO</h2>
+<p>Every key in the dictionary carries three columns about its origin:</p>
+<ul>
+<li><strong>fibo_concept:</strong> the label and IRI of each FIBO, Commons or LCC concept the key comes from. The generator takes labels from the parsed ontology and rejects unknown IRIs.</li>
+<li><strong>fibo_maturity:</strong> PROD, DEV or NON_FIBO, computed from the cited concepts.</li>
+<li><strong>fibo_match:</strong> EXACT (FIBO defines this concept with this meaning), NEAREST (the closest FIBO concept, with the difference explained) or NONE. Anything other than EXACT must name its non-FIBO source, such as an ISO standard, an exchange specification or market practice.</li>
+</ul>
+<p>The complete dictionary is published as CSV, JSON and Markdown in the companion folder <code>fibo-dictionary/</code>, one set of files per asset class plus the shared keys, with the columns <code>attr_key</code>, <code>label</code>, <code>definition</code>, <code>data_type</code>, <code>unit_or_format</code>, <code>allowed_values</code>, <code>flattenability</code>, <code>tier</code>, <code>scope</code>, <code>applies_to_sub_types</code>, <code>condition</code>, <code>change_frequency</code>, <code>platform_use</code>, <code>promote_to_column</code>, <code>fibo_concept</code>, <code>fibo_maturity</code>, <code>fibo_match</code>, <code>source</code> and <code>notes</code>.</p>
+
+<!--TAKEAWAYS
+- Instrument reference data in a market data platform has four jobs: identifier resolution, classification and scope, quality-check inputs, and display and search. Tier keys by those jobs.
+- Store one flat, one-level key-value object per instrument, validated by an attribute catalog; put one-to-many data in child tables.
+- Assess every FIBO concept as FLAT, FLAT_ENUM, REPEATING, RELATIONSHIP or NOT_REFERENCE, and list the excluded market data so the decision is visible.
+- Use strict naming: snake_case, ISO dates, currencies and countries, explicit units, UPPER_SNAKE_CASE values, one meaning per key, leg prefixes for multi-leg instruments.
+- Classify with one primary sub_type plus independent dimensions, as FIBO does, rather than one exploding code list.
+- An applicability matrix (required, optional, conditional, not applicable) per sub-type turns FIBO restrictions into rules the catalog enforces.
+- Record for every key its FIBO concept, maturity and match quality (EXACT, NEAREST, NONE), and name the source whenever it goes beyond FIBO.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why is the current coupon of a floating rate note NOT_REFERENCE, while its margin is a reference key?
+A: The margin and the index are fixed terms of the note. The current coupon is reset each period from a market fixing (for example BBSW plus the margin), so it is derived from market data.
+Q: A call schedule has ten dates and prices. Why is it not stored in the flat object, and where does it go?
+A: It is one-to-many (REPEATING). Nesting an array would break key-by-key validation and simple querying, so it goes into a child table keyed by instrument (call date, call price).
+Q: Give two reasons to use independent dimensions rather than one sub-type code that combines structure, coupon type and seniority.
+A: The combinations multiply into hundreds or thousands of codes, and every rule would need long lists of codes to keep up to date. Independent keys let a rule test one dimension directly (coupon_type = FLOATING) and follow FIBO's own class structure.
+Q: What do the matrix cells R, O, C and - mean, and which one should coupon_rate have for a bill?
+A: Required, optional, conditional (required when a stated condition holds) and not applicable (must be absent). A bill pays no coupon, so coupon_rate is "-".
+Q: Which values change slowly but should not be versioned inside the reference object, and why?
+A: Values that change on a regular schedule, such as pool factors and inflation index ratios. They change monthly or quarterly, so they belong in a dated table of their own rather than creating a new reference version each time.
+Q: What does fibo_match NEAREST mean, and what else must the dictionary record for such a key?
+A: The key maps to the closest FIBO concept but its meaning is narrower, broader or flattened. The notes must explain the difference and the source column must name the non-FIBO source used.
+Q: Why is issuer_name kept as a flat key when the issuer is already linked through issuer_lei?
+A: For search and display only. It is a denormalised copy of the legal entity's name, refreshed from the entity record, and never used for matching.
+QUIZ-->
+
+<!--PLATFORM
+ref: One flat JSONB object per instrument, validated by an attribute catalog that holds each key's type, format, allowed values, tier and applicability per sub-type.
+mkt: Market data and analytics (prices, yields, spreads, accrued interest, the current FRN coupon, the day's pool factor) are NOT_REFERENCE and stay out of the object.
+der: Values derived from reference data, such as original tenor, are computed when needed rather than stored, unless a check needs them indexed.
+key: The platform's instrument identifier is a column, not an attribute. Child tables (schedules, listings, ratings, identifier history) are keyed by it.
+units: Every key states its unit and format. Rates are stored in the stated unit (percent), never as fractions, and enumerations use UPPER_SNAKE_CASE codes.
+checks: The catalog rejects missing required keys, keys that do not apply, unknown values and malformed identifiers before any price check runs.
+errors: Typical errors are a vendor sending 0.0425 for a 4.25% coupon, "Y" and "N" for booleans, a coupon rate on a zero coupon bond, and a missing maturity on a non-perpetual bond.
+consumers: Collection, check and publishing rules depend on Tier 1 keys. If those keys are wrong, instruments drop out of scope silently, which is worse than a failed check.
+PLATFORM-->
+
+<!--READING
+https://www.postgresql.org/docs/current/datatype-json.html | PostgreSQL: JSON types | JSONB storage, operators and GIN indexing
+https://spec.edmcouncil.org/fibo/ | EDM Council: FIBO viewer | look up the concept behind any key
+https://www.fpml.org/coding-scheme/business-center | FpML: business centre codes | the code list used for payment calendars
+https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei | GLEIF: introducing the LEI | the identifier used for issuer relationships
+https://www.anna-web.org/ | ANNA: Association of National Numbering Agencies | ISIN, CFI and FISN allocation
+m26-fixed-income-dictionary.html | Module 26: Fixed income attribute dictionary | the rules applied to the first asset class
+READING-->
+
+<!--TERMS
+jsonb | JSONB | PostgreSQL's binary JSON type, which stores a key-value object that can be indexed and queried by key.
+attribute-catalog | Attribute catalog | The list of allowed attribute keys with their type, format, allowed values, tier and applicability, used to validate every instrument's attributes.
+flattenability | Flattenability | Whether a concept can be stored as one value per instrument (FLAT, FLAT_ENUM) or must be a child table (REPEATING), a link (RELATIONSHIP) or excluded as market data (NOT_REFERENCE).
+controlled-vocabulary | Controlled vocabulary | A fixed list of allowed values for a key, such as the day-count conventions; values outside the list are rejected.
+attribute-tier | Attribute tier | How much the platform depends on a key: Tier 1 for every instrument, Tier 2 for common sub-types and conditional checks, Tier 3 for specialist terms.
+classification-dimension | Classification dimension | One independent way of classifying instruments, stored as its own key (coupon type, seniority, embedded options) instead of being folded into a single sub-type code.
+applicability-matrix | Applicability matrix | A table stating, for each key and sub-type, whether the key is required, optional, conditional or not applicable.
+slowly-changing-attribute | Slowly changing attribute | A reference value that changes occasionally but is not daily market data, such as amount outstanding, rating or lifecycle status.
+denormalisation | Denormalisation | Copying an attribute from a related record (such as the issuer's name) into another record so it can be searched without a join; the original stays the source of truth.
+fisn | Financial Instrument Short Name (FISN) | The ISO 18774 standard short name of an instrument, up to 35 characters, allocated by national numbering agencies with the ISIN.
+country-of-risk | Country of risk | The country whose conditions mainly drive an instrument's credit risk, usually the issuer's or guarantor's domicile; different from the country of issue or listing.
+TERMS-->

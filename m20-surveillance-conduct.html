@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade surveillance and conduct &middot; Market Data Tutorial</title>
+<meta name="description" content="Wash trades, spoofing, layering, front running, marking the close, benchmark manipulation and conflicts of interest; ASIC&#x27;s market integrity rules; and why surv">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-c">Part C: How the bank uses the data</a> <span>&rsaquo;</span> <span aria-current="page">Module 20</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m20-surveillance-conduct.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#why">20.1 What trade surveillance is for</a></li><li><a href="#abuses">20.2 Types of market abuse</a></li><li><a href="#rules">20.3 ASIC market integrity rules and the law</a></li><li><a href="#prices">20.4 Why accurate prices matter for surveillance</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li class="current"><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part C: How the bank uses the data &middot; Module 20</p><h1>Trade surveillance and conduct</h1><p class="meta only-full"><span>Estimated reading time: 8 min</span> <span>&middot; 1,575 words</span></p><p class="meta only-summary"><span>Estimated reading time: 1 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Trade surveillance monitors orders and trades for market abuse: wash trades, spoofing and layering, front running, marking the close, benchmark manipulation, insider trading and off-market trades. Australian law and ASIC's market integrity and benchmark rules apply, and the BBSW cases showed benchmark conduct is enforced.</p>
+<p>Many alerts compare a trade with a fair reference price at the moment it was done, so surveillance needs independent, precisely timestamped intraday data with bid and ask and staleness flags. Stale or trader-sourced references produce floods of false alerts or let real abuse go unnoticed.</p><h3>Key takeaways</h3><ul><li>Trade surveillance monitors orders and trades for manipulation, insider trading, misuse of client information and off-market pricing; participants must monitor and report suspicious activity to ASIC.</li><li>Key abuses: wash trades, spoofing and layering, front running, marking the close, benchmark manipulation, insider trading and off-market trades; conflicts of interest underlie many of them.</li><li>Australian law (Corporations Act) and ASIC's market integrity and benchmark rules apply; the BBSW cases show benchmark conduct is enforced.</li><li>Surveillance compares trades with fair reference prices at the trade time; it needs independent, timestamped intraday data with bid and ask and staleness flags.</li><li>Stale or trader-sourced references cause false alerts (alert fatigue) or missed abuse.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">Banks must watch their own trading for market abuse. Surveillance systems compare every order and trade against what the market looked like at that moment, which makes accurate, precisely timestamped market data a conduct control. Stale or wrong reference prices create floods of false alerts, or let real abuse go unnoticed.</p>
+
+<h2 id="why"><span class="secno">20.1</span> What trade surveillance is for</h2>
+<p><a class="gl" href="glossary.html#trade-surveillance" title="Monitoring orders and trades to detect market abuse and other misconduct.">Trade surveillance</a> is the monitoring of orders and trades to detect market manipulation, insider dealing, misuse of client information and other misconduct. Market participants in Australia must have arrangements to monitor their trading and to report suspicious activity to ASIC. Communications surveillance (email, chat, voice) is a related function; this module focuses on the trade side, which is where the market data platform contributes.</p>
+
+<h2 id="abuses"><span class="secno">20.2</span> Types of market abuse</h2>
+<table>
+<thead><tr><th>Behaviour</th><th>What it is</th><th>What surveillance compares</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#wash-trade" title="A trade with no real change in beneficial ownership, creating a false appearance of activity or price.">Wash trade</a></td><td>A trade with no real change in beneficial ownership (the same person or colluding parties on both sides), creating a false impression of activity or price</td><td>Matching buyer and seller identities; trades that net to zero; volume spikes without economic change</td></tr>
+<tr><td><a class="gl" href="glossary.html#spoofing" title="Placing orders without intending them to execute, to mislead others about supply or demand.">Spoofing</a></td><td>Placing orders with no intention of executing them, to mislead others about supply or demand, then cancelling once the price moves</td><td>Order placement and cancellation patterns against the order book and subsequent trades</td></tr>
+<tr><td><a class="gl" href="glossary.html#layering" title="Placing several non-genuine orders at different price levels on one side of the book to create false depth.">Layering</a></td><td>A form of spoofing with several orders at different price levels on one side, creating false depth, while trading on the other side</td><td>Order book depth over time by participant</td></tr>
+<tr><td><a class="gl" href="glossary.html#front-running" title="Trading ahead of a known client order to profit from its expected price impact.">Front running</a></td><td>Trading for the firm's (or a trader's own) account ahead of a known client order to profit from its price impact</td><td>Proprietary trades just before large client orders in the same or related instruments</td></tr>
+<tr><td>Marking the close (ramping)</td><td>Trading near the close to move the closing price, for example to improve the valuation of a position or a derivative payoff</td><td>Trades in the closing minutes or auction against the day's price path and the participant's positions</td></tr>
+<tr><td>Benchmark manipulation</td><td>Trading or submitting to move a benchmark fixing (LIBOR, FX fixes, BBSW) in the firm's favour</td><td>Activity in the fixing window against the firm's exposure to the fixing</td></tr>
+<tr><td>Insider trading</td><td>Trading on material non-public information</td><td>Trades before announcements; information barrier breaches</td></tr>
+<tr><td>Off-market trades</td><td>Trades at prices far from the market, which can transfer value between parties or hide losses</td><td>Trade price versus a fair reference price at the trade time</td></tr>
+</tbody></table>
+<p><a class="gl" href="glossary.html#conflict-of-interest" title="A situation where a firm&#x27;s or employee&#x27;s interests conflict with those of clients, managed through information barriers, policies and surveillance.">Conflicts of interest</a> underlie many of these: a bank acts for clients and for itself at the same time. Controls include information barriers between public and private sides, rules on pre-hedging client orders, best execution policies, and surveillance of the bank's own trading around client activity.</p>
+<div class="callout"><span class="callout-title">An Australian example: BBSW</span><p>Between 2016 and 2018 ASIC brought civil proceedings against the four major Australian banks over their trading in the bank bill market during the BBSW rate set window. In 2018 the Federal Court found that Westpac had engaged in unconscionable conduct on four occasions in 2010 by trading with the dominant purpose of influencing BBSW; the other proceedings were settled with admissions and penalties. These cases contributed to the move to ASX's transaction-based BBSW methodology and to ASIC's financial benchmark rules.</p></div>
+
+<h2 id="rules"><span class="secno">20.3</span> ASIC market integrity rules and the law</h2>
+<ul>
+<li>The Corporations Act prohibits market manipulation, false trading and market rigging, insider trading and misleading or deceptive conduct in relation to financial products.</li>
+<li>ASIC's <a class="gl" href="glossary.html#mir" title="ASIC rules setting obligations for participants in Australian securities and futures markets, including supervision and suspicious activity reporting.">market integrity rules</a> for securities markets and for futures markets set detailed obligations for market participants, including supervision and monitoring of trading and notifying ASIC of suspicious activity.</li>
+<li>ASIC's financial benchmark rules apply to significant benchmarks such as BBSW, covering administrators and contributors.</li>
+<li>Comparable regimes elsewhere: the EU Market Abuse Regulation (MAR, not to be confused with the Basel MAR chapters), US rules under the Securities Exchange Act and the Commodity Exchange Act (which specifically prohibits spoofing), and the UK's market abuse regime.</li>
+</ul>
+
+<h2 id="prices"><span class="secno">20.4</span> Why accurate prices matter for surveillance</h2>
+<p>Many surveillance alerts are comparisons between what a trader did and what the market was doing. Every comparison needs a fair reference price at the right moment.</p>
+<div class="example"><h4>An off-market trade alert</h4>
+<p>At 14:32 a trader sells A$20m of a semi-government bond to a counterparty at 99.10. The platform's intraday snapshot at 14:30 shows a mid of 99.62 with a bid-ask of 0.10. The bond's price value of a basis point is about 0.054 per 100.</p>
+<ol class="steps">
+<li>Deviation from mid = 99.62 &minus; 99.10 = <strong>0.52</strong> per 100.</li>
+<li>In yield terms: 0.52 / 0.054 &asymp; <strong>9.6 bp</strong>; in half-spreads: 0.52 / 0.05 = 10.4.</li>
+<li>Threshold (illustrative): alert if the deviation exceeds 3 half-spreads or 3 bp. <strong>Alert raised.</strong></li>
+<li>Investigation: did the market move between 14:30 and 14:32 (news, a large trade)? Is the counterparty related? Does the trade offset a loss elsewhere? Was it a client order at the client's limit price?</li>
+</ol>
+<p>Now suppose the reference was not the 14:30 snap but a stale 11:00 value, and the market had genuinely fallen 0.45 since then. The alert is false, and an analyst's time is wasted. If thousands of alerts are false, real ones get lost: alert fatigue is a real conduct risk. Conversely, if the reference price were the trader's own end-of-day mark, a mismarked position would never look off-market.</p></div>
+<p>Surveillance therefore needs from market data:</p>
+<ul>
+<li><strong>Timestamps precise enough to match trades</strong>, and intraday snapshots, not only end-of-day prices, for liquid products.</li>
+<li><strong>Independent sources</strong>: not the trader's own marks.</li>
+<li><strong>Bid and ask, not just mid</strong>, to judge whether a price was within the market at the time.</li>
+<li><strong>Staleness indicators</strong>, so that alerts against stale references are suppressed or downgraded.</li>
+<li><strong>History</strong> for investigations months or years later, consistent with what was known at the time.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Trade surveillance monitors orders and trades for manipulation, insider trading, misuse of client information and off-market pricing; participants must monitor and report suspicious activity to ASIC.</li><li>Key abuses: wash trades, spoofing and layering, front running, marking the close, benchmark manipulation, insider trading and off-market trades; conflicts of interest underlie many of them.</li><li>Australian law (Corporations Act) and ASIC's market integrity and benchmark rules apply; the BBSW cases show benchmark conduct is enforced.</li><li>Surveillance compares trades with fair reference prices at the trade time; it needs independent, timestamped intraday data with bid and ask and staleness flags.</li><li>Stale or trader-sourced references cause false alerts (alert fatigue) or missed abuse.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#alert-fatigue">Alert fatigue</a></li><li><a href="glossary.html#benchmark-manipulation">Benchmark manipulation</a></li><li><a href="glossary.html#best-execution">Best execution</a></li><li><a href="glossary.html#conflict-of-interest">Conflict of interest</a></li><li><a href="glossary.html#front-running">Front running</a></li><li><a href="glossary.html#information-barrier">Information barrier</a></li><li><a href="glossary.html#insider-trading">Insider trading</a></li><li><a href="glossary.html#layering">Layering</a></li><li><a href="glossary.html#market-abuse">Market abuse</a></li><li><a href="glossary.html#mir">Market integrity rules (ASIC)</a></li><li><a href="glossary.html#marking-the-close">Marking the close</a></li><li><a href="glossary.html#off-market-trade">Off-market trade</a></li><li><a href="glossary.html#spoofing">Spoofing</a></li><li><a href="glossary.html#trade-surveillance">Trade surveillance</a></li><li><a href="glossary.html#wash-trade">Wash trade</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>What is the difference between spoofing and layering?</p><details><summary>Show answer</summary><div class="answer">Both involve orders not intended to execute. Spoofing is the general practice of placing and cancelling such orders to mislead; layering is a form of it in which several orders are placed at different price levels on one side to create false depth, while the trader executes on the other side.</div></details></li>
+<li><p>A trade was done at 101.30 when the reference mid at the trade time was 100.90, half-spread 0.08. How many half-spreads off-market is it, and is it alertable at a 3 half-spread threshold?</p><details><summary>Show answer</summary><div class="answer">0.40 / 0.08 = 5 half-spreads; yes, it exceeds 3 and would raise an alert.</div></details></li>
+<li><p>Why should surveillance not use the trader's own marks as reference prices?</p><details><summary>Show answer</summary><div class="answer">The trader's marks are not independent; a trader hiding an off-market trade or mismarking a position could make the trades look consistent with their own marks.</div></details></li>
+<li><p>What is marking the close, and why does it matter for valuation?</p><details><summary>Show answer</summary><div class="answer">Trading near the close to move the closing price. Closing prices are used to value positions and settle derivatives, so manipulating them can overstate valuations or improve payoffs.</div></details></li>
+<li><p>What did the Federal Court find in ASIC's BBSW case against Westpac?</p><details><summary>Show answer</summary><div class="answer">In 2018 it found Westpac had engaged in unconscionable conduct on four occasions in 2010 by trading in the bank bill market with the dominant purpose of influencing BBSW.</div></details></li>
+<li><p>Name three market data features surveillance needs that an end-of-day valuation feed may not provide.</p><details><summary>Show answer</summary><div class="answer">Any three: intraday snapshots, precise timestamps, bid and ask (not only mid), staleness indicators, point-in-time history for investigations, independent (non-trader) sources.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Instrument and venue mappings for orders and trades, trading hours and auction times, benchmark fixing windows, related-instrument mappings (for front running across instruments).</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Intraday snapshots with timestamps, bid and ask, venue quotes, closing auction data, benchmark fixings.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Reference fair price at a trade's timestamp (interpolated between snaps), deviation in half-spreads and bp, staleness flags.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Instrument + timestamp (to the second or better for liquid products) + source + side.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Price per instrument convention; deviations in half-spreads, bp or %.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Snapshot freshness at alert time; reference not sourced from the trader being surveilled; timestamps and time zones consistent between trade data and market data.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Stale references (false alerts), trader marks as references (missed abuse), time zone or clock offsets, end-of-day prices used for intraday comparisons.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">Compliance and surveillance, conduct risk, legal (investigations, regulator requests). Poor reference data means either alert floods or missed misconduct, both conduct risks.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules" rel="noopener">ASIC: Market integrity rules</a> &mdash; obligations of market participants, including surveillance and suspicious activity reporting</li>
+<li><a href="https://www.asx.com.au/content/dam/asx/benchmarks/asx-bbsw-conventions.pdf" rel="noopener">ASX: BBSW conventions</a> &mdash; the transaction-based methodology adopted after the BBSW cases</li>
+<li><a href="https://www.esma.europa.eu/" rel="noopener">ESMA</a> &mdash; EU market abuse framework</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m19-other-consumers.html"><small>Previous</small>Module 19: Other consumers of market data</a><a class="next" href="m21-day-in-the-life.html"><small>Next</small>Module 21: A day in the life of the market data platform</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

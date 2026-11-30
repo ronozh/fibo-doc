@@ -1,0 +1,68 @@
+<!--SUMMARY
+The credit derivative keys beyond Tier 1: premium conventions, settlement type, quoting recovery rate, reference entity sector and obligation, standard terms, index factor and on-the-run flag, and the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds the premium leg conventions (day count, payment frequency, calendar, business-day rule), the settlement type, the quoting recovery rate used to convert spreads and upfronts, the reference entity's sector and reference obligation, the standard terms name, and for indices the factor, the on-the-run flag and the ISIN.
+Tier 3 holds the clearing house and the number of index constituents.
+Index constituents and credit events are child tables; the reference entity, reference obligation and index family record are relationships; spreads, upfronts, curves and auction prices are excluded.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>The credit derivative keys beyond Tier 1, in the same format as <a href="m34-credit-derivatives-dictionary.html#tier1">Module 34</a>, generated from the same dictionary file.</p></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+{{dict:crd:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+{{dict:crd:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:crd:matrix23}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:crd:repeating}}
+<h3 id="relationships">Relationships</h3>
+{{dict:crd:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:crd:excluded}}
+
+<!--TAKEAWAYS
+- Premium conventions (ACT_360, quarterly, standard calendars) and the quoting recovery rate are needed to convert between spread and upfront.
+- reference_entity_sector reuses the fixed income issuer sector values and is copied from the entity record.
+- index_factor changes only after a credit event, so it stays in the object and is versioned; is_on_the_run changes at each roll.
+- Index constituents and credit events are child tables; auction results are event data, not instrument terms.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why is the quoting recovery rate a reference key when recovery is uncertain?
+A: It is a fixed convention (for example 40% for senior), not a forecast; it is used only to convert between spread and upfront quotes.
+Q: Why does index_factor stay in the object while the fixed income pool factor goes in a dated table?
+A: The index factor changes only after an occasional credit event, which record versioning handles; a pool factor changes on a regular monthly schedule.
+Q: Where are the reference entities of an index series kept?
+A: In the index_constituents child table, one row per entity with its weight.
+Q: What does is_on_the_run = false mean for collection?
+A: The series is no longer the latest; it is still ACTIVE and priced, but collection and publishing may focus on the new series.
+Q: Is the final price of a credit event auction an attribute of the CDS?
+A: No. It is event data in the credit events table and market data, not a static term of the instrument.
+QUIZ-->
+
+<!--PLATFORM
+ref: 12 Tier 2 and 2 Tier 3 keys for premium conventions, recovery convention, entity sector and obligation, standard terms and index factor and roll status.
+mkt: Spreads, upfronts, index prices and auction results are market or event data.
+der: Hazard rates and survival probabilities are derived using the quoting recovery rate.
+key: Constituents by index instrument and entity; credit events by entity and event date.
+units: Recovery in percent; index factor in percent of original notional.
+checks: Spread-upfront consistency, index against intrinsic value from constituents, CDS-bond basis using the reference obligation.
+errors: Wrong recovery convention for subordinated names, factor not updated after a default, constituents of the wrong version.
+consumers: Credit valuation adjustment, market risk and credit event processing depend on these keys.
+PLATFORM-->
+
+<!--READING
+m34-credit-derivatives-dictionary.html | Module 34: Credit derivatives attribute dictionary | sub-types and Tier 1
+m12-credit-derivatives.html | Module 12: Credit derivatives | recovery, credit events and auctions
+https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents/CreditEvent | FIBO: credit event | the event behind the credit events table
+READING-->
+
+<!--TERMS
+quoting-recovery-rate | Quoting recovery rate | The fixed recovery assumption (such as 40%) used only to convert between CDS spread and upfront quotes.
+TERMS-->

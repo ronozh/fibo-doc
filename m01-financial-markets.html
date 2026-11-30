@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How financial markets work &middot; Market Data Tutorial</title>
+<meta name="description" content="Who trades with whom, where, and why. Primary and secondary markets, exchanges and OTC, brokers and market makers, CCPs and margin, and what liquidity really me">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-a">Part A: Foundations</a> <span>&rsaquo;</span> <span aria-current="page">Module 1</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m01-financial-markets.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#why-markets">1.1 Why financial markets exist</a></li><li><a href="#primary-secondary">1.2 Primary and secondary markets</a></li><li><a href="#exchange-otc">1.3 Exchange-traded versus over-the-counter</a></li><li><a href="#buy-sell-side">1.4 Buy side and sell side</a></li><li><a href="#brokers-market-makers">1.5 Brokers versus market makers</a></li><li><a href="#banks-vs-quant">1.6 Banks and proprietary trading firms</a></li><li><a href="#trade-lifecycle">1.7 The life of a trade</a></li><li><a href="#ccp">1.8 Clearing houses, collateral and margin</a></li><li><a href="#liquidity">1.9 What liquidity really means</a></li><li><a href="#who-produces-prices">1.10 Where the platform&#x27;s prices come from</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li class="current"><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part A: Foundations &middot; Module 1</p><h1>How financial markets work</h1><p class="meta only-full"><span>Estimated reading time: 20 min</span> <span>&middot; 3,981 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Financial markets connect savers with borrowers and move risk to those willing to carry it. Securities are created in the primary market and traded afterwards in the secondary market, either on exchanges (public order books and official settlement prices) or over the counter (fragmented dealer quotes, where the bank must decide which source to trust).</p>
+<p>Brokers act as agents; market makers act as principal, hold inventory and earn the bid-ask spread for carrying risk. Central counterparties stand between buyers and sellers and protect themselves with initial and variation margin, both driven by daily prices. Liquidity has several dimensions (spread, depth, immediacy, resilience, price impact), and illiquid instruments produce less reliable prices.</p><h3>Key takeaways</h3><ul><li>Markets connect savers with borrowers and move risk to those willing to hold it; the price they agree on is what the market data platform collects.</li><li>Primary markets create securities (the issuer gets the cash); secondary markets trade them afterwards. Most prices a market data platform collects are secondary-market prices.</li><li>Exchanges give public, standardised prices and an official settlement price. OTC markets are fragmented, so the bank must decide which source to trust.</li><li>Brokers act as agents and carry no price risk. Market makers act as principal, hold inventory and earn the bid-ask spread as payment for risk and immediacy.</li><li>CCPs stand between the two sides of a trade (novation) and protect themselves with initial and variation margin, both of which depend on daily market data.</li><li>Liquidity has several dimensions (spread, depth, immediacy, resilience, price impact) and changes over time. Illiquid instruments produce less reliable prices.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">Before you can check a price you need to know where prices come from. This module explains who trades, where they trade, how a trade travels from a handshake to settlement, and why the same bond can have a tight, reliable price one day and almost no price the next.</p>
+
+<div class="callout"><span class="callout-title">How to read this module</span>
+<p>Every module follows the same pattern: intuition first, then the formal definition, then a worked example, then what it means for the market data platform. The market data platform is the bank's system that collects vendor prices, checks them, manages exceptions and publishes "golden" prices to downstream systems. You will see this angle in purple "Market data angle" callouts like the one below, and in a fixed box at the end of each module.</p></div>
+
+<h2 id="why-markets"><span class="secno">1.1</span> Why financial markets exist</h2>
+<p>Financial markets connect people who have money with people who need it, and people who have risk with people willing to carry it. That is the whole idea. Everything else is detail about how those connections are made.</p>
+<ul>
+<li><strong>Funding.</strong> The Australian Government, a state government, a bank or a company needs cash today and promises to repay it later. A superannuation fund has cash today and wants a return. A bond connects them.</li>
+<li><strong>Risk transfer.</strong> A company that imports goods priced in US dollars (USD) is exposed to the Australian dollar (AUD) falling. A bank will take that risk off its hands with a forward or option, for a price.</li>
+<li><strong>Price discovery.</strong> When many buyers and sellers meet, the price they agree on summarises everyone's information. Those prices are what the market data platform collects.</li>
+<li><strong>Liquidity.</strong> Markets let investors change their minds. A bond you can sell tomorrow is worth more to you than one you must hold for ten years.</li>
+</ul>
+
+<h2 id="primary-secondary"><span class="secno">1.2</span> Primary and secondary markets</h2>
+<p>The <a class="gl" href="glossary.html#primary-market" title="The market in which a security is first created and sold, with the issuer receiving the proceeds (tender, syndication, initial public offering).">primary market</a> is where a security is created and sold for the first time. The issuer receives the cash. The <a class="gl" href="glossary.html#secondary-market" title="The market in which existing securities are traded between investors after issue. The issuer is not a party.">secondary market</a> is where that security is later bought and sold between investors. The issuer is not involved and receives nothing.</p>
+<table>
+<caption>Primary market examples in Australia</caption>
+<thead><tr><th>Issuer</th><th>How it issues</th><th>Who buys</th></tr></thead>
+<tbody>
+<tr><td>Australian Government</td><td>The <a class="gl" href="glossary.html#aofm" title="The Australian Government agency that issues and manages Commonwealth Government debt: Treasury Bonds, Treasury Indexed Bonds and Treasury Notes.">Australian Office of Financial Management (AOFM)</a> sells Treasury Bonds mostly by competitive tender, and new lines sometimes by syndication (a group of banks builds a book of orders).</td><td>Banks, fund managers, foreign central banks, super funds</td></tr>
+<tr><td>State governments</td><td>Each state's central borrowing authority (for example NSW Treasury Corporation, Treasury Corporation of Victoria, Queensland Treasury Corporation) issues "semi-government" bonds, usually by syndication or via a dealer panel.</td><td>Same broad investor base, plus the banks' liquidity portfolios</td></tr>
+<tr><td>Banks</td><td>Syndicated senior bonds, covered bonds, subordinated debt; short-term paper (bank bills and negotiable certificates of deposit) issued daily.</td><td>Fund managers, other banks, corporate treasurers</td></tr>
+<tr><td>Companies</td><td>Initial public offering (IPO) of shares on the Australian Securities Exchange (ASX); corporate bonds via syndication.</td><td>Institutional and retail investors</td></tr>
+</tbody></table>
+<p>A tender or bookbuild produces a single clearing price or yield on one day. After that, the secondary market takes over, and the security's price changes every day. The market data platform cares mostly about secondary-market prices, but the primary market matters too: a new bond has no price history, and its first price often comes from the issue terms.</p>
+
+<h2 id="exchange-otc"><span class="secno">1.3</span> Exchange-traded versus over-the-counter</h2>
+<p>There are two basic ways to trade.</p>
+<p>On an <a class="gl" href="glossary.html#exchange" title="A regulated venue where standardised contracts trade under published rules, usually through a central limit order book, with an official daily settlement or closing price.">exchange</a>, standardised contracts trade on a central venue with public rules. Buyers and sellers post orders into a <a class="gl" href="glossary.html#clob" title="A list of all resting buy and sell orders at each price on an exchange, matched by price then time priority.">central limit order book</a>. Anyone with access sees the best bid and offer and the last traded price. Examples are the ASX for shares and exchange-traded funds, ASX 24 for Australian interest rate and equity index futures, CME Group in the US and ICE Futures Europe in London.</p>
+<p><a class="gl" href="glossary.html#otc" title="Trading agreed directly between two parties (usually a client and a dealer) rather than on an exchange. Terms can be tailored; prices are fragmented.">Over-the-counter (OTC)</a> means the two parties agree the trade directly, usually with a dealer bank on one side. Terms can be tailored. Most bonds, almost all swaps, most foreign exchange (FX) and most credit derivatives trade OTC. OTC trading happens over several channels:</p>
+<ul>
+<li><strong>Voice</strong>: a client calls a bank's salesperson, or a bank calls an interdealer broker.</li>
+<li><strong>Request for quote (<a class="gl" href="glossary.html#rfq" title="A trading protocol where a client asks several dealers for a price at once and trades with the best response.">RFQ</a>) platforms</strong>: the client sends a request to several dealers at once on a platform such as Bloomberg, Tradeweb or Yieldbroker (which is widely used for Australian government bonds) and picks the best response.</li>
+<li><strong>Dealer streaming and single-dealer platforms</strong>: the bank streams executable prices, common in FX.</li>
+<li><strong>Interdealer venues</strong>: dealers trade with each other through brokers such as TP ICAP or BGC, by voice or electronically.</li>
+</ul>
+<table>
+<caption>What the difference means for market data</caption>
+<thead><tr><th></th><th>Exchange-traded</th><th>OTC</th></tr></thead>
+<tbody>
+<tr><td>Price visibility</td><td>Public order book, trades and an official settlement price every day</td><td>Prices are fragmented across dealers and platforms; many are indicative, not executable</td></tr>
+<tr><td>Contract terms</td><td>Standard, published by the exchange</td><td>Negotiated, recorded in the trade confirmation</td></tr>
+<tr><td>Counterparty risk</td><td>The clearing house stands in the middle</td><td>Bilateral unless the trade is cleared at a clearing house</td></tr>
+<tr><td>End-of-day price</td><td>The exchange settlement price is authoritative</td><td>The bank must decide which source to trust: this is the platform's core job</td></tr>
+</tbody></table>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>For exchange-traded instruments the hard part is identifier mapping and timing (which settlement price, which session). For OTC instruments the hard part is truth: there is no single official price, so the market data platform must compare sources, judge which quotes are real, and record why it chose one.</p></div>
+
+<h2 id="buy-sell-side"><span class="secno">1.4</span> Buy side and sell side</h2>
+<p>The <a class="gl" href="glossary.html#sell-side" title="Firms that provide market access, prices and liquidity, mainly bank dealers and brokers.">sell side</a> provides market access, prices and liquidity: investment banks and the markets divisions of commercial banks, often called dealers. The <a class="gl" href="glossary.html#buy-side" title="Investors and hedgers that use markets: super funds, fund managers, insurers, hedge funds, corporates, central banks.">buy side</a> uses those services to invest or hedge.</p>
+<ul>
+<li><strong>Buy side:</strong> superannuation funds, fund managers, insurers, hedge funds, central banks and sovereign wealth funds, corporate treasurers hedging their business, and governments managing debt.</li>
+<li><strong>Sell side:</strong> the institutional banking and markets businesses of the major Australian banks, global investment banks, and interdealer brokers who connect dealers to each other.</li>
+</ul>
+<p>A bank's markets business is sell side. Its banking-book treasury, which manages the bank's own balance sheet, behaves more like a buy-side investor. Both use the market data platform.</p>
+
+<h2 id="brokers-market-makers"><span class="secno">1.5</span> Brokers versus market makers</h2>
+<p>This distinction matters because it decides who carries risk, and therefore who needs accurate prices every day.</p>
+<p>A <a class="gl" href="glossary.html#broker" title="An agent that arranges trades for clients for a fee or commission without taking ownership of the security, so it carries no price risk from holding it.">broker</a> acts as an agent. It finds the other side of a trade for a client and charges a commission or fee. It does not own the security at any point, so it has no price risk from holding it. An equity broker executing a client order on the ASX, or an interdealer broker matching two banks in a swap, are examples.</p>
+<p>A <a class="gl" href="glossary.html#market-maker" title="A firm that quotes prices to buy and sell and trades as principal, holding inventory and earning the bid-ask spread in return for taking risk.">market maker</a> (or dealer) acts as principal. It buys from a client into its own book and later sells, hoping to earn the <a class="gl" href="glossary.html#bid-ask-spread" title="The difference between the price at which a dealer will buy (bid) and sell (ask or offer). A measure of trading cost and of liquidity.">bid-ask spread</a>. While it holds the position it carries <a class="gl" href="glossary.html#principal-risk" title="The risk of loss a firm carries when it trades for its own account and holds a position, as opposed to acting as agent.">principal risk</a>: if the price moves against it, it loses money.</p>
+<div class="example"><h4>A market maker's day in one bond</h4>
+<p>A dealer quotes a semi-government bond at a bid yield of 4.62% and an ask yield of 4.58%. The price falls when the yield rises (Module 3). For this bond each 1 bp of yield is worth about 0.054 per 100 face value, so the 4 bp spread is about 0.22 in price: a bid of 99.40 and an ask of 99.62.</p>
+<ol class="steps">
+<li>A super fund sells A$20 million face to the dealer at the bid, 99.40. The dealer pays A$19,880,000 (ignoring accrued interest). The dealer now holds <strong><a class="gl" href="glossary.html#inventory" title="The positions a market maker holds as a result of client trades, before they are sold or hedged.">inventory</a></strong> of A$20m.</li>
+<li>If an insurer buys the same A$20m at the ask, 99.62, an hour later, the dealer receives A$19,924,000.</li>
+<li>Gross profit = 19,924,000 &minus; 19,880,000 = <strong>A$44,000</strong>: the full spread of 0.22 per 100 on A$20m.</li>
+<li>Now suppose market yields rise 5 basis points (bp, hundredths of a percent) before the insurer arrives. The whole price scale falls by about 5 &times; 0.054 = 0.27. The new ask is 99.35, so even selling at the ask loses (99.40 &minus; 99.35) / 100 &times; A$20m = <strong>A$10,000</strong>. If the dealer must sell quickly to another dealer at the new bid (99.13), the loss is 0.27 / 100 &times; A$20m = <strong>A$54,000</strong>.</li>
+</ol>
+<p>The spread is payment for taking this risk and for being available. Dealers hedge, typically with bond futures or swaps, and the hedge is revalued every day using market data.</p></div>
+<p>Market makers provide <strong><a class="gl" href="glossary.html#liquidity" title="The ability to trade a meaningful size quickly at a price close to the current mid without moving it much. Measured by spread, depth, immediacy, resilience and price impact.">liquidity</a></strong>: they let clients trade immediately rather than wait for a natural buyer. Exchanges and regulators often formalise this:</p>
+<ul>
+<li><strong>Obligations.</strong> Exchanges run market maker schemes (the ASX has them for options, exchange-traded funds and some futures) where a firm commits to quote continuously within a maximum spread and minimum size for a given share of the trading day. The AOFM and state borrowing authorities rely on a panel of dealers to support primary issuance and secondary liquidity in government bonds.</li>
+<li><strong>Exemptions.</strong> Because market making requires going short and holding inventory, rules often carve it out. Examples: exemptions in short-selling rules for market makers; the market-making exemption in the US Volcker Rule, which bans proprietary trading by banks but allows inventory sized to reasonably expected client demand; and reduced fees or rebates for quoting.</li>
+</ul>
+<div class="bq"><p class="bq-q">If the dealer just matches buyers and sellers, why is it not a broker?</p><p>Because the buyer and seller rarely arrive at the same moment. The dealer buys first, holds the bond and sells later. In between it owns the risk. A broker never owns it. That is why dealers need to mark their inventory to market every night, and why banks are subject to market risk capital rules (Module 18) while pure agency brokers mostly are not.</p></div>
+
+<h2 id="banks-vs-quant"><span class="secno">1.6</span> Banks and proprietary trading firms</h2>
+<p>A new type of market maker has taken much of the exchange-traded market: <a class="gl" href="glossary.html#prop-trading-firm" title="A non-bank firm that trades only its own capital, typically as an electronic market maker in exchange-traded markets (for example Optiver, IMC, Jane Street, Citadel Securities).">proprietary trading firms</a> such as Optiver, IMC, Jane Street and Citadel Securities. Optiver and IMC both have large Sydney offices and are major liquidity providers on ASX equity options and futures.</p>
+<table>
+<thead><tr><th></th><th>Bank dealer</th><th>Proprietary trading firm</th></tr></thead>
+<tbody>
+<tr><td>Capital</td><td>Bank balance sheet, funded partly by deposits; heavily regulated (APRA in Australia)</td><td>Partners' and the firm's own capital; regulated as market participants, not as banks</td></tr>
+<tr><td>Clients</td><td>Corporates, institutions, governments; relationship-based OTC business</td><td>Usually no clients: they trade anonymously against the market</td></tr>
+<tr><td>Where they trade</td><td>OTC bonds, swaps, FX, credit, structured products, plus exchanges for hedging</td><td>Mostly exchange-traded and electronic markets: options, futures, ETFs, cash equities, increasingly electronic bonds and FX</td></tr>
+<tr><td>Holding period</td><td>Days to years; positions can be large and illiquid</td><td>Seconds to days; inventory is small relative to volume</td></tr>
+<tr><td>Edge</td><td>Client flow, balance sheet, ability to warehouse risk and structure products</td><td>Speed, pricing models, low cost, very high volume</td></tr>
+<tr><td>Market data</td><td>End-of-day golden prices matter for valuation, risk and capital; intraday for trading</td><td>Ultra-low-latency direct feeds; end-of-day is a by-product</td></tr>
+</tbody></table>
+<p>For the market data platform, the key point is that a bank holds positions that do not trade often. Its end-of-day valuation must be defensible to auditors and regulators, which is a different problem from reacting in microseconds.</p>
+
+<h2 id="trade-lifecycle"><span class="secno">1.7</span> The life of a trade</h2>
+<p>A trade passes through many systems after the handshake. Market data is needed at almost every step.</p>
+<figure class="figure">
+<svg viewBox="0 0 760 270" role="img" aria-label="Trade lifecycle from quote to maturity, with market data touch points">
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<g class="lbl">
+<rect class="box-a" x="10" y="30" width="105" height="56" rx="8"/><text x="62" y="54" text-anchor="middle" class="lbl-b">Pre-trade</text><text x="62" y="72" text-anchor="middle" class="lbl-s">quote / RFQ</text>
+<rect class="box-a" x="135" y="30" width="105" height="56" rx="8"/><text x="187" y="54" text-anchor="middle" class="lbl-b">Execution</text><text x="187" y="72" text-anchor="middle" class="lbl-s">price agreed</text>
+<rect class="box" x="260" y="30" width="105" height="56" rx="8"/><text x="312" y="54" text-anchor="middle" class="lbl-b">Capture</text><text x="312" y="72" text-anchor="middle" class="lbl-s">in trading system</text>
+<rect class="box" x="385" y="30" width="105" height="56" rx="8"/><text x="437" y="54" text-anchor="middle" class="lbl-b">Confirm</text><text x="437" y="72" text-anchor="middle" class="lbl-s">terms matched</text>
+<rect class="box" x="510" y="30" width="105" height="56" rx="8"/><text x="562" y="54" text-anchor="middle" class="lbl-b">Clear</text><text x="562" y="72" text-anchor="middle" class="lbl-s">CCP novation</text>
+<rect class="box" x="635" y="30" width="115" height="56" rx="8"/><text x="692" y="54" text-anchor="middle" class="lbl-b">Settle</text><text x="692" y="72" text-anchor="middle" class="lbl-s">cash vs security</text>
+<path class="arrow" d="M115 58 H133" marker-end="url(#ah1)"/><path class="arrow" d="M240 58 H258" marker-end="url(#ah1)"/><path class="arrow" d="M365 58 H383" marker-end="url(#ah1)"/><path class="arrow" d="M490 58 H508" marker-end="url(#ah1)"/><path class="arrow" d="M615 58 H633" marker-end="url(#ah1)"/>
+<rect class="box-v" x="135" y="150" width="490" height="56" rx="8"/><text x="380" y="173" text-anchor="middle" class="lbl-b">Every day until maturity: revalue, risk, margin, P&amp;L, capital</text><text x="380" y="192" text-anchor="middle" class="lbl-s">needs golden end-of-day prices, curves and surfaces</text>
+<path class="arrow dash" d="M312 86 V148" marker-end="url(#ah1)"/><path class="arrow dash" d="M562 86 V148" marker-end="url(#ah1)"/>
+<rect class="box-w" x="10" y="150" width="105" height="56" rx="8"/><text x="62" y="173" text-anchor="middle" class="lbl-b">Market data</text><text x="62" y="192" text-anchor="middle" class="lbl-s">live prices</text>
+<path class="arrow" d="M62 148 V88" marker-end="url(#ah1)"/>
+<rect class="box" x="645" y="150" width="105" height="56" rx="8"/><text x="697" y="173" text-anchor="middle" class="lbl-b">Lifecycle</text><text x="697" y="192" text-anchor="middle" class="lbl-s">resets, coupons</text>
+<path class="arrow" d="M625 178 H643" marker-end="url(#ah1)"/>
+<text x="380" y="240" text-anchor="middle" class="lbl-s muted">Resets (for example a floating coupon fixing to BBSW) also need market data: the fixing rate of the day.</text>
+</g></svg>
+<figcaption>The trade lifecycle. Market data is used live at the start, then every night for the life of the trade.</figcaption></figure>
+<ol>
+<li><strong>Pre-trade.</strong> The trader quotes from live prices and curves.</li>
+<li><strong>Execution.</strong> A price is agreed. The executed price is itself market data (a "real price observation", which matters for capital rules in Module 18).</li>
+<li><strong>Capture.</strong> The trade is booked in the trading and risk system. Banks typically use a vendor platform for trading, risk and processing (Murex, Calypso and FIS products are common examples).</li>
+<li><strong>Confirmation.</strong> Both sides agree the economic terms in writing. For OTC derivatives the legal framework is the <a class="gl" href="glossary.html#isda-master" title="The standard legal contract, published by the International Swaps and Derivatives Association (ISDA), that governs OTC derivatives between two parties.">ISDA Master Agreement</a>.</li>
+<li><strong>Clearing.</strong> If eligible, the trade is passed to a central counterparty (next section).</li>
+<li><strong>Settlement.</strong> Cash and securities change hands, on the agreed settlement date (Module 2).</li>
+<li><strong>Life of the trade.</strong> Every night until maturity the position is revalued, its risk measured, margin calculated and capital computed. All of these use the platform's golden prices.</li>
+</ol>
+<p>Banks split this work into the <a class="gl" href="glossary.html#front-office" title="Front office: traders and sales who take risk and deal with clients. Middle office: risk, product control and valuation control, independent of traders. Back office: confirmations, settlement and operations.">front office</a> (traders and sales), the middle office (risk, product control, valuation control) and the back office (operations and settlement). The market data platform usually sits in or serves the middle office, because its output must be independent of the traders whose positions it values.</p>
+
+<h2 id="ccp"><span class="secno">1.8</span> Clearing houses, collateral and margin</h2>
+<p>If you trade with someone who goes bankrupt before the trade finishes, you may lose the value of the trade. This is <a class="gl" href="glossary.html#counterparty-risk" title="The risk that the other party to a trade defaults before the trade&#x27;s cash flows are settled.">counterparty credit risk</a>. The 2008 crisis (for example the collapse of Lehman Brothers) showed how a web of bilateral OTC trades can spread one default across the system.</p>
+<p>A <a class="gl" href="glossary.html#ccp" title="A clearing house that becomes the buyer to every seller and the seller to every buyer, managing default risk with margin and a default fund. Examples: ASX Clear, LCH, CME Clearing.">central counterparty (CCP)</a> or clearing house removes most of this risk. After two parties agree a trade, the CCP replaces it with two trades: one between the CCP and each party. This step is called <a class="gl" href="glossary.html#novation" title="Replacing one contract with new ones; in clearing, replacing a bilateral trade with two trades against the CCP.">novation</a>. Each party now faces only the CCP.</p>
+<ul>
+<li>Australian CCPs: ASX Clear (shares and equity options) and ASX Clear (Futures) (futures and OTC interest rate derivatives).</li>
+<li>Global CCPs: LCH (whose SwapClear service clears most of the world's interest rate swaps, including large volumes of AUD swaps), CME Clearing, ICE Clear, Eurex Clearing.</li>
+<li>Regulators require clearing of standard OTC interest rate derivatives between large dealers. In Australia ASIC's derivative clearing rules apply to standard interest rate swaps in AUD and other major currencies.</li>
+</ul>
+<p>A CCP protects itself with <a class="gl" href="glossary.html#collateral" title="Cash or securities pledged to cover an exposure, returned when the exposure ends.">collateral</a>, called margin:</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#variation-margin" title="Collateral exchanged daily to settle the change in market value of a position, computed from end-of-day prices.">Variation margin (VM)</a></strong> settles the day's gain or loss. If your position lost A$2 million in value today, you pay A$2 million to the CCP, which passes it to the winners. VM is computed from the end-of-day valuation, so it depends directly on that day's prices.</li>
+<li><strong><a class="gl" href="glossary.html#initial-margin" title="Collateral posted up front to cover potential losses while a defaulter&#x27;s positions are closed out, sized from historical or stressed price moves.">Initial margin (IM)</a></strong> is a buffer posted up front to cover the loss the CCP might suffer while closing out a defaulter's positions, typically sized to a few days of adverse moves at high confidence. It is computed from historical price moves.</li>
+</ul>
+<p>For trades that stay bilateral, the two parties sign a <a class="gl" href="glossary.html#csa" title="The part of an ISDA Master Agreement that sets the rules for exchanging collateral on bilateral derivatives.">Credit Support Annex (CSA)</a> to the ISDA Master Agreement, which sets how they exchange collateral. Large banks must also exchange initial margin on uncleared derivatives; in Australia this is set by APRA's prudential standard CPS 226 (Margining and risk mitigation for non-centrally cleared derivatives).</p>
+<div class="example"><h4>Variation margin on a futures position</h4>
+<p>A bank is long 100 ASX 90-day bank bill futures. Yesterday's settlement price was 95.70; today's is 95.74. Each 0.01 move (one tick) is worth roughly A$24 per contract (the exact value varies with the level of rates; see Module 7).</p>
+<ol class="steps">
+<li>Price change = 95.74 &minus; 95.70 = 0.04, which is 4 ticks.</li>
+<li>Gain per contract &asymp; 4 &times; A$24 = A$96.</li>
+<li>Variation margin received &asymp; 100 &times; A$96 = <strong>A$9,600</strong>.</li>
+</ol>
+<p>Here the price comes from the exchange. For an OTC swap at LCH, the CCP values the swap with its own curves; the bank must reproduce that number with its own curves to check the margin call. Differences between the bank's curve and the CCP's curve show up as margin disputes or unexplained profit and loss.</p></div>
+
+<h2 id="liquidity"><span class="secno">1.9</span> What liquidity really means</h2>
+<p>"Liquid" is used loosely. Practitioners mean several separate things:</p>
+<table>
+<thead><tr><th>Dimension</th><th>Question it answers</th><th>How it is measured</th></tr></thead>
+<tbody>
+<tr><td>Tightness</td><td>How much does a round trip cost?</td><td>Bid-ask spread (for example 0.5 bp in yield on a 10-year government bond, several bp on a corporate bond)</td></tr>
+<tr><td><a class="gl" href="glossary.html#depth" title="The amount that can be traded at or near the best bid and offer.">Depth</a></td><td>How much can I trade at or near the best price?</td><td>Size available at each price level in the order book or dealer quotes</td></tr>
+<tr><td>Immediacy</td><td>How fast can I trade?</td><td>Time to execute; number of dealers willing to quote</td></tr>
+<tr><td>Resilience</td><td>How quickly does the price recover after a large trade?</td><td>Time for spreads and depth to recover</td></tr>
+<tr><td><a class="gl" href="glossary.html#price-impact" title="How far a trade moves the market price against the trader; the gap between average execution price and the pre-trade mid.">Price impact</a></td><td>How far does my own trade move the price?</td><td>Average execution price versus the mid before the trade</td></tr>
+</tbody></table>
+<div class="example"><h4>Selling into an order book</h4>
+<p>The best bids for a bond are: A$10m at 99.50, A$15m at 99.48 and A$25m at 99.45. The best offer is 99.52, so the mid is 99.51. You need to sell A$30m now.</p>
+<table class="calc"><thead><tr><th>Level</th><th class="num">Size sold</th><th class="num">Price</th><th class="num">Size &times; price</th></tr></thead><tbody>
+<tr><td>1</td><td class="num">10m</td><td class="num">99.50</td><td class="num">995.00m</td></tr>
+<tr><td>2</td><td class="num">15m</td><td class="num">99.48</td><td class="num">1,492.20m</td></tr>
+<tr><td>3</td><td class="num">5m</td><td class="num">99.45</td><td class="num">497.25m</td></tr>
+<tr class="total"><td>Total</td><td class="num">30m</td><td class="num">99.4817</td><td class="num">2,984.45m</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>Average price = 2,984.45 / 30 = 99.4817 per 100.</li>
+<li>Cost versus mid = 99.51 &minus; 99.4817 = 0.0283 per 100.</li>
+<li>In dollars: 0.0283 / 100 &times; A$30,000,000 = <strong>about A$8,500</strong>.</li>
+</ol>
+<p>Selling A$5m would have cost only 0.01 per 100 (A$500). Liquidity is not one number: it depends on size.</p></div>
+<p>Liquidity also changes over time. In March 2020, at the start of the COVID-19 crisis, even government bond markets became hard to trade for a few days and the RBA bought bonds to restore market functioning. When liquidity dries up, quotes become indicative, spreads widen, and vendors may keep publishing yesterday's price. That is exactly when the platform's checks must work hardest.</p>
+<div class="bq"><p class="bq-q">Why does liquidity matter to a data platform?</p><p>Because the reliability of a price depends on it. A price for a liquid instrument is backed by many real trades and executable quotes; a price for an illiquid one may be a model output or a stale copy. Liquidity drives the fair value hierarchy level (Module 16), the liquidity horizon and the modellability test in capital rules (Module 18), and the tolerance you set in data quality checks (Module 22).</p></div>
+
+<h2 id="who-produces-prices"><span class="secno">1.10</span> Where the platform's prices come from</h2>
+<p>Putting the pieces together, the prices the market data platform receives come from a handful of places:</p>
+<ul>
+<li><strong>Exchanges</strong>: official settlement prices, closing auction prices, last trades.</li>
+<li><strong>Dealer quotes</strong>: executable or indicative bids and offers from banks, often aggregated by a vendor.</li>
+<li><strong>Interdealer brokers</strong>: quotes and trades between dealers, sold as data products (important for swaps, FX options and credit default swaps).</li>
+<li><strong>Trade reporting</strong>: post-trade transparency regimes publish trades, for example TRACE for US corporate bonds.</li>
+<li><strong>Administered benchmarks</strong>: rates computed by an administrator from transactions, such as BBSW by ASX and the cash rate by the RBA (Module 7).</li>
+<li><strong>Evaluated prices</strong>: vendor model prices for instruments that do not trade (Module 3 and Module 4).</li>
+<li><strong>Internal sources</strong>: the bank's own traders' marks and its own executed trades.</li>
+</ul>
+<p>Module 4 turns this into a data model.</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Markets connect savers with borrowers and move risk to those willing to hold it; the price they agree on is what the market data platform collects.</li><li>Primary markets create securities (the issuer gets the cash); secondary markets trade them afterwards. Most prices a market data platform collects are secondary-market prices.</li><li>Exchanges give public, standardised prices and an official settlement price. OTC markets are fragmented, so the bank must decide which source to trust.</li><li>Brokers act as agents and carry no price risk. Market makers act as principal, hold inventory and earn the bid-ask spread as payment for risk and immediacy.</li><li>CCPs stand between the two sides of a trade (novation) and protect themselves with initial and variation margin, both of which depend on daily market data.</li><li>Liquidity has several dimensions (spread, depth, immediacy, resilience, price impact) and changes over time. Illiquid instruments produce less reliable prices.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#aofm">Australian Office of Financial Management (AOFM)</a></li><li><a href="glossary.html#apra">Australian Prudential Regulation Authority (APRA)</a></li><li><a href="glossary.html#asic">Australian Securities and Investments Commission (ASIC)</a></li><li><a href="glossary.html#asx">Australian Securities Exchange (ASX)</a></li><li><a href="glossary.html#bp">Basis point (bp)</a></li><li><a href="glossary.html#bid-ask-spread">Bid-ask spread</a></li><li><a href="glossary.html#broker">Broker</a></li><li><a href="glossary.html#buy-side">Buy side</a></li><li><a href="glossary.html#ccp">Central counterparty (CCP)</a></li><li><a href="glossary.html#clob">Central limit order book (CLOB)</a></li><li><a href="glossary.html#cme">CME Group (CME, CBOT, NYMEX, COMEX)</a></li><li><a href="glossary.html#collateral">Collateral</a></li><li><a href="glossary.html#counterparty-risk">Counterparty credit risk</a></li><li><a href="glossary.html#csa">Credit Support Annex (CSA)</a></li><li><a href="glossary.html#exchange">Exchange</a></li><li><a href="glossary.html#front-office">Front, middle and back office</a></li><li><a href="glossary.html#initial-margin">Initial margin (IM)</a></li><li><a href="glossary.html#ice">Intercontinental Exchange (ICE)</a></li><li><a href="glossary.html#idb">Interdealer broker (IDB)</a></li><li><a href="glossary.html#inventory">Inventory</a></li><li><a href="glossary.html#isda-master">ISDA Master Agreement</a></li><li><a href="glossary.html#lch">LCH</a></li><li><a href="glossary.html#liquidity">Liquidity</a></li><li><a href="glossary.html#market-data-platform">Market data platform</a></li><li><a href="glossary.html#depth">Market depth</a></li><li><a href="glossary.html#market-maker">Market maker (dealer)</a></li><li><a href="glossary.html#novation">Novation</a></li><li><a href="glossary.html#otc">Over-the-counter (OTC)</a></li><li><a href="glossary.html#price-impact">Price impact</a></li><li><a href="glossary.html#primary-market">Primary market</a></li><li><a href="glossary.html#principal-risk">Principal risk</a></li><li><a href="glossary.html#prop-trading-firm">Proprietary trading firm</a></li><li><a href="glossary.html#rfq">Request for quote (RFQ)</a></li><li><a href="glossary.html#rba">Reserve Bank of Australia (RBA)</a></li><li><a href="glossary.html#secondary-market">Secondary market</a></li><li><a href="glossary.html#sell-side">Sell side</a></li><li><a href="glossary.html#trading-system">Trading and risk management system</a></li><li><a href="glossary.html#variation-margin">Variation margin (VM)</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>An AOFM Treasury Bond tender raises A$1 billion. A week later a super fund sells A$50 million of that bond to a bank. Which trade is primary and which is secondary, and who receives the cash in each?</p><details><summary>Show answer</summary><div class="answer">The tender is primary: the Australian Government (via the AOFM) receives the cash. The super fund's sale is secondary: the super fund receives the cash from the bank; the government receives nothing.</div></details></li>
+<li><p>A dealer buys A$10m of a bond at 99.20 and sells it an hour later at 99.30. What is the gross profit, and what risk did the dealer carry for that hour?</p><details><summary>Show answer</summary><div class="answer">(99.30 &minus; 99.20) / 100 &times; A$10,000,000 = A$10,000. During the hour the dealer carried principal (market) risk: if yields had risen, the price would have fallen and the dealer could have lost money.</div></details></li>
+<li><p>What is novation and why does it reduce counterparty risk?</p><details><summary>Show answer</summary><div class="answer">Novation replaces a trade between A and B with two trades, A with the CCP and the CCP with B. Each party is exposed only to the CCP, which is highly capitalised and holds margin from every member, instead of to each other.</div></details></li>
+<li><p>Which type of margin depends directly on today's end-of-day price, and why?</p><details><summary>Show answer</summary><div class="answer">Variation margin. It transfers the day's change in the value of the position, so it is computed from today's settlement price or valuation versus yesterday's.</div></details></li>
+<li><p>Give two reasons why a price for an OTC corporate bond is harder for the market data platform to verify than a price for an ASX-listed share.</p><details><summary>Show answer</summary><div class="answer">Any two of: there is no central order book or official closing price; quotes are spread across dealers and platforms; many quotes are indicative rather than executable; the bond may not trade for days; the vendor price may be an evaluated (model) price rather than a trade.</div></details></li>
+<li><p>The best bids are A$5m at 100.10 and A$10m at 100.05. The offer is 100.14. You sell A$12m. What is your average price and the cost versus mid?</p><details><summary>Show answer</summary><div class="answer">Proceeds: 5 &times; 100.10 + 7 &times; 100.05 = 500.50 + 700.35 = 1,200.85, divided by 12 = 100.0708. Mid = (100.10 + 100.14) / 2 = 100.12. Cost = 100.12 &minus; 100.0708 = 0.0492 per 100, about A$5,900 on A$12m.</div></details></li>
+<li><p>How does a proprietary trading firm such as Optiver differ from a bank dealer in what it needs from end-of-day market data?</p><details><summary>Show answer</summary><div class="answer">A proprietary trading firm turns over small inventory very quickly in exchange-traded markets and needs ultra-low-latency live data; end-of-day data is mainly for its own accounting. A bank holds larger, longer and less liquid positions whose end-of-day valuations drive profit and loss, risk, margin and regulatory capital, and must be defensible to auditors and regulators.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Venue and market identifier code (MIC, ISO 10383), whether the instrument is exchange-traded or OTC, clearing eligibility and CCP, trading hours and session times, settlement cycle. These change rarely and belong in reference data.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Bids, offers, trades, sizes and exchange settlement prices, captured per source and per snapshot time.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Mid price, spread, a liquidity score (for example number of contributing dealers or quotes), price impact estimates.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Instrument + source + snapshot (for example "ASX settlement" or "Sydney 4:30 pm snap") + business date. The same instrument can have many valid prices; the grain must keep them apart.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Depends on the instrument (price per 100, yield, spread); always store the quote type and unit alongside the number.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Bid &le; ask; non-negative sizes; spread within a normal range for the instrument (wider spread = less reliable price); exchange price present after the official settlement time.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Indicative quotes treated as executable; prices from a closed or holiday market; yesterday's price republished when no one traded; bid and ask swapped.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">The trading system valuation, variation margin reconciliation with CCPs, risk and capital. A wrong settlement price produces a wrong margin call and an unexplained profit or loss.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" rel="noopener">RBA explainer: Bonds and the yield curve</a> &mdash; short introduction from the central bank</li>
+<li><a href="https://www.aofm.gov.au/securities/treasury-bonds" rel="noopener">AOFM: Treasury Bonds</a> &mdash; how Australian Government bonds are issued</li>
+<li><a href="https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules" rel="noopener">ASIC: Market integrity rules</a> &mdash; rules for participants in Australian markets</li>
+<li><a href="https://www.apra.gov.au/standards/cps-230" rel="noopener">APRA prudential standards (CPS 230 shown)</a> &mdash; the APRA standards index is reachable from this page</li>
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a> &mdash; publisher of the ISDA Master Agreement and derivatives definitions</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="index.html"><small>Previous</small>Overview and learning map</a><a class="next" href="m02-interest-rate-basics.html"><small>Next</small>Module 2: Interest rate basics</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

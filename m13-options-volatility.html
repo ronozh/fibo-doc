@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options and volatility &middot; Market Data Tutorial</title>
+<meta name="description" content="Option payoffs; historical and implied volatility; square-root-of-time scaling; Black-Scholes, Black-76 and Garman-Kohlhagen; replication; the Greeks; delta as ">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-b">Part B: Asset classes</a> <span>&rsaquo;</span> <span aria-current="page">Module 13</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m13-options-volatility.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#payoffs">13.1 Payoffs</a></li><li><a href="#hist-implied">13.2 Historical and implied volatility</a></li><li><a href="#sqrt-time">13.3 Square-root-of-time scaling</a></li><li><a href="#black-scholes">13.4 Black-Scholes, Black-76 and Garman-Kohlhagen</a></li><li><a href="#replication">13.5 Replication: why direction does not enter the price</a></li><li><a href="#greeks">13.6 The Greeks, and delta as a probability</a></li><li><a href="#smiles-surfaces">13.7 Smiles, skew and surfaces</a></li><li><a href="#swaption-cube">13.8 Swaption volatility cubes</a></li><li><a href="#arbitrage-checks">13.9 Arbitrage-free checks</a></li><li><a href="#quantlib">13.10 QuantLib: the open-source reference library</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li class="current"><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part B: Asset classes &middot; Module 13</p><h1>Options and volatility</h1><p class="meta only-full"><span>Estimated reading time: 16 min</span> <span>&middot; 3,071 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Options pay max(S − K, 0) or max(K − S, 0). Historical volatility is measured from past returns; implied volatility is backed out of option prices and is what markets quote because it is comparable and moves slowly. Volatility scales with the square root of time: 9.5% a year is about 0.6% a day.</p>
+<p>Black-Scholes, Black-76, Garman-Kohlhagen and Bachelier share one idea, and replication shows that only volatility, not expected direction, enters the price. The Greeks show which market data a position depends on, and delta approximates the probability of finishing in the money. Volatility surfaces and swaption cubes must pass call spread, butterfly and calendar arbitrage checks; QuantLib is the open-source reference library.</p><h3>Key takeaways</h3><ul><li>Options pay max(S &minus; K, 0) or max(K &minus; S, 0); value before expiry is intrinsic plus time value.</li><li>Historical volatility is measured from past returns; implied volatility is backed out of option prices and is what markets quote, because it is comparable and moves slowly.</li><li>Volatility scales with the square root of time because variances of independent returns add: 9.5% a year is about 0.6% a day and 1.9% over ten days.</li><li>Black-Scholes, Black-76 (forwards, caps, swaptions), Garman-Kohlhagen (FX) and Bachelier (normal) are variations of one idea; replication shows that expected direction does not enter the price, only volatility.</li><li>The Greeks (delta, gamma, vega, theta) tell you which market data a position depends on. Delta approximates the probability of finishing in the money.</li><li>Surfaces (smiles, skew, term structure, swaption cubes) must pass call spread, butterfly and calendar arbitrage checks. QuantLib is the open-source reference implementation.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">Options appear in every asset class: FX options, interest rate caps and swaptions, equity options, commodity options. The theory is the same everywhere, and it explains why the market data platform stores volatilities rather than option prices, and why a volatility surface needs checks that no other data needs. This module gives the intuition and just enough formula to read a pricing library.</p>
+
+<h2 id="payoffs"><span class="secno">13.1</span> Payoffs</h2>
+<p>An <a class="gl" href="glossary.html#option" title="A contract giving the holder the right, but not the obligation, to buy or sell an underlying at a fixed strike on or before an expiry date.">option</a> gives its holder the right, but not the obligation, to buy (a <a class="gl" href="glossary.html#call" title="An option to buy the underlying at the strike.">call</a>) or sell (a <a class="gl" href="glossary.html#put" title="An option to sell the underlying at the strike.">put</a>) an underlying asset at a fixed strike price <var>K</var>, on (European) or up to (American) the expiry date. The buyer pays a premium up front.</p>
+<div class="formula">Call payoff at expiry = max(<var>S</var><sub>T</sub> &minus; <var>K</var>, 0) &nbsp;&nbsp;&nbsp;&nbsp; Put payoff at expiry = max(<var>K</var> &minus; <var>S</var><sub>T</sub>, 0)</div>
+<ul>
+<li>An option is <a class="gl" href="glossary.html#moneyness" title="How far an option&#x27;s strike is from the current price: in the money (exercise would pay), at the money, or out of the money.">in the money (ITM)</a> if exercising now would pay (call: spot above strike), at the money (ATM) if spot is near the strike, out of the money (OTM) otherwise.</li>
+<li>The buyer's loss is limited to the premium; the seller's can be large. This asymmetry is the whole point: options sell protection against one direction while keeping the upside of the other.</li>
+<li>Value before expiry = intrinsic value (what exercise would pay now) + time value (the chance it becomes more valuable before expiry).</li>
+</ul>
+
+<h2 id="hist-implied"><span class="secno">13.2</span> Historical and implied volatility</h2>
+<p><a class="gl" href="glossary.html#volatility" title="The standard deviation of an asset&#x27;s returns, usually annualised. A measure of how much its price moves.">Volatility</a> measures how much a price moves, as the standard deviation of its returns, usually annualised. There are two kinds, and confusing them is a classic mistake.</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#historical-vol" title="Volatility measured from past price returns.">Historical (realised) volatility</a></strong> is measured from past prices. It is a statistic of data you already have.</li>
+<li><strong><a class="gl" href="glossary.html#implied-vol" title="The volatility that makes a pricing model reproduce an option&#x27;s market price; the market&#x27;s price for expected movement.">Implied volatility</a></strong> is the volatility that, put into an option pricing model, reproduces the option's market price. It is the market's price for future uncertainty, and it is what option markets quote.</li>
+</ul>
+<div class="example"><h4>Historical volatility from six closing prices</h4>
+<p>AUD/USD closes: 0.6500, 0.6530, 0.6505, 0.6542, 0.6520, 0.6551 (illustrative).</p>
+<ol class="steps">
+<li>Daily log returns ln(P<sub>t</sub> / P<sub>t&minus;1</sub>): +0.4605%, &minus;0.3836%, +0.5672%, &minus;0.3369%, +0.4743%.</li>
+<li>Sample standard deviation of these five returns: <strong>0.4736%</strong> per day.</li>
+<li>Annualise with the square root of 252 trading days: 0.4736% &times; 15.875 = <strong>7.52%</strong> a year.</li>
+</ol>
+<p>Five returns is far too few to trust; real estimates use 20 to 250 days, sometimes with more weight on recent days (an exponentially weighted moving average). The point is the method: returns, standard deviation, scale by &radic;time.</p></div>
+<div class="bq"><p class="bq-q">Why is volatility quoted instead of the option price?</p><p>The premium of an option depends on spot, strike, time, interest rates and volatility. Spot changes every second, so the premium changes every second even if nothing about the market's view of risk has changed. Implied volatility strips out everything mechanical and leaves the one thing the market is really pricing: expected movement. It is comparable across strikes, expiries and underlyings, and it moves slowly, so dealers can quote it, compare it and store it. Anyone can turn it back into a premium with a standard formula.</p></div>
+
+<h2 id="sqrt-time"><span class="secno">13.3</span> Square-root-of-time scaling</h2>
+<p>Volatility is quoted per year, but risk is needed over a day, ten days or a month. The conversion uses the square root of time.</p>
+<p><strong>Derivation.</strong> Suppose daily returns <var>r</var><sub>1</sub>, <var>r</var><sub>2</sub>, &hellip;, <var>r</var><sub><var>n</var></sub> are independent and each has variance &sigma;<sub>d</sub><sup>2</sup>. The return over <var>n</var> days is their sum (for log returns, exactly). The variance of a sum of independent variables is the sum of their variances:</p>
+<div class="formula">Var(<var>r</var><sub>1</sub> + &hellip; + <var>r</var><sub><var>n</var></sub>) = <var>n</var> &times; &sigma;<sub>d</sub><sup>2</sup> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &sigma;<sub><var>n</var></sub> = &sigma;<sub>d</sub> &times; &radic;<var>n</var></div>
+<p>Variance grows linearly with time, so standard deviation grows with its square root. Random moves partly cancel: some days up, some down.</p>
+<div class="example"><h4>Scaling 9.5% annual volatility</h4>
+<ol class="steps">
+<li>Daily: 9.5% / &radic;252 = 9.5% / 15.875 = <strong>0.598%</strong>. On AUD/USD at 0.6500, a one-standard-deviation daily move is 0.6500 &times; 0.598% &asymp; <strong>39 pips</strong>.</li>
+<li>Ten days: 0.598% &times; &radic;10 = <strong>1.89%</strong>. (Linear scaling would wrongly give 5.98%.)</li>
+<li>One month: 9.5% &times; &radic;(1/12) = <strong>2.74%</strong>.</li>
+<li>Going the other way, 0.60% daily volatility &times; &radic;252 = 9.52% a year.</li>
+</ol>
+<p>The rule assumes independent returns with constant variance. Real returns show volatility clustering and fat tails, so &radic;time is an approximation; regulators accepted it for scaling 1-day VaR to 10 days under Basel 2.5, and FRTB uses it to scale Expected Shortfall to liquidity horizons (Module 18).</p></div>
+<div class="widget" data-widget="sqrt-time"></div>
+
+<h2 id="black-scholes"><span class="secno">13.4</span> Black-Scholes, Black-76 and Garman-Kohlhagen</h2>
+<p>The <a class="gl" href="glossary.html#black-scholes" title="The 1973 option pricing model assuming lognormal prices with constant volatility; prices European options from spot, strike, time, rates and volatility.">Black-Scholes model</a> (1973) prices a European option assuming the underlying follows a random walk with constant volatility (lognormal prices), continuous trading and no transaction costs.</p>
+<div class="formula"><var>C</var> = <var>S</var> &times; N(<var>d</var><sub>1</sub>) &minus; <var>K</var> &times; e<sup>&minus;<var>rT</var></sup> &times; N(<var>d</var><sub>2</sub>)
+<br><var>d</var><sub>1</sub> = [ln(<var>S</var>/<var>K</var>) + (<var>r</var> + &frac12;&sigma;<sup>2</sup>)<var>T</var>] / (&sigma;&radic;<var>T</var>), &nbsp;&nbsp; <var>d</var><sub>2</sub> = <var>d</var><sub>1</sub> &minus; &sigma;&radic;<var>T</var>
+<span class="where">C = call value; S = spot; K = strike; r = interest rate; T = years to expiry; &sigma; = volatility; N = standard normal cumulative distribution function. Put value P = K e<sup>&minus;rT</sup> N(&minus;d2) &minus; S N(&minus;d1).</span></div>
+<p>Intuition, without the calculus:</p>
+<ul>
+<li>N(<var>d</var><sub>2</sub>) is the probability (under the pricing measure) that the option ends in the money. <var>K</var>e<sup>&minus;<var>rT</var></sup>N(<var>d</var><sub>2</sub>) is the present value of what you expect to pay the strike.</li>
+<li><var>S</var>N(<var>d</var><sub>1</sub>) is the present value of what you expect to receive, the asset, in the scenarios where you exercise.</li>
+<li>&sigma;&radic;<var>T</var>, the volatility over the option's life, is the key quantity: more of it means a wider range of outcomes, and since the downside is capped, a wider range always adds value.</li>
+</ul>
+<p>Two variants cover most of the bank's options:</p>
+<table>
+<thead><tr><th>Model</th><th>Underlying</th><th>Formula</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#black76" title="Black-Scholes applied to forward or futures prices; used for futures options, caps, floors and swaptions.">Black-76</a></td><td>A forward or futures price <var>F</var></td><td><var>C</var> = e<sup>&minus;<var>rT</var></sup> [<var>F</var>N(<var>d</var><sub>1</sub>) &minus; <var>K</var>N(<var>d</var><sub>2</sub>)], with <var>F</var> in place of <var>S</var> and no drift in <var>d</var><sub>1</sub></td><td>Futures options, caps and floors (on forward rates), swaptions (on forward swap rates), commodity options</td></tr>
+<tr><td>Garman-Kohlhagen</td><td>FX spot with two interest rates</td><td><var>C</var> = <var>S</var>e<sup>&minus;<var>r</var><sub>f</sub><var>T</var></sup>N(<var>d</var><sub>1</sub>) &minus; <var>K</var>e<sup>&minus;<var>r</var><sub>d</sub><var>T</var></sup>N(<var>d</var><sub>2</sub>)</td><td>FX options (Module 9)</td></tr>
+</tbody></table>
+<p>For rates near zero or negative, markets use the <a class="gl" href="glossary.html#bachelier" title="An option model in which the underlying moves by normally distributed absolute amounts, allowing negative values; volatility quoted in bp.">Bachelier (normal) model</a>, in which the rate moves by absolute amounts and volatility is quoted in basis points. The AUD/USD example of Module 9 (premium 121.9 pips at 9.5% volatility) is Garman-Kohlhagen; use the widget to explore it.</p>
+<div class="widget" data-widget="option-premium"></div>
+
+<h2 id="replication"><span class="secno">13.5</span> Replication: why direction does not enter the price</h2>
+<p>The most surprising result in option pricing is that the price does not depend on whether the market is expected to go up or down. The reason is <a class="gl" href="glossary.html#replication" title="Constructing a portfolio of the underlying and cash that reproduces an option&#x27;s payoff; its cost is the option&#x27;s price.">replication</a>: an option's payoff can be copied by trading the underlying and borrowing, and the cost of that copy is the price.</p>
+<div class="example"><h4>A one-step replication</h4>
+<p>A share is at 100. Tomorrow it will be either 110 or 90. A call with strike 100 pays 10 or 0. Interest is zero for simplicity.</p>
+<ol class="steps">
+<li>Buy &Delta; shares and borrow <var>B</var> so that the portfolio pays the same as the call in both states: 110&Delta; &minus; <var>B</var> = 10 and 90&Delta; &minus; <var>B</var> = 0.</li>
+<li>Subtract: 20&Delta; = 10, so &Delta; = <strong>0.5</strong> shares. Then <var>B</var> = 90 &times; 0.5 = <strong>45</strong>.</li>
+<li>Cost today: 0.5 &times; 100 &minus; 45 = <strong>5</strong>. That is the call's price.</li>
+<li>Notice what is missing: the probability of the up move. Whether it is 90% or 10%, the portfolio pays exactly what the call pays, so the call must cost 5, or there is a riskless profit.</li>
+</ol>
+<p>What does matter is how far apart the two outcomes are (110 versus 90), which is volatility. Widen them to 120 and 80 and the call is worth 10. Black-Scholes is this argument with infinitely many tiny steps.</p></div>
+<p>This is why dealers think of option prices as the cost of hedging, and why volatility is the only market view embedded in the price.</p>
+
+<h2 id="greeks"><span class="secno">13.6</span> The Greeks, and delta as a probability</h2>
+<p>The <a class="gl" href="glossary.html#greeks" title="Sensitivities of an option&#x27;s value to its inputs: delta, gamma, vega, theta, rho.">Greeks</a> measure how an option's value changes when one input changes. They are how option positions are risk-managed, and they tell you which market data each position depends on.</p>
+<table>
+<thead><tr><th>Greek</th><th>Sensitivity to</th><th>ATM AUD/USD call, A$10m, 3 months, 9.5% (illustrative)</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#delta" title="The rate of change of an option&#x27;s value with the underlying price; the hedge ratio. Also used to quote FX and equity option strikes.">Delta</a> (&Delta;)</td><td>Spot (first order)</td><td>0.504: behaves like being long A$5.04m of AUD</td></tr>
+<tr><td><a class="gl" href="glossary.html#gamma" title="The rate of change of delta with the underlying price; the curvature of the option&#x27;s value.">Gamma</a> (&Gamma;)</td><td>How delta changes with spot</td><td>A 1 big figure (0.01) rise in spot raises delta by about 0.128</td></tr>
+<tr><td><a class="gl" href="glossary.html#vega" title="The change in an option&#x27;s value for a one-point change in implied volatility.">Vega</a></td><td>Implied volatility</td><td>About US$12,830 per 1 vol point</td></tr>
+<tr><td><a class="gl" href="glossary.html#theta" title="The change in an option&#x27;s value as one day passes, all else equal; usually negative for bought options.">Theta</a> (&Theta;)</td><td>Time passing</td><td>About &minus;US$670 per day</td></tr>
+<tr><td>Rho</td><td>Interest rates</td><td>Small for short options</td></tr>
+</tbody></table>
+<p>Long options have positive gamma and vega and negative theta: the holder pays time decay in exchange for benefiting from movement. Market makers who sell options are short gamma: they lose when the market moves a lot, and earn theta when it does not.</p>
+<p><strong>Delta as an approximate probability.</strong> A call's forward delta is N(<var>d</var><sub>1</sub>); the probability of finishing in the money is N(<var>d</var><sub>2</sub>), which is a little smaller. For short-dated options with modest volatility the two are close, so traders read a 25-delta call as "roughly a 25% chance of ending in the money". For the 3-month 25-delta AUD call in Module 9, N(<var>d</var><sub>2</sub>) = 23.8%. That is why delta is a natural way to describe how far out of the money an option is, and why FX and equity markets quote smiles by delta. Converting a quoted delta back to a strike (inverting N(<var>d</var><sub>1</sub>) for the strike) is shown step by step in Module 9.</p>
+
+<h2 id="smiles-surfaces"><span class="secno">13.7</span> Smiles, skew and surfaces</h2>
+<p>If Black-Scholes were exactly right, all options on the same underlying and expiry would imply the same volatility. They do not:</p>
+<ul>
+<li><strong>Smile</strong>: out-of-the-money options on both sides imply higher volatility than at-the-money. Real returns have fatter tails than the normal distribution assumes.</li>
+<li><strong>Skew</strong>: one side is dearer. Equity indices and AUD/USD have downside skew; safe-haven currencies the opposite.</li>
+<li><strong>Term structure</strong>: implied volatility also varies by expiry, often rising or falling towards a long-run level, with bumps around known events (elections, central bank meetings, earnings).</li>
+</ul>
+<p>A volatility surface stores implied volatility by expiry and by strike (or delta, or moneyness). Practitioners fit models to the surface so it can be interpolated smoothly and without arbitrage: SVI parameterisations for equities, <a class="gl" href="glossary.html#sabr" title="A stochastic volatility model (stochastic alpha, beta, rho) widely used to interpolate and extrapolate interest rate option smiles.">SABR</a> for rates, smile models built from ATM, RR and BF for FX.</p>
+<div class="widget" data-widget="vol-smile"></div>
+<p>How a surface moves when spot moves is itself a modelling choice. "Sticky strike" assumes each strike keeps its volatility; "sticky delta" assumes the smile moves with spot. The choice changes delta, and therefore hedges and VaR.</p>
+
+<h2 id="swaption-cube"><span class="secno">13.8</span> Swaption volatility cubes</h2>
+<p>Swaption volatility needs three dimensions: option expiry (1 month to 30 years), underlying swap tenor (1 to 30 years), and strike. The ATM volatilities form the <a class="gl" href="glossary.html#vol-cube" title="ATM swaption volatilities by expiry and underlying tenor (matrix), extended by strike (cube).">swaption matrix</a> (expiry by tenor); adding strike offsets (for example ATM &plusmn;25, 50, 100, 200 bp) gives the cube. A typical cube has hundreds to thousands of points, but only some are quoted by brokers on a given day; the rest are interpolated or fitted, often with a SABR model per expiry-tenor pair.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Store what was observed (broker quotes on the matrix and the strike offsets quoted) separately from what was fitted (the full cube and SABR parameters), and record which is which. Observed points can be checked against sources; fitted points need model-level checks (fit error, arbitrage, smoothness). This distinction also feeds the FRTB modellability assessment (Module 18).</p></div>
+
+<h2 id="arbitrage-checks"><span class="secno">13.9</span> Arbitrage-free checks</h2>
+<p>A volatility surface is not just a table of numbers: it must correspond to option prices that cannot be combined into a riskless profit. Three checks catch most bad surfaces.</p>
+<table>
+<thead><tr><th>Check</th><th>Condition</th><th>What a violation means</th></tr></thead>
+<tbody>
+<tr><td>Call spread (monotonicity)</td><td>Call prices fall as strike rises, by no more than the discounted strike difference</td><td>Buying the cheaper low-strike call and selling the dearer high-strike call would earn money with no risk</td></tr>
+<tr><td><a class="gl" href="glossary.html#butterfly-arbitrage" title="A violation of convexity of option prices in strike, equivalent to a negative implied probability density.">Butterfly</a> (convexity)</td><td>Call prices are convex in strike: C(K&minus;h) &minus; 2C(K) + C(K+h) &ge; 0. Equivalently the implied probability density is never negative</td><td>A butterfly spread (long one low, short two middle, long one high strike) would cost less than zero but never pay less than zero</td></tr>
+<tr><td><a class="gl" href="glossary.html#calendar-arbitrage" title="A violation in which total implied variance decreases with expiry, making a longer option cheaper than a shorter one.">Calendar</a></td><td>Total implied variance &sigma;<sup>2</sup>T does not decrease with expiry at the same (forward) moneyness</td><td>A longer option would be cheaper than a shorter one on the same terms</td></tr>
+</tbody></table>
+<div class="example"><h4>A calendar arbitrage</h4>
+<p>A surface shows 1-month ATM volatility of 12% and 2-month ATM volatility of 8%.</p>
+<ol class="steps">
+<li>Total variance at 1 month: 0.12<sup>2</sup> &times; 1/12 = 0.001200.</li>
+<li>Total variance at 2 months: 0.08<sup>2</sup> &times; 2/12 = 0.001067.</li>
+<li>Variance falls with time, which is impossible without arbitrage: the 2-month option is worth less than the 1-month one. Either the 2-month quote is stale or wrong, or the 1-month includes a one-off event and the 2-month has not been updated. Flag it.</li>
+</ol></div>
+<p>Put-call parity (C &minus; P = discounted forward minus discounted strike) is a further check when both call and put prices are supplied. The vol smile widget above runs the butterfly check every time you move a slider, flags settings where the implied density turns negative or the quoted wings cross, and its density tab shows the implied distribution of AUD/USD at expiry.</p>
+
+<h2 id="quantlib"><span class="secno">13.10</span> QuantLib: the open-source reference library</h2>
+<p><a class="gl" href="glossary.html#quantlib" title="A free, open-source C++ library for quantitative finance with Python bindings, implementing conventions, curves and pricing models.">QuantLib</a> is a free, open-source C++ library for quantitative finance, with Python bindings. It implements day counts, calendars, curve bootstrapping, interpolation, Black-Scholes, Garman-Kohlhagen, Black-76, Bachelier, SABR, CDS pricing and much more. For a market data platform team it is the easiest way to reproduce a vendor's or a downstream system's derived numbers independently, for testing and for checks.</p>
+<pre><code>import QuantLib as ql
+
+today = ql.Date(27, ql.November, 2026)
+ql.Settings.instance().evaluationDate = today
+dc = ql.Actual365Fixed()
+
+spot = ql.QuoteHandle(ql.SimpleQuote(0.6500))                       # AUD/USD
+usd = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.043, dc))  # domestic (quote ccy)
+aud = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.041, dc))  # foreign (base ccy)
+vol = ql.BlackVolTermStructureHandle(
+    ql.BlackConstantVol(today, ql.NullCalendar(), 0.095, dc))
+
+process = ql.GarmanKohlagenProcess(spot, aud, usd, vol)
+expiry = today + ql.Period(91, ql.Days)
+option = ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call, 0.6503),
+                          ql.EuropeanExercise(expiry))
+option.setPricingEngine(ql.AnalyticEuropeanEngine(process))
+
+print(f"premium {option.NPV() * 1e4:.1f} USD pips, delta {option.delta():.3f}")
+# premium 121.9 USD pips, delta 0.505</code></pre>
+<p>(Tested with QuantLib 1.44. Note the spelling "Kohlagen" in the class name.)</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Options pay max(S &minus; K, 0) or max(K &minus; S, 0); value before expiry is intrinsic plus time value.</li><li>Historical volatility is measured from past returns; implied volatility is backed out of option prices and is what markets quote, because it is comparable and moves slowly.</li><li>Volatility scales with the square root of time because variances of independent returns add: 9.5% a year is about 0.6% a day and 1.9% over ten days.</li><li>Black-Scholes, Black-76 (forwards, caps, swaptions), Garman-Kohlhagen (FX) and Bachelier (normal) are variations of one idea; replication shows that expected direction does not enter the price, only volatility.</li><li>The Greeks (delta, gamma, vega, theta) tell you which market data a position depends on. Delta approximates the probability of finishing in the money.</li><li>Surfaces (smiles, skew, term structure, swaption cubes) must pass call spread, butterfly and calendar arbitrage checks. QuantLib is the open-source reference implementation.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#bachelier">Bachelier (normal) model</a></li><li><a href="glossary.html#black76">Black-76 model</a></li><li><a href="glossary.html#black-scholes">Black-Scholes model</a></li><li><a href="glossary.html#butterfly-arbitrage">Butterfly arbitrage</a></li><li><a href="glossary.html#calendar-arbitrage">Calendar arbitrage</a></li><li><a href="glossary.html#call">Call option</a></li><li><a href="glossary.html#ewma">Exponentially weighted moving average (EWMA)</a></li><li><a href="glossary.html#gamma">Gamma</a></li><li><a href="glossary.html#greeks">Greeks</a></li><li><a href="glossary.html#historical-vol">Historical (realised) volatility</a></li><li><a href="glossary.html#implied-density">Implied probability density</a></li><li><a href="glossary.html#implied-vol">Implied volatility</a></li><li><a href="glossary.html#intrinsic-value">Intrinsic and time value</a></li><li><a href="glossary.html#moneyness">Moneyness (ITM, ATM, OTM)</a></li><li><a href="glossary.html#option">Option</a></li><li><a href="glossary.html#put">Put option</a></li><li><a href="glossary.html#put-call-parity">Put-call parity</a></li><li><a href="glossary.html#quantlib">QuantLib</a></li><li><a href="glossary.html#replication">Replication</a></li><li><a href="glossary.html#sabr">SABR model</a></li><li><a href="glossary.html#sqrt-time-rule">Square-root-of-time rule</a></li><li><a href="glossary.html#sticky-strike-delta">Sticky strike and sticky delta</a></li><li><a href="glossary.html#svi">SVI</a></li><li><a href="glossary.html#vol-cube">Swaption matrix and cube</a></li><li><a href="glossary.html#theta">Theta</a></li><li><a href="glossary.html#vega">Vega</a></li><li><a href="glossary.html#volatility">Volatility</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>A call has strike 0.6600 and spot is 0.6550 at expiry. What does it pay? What does a put with the same strike pay?</p><details><summary>Show answer</summary><div class="answer">The call pays max(0.6550 &minus; 0.6600, 0) = 0. The put pays max(0.6600 &minus; 0.6550, 0) = 0.0050 per unit of base currency (50 pips).</div></details></li>
+<li><p>A share's daily volatility is 1.5%. What is its approximate annual volatility, and its 10-day volatility?</p><details><summary>Show answer</summary><div class="answer">Annual: 1.5% &times; &radic;252 &asymp; 23.8%. Ten-day: 1.5% &times; &radic;10 &asymp; 4.74%.</div></details></li>
+<li><p>In the one-step replication, the share can go to 120 or 80 from 100, strike 100, zero rates. What is the call price?</p><details><summary>Show answer</summary><div class="answer">&Delta; = (20 &minus; 0) / (120 &minus; 80) = 0.5; B = 0.5 &times; 80 = 40; price = 0.5 &times; 100 &minus; 40 = 10.</div></details></li>
+<li><p>Why does the probability of the share rising not appear in the option price?</p><details><summary>Show answer</summary><div class="answer">Because the option can be replicated by a portfolio of the share and borrowing that pays exactly the same in every outcome; its cost is the option's price regardless of probabilities. Only the range of outcomes (volatility) matters.</div></details></li>
+<li><p>Which Greeks would you check to see whether a desk is exposed to an error in today's volatility surface, and which to an error in spot?</p><details><summary>Show answer</summary><div class="answer">Vega for the volatility surface (vega bucketed by expiry and strike shows exactly which points matter). Delta (and gamma for larger moves) for spot.</div></details></li>
+<li><p>3-month vol is 10% and 6-month vol is 6%. Is there a calendar arbitrage?</p><details><summary>Show answer</summary><div class="answer">Yes. Total variance: 0.10<sup>2</sup> &times; 0.25 = 0.0025 at 3 months; 0.06<sup>2</sup> &times; 0.5 = 0.0018 at 6 months. Variance decreases with time, which is not allowed.</div></details></li>
+<li><p>What does a negative implied probability density on a smile indicate, and which check detects it?</p><details><summary>Show answer</summary><div class="answer">Butterfly arbitrage: call prices are not convex in strike at that point. The butterfly (convexity) check detects it.</div></details></li>
+<li><p>Why might a 25-delta call have roughly a 24% chance of finishing in the money rather than exactly 25%?</p><details><summary>Show answer</summary><div class="answer">Delta is N(d1), while the probability of exercise is N(d2) = N(d1 &minus; &sigma;&radic;T), which is slightly smaller. The gap grows with volatility and time.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Option conventions per market: model (Black, Bachelier, Garman-Kohlhagen), volatility type (lognormal % or normal bp), strike representation (absolute, delta, moneyness, ATM offset), ATM definition, exercise style, expiry cut-off, settlement.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Implied volatilities (or prices) per underlying, expiry and strike; broker quotes for ATM, RR and BF; swaption matrix and strike offsets; exchange option settlement prices.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Fitted surfaces and cubes, model parameters (SABR, SVI), interpolated points, implied densities, historical volatilities and correlations, Greeks.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Surface point: surface ID (underlying + vol type) + expiry + strike or delta label (+ underlying tenor for swaptions) + snap + date. Flag observed versus fitted.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Vol in % per annum (lognormal) or bp per annum (normal); expiries as tenors or dates; strikes in the underlying's unit or as delta.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Day-on-day change in vol points (for example over 2 vol points for a liquid ATM point needs review; wider for wings and short expiries around events); positivity; call spread, butterfly and calendar arbitrage; smoothness across strikes and expiries; consistency with any volatility index; stale points (unchanged while ATM moved).</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Normal and lognormal vols mixed; delta convention or sign conventions misread; stale wings; strikes stored as deltas or the reverse; fitted points presented as observed; expiries mis-mapped to dates.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">The trading system (all option valuations), the quant platform (surface fitting and calibration), market risk (vega and vol risk factors in VaR), FRTB vega and curvature charges and RFET for vol risk factors, product control (model reserves). An arbitrageable surface can produce negative option values or wildly wrong Greeks.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.quantlib.org/" rel="noopener">QuantLib</a> &mdash; the open-source library home page</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib documentation</a> &mdash; reference manual and Python resources</li>
+<li><a href="https://www.cboe.com/tradable_products/vix/" rel="noopener">Cboe: VIX</a> &mdash; how an implied volatility index is computed from option prices</li>
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">Basel Framework: MAR</a> &mdash; how vega and curvature risk are capitalised</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m12-credit-derivatives.html"><small>Previous</small>Module 12: Credit derivatives</a><a class="next" href="m14-od-tbc.html"><small>Next</small>Module 14: OD (to be confirmed)</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/widgets.js"></script>
+</body>
+</html>

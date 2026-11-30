@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固定收益 &middot; 市场数据教程</title>
+<meta name="description" content="政府债券、州政府债券、SSA、银行债券和公司债；以 BBSW 和复利隔夜利率为基准的浮息债；久期、凸性、信用利差和流动性；以及为什么债券参考数据最难。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 5</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m05-fixed-income.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#what">5.1 什么是债券，谁在使用债券</a></li><li><a href="#sub-classes">5.2 主要子类别</a></li><li><a href="#duration">5.3 价格敏感度：久期、DV01 与凸性</a></li><li><a href="#frn">5.4 浮息债</a></li><li><a href="#credit-spreads">5.5 信用利差</a></li><li><a href="#liquidity">5.6 流动性、增发、回购与新券</a></li><li><a href="#quoting-pricing">5.7 债券如何报价、价格如何形成</a></li><li><a href="#why-reference-data-hard">5.8 为什么固定收益参考数据最复杂</a></li><li><a href="#typical-errors">5.9 每天变化的内容与常见错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li class="current"><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 5</p><h1>固定收益</h1><p class="meta only-full"><span>预计阅读时间：21 分钟</span> <span>&middot; 7,528 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>债券涵盖政府和州政府债务，以及超主权机构、银行（担保债券、优先级、二级资本、AT1）和企业发行的债券；受偿顺序和抵押品决定信用利差。久期衡量利率敏感度（3 年期 5% 债券的修正久期为 2.72，每 100 万澳元每个基点约 272 澳元），凸性衡量其不对称性。</p>
+<p>浮息债按 BBSW 或复利隔夜利率重置，因此利率风险很小；但其利差固定，所以保留全部信用利差风险：示例浮息债遭遇 100 个基点的利率冲击只损失 0.13，而利差扩大 50 个基点约损失 1.37。增发、回购、赎回和重置会随时间改变债券条款，这就是固定收益参考数据最复杂、并导致大多数债券定价错误的原因。</p><h3>要点总结</h3><ul><li>债券涵盖联邦和州政府债务，以及 SSA、银行（担保债券、优先级、二级资本、AT1）和企业债券。受偿顺序和抵押品决定信用利差。</li><li>固定票息债券价格随收益率变动：久期衡量幅度（3 年期 5% 债券修正久期 2.72，每 100 万澳元 DV01 为 272 澳元），凸性衡量不对称性。</li><li>浮息债按 BBSW（期初确定）或复利隔夜利率（期末确定）重置，因此利率风险很小；但利差固定，所以承担全部信用利差风险。</li><li>信用利差补偿预期损失、风险溢价和流动性。按发行人或行业构建的利差曲线为大量不交易的债券定价。</li><li>增发、回购、赎回和重置会在债券存续期内改变其参考数据。新券比旧券流动性更好。</li><li>大多数债券定价错误来自参考数据，而它是所有资产类别中最复杂的。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">固定收益是银行市场业务中规模最大的资产类别，也是市场数据平台最难处理的。债券有成千上万只，大多数很少交易，每只都有自己的条款，而且条款会因增发、赎回、利率重置和违约而变化。本模块讲解有哪些债券、如何定价、什么因素推动价格，以及数据中可能出什么问题。</p>
+
+<h2 id="what"><span class="secno">5.1</span> 什么是债券，谁在使用债券</h2>
+<p>债券是可交易形式的贷款。发行人借入固定金额（面值或本金），承诺按计划支付利息（票息），并在到期时偿还本金。由于债券是有 ISIN 的证券，出借人可以随时把它卖给别人。</p>
+<ul>
+<li><strong>发行人</strong>用债券获得成本确定的长期资金：政府为赤字融资，州政府为基础设施融资，银行为住房按揭和贷款融资，企业为投资融资。</li>
+<li><strong>投资者</strong>购买债券以获得稳定收入并保全资本：养老金基金和保险公司匹配长期负债，银行为满足流动性监管持有高质量流动性资产（HQLA），央行管理储备，以及基金管理人。</li>
+<li><strong>交易商</strong>（模块 15）为债券做市、承销新发行，并用期货和互换对冲。</li>
+</ul>
+
+<h2 id="sub-classes"><span class="secno">5.2</span> 主要子类别</h2>
+<h3 id="government">政府债券</h3>
+<p>由一国政府以本币发行，是该币种中风险最低的资产，并构成衡量其他债券的“无风险”收益率曲线。在澳大利亚，AOFM 发行：</p>
+<ul>
+<li><strong>国债（Treasury Bonds）</strong>，常称 ACGB（澳大利亚联邦政府债券）：固定票息，每半年付息，期限最长约 30 年，按收益率报价和交易。</li>
+<li><strong><a class="gl" href="glossary.html#tib" title="澳大利亚政府发行的通胀挂钩债券，本金按消费者物价指数（CPI）滞后调整，每季度支付固定的实际票息，以实际收益率报价。">通胀指数债券（TIB）</a></strong>：与通胀挂钩。本金按消费者物价指数（CPI）滞后调整，按调整后的本金每季度支付固定的实际票息，以实际收益率报价。如果自发行以来 CPI 上升 3%，调整后本金约为 103，1% 的实际票息每季度支付 103 的 1%/4。</li>
+<li><strong>短期国库券（Treasury Notes）</strong>：用于现金管理的短期贴现证券（无票息），见模块 7。</li>
+</ul>
+<p>对应产品：美国国债（短期国库券、中期国债、长期国债和通胀保值国债 TIPS）、英国金边债券（含指数挂钩金边债券）、德国国债（Bund）、日本国债。</p>
+
+<h3 id="semis">州政府债券</h3>
+<p>澳大利亚各州和领地通过中央融资机构借款：新南威尔士州财政公司（TCorp）、维多利亚州财政公司（TCV）、昆士兰州财政公司（QTC）、西澳大利亚州财政公司（WATC）、南澳大利亚州政府融资局（SAFA）、塔斯马尼亚公共财政公司（Tascorp）、北领地财政公司和首都领地。它们的债券称为<a class="gl" href="glossary.html#semis" title="澳大利亚各州和领地的中央融资机构（如 TCorp、TCV、QTC）发行、由州政府担保的债券。">半政府债券（semis）</a>，由州政府担保，评级略低于或等于联邦政府，相对 ACGB 有一定利差，反映州的信用和流动性。州政府债券是澳大利亚银行流动性资产组合的重要组成部分，因此对澳大利亚的市场数据平台非常重要。</p>
+
+<h3 id="ssa">超主权机构、主权与政府机构（SSA）</h3>
+<p><a class="gl" href="glossary.html#ssa" title="评级很高的公共部门发行人：超主权机构（世界银行、亚洲开发银行、欧洲投资银行）、外国主权政府和政府机构（例如 KfW）。">SSA</a> 包括超主权机构（世界银行、亚洲开发银行、欧洲投资银行）、外国主权政府和政府机构（例如德国的 KfW）。许多 SSA 在澳大利亚发行澳元债券，称为<a class="gl" href="glossary.html#kangaroo" title="外国发行人（通常是 SSA）在澳大利亚发行的澳元债券。">袋鼠债券</a>。它们评级很高，相对州政府债券或互换利率只有很小的利差。</p>
+
+<h3 id="financials">金融机构债券：银行债券与资本结构</h3>
+<p>银行发行多种受偿顺序的债券。受偿顺序决定银行倒闭时谁先获偿，从而决定信用利差。</p>
+<table>
+<thead><tr><th>类型</th><th>受偿顺序与特点</th><th>存在的原因</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#covered-bond" title="由发行银行承担责任、银行倒闭时还由隔离的担保资产池（通常是住房按揭）支持的银行债券，通常评级为 AAA。">担保债券</a></td><td>银行的优先级债务，<em>另加</em>对由特殊目的担保人持有的隔离资产池（担保池，通常是住房按揭）的追索权。这种<a class="gl" href="glossary.html#dual-recourse" title="担保债券同时对发行银行和担保池拥有追索权的特征。">双重追索权</a>使其通常获得 AAA 评级</td><td>成本最低的长期融资；自 2011 年起允许澳大利亚银行发行，但受担保池资产的法定上限和最低超额抵押水平约束</td></tr>
+<tr><td>优先级无担保</td><td>与其他优先级债权人同等受偿，排在存款人之后（澳大利亚实行存款人优先）</td><td>银行主要的批发定期融资，以固定或浮动利率发行</td></tr>
+<tr><td><a class="gl" href="glossary.html#tier2" title="计入监管资本的次级债，若监管机构认定银行无法持续经营，必须转为股权或减记。">二级资本债（次级）</a></td><td>排在优先级之后。若 APRA 认定银行无法持续经营，必须转为股票或减记</td><td>计入监管资本（总资本），用于提供损失吸收能力</td></tr>
+<tr><td><a class="gl" href="glossary.html#at1" title="永续、可吸收损失的银行证券，票息可取消，在资本触发或无法持续经营时转股或减记。在澳大利亚称为混合证券；APRA 自 2027 年 1 月 1 日起逐步淘汰。">额外一级资本（AT1）</a></td><td>永续，票息可取消；普通股权益比率低于触发水平或无法持续经营时转为股票或减记。在澳大利亚曾以“混合证券”（hybrids）的名义广泛销售给散户投资者</td><td>计入一级资本。APRA 于 2024 年 12 月决定自 2027 年 1 月 1 日起把 AT1 逐步移出澳大利亚银行资本框架，现有工具在首个赎回日之前视作二级资本，并在 2032 年前全部退出</td></tr>
+</tbody></table>
+<p><a class="gl" href="glossary.html#over-collateralisation" title="持有价值高于所担保债务的资产，作为损失缓冲。">超额抵押</a>指担保池价值高于其所支持的担保债券，为损失提供缓冲。2023 年瑞士信贷约 160 亿瑞士法郎的 AT1 债券被全额减记、而股东仍得到部分补偿，让投资者看清了 AT1 在资本结构中处于多么靠后的位置。</p>
+
+<h3 id="corporates">公司债</h3>
+<p>当企业需要比银行贷款更长的期限或更广的投资者基础时，就会发行债券。信用评级机构（标普全球评级、穆迪、惠誉）为发行人和债券评级。<a class="gl" href="glossary.html#investment-grade" title="BBB−（标普、惠誉）或 Baa3（穆迪）及以上的信用评级。">投资级（IG）</a>指 BBB&minus;（标普/惠誉）或 Baa3（穆迪）及以上；低于此为<a class="gl" href="glossary.html#high-yield" title="低于投资级的信用评级；也称次投资级或垃圾级。">高收益（HY）</a>。澳大利亚公司债市场规模较小：许多澳大利亚企业通过美国私募、美国 144A 债券或欧洲中期票据在海外融资，因此澳大利亚银行的市场数据平台中有大量美元和欧元公司债。</p>
+
+<h3 id="structures">票息结构与内嵌期权</h3>
+<table>
+<thead><tr><th>结构</th><th>含义</th><th>对数据的影响</th></tr></thead>
+<tbody>
+<tr><td>固定票息（“子弹型”）</td><td>每期票息相同，到期还本</td><td>最简单；价格完全由收益率决定</td></tr>
+<tr><td><a class="gl" href="glossary.html#frn" title="票息每期重置为参考利率（例如 3 个月 BBSW 或复利 AONIA）加固定利差的债券。">浮息债（FRN）</a></td><td>票息 = 参考利率 + 固定利差，每期重置</td><td>需要指数、利差、重置日和定盘值（见下一节）</td></tr>
+<tr><td><a class="gl" href="glossary.html#zero-coupon" title="不付票息、折价发行、按面值赎回的债券。">零息债券</a></td><td>不付票息；折价发行，按 100 赎回。收益率 5% 的 3 年期零息债券价值为 100 / 1.05<sup>3</sup> = 86.38</td><td>没有应计利息；对利率非常敏感</td></tr>
+<tr><td><a class="gl" href="glossary.html#callable" title="发行人可在规定日期按规定价格提前赎回的债券。">可赎回债券</a></td><td>发行人可在规定日期按规定价格提前赎回。常见于银行资本工具和公司债</td><td>赎回安排是参考数据；用最差收益率或期权模型定价；利差以期权调整利差（OAS）报价</td></tr>
+<tr><td>可回售债券</td><td>投资者可提前回售给发行人</td><td>回售安排；对投资者有利，因此收益率较低</td></tr>
+<tr><td>票息递增</td><td>票息在规定日期或评级下调后上升</td><td>票息计划、触发条件</td></tr>
+<tr><td>分期摊还 / 偿债基金</td><td>本金分期偿还</td><td>剩余面值随时间变化：按当前面值每 100 的价格报价</td></tr>
+<tr><td><a class="gl" href="glossary.html#convertible" title="投资者可按规定比例转换为发行人股票的债券，因此其价值取决于股价及其波动率。">可转换债券</a></td><td>投资者可按规定比例转换为发行人的股票</td><td>价格同时取决于股价及其波动率和信用：债券数据与股票数据的混合</td></tr>
+</tbody></table>
+
+<h2 id="duration"><span class="secno">5.3</span> 价格敏感度：久期、DV01 与凸性</h2>
+<p>模块 3 表明，收益率升至 6% 时，3 年期 5% 债券从 100 跌到 97.33。交易员需要一种不必重新定价就能快速衡量这种敏感度的指标，这就是久期。</p>
+<p><a class="gl" href="glossary.html#macaulay-duration" title="债券现金流以现值加权的平均时间，以年计。">麦考利久期</a>是债券现金流以现值加权的平均时间，以年计。<a class="gl" href="glossary.html#modified-duration" title="收益率变动一个百分点时价格变动的近似百分比；等于麦考利久期除以 (1 + 每期收益率)。">修正久期</a>是收益率变动 1 个百分点（100 个基点）时价格变动的百分比。年复利下，修正久期 = 麦考利久期 / (1 + <var>y</var>)。</p>
+<div class="formula">&Delta;<var>P</var> &asymp; &minus;<var>D</var><sub>mod</sub> &times; <var>P</var> &times; &Delta;<var>y</var> + &frac12; &times; <var>C</var> &times; <var>P</var> &times; (&Delta;<var>y</var>)<sup>2</sup><span class="where">D<sub>mod</sub> = 修正久期；C = 凸性；&Delta;y = 以小数表示的收益率变动（1% = 0.01）。</span></div>
+<p><a class="gl" href="glossary.html#dv01" title="利率或收益率变动一个基点时价值的变化，是利率风险的基本单位。">DV01</a>（一个基点的美元价值，也称 PV01 或 BPV）是收益率变动 1 个基点时的价格变动：<var>D</var><sub>mod</sub> &times; <var>P</var> &times; 0.0001。</p>
+<div class="example"><h4>收益率 5% 时 3 年期 5% 债券的久期与凸性</h4>
+<table class="calc"><thead><tr><th>年份 t</th><th class="num">现金流</th><th class="num">5% 下的现值</th><th class="num">t &times; 现值</th><th class="num">t(t+1) &times; 现值 / 1.05<sup>2</sup></th></tr></thead><tbody>
+<tr><td>1</td><td class="num">5</td><td class="num">4.7619</td><td class="num">4.7619</td><td class="num">8.6384</td></tr>
+<tr><td>2</td><td class="num">5</td><td class="num">4.5351</td><td class="num">9.0703</td><td class="num">24.6810</td></tr>
+<tr><td>3</td><td class="num">105</td><td class="num">90.7029</td><td class="num">272.1088</td><td class="num">987.2433</td></tr>
+<tr class="total"><td>合计</td><td></td><td class="num">100.0000</td><td class="num">285.9410</td><td class="num">1,020.5627</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>麦考利久期 = 285.9410 / 100 = <strong>2.8594 年</strong>。</li>
+<li>修正久期 = 2.8594 / 1.05 = <strong>2.7232</strong>。收益率上升 1%，价格下跌约 2.72%。</li>
+<li>DV01 = 2.7232 &times; 100 &times; 0.0001 = <strong>每 100 面值 0.0272</strong>，即每 100 万澳元面值 272 澳元。</li>
+<li>凸性 = 1,020.5627 / 100 = <strong>10.21</strong>。</li>
+<li>收益率 +1%：&minus;2.7232 + &frac12; &times; 10.21 &times; 0.01<sup>2</sup> &times; 100 = &minus;2.7232 + 0.0510 = <strong>&minus;2.6722</strong>。精确重新定价的结果为 &minus;2.6730。</li>
+<li>收益率 &minus;1%：+2.7232 + 0.0510 = <strong>+2.7743</strong>。精确重新定价的结果为 +2.7751。</li>
+</ol>
+<p>单用久期会预测对称的 &plusmn;2.72，凸性解释了为什么上涨多于下跌。期限越长，久期越大：收益率 5% 时，10 年期 5% 债券的修正久期约为 7.7。</p></div>
+<div class="widget" data-widget="bond-price"></div>
+<p>银行很少对整个组合只用一个久期，而是分别计算对收益率曲线每个点的敏感度（“关键利率”久期或分段 DV01），因为曲线并不平行移动。这就是为什么曲线点而不仅是债券价格，是市场数据平台的核心输出（模块 8 和 17）。</p>
+
+<h2 id="frn"><span class="secno">5.4</span> 浮息债</h2>
+<p><a class="gl" href="glossary.html#frn" title="票息每期重置为参考利率（例如 3 个月 BBSW 或复利 AONIA）加固定利差的债券。">浮息债</a>的票息等于参考利率加固定的<a class="gl" href="glossary.html#quoted-margin" title="发行时写入浮息债条款的、高于参考利率的固定利差。">报价利差</a>。在澳大利亚，参考利率通常是 3 个月 <a class="gl" href="glossary.html#bbsw" title="由 ASX 管理的澳大利亚优质银行 1 至 6 个月票据基准利率，根据上午定价窗口内的交易计算，设有 NBBO 和后备层级。是大多数澳元互换和浮息债的浮动利率。">BBSW</a>（银行票据互换利率，见模块 7），按季付息。澳大利亚银行既是浮息债的大发行人，也大量持有其他银行的浮息债。</p>
+<h3 id="frn-term-vs-compounded">期限利率与复利隔夜利率</h3>
+<p>确定浮动票息有两种方式：</p>
+<ul>
+<li><strong>前瞻性期限利率（BBSW 方式）。</strong>整个下一计息期的利率在期初确定（“期初定价、期末支付”）。在重置日，未来三个月的票息就已知：当天上午的 3 个月 BBSW 加利差。</li>
+<li><strong>期末复利隔夜利率（SOFR、SONIA、AONIA 方式）。</strong>票息是计息期内每日隔夜利率的复利结果，因此只有到期末才知道。为了留出计算和支付的时间，观察期会提前几个营业日（“回溯”或“观察期平移”，通常为 5 个营业日）。</li>
+</ul>
+<p>在 LIBOR 操纵丑闻和 LIBOR 终止之后（模块 8），美元、英镑、瑞士法郎和日元市场转向复利隔夜利率。澳大利亚保留了由 ASX 根据实际交易计算的 BBSW，同时使用隔夜利率 <a class="gl" href="glossary.html#aonia" title="RBA 对银行间隔夜现金利率的计量，每个营业日公布。是澳元隔夜无风险参考利率。">AONIA</a>；大多数澳元浮息债仍以 BBSW 为基准，少数以复利 AONIA 为基准。</p>
+<div class="example"><h4>复利 AONIA 票息</h4>
+<p>一只利差为 0.90% 的 AONIA 浮息债，计息期为 14 天（为便于展示计算而缩短）。AONIA 前 9 天为 3.60%，后 5 天为 3.85%（示意）。周五的利率适用三天（周五、周六、周日）。</p>
+<ol class="steps">
+<li>把每个营业日的利率按其天数以 ACT/365 复利：单日为 (1 + 0.036 &times; 1/365)，周五为 (1 + 0.036 &times; 3/365)，依此类推。14 天的乘积为 <strong>1.00141594</strong>。</li>
+<li>年化：(1.00141594 &minus; 1) &times; 365 / 14 = <strong>3.6915%</strong>。按天数加权的简单平均为 3.6893%；复利效应约增加 0.2 个基点。</li>
+<li>加上利差：3.6915% + 0.90% = 4.5915%。</li>
+<li>1000 万澳元的票息：10,000,000 &times; 4.5915% &times; 14/365 = <strong>17,611.41 澳元</strong>，只有到观察期结束时才知道。</li>
+</ol></div>
+
+<h3 id="frn-rate-risk">为什么浮息债的利率风险很小</h3>
+<p>每个重置日，票息都会追上市场。如果发行人信用不变，无论利率如何变化，浮息债在每个重置日的价值都约等于面值。两次重置之间，只有已经确定的票息偏离市场，而且只持续到下一次重置。</p>
+<div class="example"><h4>计息期中途遭遇利率冲击的浮息债</h4>
+<p>银行浮息债按季支付 3 个月 BBSW + 1.00%。上次重置时 BBSW 为 4.00%，所以本期 91 天的票息率为 5.00%。45 天后，BBSW 跳升至 5.00%。假设市场对该发行人仍要求高于 BBSW 1.00% 的利差（贴现利差不变）。计息天数惯例为 ACT/365。</p>
+<ol class="steps">
+<li>已经确定的票息：100 &times; 5.00% &times; 91/365 = 每 100 面值 <strong>1.2466</strong>，46 天后支付。</li>
+<li>到下一个重置日，浮息债的价值将再次等于面值 100。因此 46 天后持有人得到的价值为 100 + 1.2466 = 101.2466。</li>
+<li>以今天的利率（BBSW + 利差 = 5.00% + 1.00% = 6.00%）贴现 46 天：101.2466 / (1 + 0.06 &times; 46/365) = 101.2466 / 1.0075616 = <strong>100.4867</strong>（全价）。</li>
+<li>应计利息：100 &times; 5.00% &times; 45/365 = <strong>0.6164</strong>。净价 = 100.4867 &minus; 0.6164 = <strong>99.8703</strong>。</li>
+<li>如果没有冲击（以 5.00% 贴现），全价为 100.6126，净价为 99.9961。100 个基点的冲击使每 100 面值损失 <strong>0.126</strong>。</li>
+</ol>
+<p>相比之下，3 年期固定利率 5% 债券在同样上升 100 个基点时损失 <strong>2.67</strong>。浮息债的利率敏感度相当于一个 46 天期的工具，因为只有 46 天的票息被锁定。</p></div>
+
+<h3 id="frn-credit-risk">为什么浮息债仍有信用风险</h3>
+<p>票息会重置到参考利率，但利差终身固定。如果市场开始对该发行人要求更高的利差（信用利差扩大），票息不会调整，价格就必须下跌。</p>
+<div class="example"><h4>同一浮息债遭遇信用利差冲击</h4>
+<p>在某个重置日，剩余 3 年（12 个季度），BBSW 平稳在 4.00%，报价利差为 1.00%，浮息债按面值交易。随后发行人被下调评级，市场要求的利差（即<a class="gl" href="glossary.html#discount-margin" title="对浮息债而言，用于贴现时使预测现金流现值等于价格的、高于参考利率的利差。相当于浮息债的收益率。">贴现利差</a>）从 100 个基点扩大到 150 个基点。</p>
+<ol class="steps">
+<li>每季度票息仍为 (4.00% + 1.00%) &times; 0.25 = 每 100 面值 1.25。</li>
+<li>现在每期按年利率 4.00% + 1.50% = 5.50%、按季复利贴现：每季度贴现因子 = 1 / (1 + 0.055 &times; 0.25) = 0.986436。</li>
+<li>价格 = 1.25 &times;（12 个贴现因子之和）+ 100 &times;（第 12 个贴现因子）= <strong>98.63</strong>。</li>
+<li>如果扩大到 200 个基点，价格为 <strong>97.27</strong>。</li>
+</ol>
+<p>利差扩大 50 个基点，浮息债损失 1.37，接近 3 年期固定利率债券在同样利差变动下的损失。浮息债消除的是利率风险，而不是信用风险。它的利差久期约等于剩余期限。</p></div>
+<div class="widget" data-widget="frn-shock"></div>
+<div class="bq"><p class="bq-q">为什么浮息债利率风险很小，却仍有信用风险？</p><p>因为票息的两个组成部分中只有一个会重置。参考利率（BBSW）每季度重置，所以市场利率的变化在三个月内就会传导过来。利差在发行时确定、终身不变，所以市场对发行人信用看法的变化只能由价格来吸收。</p></div>
+<div class="bq"><p class="bq-q">浮息债的本期票息为什么会变？它是市场数据还是参考数据？</p><p>它在每次重置时根据新的 BBSW 定盘值确定，因此会变。定盘值本身是市场数据（ASX 每天公布）；由此得出的本期票息是带有效日期区间的工具数据：无论市场如何变化，它在本期内都不变。常见错误是本期票息陈旧：漏掉了重置，导致应计利息和全价连续三个月出错。</p></div>
+
+<h2 id="credit-spreads"><span class="secno">5.5</span> 信用利差</h2>
+<p>企业发行的债券，收益率高于同期限的政府债券。多出来的收益率即<a class="gl" href="glossary.html#credit-spread" title="债券相对无风险基准多出的收益率，补偿预期违约损失、风险溢价和流动性。">信用利差</a>，用于补偿投资者：</p>
+<ul>
+<li><strong>预期损失</strong>：违约概率乘以违约损失率。</li>
+<li><strong>风险溢价</strong>：对这一损失不确定性的补偿，在危机中会急剧上升。</li>
+<li><strong>流动性溢价</strong>：对比政府债券更难出售的补偿。</li>
+</ul>
+<p>利差可以相对政府债券衡量（G 利差），相对互换衡量（I 利差、资产互换利差、Z 利差），对可赎回债券则在剔除期权价值后衡量（期权调整利差，<a class="gl" href="glossary.html#oas" title="用期权模型剔除内嵌期权价值后，相对基准曲线的利差。">OAS</a>）。信用风险用 <a class="gl" href="glossary.html#cs01" title="信用利差扩大一个基点时价值的变化。">CS01</a> 衡量：利差扩大 1 个基点时的价格变动。对上面收益率为 6% 的 3 年期债券，CS01 约为每 100 面值 0.026。</p>
+<p>利差按发行人组织成信用曲线，并按行业、评级和币种组织成通用曲线（例如“澳元，A 级银行优先级无担保”）。这些曲线用于为不交易的债券定价（这正是评估定价服务所做的，见模块 4），并用于计算资本所需的信用利差风险（模块 18）。它们也是市场数据平台的关键输出。</p>
+
+<h2 id="liquidity"><span class="secno">5.6</span> 流动性、增发、回购与新券</h2>
+<ul>
+<li><a class="gl" href="glossary.html#on-the-run" title="新券是某期限区间最新发行、流动性最好的债券；较早发行的为旧券。">新券（on-the-run）</a>是每个期限区间最新发行的债券，流动性最好，收益率略低，是交易商报价的基准。较早发行的旧券（off-the-run）交易较少，价格可能更便宜。</li>
+<li><a class="gl" href="glossary.html#tap" title="在现有债券上追加发行：ISIN 和条款相同，未偿余额增加。">增发（tap）</a>是在现有债券上追加发行：相同的 ISIN、相同的票息和到期日，未偿余额增加。AOFM 主要通过增发现有债券而不是创设新券来发行。增发会改变未偿余额，这属于参考数据。</li>
+<li><a class="gl" href="glossary.html#buyback" title="发行人在到期前买回自己的债券，减少未偿余额。">回购（buyback）</a>会减少未偿余额：发行人买回债券（通常是短期债券），以平滑再融资。</li>
+<li>债券期货（模块 8）往往比债券本身流动性更好，所以交易商用期货对冲，并参照期货为债券定价。</li>
+<li>回购“特殊性”：借入需求旺盛的债券（例如需交割给卖空交易的债券）的回购利率可能更低，使其收益率略低于相邻期限的债券。</li>
+</ul>
+
+<h2 id="quoting-pricing"><span class="secno">5.7</span> 债券如何报价、价格如何形成</h2>
+<table>
+<thead><tr><th>债券类型</th><th>报价方式</th><th>价格形成的地方</th></tr></thead>
+<tbody>
+<tr><td>ACGB</td><td>收益率（半年复利），价格按 RBA 公式计算</td><td>交易商对客户的 RFQ 平台（Yieldbroker、Bloomberg、Tradeweb）、交易商间经纪商、期货基差</td></tr>
+<tr><td>州政府债券</td><td>收益率，或相对 ACGB 或互换的利差</td><td>交易商团报价、RFQ 平台</td></tr>
+<tr><td>SSA 和袋鼠债券</td><td>相对州政府债券或互换的利差</td><td>交易商报价</td></tr>
+<tr><td>银行浮息债</td><td>价格，或相对 BBSW 的贴现利差</td><td>交易商报价单、RFQ</td></tr>
+<tr><td>银行固定利率债券和公司债</td><td>澳元债券以相对互换的利差（I 利差或资产互换利差）报价；美元债券以相对美国国债的利差报价</td><td>交易商报价单；大量不交易的债券依靠评估定价</td></tr>
+<tr><td>美国国债</td><td>以 1/32 表示的价格及收益率</td><td>电子化交易商间市场，流动性极好</td></tr>
+</tbody></table>
+<p>对于某一天没有成交的众多债券，日终价格由发行人或行业的利差曲线加上当天的政府或互换曲线构建。因此即使一笔成交也没有，债券价格也可能每天变动，因为它下面的曲线变了。</p>
+
+<h2 id="why-reference-data-hard"><span class="secno">5.8</span> 为什么固定收益参考数据最复杂</h2>
+<p>一只股票只有少数几个重要条款，一只债券却可能有几十个，而且许多条款在存续期内会变化。</p>
+<table>
+<thead><tr><th>领域</th><th>字段</th></tr></thead>
+<tbody>
+<tr><td>身份</td><td>ISIN、其他标识符、发行人和担保人 LEI、币种、国家、发行日、发行额和未偿余额（随增发和回购变化）</td></tr>
+<tr><td>票息</td><td>类型（固定、浮动、零息、递增、通胀挂钩）、利率或指数加利差、重置频率和延迟、利率上限和下限、后备利率、首个付息日（首期常常偏短或偏长）、付息频率、计息天数惯例、营业日惯例、日历、除息天数</td></tr>
+<tr><td>偿还</td><td>到期日、附价格和通知期的赎回与回售安排、摊还计划、永续标志、转换条款</td></tr>
+<tr><td>信用</td><td>受偿顺序、担保或抵押品、担保池、各评级机构的评级及日期、监管资本层级、自救或无法持续经营条款</td></tr>
+<tr><td>分类</td><td>发行人类型（主权、州政府、SSA、金融机构、企业）、行业、CFI、HQLA 和回购合格性、绿色或社会责任标签</td></tr>
+<tr><td>事件</td><td>票息定盘、已行使的赎回、违约、重组、评级变化、指数变更</td></tr>
+</tbody></table>
+<p>实践中大多数债券定价错误都是参考数据错误：漏掉的赎回、错误的首个付息日、陈旧的浮息债票息、按原始面值而非当前面值定价的分期摊还债券、错误的指数（3 个月与 6 个月 BBSW 混淆）。这些错误每天都会产生错误的价值，直到有人发现；而价格层面的检查可能发现不了，因为价格本身可能是对的，错的是背后的工具条款。</p>
+<table>
+<caption>债券的分类维度</caption>
+<thead><tr><th>维度</th><th>取值</th></tr></thead>
+<tbody>
+<tr><td>发行人</td><td>主权、州政府、超主权机构、政府机构、金融机构、企业、证券化载体</td></tr>
+<tr><td>票息结构</td><td>固定、浮动（期限利率或复利）、零息、递增、通胀挂钩</td></tr>
+<tr><td>受偿顺序</td><td>担保债券、优先级有担保、优先级无担保、二级资本、AT1</td></tr>
+<tr><td>抵押品</td><td>无担保、担保池、资产池（模块 6）、政府担保</td></tr>
+<tr><td>内嵌期权</td><td>无、可赎回、可回售、可转换、可延期</td></tr>
+<tr><td>期限</td><td>短期（一年以下，模块 7）、1&ndash;5 年、5&ndash;10 年、10 年以上</td></tr>
+</tbody></table>
+
+<h2 id="typical-errors"><span class="secno">5.9</span> 每天变化的内容与常见错误</h2>
+<p>每天变化：净价或收益率（买价、中间价、卖价）、利差、贴现利差、应计利息（衍生数据）、BBSW 和 AONIA 定盘值、评估价评分。偶尔变化：浮息债票息（每次重置）、未偿余额、评级、赎回行使。</p>
+<ul>
+<li>已到期或已被赎回的债券仍被供应商定价，或市场数据平台仍在等待它的价格。</li>
+<li>违约债券按“不含息”（flat，不计应计利息）报价，而系统仍加上应计利息。</li>
+<li>报价方向错误（买价与中间价混淆），或发来收益率而不是价格。</li>
+<li>没有历史的新发行债券，被供应商用并不匹配的可比债券定价。</li>
+<li>净价与全价混淆，导致付息日前后出现价格波动。</li>
+<li>债券价格合理地大幅跳变：宣布赎回、评级下调、重组。检查必须允许分析人员确认并解释这些情况。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>债券涵盖联邦和州政府债务，以及 SSA、银行（担保债券、优先级、二级资本、AT1）和企业债券。受偿顺序和抵押品决定信用利差。</li><li>固定票息债券价格随收益率变动：久期衡量幅度（3 年期 5% 债券修正久期 2.72，每 100 万澳元 DV01 为 272 澳元），凸性衡量不对称性。</li><li>浮息债按 BBSW（期初确定）或复利隔夜利率（期末确定）重置，因此利率风险很小；但利差固定，所以承担全部信用利差风险。</li><li>信用利差补偿预期损失、风险溢价和流动性。按发行人或行业构建的利差曲线为大量不交易的债券定价。</li><li>增发、回购、赎回和重置会在债券存续期内改变其参考数据。新券比旧券流动性更好。</li><li>大多数债券定价错误来自参考数据，而它是所有资产类别中最复杂的。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#at1">额外一级资本（Additional Tier 1, AT1）</a></li><li><a href="glossary.html#acgb">澳大利亚联邦政府债券（ACGB）</a></li><li><a href="glossary.html#aonia">澳大利亚隔夜指数平均利率（AONIA）</a></li><li><a href="glossary.html#buyback">回购（buyback）</a></li><li><a href="glossary.html#callable">可赎回债券（callable bond）</a></li><li><a href="glossary.html#cpi">消费者物价指数（Consumer Price Index, CPI）</a></li><li><a href="glossary.html#convertible">可转换债券（convertible bond）</a></li><li><a href="glossary.html#convexity">凸性（convexity）</a></li><li><a href="glossary.html#cover-pool">担保池（cover pool）</a></li><li><a href="glossary.html#covered-bond">担保债券（covered bond）</a></li><li><a href="glossary.html#credit-spread">信用利差（credit spread）</a></li><li><a href="glossary.html#spread-curve">信用利差曲线（credit spread curve）</a></li><li><a href="glossary.html#cs01">CS01</a></li><li><a href="glossary.html#dual-recourse">双重追索权（dual recourse）</a></li><li><a href="glossary.html#dv01">DV01（PV01、BPV）</a></li><li><a href="glossary.html#frn">浮息债（floating-rate note, FRN）</a></li><li><a href="glossary.html#high-yield">高收益（high yield, HY）</a></li><li><a href="glossary.html#hqla">高质量流动性资产（high-quality liquid assets, HQLA）</a></li><li><a href="glossary.html#investment-grade">投资级（investment grade, IG）</a></li><li><a href="glossary.html#kangaroo">袋鼠债券（Kangaroo bond）</a></li><li><a href="glossary.html#key-rate-duration">关键利率久期（key rate duration, 分段 DV01）</a></li><li><a href="glossary.html#macaulay-duration">麦考利久期（Macaulay duration）</a></li><li><a href="glossary.html#modified-duration">修正久期（modified duration）</a></li><li><a href="glossary.html#on-the-run">新券与旧券（on-the-run, off-the-run）</a></li><li><a href="glossary.html#oas">期权调整利差（option-adjusted spread, OAS）</a></li><li><a href="glossary.html#over-collateralisation">超额抵押（over-collateralisation, OC）</a></li><li><a href="glossary.html#putable">可回售债券（putable bond）</a></li><li><a href="glossary.html#quoted-margin">报价利差（quoted margin）</a></li><li><a href="glossary.html#semis">半政府债券（semi-government bonds, semis）</a></li><li><a href="glossary.html#senior-unsecured">优先级无担保债务（senior unsecured debt）</a></li><li><a href="glossary.html#step-up">票息递增债券（step-up bond）</a></li><li><a href="glossary.html#ssa">超主权机构、主权与政府机构（SSA）</a></li><li><a href="glossary.html#tap">增发（tap）</a></li><li><a href="glossary.html#tier2">二级资本（Tier 2 capital）</a></li><li><a href="glossary.html#tib">通胀指数债券（Treasury Indexed Bond, TIB）</a></li><li><a href="glossary.html#tips">通胀保值国债（Treasury Inflation-Protected Securities, TIPS）</a></li><li><a href="glossary.html#ust">美国国债（US Treasuries, UST）</a></li><li><a href="glossary.html#yield-to-worst">最差收益率（yield to worst）</a></li><li><a href="glossary.html#zero-coupon">零息债券（zero-coupon bond）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>收益率 5% 时，3 年期 5% 债券的修正久期为 2.7232。估算收益率上升 10 个基点时，面值 5000 万澳元的价格变动。</p><details><summary>显示答案</summary><div class="answer">每 100 面值 DV01 = 0.027232，所以 10 个基点 = 每 100 面值 0.27232。面值 5000 万澳元：0.27232 / 100 &times; 50,000,000 = 约损失 136,000 澳元。</div></details></li>
+<li><p>为什么票息相同的 10 年期债券比 3 年期债券对利率更敏感？</p><details><summary>显示答案</summary><div class="answer">它的现金流更远，所以久期（现金流的加权平均时间）更长。现金流越远，其贴现因子对收益率变动的反应越强。</div></details></li>
+<li><p>一只浮息债支付 BBSW + 80 个基点。重置后的第二天利率上升 50 个基点。价格大约下跌多少？为什么这么少？</p><details><summary>显示答案</summary><div class="answer">很少：最多约 0.5% &times; 0.25 年 &asymp; 每 100 面值 0.12，并随着下一个重置日临近而趋近于零。只有本季度已确定的票息低于市场，下一次重置后票息就会追上。</div></details></li>
+<li><p>同一只浮息债的发行人被下调评级，剩余期限 4 年时贴现利差扩大 40 个基点。价格大约下跌多少？</p><details><summary>显示答案</summary><div class="answer">利差久期约等于剩余期限，贴现后约为 3.7 至 4 年，所以价格下跌约 0.40% &times; 3.7 &asymp; 每 100 面值 1.5。</div></details></li>
+<li><p>担保债券的双重追索权是什么？它与优先级无担保债券有何不同？</p><details><summary>显示答案</summary><div class="answer">担保债券投资者对发行银行有追索权；如果银行倒闭，还对隔离的担保资产池（通常是住房按揭）有追索权。优先级无担保债券投资者只对银行有追索权，与其他优先级债权人同等受偿，排在存款人之后。</div></details></li>
+<li><p>AOFM 对一只现有国债增发 8 亿澳元。平台的参考数据中什么会变，什么不变？</p><details><summary>显示答案</summary><div class="answer">未偿余额增加。ISIN、票息、到期日和其他所有条款都不变，价格历史在同一工具上延续。</div></details></li>
+<li><p>请举出三个即使供应商净价正确也会导致债券定价错误的参考数据错误。</p><details><summary>显示答案</summary><div class="answer">任意三个：浮息债票息陈旧（漏掉重置）导致应计利息错误；首个付息日或计息天数惯例错误；分期摊还债券按原始面值而非当前面值估值；漏掉赎回（债券已不存在，或应按赎回估值）；指数期限错误（3 个月与 6 个月 BBSW）；币种错误。</div></details></li>
+<li><p>为什么一只州政府债券今天没有成交，价格却可能变化？</p><details><summary>显示答案</summary><div class="answer">它的日终价格由政府或互换曲线加上其利差得出，而曲线变了。供应商和交易商会根据当天的曲线和可比债券为未成交的债券重新估值。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">ISIN 及其他标识符、发行人和担保人 LEI、币种、发行日和到期日、票息类型及利率或指数加利差、重置和付息计划、计息天数惯例、营业日惯例、日历、除息天数、赎回/回售/摊还计划、受偿顺序、抵押品、带日期的评级、未偿余额（含增发和回购历史）、带有效日期的浮息债本期票息。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">净价或收益率（买价、中间价、卖价）、利差或贴现利差、成交记录、BBSW 和 AONIA 定盘值、评估价及其质量评分。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">应计利息、全价、由价格推算的收益率（或反之）、G 利差、I 利差、Z 利差、久期、DV01、CS01、发行人和行业利差曲线。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">工具（映射到 ISIN 的内部 ID）+ 来源 + 快照 + 日期 + 方向 + 报价类型。利差曲线：发行人或行业曲线 ID + 期限 + 快照 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">按当前面值每 100 的净价；收益率为年化 %，并注明复利方式（ACGB 为半年复利）；利差和 DM 以基点表示。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">以基点计的日间收益率或利差变化（例如 ACGB 超过 10 个基点、公司债利差超过 25 个基点需复核；若检查价格则按久期换算）；价格在合理范围内（例如 0 至 150）；净价与全价一致；以基点计的跨供应商差异；陈旧价格（曲线变动时连续 N 天不变）；到期或赎回后仍有价格；浮息债票息等于定盘值加利差。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">陈旧的评估价、新发行债券映射错误、净价与全价混用、漏掉重置和赎回、违约债券按不含息报价、分期摊还债券原始面值与当前面值混淆、报价方向错误。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统的估值和损益；市场风险（债券价格和利差曲线都是风险因子）；FRTB 信用利差风险和违约风险资本；流动性报告（HQLA 估值）；财务（公允价值层级）。债券价格错误会扭曲损益和 HQLA；利差曲线错误会给映射到它的每只债券定错价。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.aofm.gov.au/securities/treasury-bonds" rel="noopener">AOFM：国债</a>——ACGB 的特征与发行（英文）</li>
+<li><a href="https://www.aofm.gov.au/securities/treasury-indexed-bonds" rel="noopener">AOFM：通胀指数债券</a>——指数调整机制（英文）</li>
+<li><a href="https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html" rel="noopener">RBA：定价公式</a>——固定利率、指数挂钩和贴现证券由收益率计算价格（英文）</li>
+<li><a href="https://www.apra.gov.au/news-and-publications/apra-finalises-changes-to-phase-out-additional-tier-1-capital-instruments" rel="noopener">APRA：逐步淘汰额外一级资本工具</a>——AT1 退出时间表（英文）</li>
+<li><a href="https://www.bankofengland.co.uk/markets/sonia-benchmark" rel="noopener">英格兰银行：SONIA</a>——许多市场采用的复利隔夜利率模式（英文）</li>
+<li><a href="https://www.asx.com.au/content/dam/asx/benchmarks/asx-bbsw-conventions.pdf" rel="noopener">ASX：BBSW 惯例与方法</a>——浮息债参考利率如何确定（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m04-market-data-fundamentals.html"><small>上一章</small>模块 4: 市场数据基础</a><a class="next" href="m06-securitised-products.html"><small>下一章</small>模块 6: 证券化产品</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets.js"></script>
+</body>
+</html>

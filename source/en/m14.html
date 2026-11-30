@@ -1,0 +1,57 @@
+<!--SUMMARY
+Placeholder for an asset class still to be identified ("OD"). Includes the checklist that will be used to complete it.
+SUMMARY-->
+<!--BRIEF
+This module is a placeholder for an asset class still to be identified ("OD"). When confirmed, it will follow the same structure as the other asset class modules. Meanwhile it provides a checklist for onboarding any new asset class into a market data platform: natural key and grain, reference versus daily fields, quote units, sources and licences, snap times, consumers, liquidity and legitimate reasons for large moves.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Stub: to be completed</span><p>This module is reserved for the asset class referred to as "OD". The asset class has not yet been confirmed, so the module is intentionally empty. It will be written in the same structure as Modules 5 to 13 once the asset class is identified.</p></div>
+
+<h2 id="plan">How this module will be completed</h2>
+<p>When the asset class is confirmed, the module will answer the same questions as every other asset class module:</p>
+<ol>
+<li>What it is, who uses it and why.</li>
+<li>Sub-classes and classification dimensions (issuer or underlying, payoff structure, seniority, collateral, embedded options, tenor).</li>
+<li>Instrument terms that are reference data.</li>
+<li>What changes daily, and how it is quoted (units and conventions).</li>
+<li>How prices are formed and where they come from (exchange, dealers, brokers, evaluated pricing, internal models).</li>
+<li>Key curves and surfaces.</li>
+<li>Typical data errors.</li>
+<li>Worked numeric examples, and a widget if one would genuinely help.</li>
+</ol>
+
+<h2 id="onboarding-checklist">Onboarding checklist for a new asset class in the market data platform</h2>
+<p>Until then, this checklist is useful for onboarding any new asset class or product into the market data platform.</p>
+<table>
+<thead><tr><th>Question</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>What is the natural key and grain of a price: an instrument, a curve point, or a surface point?</td><td>Drives the data model, uniqueness rules and check design</td></tr>
+<tr><td>Which fields are static reference data, which are periodic (factors, resets), which are daily?</td><td>Different sources, change processes and controls</td></tr>
+<tr><td>What is the quote convention and unit?</td><td>Sets the unit of every threshold</td></tr>
+<tr><td>Which sources exist (vendors, brokers, exchanges, internal), and what do the licences allow?</td><td>Golden-price rules and entitlements</td></tr>
+<tr><td>Which snap times apply?</td><td>Consistency with other asset classes valued in the same books</td></tr>
+<tr><td>Which downstream consumers need it (the trading system, the quant platform, risk, capital, finance), and in what format?</td><td>Publishing contracts and priorities</td></tr>
+<tr><td>How liquid is it, and how often are there real price observations?</td><td>Fair value level, IPV approach, FRTB modellability</td></tr>
+<tr><td>What are the legitimate reasons for large moves (events, rolls, resets)?</td><td>Avoiding false exceptions</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- This module is a placeholder until the "OD" asset class is identified.
+- It will follow the same structure as Modules 5 to 13.
+- The onboarding checklist above applies to any new asset class in the market data platform.
+TAKEAWAYS-->
+
+<!--PLATFORM
+ref: To be completed when the asset class is identified.
+mkt: To be completed.
+der: To be completed.
+key: To be completed: decide whether the grain is instrument, curve point or surface point.
+units: To be completed.
+checks: To be completed.
+errors: To be completed.
+consumers: To be completed.
+PLATFORM-->
+
+<!--READING
+index.html#outline | Full outline of the tutorial | where this module fits
+m22-data-quality-checks.html | Module 22: Data quality checks by asset class | the check framework that will be applied
+READING-->

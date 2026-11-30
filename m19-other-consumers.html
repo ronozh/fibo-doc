@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other consumers of market data &middot; Market Data Tutorial</title>
+<meta name="description" content="Quant research and backtesting, curve building on the quant platform, collateral and margining, finance and product control, treasury, regulatory reporting and ">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-c">Part C: How the bank uses the data</a> <span>&rsaquo;</span> <span aria-current="page">Module 19</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m19-other-consumers.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#quant">19.1 Quant research and backtesting</a></li><li><a href="#beacon">19.2 Curve and surface building on the quant platform</a></li><li><a href="#collateral">19.3 Collateral and margining</a></li><li><a href="#finance">19.4 Finance, product control and treasury</a></li><li><a href="#regulatory-reporting">19.5 Regulatory reporting</a></li><li><a href="#client-statements">19.6 Client valuation statements</a></li><li><a href="#consumer-matrix">19.7 Who needs what</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li class="current"><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part C: How the bank uses the data &middot; Module 19</p><h1>Other consumers of market data</h1><p class="meta only-full"><span>Estimated reading time: 10 min</span> <span>&middot; 1,852 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Beyond valuation and risk, many teams depend on the same market data. Quant researchers need long, point-in-time history including dead instruments, to avoid survivorship and look-ahead bias. The trading system and the quant platform must build curves from the same versioned inputs.</p>
+<p>Collateral teams value collateral, agree variation margin and compute initial margin, so differences in curves cause margin disputes. Finance uses market data for month-end valuation, FX revaluation, hedge accounting, funds transfer pricing and liquidity reporting. Regulatory reporting and client valuation statements must reconcile to the books and respect licensing for external distribution.</p><h3>Key takeaways</h3><ul><li>Quants need long, deep, point-in-time history including dead instruments; survivorship and look-ahead bias are data problems solved by full history and bitemporal "as known at" views.</li><li>Whether the market data platform publishes curve inputs or built curves, the trading system and the quant platform must use the same versioned inputs, curve definitions must be reproducible, and curve-level failures must route back to the platform's exceptions.</li><li>Collateral valuation, variation margin, SIMM initial margin and CCP reconciliation all depend on golden prices and curves; differences cause margin disputes.</li><li>Finance uses the platform's data for month-end valuation and FX revaluation, hedge accounting, FTP and liquidity reporting.</li><li>Regulatory reporting and client valuation statements must reconcile to the books and respect licensing for external distribution.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">Valuation, risk and capital are the platform's biggest consumers, but not its only ones. Quants, collateral teams, finance, treasury, regulatory reporting and client services all depend on the same golden data, and each needs it in a slightly different form. Designing for them early avoids a proliferation of private copies.</p>
+
+<h2 id="quant"><span class="secno">19.1</span> Quant research and backtesting</h2>
+<p>Quantitative analysts ("quants") build pricing models, trading strategies, risk models and hedging rules. They test them on history, a process called <a class="gl" href="glossary.html#strategy-backtest" title="Testing a trading or investment rule on historical data to estimate how it would have performed.">backtesting</a> (not to be confused with VaR backtesting in Module 17). Their needs are demanding:</p>
+<ul>
+<li><strong>Long, deep history</strong>: years of daily (sometimes intraday) data, including instruments that no longer exist.</li>
+<li><strong>Point-in-time correctness</strong>: data as it was known on each date, not as corrected later.</li>
+<li><strong>Raw and adjusted versions</strong>: prices adjusted for corporate actions and rolls, and the raw values.</li>
+<li><strong>Bulk access</strong>: large extracts or a queryable store, not the daily publication feed.</li>
+</ul>
+<p>Two biases ruin backtests and both are data problems.</p>
+<div class="example"><h4>Survivorship bias</h4>
+<p>A quant tests "hold an equal-weighted basket of the companies in today's index for the last 10 years". Suppose 10 years ago there were 10 qualifying companies. Eight survived and returned +10% a year on average. Two fell out of the index (one failed, one shrank) and returned &minus;40% a year on average.</p>
+<ol class="steps">
+<li>Using only today's members (the survivors): average return <strong>+10%</strong>.</li>
+<li>Using the members as they were known at the time: (8 &times; 10% + 2 &times; (&minus;40%)) / 10 = <strong>0%</strong>.</li>
+</ol>
+<p><a class="gl" href="glossary.html#survivorship-bias" title="Overstated results from using only instruments that still exist, excluding those that failed, matured or were removed.">Survivorship bias</a> arises when a dataset contains only instruments that still exist. The market data platform must keep delisted, matured and defaulted instruments with their full history and index membership as at each date.</p></div>
+<div class="example"><h4>Look-ahead bias</h4>
+<p>On 3 March a bond's price was published as 97.80. On 6 March it was corrected to 98.40. A backtest that uses 98.40 on 3 March is using information nobody had then. A strategy that "bought" at 97.80 and appears to have made 0.60 immediately is an illusion.</p>
+<p><a class="gl" href="glossary.html#look-ahead-bias" title="Using information in a historical test that was not available at the time, such as later corrections or future index changes.">Look-ahead bias</a> is avoided with bitemporal data (Module 4): query "the value for business date 3 March as known at the end of 3 March". The market data platform should offer both "latest corrected" and "as known at" views.</p></div>
+
+<h2 id="beacon"><span class="secno">19.2</span> Curve and surface building on the quant platform </h2>
+<p>The quant platform is the environment where curves and surfaces are built, models are calibrated and analytics run. There are two common designs:</p>
+<table>
+<thead><tr><th>Design</th><th>How it works</th><th>Trade-offs</th></tr></thead>
+<tbody>
+<tr><td>market data platform publishes inputs; the quant platform builds</td><td>The market data platform validates and publishes golden instrument quotes (deposits, futures, swaps, vols); the quant platform bootstraps curves and fits surfaces</td><td>One owner of curve methodology; but curve-level checks happen after the market data platform has signed off its inputs, so they must feed back into the platform's exception process</td></tr>
+<tr><td>market data platform publishes outputs</td><td>The market data platform (using a curve library) builds and checks curves and surfaces itself and publishes them</td><td>Curve checks and input checks in one place; but the market data platform then owns methodology that quants change often</td></tr>
+</tbody></table>
+<p>Whichever design is chosen, three rules hold:</p>
+<ul>
+<li><strong>Same inputs, same version, everywhere.</strong> The trading system and the quant platform must use the same golden inputs at the same snap, or valuations and risk will disagree (and FRTB's PLAT will suffer).</li>
+<li><strong>Reproducibility.</strong> Store the curve definition (instruments, interpolation, conventions) as versioned configuration, so a past curve can be rebuilt exactly.</li>
+<li><strong>Close the loop.</strong> A curve that fails a shape check (a kinked forward, a negative density) points to an input; route it back to the market data platform exception queue with the suspect input identified.</li>
+</ul>
+
+<h2 id="collateral"><span class="secno">19.3</span> Collateral and margining</h2>
+<p>Collateral teams value what the bank posts and receives against derivatives and repo (Module 1):</p>
+<ul>
+<li><strong>Variation margin</strong> on bilateral derivatives under CSAs: daily MTM of each counterparty portfolio, agreed with the counterparty. If the two sides use different curves, they disagree, and a margin dispute follows.</li>
+<li><strong>Initial margin</strong> on uncleared derivatives: most banks use <a class="gl" href="glossary.html#simm" title="The Standard Initial Margin Model, a sensitivities-based model published by ISDA for computing initial margin on uncleared derivatives.">ISDA SIMM</a>, a sensitivities-based model with risk weights published by ISDA, so the inputs are the bank's sensitivities (which depend on its curves and surfaces).</li>
+<li><strong>CCP margin</strong>: the bank reconciles CCP margin calls with its own valuations.</li>
+<li><strong>Collateral valuation</strong>: bonds and shares received or posted are valued daily, less haircuts.</li>
+</ul>
+<div class="example"><h4>Valuing bond collateral</h4>
+<p>A counterparty posts A$20m face of a semi-government bond. The golden clean price is 98.50 (ignore accrued for simplicity) and the CSA haircut is 2%.</p>
+<ol class="steps">
+<li>Market value = 20,000,000 &times; 0.9850 = A$19,700,000.</li>
+<li>Collateral value after haircut = 19,700,000 &times; (1 &minus; 0.02) = <strong>A$19,306,000</strong>.</li>
+<li>If the price were wrongly published at 99.50, the bank would credit A$196,000 more collateral than it really holds, and could be under-collateralised without knowing.</li>
+</ol></div>
+
+<h2 id="finance"><span class="secno">19.4</span> Finance, product control and treasury</h2>
+<ul>
+<li><strong>Month-end close</strong>: official valuations, fair value levels (Module 16), and revaluation of every foreign currency balance in the bank at month-end FX rates. A wrong month-end FX rate misstates the whole balance sheet.</li>
+<li><strong>Hedge accounting</strong>: tests whether hedges (often swaps against bonds or loans) are effective, using the same curves.</li>
+<li><strong><a class="gl" href="glossary.html#ftp" title="The internal charging of funding costs and crediting of funding benefits between a bank&#x27;s treasury and its business units, based on market curves and the bank&#x27;s funding spreads.">Funds transfer pricing (FTP)</a></strong>: treasury charges business units for the funding they use and credits them for funding they raise, using curves built from BBSW, swaps and the bank's own funding spreads.</li>
+<li><strong>Liquidity reporting</strong>: the market value of high-quality liquid assets for the Liquidity Coverage Ratio.</li>
+<li><strong>Credit risk</strong>: exposure models for counterparty credit risk and CVA (Module 12) simulate future market paths calibrated to curves, volatilities and histories.</li>
+</ul>
+
+<h2 id="regulatory-reporting"><span class="secno">19.5</span> Regulatory reporting</h2>
+<p>Banks report positions, valuations and risk to regulators on schedules. In Australia this includes APRA's prudential reporting (capital, market risk, liquidity) and ASIC's derivative transaction reporting, under which banks report OTC derivative trades and their valuations to trade repositories. Reported valuations must match the bank's books; where they are built from the platform's data, the platform's lineage supports the reconciliation.</p>
+
+<h2 id="client-statements"><span class="secno">19.6</span> Client valuation statements</h2>
+<p>Banks send corporate and institutional clients periodic statements valuing their derivatives with the bank: Harbour Logistics (Module 8) receives a monthly valuation of its pay-fixed swap for its own financial statements and its auditors. Statements must be consistent with the bank's own books (a client comparing a statement with a collateral call will notice differences), carry clear disclaimers about indicative values, and use only data the bank is licensed to distribute externally. Client-facing use of vendor data is a redistribution question (Module 4).</p>
+
+<h2 id="consumer-matrix"><span class="secno">19.7</span> Who needs what</h2>
+<table>
+<thead><tr><th>Consumer</th><th>Grain</th><th>Timing</th><th>Special need</th></tr></thead>
+<tbody>
+<tr><td>The trading system (valuation)</td><td>Golden instrument prices, curve inputs or curves, surfaces</td><td>Every evening per regional snap</td><td>Complete, on time, consistent with the quant platform</td></tr>
+<tr><td>Quant platform</td><td>Curve and surface inputs; history</td><td>Daily and on demand</td><td>Versioned, reproducible, bulk history</td></tr>
+<tr><td>Market risk</td><td>Risk factor time series</td><td>Daily, history over years</td><td>Clean history, corrections propagated</td></tr>
+<tr><td>Capital (FRTB)</td><td>Risk factors, real price observations</td><td>Daily and monthly</td><td>Observability evidence and lineage</td></tr>
+<tr><td>Product control and finance</td><td>All sources, not just golden; month-end rates</td><td>Daily and month-end</td><td>Dispersion, staleness, levels</td></tr>
+<tr><td>Collateral</td><td>Prices of collateral securities; curves for MTM</td><td>Daily, early</td><td>Agreement with counterparties' values</td></tr>
+<tr><td>Quant research</td><td>Everything, including dead instruments</td><td>Bulk, ad hoc</td><td>Point-in-time (as-known-at) views</td></tr>
+<tr><td>Surveillance (Module 20)</td><td>Intraday and end-of-day prices</td><td>Next day or near real time</td><td>Fair reference prices at trade time</td></tr>
+<tr><td>Client statements</td><td>Trade valuations</td><td>Monthly</td><td>External redistribution rights</td></tr>
+</tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Quants need long, deep, point-in-time history including dead instruments; survivorship and look-ahead bias are data problems solved by full history and bitemporal "as known at" views.</li><li>Whether the market data platform publishes curve inputs or built curves, the trading system and the quant platform must use the same versioned inputs, curve definitions must be reproducible, and curve-level failures must route back to the platform's exceptions.</li><li>Collateral valuation, variation margin, SIMM initial margin and CCP reconciliation all depend on golden prices and curves; differences cause margin disputes.</li><li>Finance uses the platform's data for month-end valuation and FX revaluation, hedge accounting, FTP and liquidity reporting.</li><li>Regulatory reporting and client valuation statements must reconcile to the books and respect licensing for external distribution.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#client-valuation">Client valuation statement</a></li><li><a href="glossary.html#ftp">Funds transfer pricing (FTP)</a></li><li><a href="glossary.html#hedge-accounting">Hedge accounting</a></li><li><a href="glossary.html#simm">ISDA SIMM</a></li><li><a href="glossary.html#lcr">Liquidity Coverage Ratio (LCR)</a></li><li><a href="glossary.html#look-ahead-bias">Look-ahead bias</a></li><li><a href="glossary.html#margin-dispute">Margin dispute</a></li><li><a href="glossary.html#point-in-time">Point-in-time (as-known-at) data</a></li><li><a href="glossary.html#quant-platform">Quant platform</a></li><li><a href="glossary.html#strategy-backtest">Strategy backtest</a></li><li><a href="glossary.html#survivorship-bias">Survivorship bias</a></li><li><a href="glossary.html#trade-repository">Trade repository</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>Explain survivorship bias with an example relevant to a bond backtest.</p><details><summary>Show answer</summary><div class="answer">Testing a strategy only on bonds that exist today excludes bonds that defaulted or were called, so returns look better than an investor could really have achieved. The dataset must include matured, called and defaulted bonds as they were at each date.</div></details></li>
+<li><p>A price for 10 March was corrected on 12 March. Which value should a backtest use for a decision made at the end of 10 March?</p><details><summary>Show answer</summary><div class="answer">The original value as known at the end of 10 March (an "as known at" or point-in-time query), not the corrected value.</div></details></li>
+<li><p>Why must the trading system and the quant platform use the same golden inputs and snap?</p><details><summary>Show answer</summary><div class="answer">Otherwise valuations, sensitivities and risk computed in the two systems disagree, producing unexplained P&amp;L, inconsistent hedges and, under FRTB, PLAT failures.</div></details></li>
+<li><p>A counterparty posts A$15m face of bonds priced at 101.20 with a 3% haircut. What is the collateral value?</p><details><summary>Show answer</summary><div class="answer">15,000,000 &times; 1.012 &times; 0.97 = A$14,724,600.</div></details></li>
+<li><p>Why does a client valuation statement raise a licensing question?</p><details><summary>Show answer</summary><div class="answer">It sends values derived from vendor data outside the bank. External distribution or redistribution may need additional rights under the vendor licence.</div></details></li>
+<li><p>Name two finance processes that use the market data platform's data at month end.</p><details><summary>Show answer</summary><div class="answer">Any two: official valuation and fair value levelling; revaluation of foreign currency balances at month-end FX rates; hedge accounting effectiveness; liquidity reporting; funds transfer pricing curves.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Consumer registry: who receives what, at which snap, in what format, under which licence; curve and surface definitions with versions; collateral eligibility and haircut schedules (owned by collateral teams but linked to instruments).</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Golden values per consumer contract; month-end official rates.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Point-in-time history views, adjusted series, built curves and surfaces (if the market data platform builds them), collateral values.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Same keys as the data published, plus consumer and publication version, so every delivery can be traced.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">As per instrument; consumers must receive explicit units and quote types.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Delivery completeness and timeliness per consumer; reconciliation of what each consumer loaded versus what was published; consistency of the same key across consumers; entitlement check before external distribution.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Consumers silently using stale copies; different consumers on different versions after a correction; external distribution of restricted data; history views that silently reflect later corrections.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">The quant platform, collateral management, finance, treasury (FTP, liquidity), regulatory reporting, client services, quant research. A correction that reaches the trading system but not collateral creates margin disputes; one that reaches risk but not finance creates reconciliation breaks.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a> &mdash; ISDA SIMM methodology and margin documentation</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib documentation</a> &mdash; reproducible curve building</li>
+<li><a href="https://www.apra.gov.au/standards/cps-230" rel="noopener">APRA: CPS 230</a> &mdash; service levels and critical operations relevant to data delivery</li>
+<li><a href="https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules" rel="noopener">ASIC: Market integrity rules</a> &mdash; market conduct context for client dealings</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m18-regulatory-capital-frtb.html"><small>Previous</small>Module 18: Regulatory capital and FRTB</a><a class="next" href="m20-surveillance-conduct.html"><small>Next</small>Module 20: Trade surveillance and conduct</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

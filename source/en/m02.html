@@ -1,0 +1,189 @@
+<!--SUMMARY
+Time value of money, discounting, compounding, day counts, business days, holiday calendars and settlement cycles: the plumbing under every price.
+SUMMARY-->
+<!--BRIEF
+Almost every price is a set of future cash flows discounted to today, so three conventions sit under every number: the rate, how dates become year fractions, and which days are business days. A rate is meaningless without its compounding frequency and day count: 5% ranges from 5.00% to 5.13% effective depending on compounding, and ACT/360 pays more than ACT/365 for the same quoted rate.
+Business day conventions such as modified following move dates off holidays using holiday calendars, which are reference data needed years ahead. Settlement cycles (T+1, T+2) set when cash moves. A market data platform must store the conventions with every rate, because mismatches create false alerts and hidden errors.
+BRIEF-->
+<p class="lead">Almost every price in finance is a set of future cash flows discounted back to today. To do that you need three things: a rate, a rule for turning dates into fractions of a year, and a rule for which days count as business days. Get any of these wrong and every downstream number is quietly wrong.</p>
+
+<h2 id="time-value">Time value of money</h2>
+<p>A dollar today is worth more than a dollar next year, because today's dollar can be invested and earn interest in the meantime. The interest rate is the price of time.</p>
+<p>If you invest an amount <var>PV</var> (present value) at an annual rate <var>r</var> for <var>n</var> years with interest added once a year, you end up with the future value <var>FV</var>:</p>
+<div class="formula"><var>FV</var> = <var>PV</var> &times; (1 + <var>r</var>)<sup><var>n</var></sup></div>
+<p>Turn the formula around and you have <strong>discounting</strong>: the value today of an amount received in the future.</p>
+<div class="formula"><var>PV</var> = <span class="frac"><span><var>FV</var></span><span>(1 + <var>r</var>)<sup><var>n</var></sup></span></span></div>
+<div class="example"><h4>Growing and discounting</h4>
+<ol class="steps">
+<li>Invest A$10,000 at 5% a year for 3 years: 10,000 &times; 1.05<sup>3</sup> = 10,000 &times; 1.157625 = <strong>A$11,576.25</strong>.</li>
+<li>What is A$1,000,000 received in 2 years worth today if the 2-year rate is 4.5%? 1,000,000 / 1.045<sup>2</sup> = 1,000,000 / 1.092025 = <strong>A$915,729.95</strong>.</li>
+</ol>
+<p>The second number is the price a rational investor would pay today for a promise of A$1m in two years, if they could earn 4.5% elsewhere with the same risk.</p></div>
+
+<h2 id="discount-factors">Discount factors</h2>
+<p>Rather than carry rates around, practitioners use the {{g:discount-factor|discount factor}} <var>DF</var>(<var>t</var>): the value today of 1 unit paid at time <var>t</var>. In the example above, <var>DF</var>(2 years) = 1 / 1.092025 = 0.915730.</p>
+<p>Discount factors have three useful properties:</p>
+<ul>
+<li>They are between 0 and 1 for positive rates, and decrease as <var>t</var> grows. (With negative rates, as in the euro area and Japan in the late 2010s, they can exceed 1.)</li>
+<li>They make pricing a sum: the value of any set of fixed cash flows is <var>CF</var><sub>1</sub>&times;<var>DF</var>(<var>t</var><sub>1</sub>) + <var>CF</var><sub>2</sub>&times;<var>DF</var>(<var>t</var><sub>2</sub>) + &hellip;</li>
+<li>They are unambiguous. A rate needs a compounding frequency and day count to be meaningful; a discount factor does not.</li>
+</ul>
+<p>A yield curve (Module 8) is, at heart, a function that returns a discount factor for any date. Most curve systems store discount factors or zero rates internally, and present rates in whatever convention the user asks for.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>When the market data platform stores a rate, it must store the conventions with it. "4.25%" alone is not data. "4.25%, annual compounding, ACT/365 Fixed" is. A discount factor is a safer interchange format between systems precisely because it carries no hidden convention.</p></div>
+
+<h2 id="compounding">Compounding conventions</h2>
+<p>A rate quoted as "5% a year" can mean different amounts of interest depending on how often interest is added to the balance.</p>
+<ul>
+<li><strong>{{g:simple-interest|Simple interest}}</strong>: interest = principal &times; rate &times; time. No interest on interest. Used for money market instruments under one year (bank bills, deposits, repo).</li>
+<li><strong>Periodic compounding</strong>: interest is added <var>m</var> times a year. Growth over <var>t</var> years is (1 + <var>r</var>/<var>m</var>)<sup><var>m</var>&times;<var>t</var></sup>. Australian Government bond yields are quoted with semi-annual compounding (<var>m</var> = 2) because the bonds pay coupons twice a year.</li>
+<li><strong>{{g:continuous-compounding|Continuous compounding}}</strong>: the limit as <var>m</var> grows without bound. Growth is <var>e</var><sup><var>r</var><var>t</var></sup>. Used inside models and curve engines because the maths is cleaner.</li>
+</ul>
+<div class="example"><h4>The same 5% under different compounding</h4>
+<p>The effective annual rate (EAR) is the growth over one year minus 1.</p>
+<table class="calc"><thead><tr><th>Compounding</th><th>Calculation</th><th class="num">Effective annual rate</th></tr></thead><tbody>
+<tr><td>Annual</td><td>(1 + 0.05)<sup>1</sup> &minus; 1</td><td class="num">5.0000%</td></tr>
+<tr><td>Semi-annual</td><td>(1 + 0.05/2)<sup>2</sup> &minus; 1 = 1.025<sup>2</sup> &minus; 1</td><td class="num">5.0625%</td></tr>
+<tr><td>Quarterly</td><td>(1 + 0.05/4)<sup>4</sup> &minus; 1</td><td class="num">5.0945%</td></tr>
+<tr><td>Daily (365)</td><td>(1 + 0.05/365)<sup>365</sup> &minus; 1</td><td class="num">5.1267%</td></tr>
+<tr><td>Continuous</td><td><var>e</var><sup>0.05</sup> &minus; 1</td><td class="num">5.1271%</td></tr>
+</tbody></table>
+<p>The difference between annual and continuous is about 13 bp. For a data check that compares yields from two vendors with a 2 bp tolerance, a compounding mismatch is a guaranteed false alarm, or worse, a hidden error if both sides are wrong in the same way.</p></div>
+<p>To convert a rate <var>r</var><sub>1</sub> compounded <var>m</var><sub>1</sub> times a year into the equivalent rate compounded <var>m</var><sub>2</sub> times, set the one-year growth equal:</p>
+<div class="formula">(1 + <var>r</var><sub>1</sub>/<var>m</var><sub>1</sub>)<sup><var>m</var><sub>1</sub></sup> = (1 + <var>r</var><sub>2</sub>/<var>m</var><sub>2</sub>)<sup><var>m</var><sub>2</sub></sup></div>
+<p>For example, 5% compounded semi-annually grows by 1.025<sup>2</sup> = 1.050625 in a year, so it equals 5.0625% compounded annually. The equivalent continuously compounded rate <var>r</var><sub>c</sub> satisfies <var>e</var><sup><var>r</var><sub>c</sub></sup> = 1.050625, so <var>r</var><sub>c</sub> = 2 &times; ln(1.025) = 4.9385%. In practice a library does this. The important habit is never to compare two rates without checking both conventions.</p>
+
+<h2 id="day-counts">Day count conventions</h2>
+<p>Interest accrues over a period between two dates. A {{g:day-count|day count convention}} turns that period into a fraction of a year, the "year fraction" (often written &tau;, tau). Interest for the period is notional &times; rate &times; &tau;.</p>
+<table>
+<thead><tr><th>Convention</th><th>Year fraction</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><strong>ACT/365 Fixed</strong> (ACT/365F)</td><td>Actual days / 365, even in a leap year</td><td>AUD, NZD and GBP money markets and swaps; BBSW; AONIA; SONIA</td></tr>
+<tr><td><strong>ACT/360</strong></td><td>Actual days / 360</td><td>USD and EUR money markets; SOFR and €STR; most other currencies' money markets</td></tr>
+<tr><td><strong>30/360</strong> (bond basis) and <strong>30E/360</strong> (Eurobond basis)</td><td>Each month counts as 30 days, the year as 360, with rules for the 31st</td><td>US corporate and agency bonds; fixed legs of EUR swaps; many Eurobonds</td></tr>
+<tr><td><strong>ACT/ACT</strong></td><td>ICMA version: actual days / actual days in the coupon period &times; coupon frequency. ISDA version: split the period by calendar year, divide by 365 or 366</td><td>ICMA: government bonds (Australian, US, UK and euro area government bonds use it for accrued interest). ISDA: some swaps</td></tr>
+</tbody></table>
+<div class="example"><h4>A$1 million at 4% from 15 January to 15 July 2026</h4>
+<ol class="steps">
+<li>Count actual days: 16 days left in January + 28 (Feb) + 31 (Mar) + 30 (Apr) + 31 (May) + 30 (Jun) + 15 (Jul) = <strong>181 days</strong>.</li>
+<li>ACT/365F: 1,000,000 &times; 0.04 &times; 181/365 = <strong>A$19,835.62</strong>.</li>
+<li>ACT/360: 1,000,000 &times; 0.04 &times; 181/360 = <strong>A$20,111.11</strong>.</li>
+<li>30/360: 6 whole months &times; 30 = 180 days, so 1,000,000 &times; 0.04 &times; 180/360 = <strong>A$20,000.00</strong>.</li>
+</ol>
+<p>The ACT/360 amount is A$275 higher than ACT/365F for the same quoted rate. Put differently, 4.00% on ACT/360 pays the same as 4.00% &times; 365/360 = 4.0556% on ACT/365F: a 5.6 bp difference that has nothing to do with the market.</p></div>
+<div class="widget" data-widget="day-count"></div>
+
+<h2 id="business-days">Business day conventions and holiday calendars</h2>
+<p>Payments can only be made on business days, when banks and payment systems are open. If a scheduled payment date falls on a weekend or holiday, a {{g:business-day-convention|business day convention}} decides where it moves.</p>
+<table>
+<thead><tr><th>Convention</th><th>Rule</th><th>Saturday 31 October 2026 becomes</th></tr></thead>
+<tbody>
+<tr><td>Following</td><td>Next business day</td><td>Monday 2 November 2026</td></tr>
+<tr><td>Modified following</td><td>Next business day, unless that is in the next month; then the previous business day</td><td>Friday 30 October 2026</td></tr>
+<tr><td>Preceding</td><td>Previous business day</td><td>Friday 30 October 2026</td></tr>
+<tr><td>Unadjusted</td><td>Do not move (used for accrual dates on some bonds, even when the payment moves)</td><td>Saturday 31 October 2026</td></tr>
+</tbody></table>
+<p>Modified following is the most common for swaps and money market instruments because it keeps payments inside the month. A related "end of month" rule says that if a schedule starts on the last business day of a month, every date stays on the last business day of its month.</p>
+<p>Two more details matter:</p>
+<ul>
+<li><strong>Adjusted versus unadjusted accrual.</strong> Swaps usually accrue interest to the adjusted payment date. Many bonds accrue to the unadjusted date, so the coupon amount is constant even when the payment moves.</li>
+<li><strong>Combined calendars.</strong> An AUD/USD FX trade must settle on a day that is a business day in both Sydney and New York. A swap might use Sydney for its fixings and Sydney plus London for payments. Each trade stores the calendars it uses.</li>
+</ul>
+<p>A {{g:holiday-calendar|holiday calendar}} is the list of non-business days for a financial centre. Sydney's includes national public holidays, NSW public holidays and the NSW Bank Holiday on the first Monday in August (Monday 3 August 2026), which closes banks but not most other businesses. Calendars are reference data: banks buy them from vendors or maintain them in-house, and they must be loaded years ahead because a 30-year swap needs 30 years of future dates.</p>
+<div class="bq"><p class="bq-q">How can a calendar be wrong?</p><p>Governments add one-off holidays (for example a national day of mourning, as Australia had on 22 September 2022 after the death of Queen Elizabeth II, announced with about a week's notice). Holidays move when they fall on weekends. A wrong calendar shifts payment dates, changes accrued interest, makes the market data platform expect a price on a day the market was shut, and can create failed settlements.</p></div>
+
+<h2 id="settlement">Trade date, settlement date and settlement cycles</h2>
+<p>The {{g:trade-date|trade date}} (T) is when the price is agreed. The {{g:settlement-date|settlement date}} is when cash and securities change hands. "T+2" means two business days after the trade date.</p>
+<table>
+<thead><tr><th>Market</th><th>Standard settlement</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>ASX shares</td><td>T+2</td><td>Settled through CHESS, the ASX clearing and settlement system</td></tr>
+<tr><td>Australian Government and semi-government bonds</td><td>T+2</td><td>Settled in Austraclear</td></tr>
+<tr><td>Australian money market (bank bills, NCDs, repo)</td><td>Often T+0 (same day)</td><td>Settled in Austraclear</td></tr>
+<tr><td>US Treasuries</td><td>T+1</td><td>Same-day settlement also common</td></tr>
+<tr><td>US, Canadian and Mexican shares</td><td>T+1 since May 2024</td><td>Moved from T+2</td></tr>
+<tr><td>EU and UK shares</td><td>T+2, moving to T+1 on 11 October 2027</td><td>Planned date; check the latest status</td></tr>
+<tr><td>FX spot (most pairs including AUD/USD)</td><td>T+2</td><td>USD/CAD settles T+1. Both currencies' calendars must be open</td></tr>
+<tr><td>Futures</td><td>Daily cash settlement of gains and losses through variation margin</td><td>Final settlement at expiry</td></tr>
+</tbody></table>
+<p>Settlement matters for pricing because a bond's price includes interest accrued up to the settlement date (Module 3), and an FX forward's price depends on the gap between spot settlement and forward settlement (Module 9).</p>
+
+<h2 id="why-it-matters">Why these conventions matter to the market data platform</h2>
+<p>These conventions feel like trivia until you see the errors they cause:</p>
+<ul>
+<li>A vendor sends a USD money market rate (ACT/360) and a consumer treats it as ACT/365: every value is off by a factor of 365/360.</li>
+<li>A curve built with the wrong holiday calendar puts a pillar on a holiday; the curve system shifts it by a day and the discount factor for that date jumps.</li>
+<li>The market data platform flags "missing price" on Anzac Day because its calendar did not include it; operations wastes time chasing a price that should not exist.</li>
+<li>A yield is compared across two vendors, one annual and one semi-annual compounding, and a 6 bp gap appears that is not real.</li>
+</ul>
+<p>Libraries such as QuantLib (Module 13) implement these conventions carefully. The platform's job is to know and store, for every rate, which convention applies.</p>
+
+<!--TAKEAWAYS
+- A dollar today is worth more than a dollar later. Discounting converts future cash flows to today's value; a discount factor is the value today of 1 paid at a future date.
+- A rate is meaningless without its compounding frequency and day count. The same 5% is 5.00% to 5.13% effective depending on compounding.
+- Day counts (ACT/365F, ACT/360, 30/360, ACT/ACT) turn dates into year fractions. AUD money markets use ACT/365F; USD and EUR use ACT/360.
+- Business day conventions (following, modified following, preceding) move dates off holidays. Calendars are reference data and must be correct years ahead.
+- Settlement is usually T+1 or T+2 depending on market. Accrued interest and forward prices depend on the settlement date.
+- The market data platform must store conventions with every rate. Convention mismatches create false alarms and hidden errors.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: What is the present value of A$500,000 received in 3 years if the 3-year rate is 4% with annual compounding?
+A: 500,000 / 1.04<sup>3</sup> = 500,000 / 1.124864 = A$444,498.18. The discount factor is 0.888996.
+Q: A USD deposit pays 4.00% on ACT/360. What is the equivalent rate on ACT/365 Fixed?
+A: 4.00% &times; 365/360 = 4.0556%. The ACT/360 rate pays more interest for the same quoted number, so the ACT/365 equivalent is higher.
+Q: A swap payment is scheduled for Sunday 31 May 2026. Where does it move under following and under modified following?
+A: Following moves it to Monday 1 June 2026. Because that is in the next month, modified following moves it back to Friday 29 May 2026 instead.
+Q: Why does an AUD/USD FX trade need two holiday calendars?
+A: Settlement involves paying AUD in Australia and USD in the US, so the settlement date must be a business day in both Sydney and New York.
+Q: Rank 5% annual, 5% semi-annual and 5% continuous compounding by the interest they earn over one year.
+A: Continuous (5.1271% effective) earns most, then semi-annual (5.0625%), then annual (5.0000%).
+Q: Two vendors show a 5-year yield of 4.30% and 4.35% for the same bond. Before raising an exception, what convention questions would you check?
+A: Compounding frequency (annual vs semi-annual), day count, whether one is a bid and one a mid or ask, the snapshot time, and whether one is a yield to maturity and the other a yield to call or a different yield definition.
+Q: Why must holiday calendars be loaded many years into the future?
+A: Long-dated trades (for example 30-year swaps or bonds) need every future payment and fixing date adjusted to business days now, to value and risk-manage them today.
+QUIZ-->
+
+<!--PLATFORM
+ref: Day count, compounding frequency, business day convention, payment and fixing calendars, settlement lag, end-of-month rule. These belong to the instrument (or to a curve or rate index definition) and rarely change.
+ref: Holiday calendars per financial centre (Sydney, Melbourne, New York, London, TARGET for the euro), keyed by calendar code and date, with effective-from metadata so late-announced holidays are auditable.
+mkt: Rate fixings (for example 3-month BBSW, AONIA, SOFR) published once per business day.
+der: Year fractions, discount factors, converted rates (for example an annual rate restated as continuous).
+key: A rate observation: rate index + tenor + fixing date + source. A calendar entry: calendar code + date.
+units: Rates in percent per annum or decimal; always with day count and compounding. Store which one: confusing 4.25 (percent) and 0.0425 (decimal) is a classic bug.
+checks: A fixing exists for every business day in its calendar and none on holidays; calendar coverage extends at least as far as the longest trade; conventions on a rate match its index definition.
+errors: Missing or late-announced holidays; ACT/360 versus ACT/365 confusion; percent versus decimal; wrong compounding assumed when converting.
+consumers: The trading system and the quant platform schedule generation and curve building; settlement systems; any consumer computing accrued interest. A wrong calendar or day count misprices every trade that uses it.
+PLATFORM-->
+
+<!--READING
+https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html | RBA: Pricing formulae for Commonwealth Government securities | official price-from-yield formulas, with day count and compounding
+https://www.quantlib.org/docs.shtml | QuantLib documentation | reference implementations of day counters, calendars and business day conventions
+https://afma.com.au/ | Australian Financial Markets Association (AFMA) | publishes Australian market conventions for OTC instruments
+https://www.newyorkfed.org/markets/reference-rates/sofr | Federal Reserve Bank of New York: SOFR | an ACT/360 overnight rate for comparison with AONIA
+READING-->
+
+<!--TERMS
+time-value | Time value of money | The principle that money available now is worth more than the same amount later, because it can earn interest in the meantime.
+present-value | Present value (PV) | The value today of a future cash flow or set of cash flows, found by discounting them.
+discount-factor | Discount factor (DF) | The value today of one unit of currency paid at a future date. Pricing fixed cash flows is the sum of each cash flow times its discount factor.
+simple-interest | Simple interest | Interest computed only on the principal: principal &times; rate &times; year fraction. Standard for money market instruments.
+compounding | Compounding frequency | How often interest is added to the balance (annually, semi-annually, quarterly, daily). A rate is only meaningful with its compounding frequency.
+continuous-compounding | Continuous compounding | The limit of compounding infinitely often; growth over time t is e<sup>rt</sup>. Used inside models and curve engines.
+ear | Effective annual rate (EAR) | The actual growth over one year expressed as a rate, used to compare rates with different compounding.
+day-count | Day count convention | The rule that converts the period between two dates into a year fraction, for example ACT/365 Fixed, ACT/360, 30/360, ACT/ACT.
+year-fraction | Year fraction | The length of an accrual period in years under a given day count convention, often written as tau (&tau;).
+act365 | ACT/365 Fixed (ACT/365F) | Day count: actual days divided by 365, including in leap years. Standard for AUD, NZD and GBP money markets and swaps.
+act360 | ACT/360 | Day count: actual days divided by 360. Standard for USD and EUR money markets, SOFR and €STR.
+thirty360 | 30/360 | Day count treating every month as 30 days and the year as 360 days, with rules for the 31st. Used for US corporate bonds and EUR swap fixed legs.
+actact | ACT/ACT | Day counts using actual days in both numerator and denominator. The ICMA version (per coupon period) is used for government bond accrued interest; the ISDA version splits by calendar year.
+business-day-convention | Business day convention | The rule that moves a date falling on a non-business day: following, modified following, preceding or unadjusted.
+modified-following | Modified following | Move to the next business day unless that falls in the next month, in which case move to the previous business day. The most common convention for swaps.
+holiday-calendar | Holiday calendar | The list of non-business days for a financial centre (for example Sydney, New York, London, TARGET). Reference data needed for every schedule.
+trade-date | Trade date (T) | The date on which a trade is agreed.
+settlement-date | Settlement date | The date on which cash and securities or currencies are exchanged, usually expressed as T plus a number of business days.
+austraclear | Austraclear | The ASX-operated settlement system for Australian debt securities (government and semi-government bonds, bank paper) and money market transactions.
+chess | CHESS | Clearing House Electronic Subregister System: the ASX system for clearing and settling Australian shares.
+target-calendar | TARGET calendar | The holiday calendar of the euro area's TARGET payment system, used for EUR payment dates.
+afma | Australian Financial Markets Association (AFMA) | The industry body for Australian wholesale financial markets, which publishes market conventions for OTC instruments.
+icma | International Capital Market Association (ICMA) | The industry body for international bond markets, whose rules include the ACT/ACT (ICMA) day count used for many government bond coupons.
+TERMS-->

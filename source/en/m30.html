@@ -1,0 +1,125 @@
+<!--SUMMARY
+The foreign exchange dictionary derived from FIBO: five sub-types, base and quote currencies instead of a single currency, generic tenor quotes, NDF settlement terms, option quote keys, and the Tier 1 keys with their applicability.
+SUMMARY-->
+<!--BRIEF
+FX instruments always involve two currencies, so FX uses base_currency and quote_currency (the rate is quote units per one base unit) instead of the shared currency key, plus a currency_pair code for search. The five sub-types are SPOT, FORWARD, FX_SWAP, NDF and FX_OPTION. Four map to FIBO Production classes; FIBO has no non-deliverable forward, so NDF maps to a currency forward with cash settlement.
+Most FX instruments the platform prices are generic: spot, the 1-month forward, the 1-month 25-delta risk reversal. They are identified by tenor or option expiry tenor. Option quotes are described by option type (including straddle, risk reversal and butterfly), strike type and strike delta.
+The 19 Tier 1 keys cover identity, the two currencies and pair, the generic flag and tenors, quote convention, NDF settlement currency and option quote keys.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers sub-types, dimensions, Tier 1 keys and applicability. Tier 2 and Tier 3 keys and the data kept outside the flat object are in <a href="m31-fx-tier2-tier3.html">Module 31</a>. The tables are generated from <code>fibo-dictionary/data/fx_keys.ini</code>.</p></div>
+<p class="lead">Module 9 described the FX market and its conventions. This module turns those conventions into keys.</p>
+
+<h2 id="two-currencies">Two currencies, one pair</h2>
+<p>Every FX rate prices one currency in another. AUD/USD 0.6512 means 0.6512 US dollars for one Australian dollar: AUD is the <code>base_currency</code> and USD the {{g:quote-currency|quote currency}}. The shared <code>currency</code> key ("the currency the instrument is denominated in") has no single answer here, so FX does not use it. The pair is also stored as <code>currency_pair</code> (AUDUSD) because every screen and rule searches by it; a check keeps it consistent with the two currency keys.</p>
+<p>Market order matters. USD/AUD is the same exchange rate inverted, and storing it as a separate instrument would split one price history into two. The pair conventions (which currency comes first, the spot lag, the points scale) are kept once per pair and copied into the flat keys.</p>
+
+<h2 id="sub-types">Sub-types</h2>
+{{dict:fx:subtypes}}
+<p>FIBO's "currency swap" is a foreign exchange swap (a near and a far exchange), not a cross-currency interest rate swap; cross-currency swaps are in the interest rate dictionary. FIBO has no {{g:ndf|NDF}}: the nearest concepts are a currency forward with cash settlement terms, and the dictionary adds the settlement currency and fixing keys.</p>
+<table>
+<thead><tr><th>Dimension</th><th>Key</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><code>sub_type</code></td><td>SPOT, FORWARD, FX_SWAP, NDF, FX_OPTION</td></tr>
+<tr><td>Currencies</td><td><code>base_currency</code>, <code>quote_currency</code></td><td>ISO 4217</td></tr>
+<tr><td>Rolling or dated</td><td><code>is_generic</code></td><td>true for tenor quotes</td></tr>
+<tr><td>Option payoff</td><td><code>option_type</code></td><td>CALL, PUT, STRADDLE, RISK_REVERSAL, BUTTERFLY</td></tr>
+<tr><td>Strike</td><td><code>strike_type</code></td><td>ATM, DELTA, ABSOLUTE</td></tr>
+</tbody></table>
+
+<h2 id="tier1">Tier 1 keys</h2>
+{{dict:fx:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:fx:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>AUD/USD 1-month forward points</h4>
+<pre><code>{
+  "asset_class": "FOREIGN_EXCHANGE",
+  "instrument_type": "SWAP",
+  "sub_type": "FX_SWAP",
+  "name": "AUDUSD 1M FX SWAP POINTS",
+  "status": "ACTIVE",
+  "base_currency": "AUD",
+  "quote_currency": "USD",
+  "currency_pair": "AUDUSD",
+  "is_generic": true,
+  "tenor": "1M",
+  "quote_convention": "FORWARD_POINTS"
+}</code></pre>
+<p>A quote of -12.5 points with a points scale of 10,000 (Tier 2) means the 1-month forward is 0.00125 below spot.</p>
+</div>
+<div class="example"><h4>AUD/USD 1-month 25-delta risk reversal</h4>
+<pre><code>{
+  "asset_class": "FOREIGN_EXCHANGE",
+  "instrument_type": "OPTION",
+  "sub_type": "FX_OPTION",
+  "name": "AUDUSD 1M 25D RR",
+  "status": "ACTIVE",
+  "base_currency": "AUD",
+  "quote_currency": "USD",
+  "currency_pair": "AUDUSD",
+  "is_generic": true,
+  "option_expiry_tenor": "1M",
+  "option_type": "RISK_REVERSAL",
+  "strike_type": "DELTA",
+  "strike_delta": 25,
+  "quote_convention": "VOLATILITY_PERCENT"
+}</code></pre>
+<p>Together with the ATM straddle and the 25-delta butterfly at the same expiry, this quote builds one expiry of the AUD/USD volatility smile (Module 13).</p>
+</div>
+
+<h2 id="gaps">FIBO gaps</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No non-deliverable forward</td><td>NDF sub-type with <code>settlement_currency</code>, <code>fixing_source</code>, <code>fixing_offset_days</code></td></tr>
+<tr><td>No currency pair, market order or points scale</td><td><code>currency_pair</code>, <code>points_scale</code> and a pair-conventions table</td></tr>
+<tr><td>No delta or ATM conventions, no risk reversal or butterfly</td><td><code>delta_convention</code>, <code>atm_convention</code>, <code>strike_delta</code>, <code>option_type</code> values</td></tr>
+<tr><td>No expiry cut</td><td><code>expiry_cut</code> (Tier 3)</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- FX uses base_currency and quote_currency instead of currency; the rate is quote units per one base unit, and currency_pair is kept for search.
+- Five sub-types: SPOT, FORWARD, FX_SWAP, NDF and FX_OPTION; NDF has no FIBO class and maps to a cash-settled currency forward.
+- Most FX quotes are generic and identified by tenor or option expiry tenor, not dates.
+- Option quotes include straddles, risk reversals and butterflies, identified by strike type and strike delta.
+- An inverted pair is not a new instrument: market order is fixed once per pair.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why does FX not use the shared currency key?
+A: Every FX instrument has two currencies, so "the currency it is denominated in" has no single answer. base_currency and quote_currency are used instead.
+Q: What does AUDUSD 0.6512 mean, and which is the base currency?
+A: 0.6512 US dollars per Australian dollar; AUD is the base currency and USD the quote currency.
+Q: How is an NDF described when FIBO has no NDF class?
+A: As the NDF sub-type mapped to a currency forward with cash settlement terms, plus settlement_currency and (Tier 2) fixing_source and fixing_offset_days.
+Q: Which keys identify a 1-month 10-delta butterfly quote?
+A: currency pair, is_generic true, option_expiry_tenor 1M, option_type BUTTERFLY, strike_type DELTA, strike_delta 10.
+Q: Why should USD/AUD not be stored as a separate instrument from AUD/USD?
+A: It is the same rate inverted; storing both splits one price history and doubles checks. Market order is fixed once per pair.
+QUIZ-->
+
+<!--PLATFORM
+ref: Two currencies and a pair code, generic tenor or option expiry tenor, quote convention, NDF settlement currency, option quote keys.
+mkt: Spot rates, forward points, outrights, volatilities, risk reversals, butterflies and fixings are market data.
+der: Cross rates, implied yields and outrights built from spot plus points are derived.
+key: Pair plus sub-type plus tenor for generic quotes; add option type, strike type and delta for volatility quotes.
+units: Rates in quote currency per base unit, points divided by the pair's scale, volatilities in percent.
+checks: Triangulation checks across pairs, points against interest differentials, smile shape from ATM, risk reversal and butterfly.
+errors: Inverted pairs, points read as outright rates, JPY points scaled by 10,000, NDF quotes mixed with deliverable forwards.
+consumers: Revaluation of every non-AUD position and FX option pricing depend on these quotes.
+PLATFORM-->
+
+<!--READING
+m09-foreign-exchange.html | Module 9: Foreign exchange | spot, forwards, swaps, NDFs and options
+m13-options-volatility.html | Module 13: Options and volatility | smiles built from ATM, risk reversals and butterflies
+m31-fx-tier2-tier3.html | Module 31: Foreign exchange Tier 2 and Tier 3 | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CurrencyContracts/CurrencyOption | FIBO: currency option | the class behind FX_OPTION
+READING-->
+
+<!--TERMS
+currency-pair | Currency pair | Two currencies written in market order, base then quote, such as AUDUSD; the rate is the price of one base unit in the quote currency.
+strike-delta | Strike delta | The option delta, in percent, that defines the strike of an FX volatility quote, such as 25 for a 25-delta risk reversal.
+TERMS-->

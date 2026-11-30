@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OD (to be confirmed) &middot; Market Data Tutorial</title>
+<meta name="description" content="Placeholder for an asset class still to be identified (&quot;OD&quot;). Includes the checklist that will be used to complete it.">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-b">Part B: Asset classes</a> <span>&rsaquo;</span> <span aria-current="page">Module 14</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m14-od-tbc.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#plan">14.1 How this module will be completed</a></li><li><a href="#onboarding-checklist">14.2 Onboarding checklist for a new asset class in the market data platform</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li class="current"><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part B: Asset classes &middot; Module 14</p><h1>OD (to be confirmed)</h1><p class="meta only-full"><span>Estimated reading time: 3 min</span> <span>&middot; 504 words</span> <span>&middot; Stub</span></p><p class="meta only-summary"><span>Estimated reading time: 1 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>This module is a placeholder for an asset class still to be identified ("OD"). When confirmed, it will follow the same structure as the other asset class modules. Meanwhile it provides a checklist for onboarding any new asset class into a market data platform: natural key and grain, reference versus daily fields, quote units, sources and licences, snap times, consumers, liquidity and legitimate reasons for large moves.</p><h3>Key takeaways</h3><ul><li>This module is a placeholder until the "OD" asset class is identified.</li><li>It will follow the same structure as Modules 5 to 13.</li><li>The onboarding checklist above applies to any new asset class in the market data platform.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<div class="callout warn"><span class="callout-title">Stub: to be completed</span><p>This module is reserved for the asset class referred to as "OD". The asset class has not yet been confirmed, so the module is intentionally empty. It will be written in the same structure as Modules 5 to 13 once the asset class is identified.</p></div>
+
+<h2 id="plan"><span class="secno">14.1</span> How this module will be completed</h2>
+<p>When the asset class is confirmed, the module will answer the same questions as every other asset class module:</p>
+<ol>
+<li>What it is, who uses it and why.</li>
+<li>Sub-classes and classification dimensions (issuer or underlying, payoff structure, seniority, collateral, embedded options, tenor).</li>
+<li>Instrument terms that are reference data.</li>
+<li>What changes daily, and how it is quoted (units and conventions).</li>
+<li>How prices are formed and where they come from (exchange, dealers, brokers, evaluated pricing, internal models).</li>
+<li>Key curves and surfaces.</li>
+<li>Typical data errors.</li>
+<li>Worked numeric examples, and a widget if one would genuinely help.</li>
+</ol>
+
+<h2 id="onboarding-checklist"><span class="secno">14.2</span> Onboarding checklist for a new asset class in the market data platform</h2>
+<p>Until then, this checklist is useful for onboarding any new asset class or product into the market data platform.</p>
+<table>
+<thead><tr><th>Question</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>What is the natural key and grain of a price: an instrument, a curve point, or a surface point?</td><td>Drives the data model, uniqueness rules and check design</td></tr>
+<tr><td>Which fields are static reference data, which are periodic (factors, resets), which are daily?</td><td>Different sources, change processes and controls</td></tr>
+<tr><td>What is the quote convention and unit?</td><td>Sets the unit of every threshold</td></tr>
+<tr><td>Which sources exist (vendors, brokers, exchanges, internal), and what do the licences allow?</td><td>Golden-price rules and entitlements</td></tr>
+<tr><td>Which snap times apply?</td><td>Consistency with other asset classes valued in the same books</td></tr>
+<tr><td>Which downstream consumers need it (the trading system, the quant platform, risk, capital, finance), and in what format?</td><td>Publishing contracts and priorities</td></tr>
+<tr><td>How liquid is it, and how often are there real price observations?</td><td>Fair value level, IPV approach, FRTB modellability</td></tr>
+<tr><td>What are the legitimate reasons for large moves (events, rolls, resets)?</td><td>Avoiding false exceptions</td></tr>
+</tbody></table>
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>This module is a placeholder until the "OD" asset class is identified.</li><li>It will follow the same structure as Modules 5 to 13.</li><li>The onboarding checklist above applies to any new asset class in the market data platform.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<p>No new terms yet.</p>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<p>The quiz will be added when this module is written.</p>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">To be completed when the asset class is identified.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">To be completed.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">To be completed.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">To be completed: decide whether the grain is instrument, curve point or surface point.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">To be completed.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">To be completed.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">To be completed.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">To be completed.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="index.html#outline">Full outline of the tutorial</a> &mdash; where this module fits</li>
+<li><a href="m22-data-quality-checks.html">Module 22: Data quality checks by asset class</a> &mdash; the check framework that will be applied</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m13-options-volatility.html"><small>Previous</small>Module 13: Options and volatility</a><a class="next" href="m15-trading-market-making.html"><small>Next</small>Module 15: Trading and market making</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

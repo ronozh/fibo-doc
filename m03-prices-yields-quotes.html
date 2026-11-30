@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices, yields and quotes &middot; Market Data Tutorial</title>
+<meta name="description" content="Bid, mid and ask; the many ways a price is quoted (price, yield, spread, discount margin, points, volatility); fair, traded and evaluated prices; clean and dirt">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-a">Part A: Foundations</a> <span>&rsaquo;</span> <span aria-current="page">Module 3</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m03-prices-yields-quotes.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#bid-mid-ask">3.1 Bid, mid and ask</a></li><li><a href="#quote-types">3.2 Quote conventions: how each market states a price</a></li><li><a href="#price-yield">3.3 Price and yield: the 3-year 5% bond</a></li><li><a href="#clean-dirty">3.4 Clean and dirty prices</a></li><li><a href="#fair-traded-evaluated">3.5 Fair value, traded price and evaluated price</a></li><li><a href="#one-bond-five-ways">3.6 One bond, quoted five ways</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li class="current"><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part A: Foundations &middot; Module 3</p><h1>Prices, yields and quotes</h1><p class="meta only-full"><span>Estimated reading time: 15 min</span> <span>&middot; 2,966 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>A price arrives as a bid, ask or mid, and in a unit chosen by its market: yield for Australian government bonds, spread for credit, discount margin for FRNs, points for FX forwards, volatility for options. The unit decides what counts as a large move.</p>
+<p>A fixed-coupon bond's price is the present value of its fixed cash flows at the market yield: the 3-year 5% bond falls to 97.33 at 6% and rises to 102.78 at 4%, while its coupon never changes. Dirty price equals clean price plus accrued interest, so checks should use clean prices. Traded, quoted, evaluated and internal prices are different kinds of evidence, and the type of every price must be recorded.</p><h3>Key takeaways</h3><ul><li>Bid is what a dealer pays, ask is what it charges, mid is the average. For yields the bid is higher than the ask.</li><li>Executable quotes are firm for a size; indicative quotes are opinions. Store which is which.</li><li>Each market quotes in its most stable unit: yields for Australian government bonds, spreads for credit, discount margin for FRNs, points for FX forwards, volatility for options.</li><li>A fixed-coupon bond's price is the present value of its fixed cash flows at the market yield. When yields rise the price falls; the coupon never changes.</li><li>Dirty price = clean price + accrued interest. Quote and check clean prices; compute accrued from reference data.</li><li>Traded, quoted, evaluated and internal prices are different kinds of evidence for fair value. The market data platform must record the type of every price.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">A "price" in a data feed is rarely just a price. It may be a bid or an offer, a yield or a spread, a clean or a dirty price, a trade or a model output. This module teaches you to ask the right questions of every number before you store it.</p>
+
+<h2 id="bid-mid-ask"><span class="secno">3.1</span> Bid, mid and ask</h2>
+<p>A dealer quotes two prices. The <a class="gl" href="glossary.html#bid" title="The price at which a dealer or market participant is willing to buy. For yield quotes, the bid yield is the higher yield.">bid</a> is what the dealer will pay to buy from you. The <a class="gl" href="glossary.html#ask" title="The price at which a dealer or market participant is willing to sell.">ask</a> (or offer) is what the dealer will charge to sell to you. The ask is higher than the bid; the difference is the bid-ask spread (Module 1). The <a class="gl" href="glossary.html#mid" title="The average of bid and ask. Banks usually value at mid and hold a separate bid-offer reserve.">mid</a> is the average of the two.</p>
+<div class="formula"><var>mid</var> = (<var>bid</var> + <var>ask</var>) / 2</div>
+<p>When the quote is a yield instead of a price, the order flips. A higher yield means a lower price, so the bid yield is higher than the ask yield. A quote of "4.62 / 4.58" for a bond means bid yield 4.62%, ask yield 4.58%.</p>
+<p>Quotes also differ in how firm they are:</p>
+<ul>
+<li>An <a class="gl" href="glossary.html#executable-quote" title="A firm price at which the quoting party will trade a stated size immediately.">executable quote</a> is a firm price at which you can trade a stated size right now (exchange order book, streaming FX prices, RFQ responses).</li>
+<li>An <a class="gl" href="glossary.html#indicative-quote" title="A non-binding indication of price, with no commitment to trade.">indicative quote</a> is a dealer's opinion of where the market is, with no commitment to trade (many bond pages on vendor screens, end-of-day "runs" sent by dealers).</li>
+<li>Quotes are good for a size. A tight quote for A$5 million says little about where A$100 million would trade.</li>
+</ul>
+<div class="bq"><p class="bq-q">Which one does the bank use to value its positions: bid, mid or ask?</p><p>Accounting fair value is an "exit price": what you would receive to sell an asset or pay to transfer a liability. Strictly, long positions are worth the bid and short positions the ask. In practice, banks usually value at mid and then take a separate bid-offer (close-out cost) reserve for the net position, which accounting standards allow as a practical expedient. So the market data platform usually publishes mid prices, and often the bid and ask too, so that product control can compute reserves (Module 16).</p></div>
+
+<h2 id="quote-types"><span class="secno">3.2</span> Quote conventions: how each market states a price</h2>
+<p>Each market quotes in whatever unit traders find most stable and comparable. The table is the single most useful thing in this module for anyone designing a market data platform: it says what unit a number arrives in, which decides what "a big move" means.</p>
+<table>
+<thead><tr><th>Market</th><th>Usual quote</th><th>Unit</th><th>Example (illustrative)</th></tr></thead>
+<tbody>
+<tr><td>Government bonds (Australia)</td><td>Yield to maturity</td><td>% per annum, semi-annual compounding</td><td>4.215%</td></tr>
+<tr><td>Government bonds (US, UK)</td><td>Price (and yield)</td><td>Per 100 face; US Treasuries in 32nds</td><td>99-16 (= 99.50)</td></tr>
+<tr><td>Corporate and semi-government bonds</td><td>Spread to a benchmark, or yield, or price</td><td>bp over government bonds or swaps</td><td>+85 bp over swap</td></tr>
+<tr><td>Floating-rate notes</td><td>Price, or discount margin</td><td>Per 100, or bp over the reference rate</td><td>DM 95 bp</td></tr>
+<tr><td>Money market (bills, NCDs)</td><td>Yield</td><td>% per annum, simple interest</td><td>4.35%</td></tr>
+<tr><td>Interest rate swaps</td><td>Fixed rate (par swap rate)</td><td>% per annum</td><td>3.92%</td></tr>
+<tr><td>Interest rate futures</td><td>100 minus the rate</td><td>Index points</td><td>95.70 (implies 4.30%)</td></tr>
+<tr><td>FX spot</td><td>Exchange rate</td><td>Units of quote currency per unit of base currency</td><td>AUD/USD 0.6500</td></tr>
+<tr><td>FX forwards</td><td>Forward points added to spot</td><td>Pips (0.0001 for AUD/USD)</td><td>+4.1 points</td></tr>
+<tr><td>Options (all asset classes)</td><td>Implied volatility</td><td>% per annum ("vol points")</td><td>9.5%</td></tr>
+<tr><td>Credit default swaps</td><td>Par spread, or upfront plus fixed coupon</td><td>bp per annum, or % of notional</td><td>120 bp; or 3.5% upfront + 100 bp</td></tr>
+<tr><td>Shares, ETFs, commodities futures</td><td>Price</td><td>Currency per share, per barrel, per tonne</td><td>A$45.20</td></tr>
+</tbody></table>
+<p>A few of these deserve a sentence each now; later modules go deeper.</p>
+<ul>
+<li><strong>Spreads.</strong> A corporate bond's yield moves with government yields every day. Its spread over a benchmark moves much less, and reflects what is specific to the issuer. So dealers quote the spread, and the yield is derived. The <a class="gl" href="glossary.html#g-spread" title="A bond&#x27;s yield minus the interpolated government bond yield of the same maturity.">G-spread</a> is the yield minus an interpolated government yield; the <a class="gl" href="glossary.html#i-spread" title="A bond&#x27;s yield minus the swap rate of the same maturity.">I-spread</a> is the yield minus the swap rate of the same maturity; the <a class="gl" href="glossary.html#asw" title="The spread over the floating reference rate received when a fixed-rate bond is bought and its fixed coupons are swapped into floating payments.">asset swap spread</a> and the <a class="gl" href="glossary.html#z-spread" title="The constant spread that, added to every point of the zero-coupon swap (or government) curve, discounts a bond&#x27;s cash flows to its price.">Z-spread</a> are more precise versions explained in Module 5.</li>
+<li><strong><a class="gl" href="glossary.html#discount-margin" title="For a floating-rate note, the spread over the reference rate that, used for discounting, makes the present value of projected cash flows equal the price. The FRN equivalent of a yield.">Discount margin</a>.</strong> For a floating-rate note (FRN), the equivalent of a yield: the margin over the reference rate that makes the discounted cash flows equal the price (Module 5).</li>
+<li><strong>Points.</strong> FX forward points are the difference between the forward and spot exchange rate (Module 9). Futures "points" are prices on an index scale.</li>
+<li><strong>Volatility.</strong> Options are quoted in implied volatility rather than premium because volatility is comparable across strikes and expiries and moves more slowly (Module 13).</li>
+</ul>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>The quote convention decides the unit of every check. A day-on-day move of 0.50 is enormous for a yield in percent (50 bp), modest for a bond price per 100, and meaningless for a share price without knowing the share. The market data platform must store a quote type (price, yield, spread, volatility, points) and unit with every value, and select thresholds by that type.</p></div>
+
+<h2 id="price-yield"><span class="secno">3.3</span> Price and yield: the 3-year 5% bond</h2>
+<p>A fixed-coupon bond is a promise of fixed cash flows. The price is the present value of those cash flows. The <a class="gl" href="glossary.html#ytm" title="The single discount rate that makes the present value of a bond&#x27;s remaining cash flows equal its price, assuming it is held to maturity.">yield to maturity</a> (YTM, or simply "yield") is the single discount rate that makes that present value equal the market price.</p>
+<div class="formula"><var>P</var> = <span class="frac"><span><var>C</var></span><span>(1+<var>y</var>)</span></span> + <span class="frac"><span><var>C</var></span><span>(1+<var>y</var>)<sup>2</sup></span></span> + &hellip; + <span class="frac"><span><var>C</var> + 100</span><span>(1+<var>y</var>)<sup><var>n</var></sup></span></span>
+<span class="where">P = price per 100 face; C = annual coupon per 100; y = yield per year (annual compounding here); n = years to maturity. Real Australian Government bonds pay semi-annually, so the formula uses C/2 and y/2 per half-year.</span></div>
+<p>Take a bond with 100 face value, a 5% annual coupon (A$5 a year) and 3 years to maturity. It was issued when yields were 5%, so it priced at 100 (par). Now market yields move.</p>
+<div class="example"><h4>The 3-year 5% bond when yields move to 6% and to 4%</h4>
+<table class="calc"><thead><tr><th>Cash flow</th><th class="num">Amount</th><th class="num">PV at 5%</th><th class="num">PV at 6%</th><th class="num">PV at 4%</th></tr></thead><tbody>
+<tr><td>Year 1 coupon</td><td class="num">5</td><td class="num">5 / 1.05 = 4.7619</td><td class="num">5 / 1.06 = 4.7170</td><td class="num">5 / 1.04 = 4.8077</td></tr>
+<tr><td>Year 2 coupon</td><td class="num">5</td><td class="num">5 / 1.1025 = 4.5351</td><td class="num">5 / 1.1236 = 4.4500</td><td class="num">5 / 1.0816 = 4.6228</td></tr>
+<tr><td>Year 3 coupon + principal</td><td class="num">105</td><td class="num">105 / 1.157625 = 90.7029</td><td class="num">105 / 1.191016 = 88.1600</td><td class="num">105 / 1.124864 = 93.3446</td></tr>
+<tr class="total"><td>Price</td><td></td><td class="num">100.0000</td><td class="num">97.3270</td><td class="num">102.7751</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>At a 6% yield the price falls to <strong>97.33</strong>, a loss of 2.67 per 100. Why: a new buyer can get 6% elsewhere, so they will only buy a 5% coupon if the price is low enough that the pull from 97.33 up to 100 at maturity makes up the missing 1% a year.</li>
+<li>At a 4% yield the price rises to <strong>102.78</strong>, a gain of 2.78. The bond's 5% coupon is now generous, so buyers pay a premium, which they lose gradually as the price pulls back to 100 at maturity.</li>
+<li>The gain (2.78) is larger than the loss (2.67) for the same 1% move. This asymmetry is <a class="gl" href="glossary.html#convexity" title="The curvature of the price-yield relationship. Positive convexity means a bond gains more when yields fall than it loses when they rise by the same amount.">convexity</a>, covered in Module 5.</li>
+</ol></div>
+<div class="bq"><p class="bq-q">Why does a fixed-coupon bond's price move when its coupon does not?</p><p>The coupon is fixed in the contract, so the only thing that can adjust to new market conditions is the price. When rates rise, new bonds pay more, so old bonds must become cheaper to compete. The yield is the market's required return; the price is whatever makes the fixed coupon deliver that return. This is why a fixed-rate bondholder has interest rate risk, and why a floating-rate note (whose coupon resets) has much less (Module 5).</p></div>
+<div class="widget" data-widget="bond-price"></div>
+<p>In Australia, government bonds trade on yield and the price is calculated from the yield with the RBA's published pricing formula, which handles semi-annual coupons, the exact days to the next coupon and the ex-interest period. The market data platform therefore usually receives a yield for Australian Government bonds and must either receive or compute the price.</p>
+
+<h2 id="clean-dirty"><span class="secno">3.4</span> Clean and dirty prices</h2>
+<p>A bondholder earns coupon interest every day, but the coupon is paid only once or twice a year. If you sell a bond halfway between coupons, the buyer will receive the whole next coupon, so the buyer must compensate you for the half you earned. That compensation is <a class="gl" href="glossary.html#accrued-interest" title="Coupon interest earned since the last coupon date but not yet paid, which the buyer pays the seller on settlement.">accrued interest</a>.</p>
+<ul>
+<li>The <a class="gl" href="glossary.html#clean-price" title="The quoted bond price excluding accrued interest.">clean price</a> is the quoted price, without accrued interest.</li>
+<li>The <a class="gl" href="glossary.html#dirty-price" title="The price actually paid for a bond: clean price plus accrued interest.">dirty price</a> (full price, invoice price) is what the buyer actually pays: clean price plus accrued interest.</li>
+</ul>
+<div class="formula"><var>dirty</var> = <var>clean</var> + <var>accrued interest</var></div>
+<div class="example"><h4>Accrued interest on a semi-annual bond</h4>
+<p>A bond pays a 4% annual coupon in two halves of 2.00 per 100, on 21 April and 21 October. You buy it for settlement on 5 August 2026 at a clean price of 98.50. Accrued interest uses ACT/ACT (ICMA): days since the last coupon divided by days in the coupon period.</p>
+<ol class="steps">
+<li>Days from 21 April to 5 August 2026: 9 (rest of April) + 31 + 30 + 31 + 5 = <strong>106 days</strong>.</li>
+<li>Days in the coupon period, 21 April to 21 October 2026: <strong>183 days</strong>.</li>
+<li>Accrued interest = 2.00 &times; 106 / 183 = <strong>1.1585</strong> per 100.</li>
+<li>Dirty price = 98.50 + 1.1585 = <strong>99.6585</strong>. On A$10 million face you pay A$9,965,847.</li>
+</ol></div>
+<p>Why quote clean prices? Because the dirty price rises steadily between coupons and drops sharply on each coupon date, a saw-tooth pattern unrelated to the market. The clean price moves only when the market moves, so it is what traders compare and what time series and checks should use.</p>
+<p>Some markets have an <a class="gl" href="glossary.html#ex-interest" title="A short period before a coupon date during which a bond trades without the right to the next coupon; accrued interest is negative. Seven calendar days for Australian Government bonds.">ex-interest period</a>: a few days before the coupon date (seven calendar days for Australian Government bonds) the bond trades without the right to the next coupon, because the registry has already fixed who will receive it. During that period accrued interest is negative: the seller will receive the coupon and must compensate the buyer.</p>
+<div class="callout warn"><span class="callout-title">Classic data error</span><p>A vendor sends dirty prices for some bonds and clean prices for others, or switches without warning. A check comparing today's price with yesterday's then sees a drop of the full coupon on the coupon date: a false break. Store the price type (clean or dirty) explicitly, and compute accrued interest yourself from reference data so that you can convert between them.</p></div>
+
+<h2 id="fair-traded-evaluated"><span class="secno">3.5</span> Fair value, traded price and evaluated price</h2>
+<p>Three kinds of "price" appear in a market data platform, and they mean different things.</p>
+<table>
+<thead><tr><th>Type</th><th>What it is</th><th>Strength</th><th>Weakness</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#traded-price" title="The price of an actual transaction. Strong evidence of value, but it can be stale, odd-sized or a special case.">Traded price</a></td><td>The price of an actual transaction</td><td>Real money changed hands</td><td>May be stale (when did it trade?), odd-sized, or a special case (a distressed seller, a related-party trade)</td></tr>
+<tr><td>Quoted price</td><td>A dealer's bid or offer</td><td>Current, available every day</td><td>May be indicative; dealers may shade quotes towards their own positions</td></tr>
+<tr><td><a class="gl" href="glossary.html#evaluated-price" title="A vendor&#x27;s model-based estimate of where an instrument would trade, built from trades and quotes on it and on comparable instruments.">Evaluated price</a></td><td>A vendor's model estimate of where the instrument would trade, built from trades, quotes and comparable instruments</td><td>Available for illiquid instruments that rarely trade; documented methodology</td><td>A model: it can lag the market or follow comparable bonds that are not really comparable</td></tr>
+<tr><td><a class="gl" href="glossary.html#fair-value" title="The price that would be received to sell an asset or paid to transfer a liability in an orderly transaction between market participants at the measurement date (IFRS 13 / AASB 13).">Fair value</a></td><td>The accounting concept: the price that would be received to sell an asset in an orderly transaction between market participants at the measurement date (IFRS 13, adopted in Australia as AASB 13)</td><td>The target that all of the above try to estimate</td><td>Not directly observable for illiquid instruments</td></tr>
+</tbody></table>
+<p>The best-known evaluated price service is Bloomberg's <a class="gl" href="glossary.html#bval" title="Bloomberg&#x27;s evaluated pricing service. Uses direct observations where available and comparable-bond models otherwise, and publishes a score indicating the strength of market evidence.">BVAL</a>. For each bond, BVAL looks first for direct observations (trades and executable quotes in that bond). Where those are thin, it uses observations on comparable bonds (same issuer, sector, rating, maturity) and relative value models. It publishes a score (1 to 10) indicating how much direct market evidence supported the price. ICE Data Services, LSEG and S&P Global offer similar evaluated pricing. Module 4 explains how these are built and why they still need checking.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Keep the type of every price: trade, executable quote, indicative quote, evaluated, or internal mark. It matters for the golden-price rules (prefer real observations), for the fair value hierarchy (Module 16) and for capital rules that count "real price observations" (Module 18).</p></div>
+
+<h2 id="one-bond-five-ways"><span class="secno">3.6</span> One bond, quoted five ways</h2>
+<p>Return to the 3-year 5% bond priced at a 6% yield. Suppose, for illustration, that the interpolated 3-year government bond yield is 5.40% and the 3-year swap rate is 5.75%. The same bond can then be described as:</p>
+<table>
+<thead><tr><th>Quote</th><th class="num">Value</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Clean price</td><td class="num">97.327</td><td>From the yield, computed above</td></tr>
+<tr><td>Yield to maturity</td><td class="num">6.00%</td><td>Annual compounding</td></tr>
+<tr><td>G-spread</td><td class="num">+60 bp</td><td>6.00% &minus; 5.40%</td></tr>
+<tr><td>I-spread</td><td class="num">+25 bp</td><td>6.00% &minus; 5.75%</td></tr>
+<tr><td>Dirty price</td><td class="num">97.327 + accrued</td><td>On a coupon date accrued is zero, so 97.327</td></tr>
+</tbody></table>
+<p>They are all the same information. Which one arrives from the vendor depends on the market and the source. The market data platform must know which it received, and should be able to convert between them using reference data (coupon, dates, conventions) and benchmark curves. Checks are often better done in the most stable unit: a corporate bond's spread usually moves far less than its yield, so a spread check is more sensitive to real errors.</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Bid is what a dealer pays, ask is what it charges, mid is the average. For yields the bid is higher than the ask.</li><li>Executable quotes are firm for a size; indicative quotes are opinions. Store which is which.</li><li>Each market quotes in its most stable unit: yields for Australian government bonds, spreads for credit, discount margin for FRNs, points for FX forwards, volatility for options.</li><li>A fixed-coupon bond's price is the present value of its fixed cash flows at the market yield. When yields rise the price falls; the coupon never changes.</li><li>Dirty price = clean price + accrued interest. Quote and check clean prices; compute accrued from reference data.</li><li>Traded, quoted, evaluated and internal prices are different kinds of evidence for fair value. The market data platform must record the type of every price.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#accrued-interest">Accrued interest</a></li><li><a href="glossary.html#ask">Ask (offer)</a></li><li><a href="glossary.html#asw">Asset swap spread (ASW)</a></li><li><a href="glossary.html#bid">Bid</a></li><li><a href="glossary.html#bval">Bloomberg BVAL</a></li><li><a href="glossary.html#clean-price">Clean price</a></li><li><a href="glossary.html#dirty-price">Dirty price (full price)</a></li><li><a href="glossary.html#discount-margin">Discount margin (DM)</a></li><li><a href="glossary.html#evaluated-price">Evaluated price</a></li><li><a href="glossary.html#ex-interest">Ex-interest period</a></li><li><a href="glossary.html#executable-quote">Executable quote</a></li><li><a href="glossary.html#exit-price">Exit price</a></li><li><a href="glossary.html#fair-value">Fair value</a></li><li><a href="glossary.html#g-spread">G-spread</a></li><li><a href="glossary.html#i-spread">I-spread</a></li><li><a href="glossary.html#ifrs13">IFRS 13 / AASB 13 / ASC 820</a></li><li><a href="glossary.html#indicative-quote">Indicative quote</a></li><li><a href="glossary.html#mid">Mid</a></li><li><a href="glossary.html#par">Par</a></li><li><a href="glossary.html#quote-convention">Quote convention</a></li><li><a href="glossary.html#traded-price">Traded price</a></li><li><a href="glossary.html#ytm">Yield to maturity (YTM)</a></li><li><a href="glossary.html#z-spread">Z-spread</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>A bond is quoted "4.62 / 4.58" in yield. Which is the bid and which is the ask, and what is the mid yield?</p><details><summary>Show answer</summary><div class="answer">The bid yield is 4.62% (higher yield, lower price) and the ask yield is 4.58%. The mid yield is 4.60%.</div></details></li>
+<li><p>Price the 3-year 5% annual-coupon bond at a yield of 5.5%.</p><details><summary>Show answer</summary><div class="answer">5/1.055 + 5/1.055<sup>2</sup> + 105/1.055<sup>3</sup> = 4.7393 + 4.4923 + 89.4194 = 98.6510.</div></details></li>
+<li><p>Why do traders and data checks prefer clean prices to dirty prices?</p><details><summary>Show answer</summary><div class="answer">The dirty price includes accrued interest, which climbs every day and drops on coupon dates regardless of the market. The clean price moves only with the market, so day-on-day changes reflect real moves.</div></details></li>
+<li><p>A semi-annual 6% bond paid its last coupon 40 days ago and the coupon period is 182 days. What is the accrued interest per 100?</p><details><summary>Show answer</summary><div class="answer">Coupon per period = 3.00. Accrued = 3.00 &times; 40/182 = 0.6593 per 100.</div></details></li>
+<li><p>Why are options quoted in volatility rather than premium?</p><details><summary>Show answer</summary><div class="answer">Volatility is comparable across strikes, expiries and price levels and changes more slowly than premium, which moves with every tick of the underlying. The premium can be computed from the volatility with a standard model.</div></details></li>
+<li><p>What is an evaluated price, and give one reason it might be wrong?</p><details><summary>Show answer</summary><div class="answer">A vendor's model estimate of where an instrument would trade, built from trades and quotes on it and on comparable instruments. It can be wrong if there are few direct observations and the comparables differ (different seniority, liquidity or embedded options), or if it lags a fast-moving market.</div></details></li>
+<li><p>A corporate bond's yield rose 15 bp today while the government curve rose 14 bp. What happened to its G-spread, and why might a spread check be better than a yield check here?</p><details><summary>Show answer</summary><div class="answer">The G-spread widened by only about 1 bp. A yield check would flag a 15 bp move that is mostly the general market; a spread check isolates what is specific to the bond, so it is better at catching real errors.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Coupon rate and frequency, day count, accrual and payment dates, ex-interest period, quote convention of the instrument (price, yield, spread, DM), benchmark used for the spread.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Bid, ask and mid in the quoted unit; price type (clean or dirty); quote firmness (executable or indicative) and size; trade prices and sizes.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Converted values (yield from price or the reverse), accrued interest, dirty price, spreads to government and swap curves, evaluated price score or confidence.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Instrument + source + snapshot + business date + side (bid, mid, ask) + quote type. Without side and quote type the value is ambiguous.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Price per 100 face (clean unless stated); yield in % per annum with compounding; spreads and DM in bp; volatility in % per annum; FX points in pips.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Bid &le; ask in price terms (bid yield &ge; ask yield); clean vs dirty consistency (dirty &minus; clean = computed accrued); price-to-yield round trip within tolerance; spread versus benchmark within range.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Clean and dirty mixed; yield sent where a price is expected; bid and ask swapped; per-100 versus per-1 or percent of face confusion; US 32nds parsed as decimals (99-16 read as 99.16 instead of 99.50).</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">The trading system (needs clean or dirty consistently per instrument), product control (bid-offer reserves need bid and ask), risk (needs a stable unit for time series). A clean/dirty mix-up mis-states profit and loss by the accrued amount on every position.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html" rel="noopener">RBA: Pricing formulae for Commonwealth Government securities</a> &mdash; how Australian bond prices are derived from yields</li>
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" rel="noopener">IFRS 13 Fair Value Measurement</a> &mdash; the accounting definition of fair value and the exit price</li>
+<li><a href="https://www.aofm.gov.au/securities/treasury-bonds" rel="noopener">AOFM: Treasury Bonds</a> &mdash; coupon frequency and features of Australian Government bonds</li>
+<li><a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" rel="noopener">RBA explainer: Bonds and the yield curve</a> &mdash; why prices and yields move in opposite directions</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m02-interest-rate-basics.html"><small>Previous</small>Module 2: Interest rate basics</a><a class="next" href="m04-market-data-fundamentals.html"><small>Next</small>Module 4: Market data fundamentals</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/widgets.js"></script>
+</body>
+</html>

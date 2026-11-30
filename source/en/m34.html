@@ -1,0 +1,129 @@
+<!--SUMMARY
+The credit derivatives dictionary derived from FIBO: single-name and index CDS, generic benchmark quotes, the reference entity, seniority and restructuring clause that define a CDS curve, index series and version, and the Tier 1 keys with their applicability.
+SUMMARY-->
+<!--BRIEF
+The platform prices CDS mostly as generic quotes: a spread for one reference entity, seniority, restructuring clause, currency and tenor, and index CDS by family, series, version and tenor. There are two sub-types, SINGLE_NAME_CDS and INDEX_CDS, both FIBO Production classes. Generic or benchmark CDS is is_generic = true, as for swaps.
+FIBO has no reference entity, reference obligation, CDS seniority or restructuring clause, and no index series or version. These define a CDS curve, so they are added as keys with named non-FIBO sources (the ISDA definitions, cited by name, and the index administrator's rules).
+The 19 Tier 1 keys cover identity, the generic flag and tenor, quote convention and standard coupon, the reference entity with its seniority, restructuring clause and country, and the index family, series and version.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers sub-types, dimensions, Tier 1 keys and applicability. Tier 2 and Tier 3 keys and the data kept outside the flat object are in <a href="m35-credit-derivatives-tier2-tier3.html">Module 35</a>. The tables are generated from <code>fibo-dictionary/data/crd_keys.ini</code>.</p></div>
+<p class="lead">Module 12 described single-name CDS, indices, standard coupons and credit events. This module turns them into keys.</p>
+
+<h2 id="sub-types">Sub-types</h2>
+{{dict:crd:subtypes}}
+<p>FIBO also has index tranche, basket, loan and asset-backed CDS. They are outside the brief and can be added later as values. A generic (benchmark) CDS is not a separate sub-type: it is <code>is_generic = true</code> on either sub-type, identified by <code>tenor</code> rather than a scheduled termination date.</p>
+
+<h2 id="curve-identity">What defines a CDS curve</h2>
+<p>Spreads for the same company differ by the terms of the protection, so a single-name {{g:cds-curve-key|CDS curve}} is identified by more than the company:</p>
+<table>
+<thead><tr><th>Key</th><th>Why it matters</th><th>FIBO</th></tr></thead>
+<tbody>
+<tr><td><code>reference_entity_lei</code></td><td>Whose credit is covered</td><td>Nearest: the CDS underlier; no reference entity class</td></tr>
+<tr><td><code>reference_seniority</code></td><td>Senior and subordinated protection on a bank trade at very different spreads</td><td>Nearest: a debt-ranking string on credit indices</td></tr>
+<tr><td><code>restructuring_clause</code></td><td>Whether restructuring triggers payment changes the value of protection</td><td>Nearest: restructuring as a credit event</td></tr>
+<tr><td><code>currency</code></td><td>The same entity trades in several currencies at different spreads</td><td>Exact</td></tr>
+<tr><td><code>tenor</code></td><td>The point on the curve</td><td>Nearest (rate tenors)</td></tr>
+</tbody></table>
+<p>Index CDS are identified instead by <code>index_family</code>, <code>index_series</code> (a new series every six months) and <code>index_version</code> (a new version after a constituent defaults), plus tenor.</p>
+{{dict:values:restructuring_clause}}
+
+<h2 id="tier1">Tier 1 keys</h2>
+{{dict:crd:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:crd:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>A 5-year senior CDS on a fictional bank</h4>
+<pre><code>{
+  "asset_class": "CREDIT_DERIVATIVE",
+  "instrument_type": "SWAP",
+  "sub_type": "SINGLE_NAME_CDS",
+  "name": "EXAMPLE BANK SNR MM USD 5Y",
+  "status": "ACTIVE",
+  "currency": "USD",
+  "is_generic": true,
+  "tenor": "5Y",
+  "reference_entity_lei": "5493000EXAMPLEBANK00",
+  "reference_entity_name": "Example Bank Limited",
+  "reference_seniority": "SENIOR_UNSECURED",
+  "restructuring_clause": "MODIFIED_MODIFIED_RESTRUCTURING",
+  "country_of_risk": "AU",
+  "standard_coupon_bp": 100,
+  "quote_convention": "SPREAD_BP"
+}</code></pre>
+<p>A quote of 65 bp means protection costs 65 bp a year. With the 100 bp standard coupon, the buyer receives an upfront payment for the difference, computed with the quoting recovery rate (Tier 2).</p>
+</div>
+<div class="example"><h4>An index CDS</h4>
+<pre><code>{
+  "asset_class": "CREDIT_DERIVATIVE",
+  "instrument_type": "SWAP",
+  "sub_type": "INDEX_CDS",
+  "name": "ITRAXX AUSTRALIA S44 V1 5Y",
+  "status": "ACTIVE",
+  "currency": "USD",
+  "is_generic": true,
+  "tenor": "5Y",
+  "index_family": "iTraxx Australia",
+  "index_series": 44,
+  "index_version": 1,
+  "standard_coupon_bp": 100,
+  "quote_convention": "SPREAD_BP"
+}</code></pre>
+<p>The series number is illustrative. When a new series is launched, this instrument stays ACTIVE but its on-the-run flag (Tier 2) becomes false.</p>
+</div>
+
+<h2 id="gaps">FIBO gaps</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No reference entity or reference obligation</td><td><code>reference_entity_lei</code>, <code>reference_entity_name</code>, <code>reference_obligation_isin</code> (ISDA definitions, cited by name)</td></tr>
+<tr><td>No CDS seniority or restructuring clause</td><td><code>reference_seniority</code> (fixed income seniority values), <code>restructuring_clause</code></td></tr>
+<tr><td>No index series, version or factor</td><td><code>index_family</code>, <code>index_series</code>, <code>index_version</code>, <code>index_factor</code> (index administrator rules)</td></tr>
+<tr><td>No standard coupon or quoting recovery</td><td><code>standard_coupon_bp</code>, <code>quoting_recovery_rate</code> (market standard conventions)</td></tr>
+<tr><td>No generic CDS</td><td><code>is_generic</code> and <code>tenor</code></td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- Two sub-types, SINGLE_NAME_CDS and INDEX_CDS, both FIBO Production; benchmark CDS is is_generic = true with a tenor.
+- A single-name CDS curve is identified by reference entity, seniority, restructuring clause, currency and tenor.
+- An index CDS is identified by family, series, version and tenor.
+- FIBO lacks the reference entity, seniority, restructuring clause and index series concepts; they are NEAREST or NON_FIBO keys with named sources.
+- reference_seniority reuses the fixed income seniority values but is a separate key, because it ranks the referenced debt, not the CDS itself.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Two quotes for the same bank, both 5-year USD, show 65 bp and 140 bp. What key most likely differs?
+A: reference_seniority: senior and subordinated protection on a bank trade at very different spreads.
+Q: Why is reference_seniority a separate key from the fixed income seniority key?
+A: It describes the rank of the debt the CDS references, not the CDS's own claim; one key keeps one meaning, though the allowed values are shared.
+Q: What changes when a constituent of an index series defaults?
+A: The index version increases (a new instrument with fewer names) and the index factor falls.
+Q: Why is standard_coupon_bp Tier 1?
+A: Quotes arrive as spreads or upfronts; converting between them, which basic checks need, requires the standard coupon.
+Q: How is a benchmark 5-year CDS distinguished from a dated CDS maturing on 20 December 2031?
+A: The benchmark has is_generic = true and tenor 5Y with no maturity date; the dated contract has is_generic = false and maturity_date 2031-12-20.
+QUIZ-->
+
+<!--PLATFORM
+ref: Reference entity, seniority, restructuring clause, currency and tenor for single names; family, series, version and tenor for indices; standard coupon and quote convention.
+mkt: Par spreads, upfronts and index prices are market data.
+der: Hazard rates, survival probabilities and CS01 are derived from spreads with the quoting recovery rate.
+key: Single name: entity, seniority, clause, currency, tenor. Index: family, series, version, tenor.
+units: Spreads and coupons in basis points per year; upfronts in percent of notional.
+checks: Curve shape across tenors, senior below subordinated, CDS against bond spreads (basis), index against its constituents.
+errors: Mixed restructuring clauses on one curve, a new index series treated as a continuation of the old one, spreads quoted as upfronts.
+consumers: Credit valuation adjustment, market risk and the trading system all use these curves.
+PLATFORM-->
+
+<!--READING
+m12-credit-derivatives.html | Module 12: Credit derivatives | single-name CDS, indices and credit events
+m35-credit-derivatives-tier2-tier3.html | Module 35: Credit derivatives Tier 2 and Tier 3 | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/CreditDefaultSwap | FIBO: credit default swap | protection terms and triggering events
+READING-->
+
+<!--TERMS
+cds-curve-key | CDS curve key | The combination of reference entity, seniority, restructuring clause and currency that identifies one single-name CDS curve; tenor picks the point on it.
+restructuring-clause | Restructuring clause | The CDS term that says whether and how a debt restructuring counts as a credit event (no, modified, modified-modified or full restructuring).
+TERMS-->

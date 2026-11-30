@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>市场数据平台的一天 &middot; 市场数据教程</title>
+<meta name="description" content="市场数据平台一个营业日的端到端流程：按快照到达的文件、标识符解析、原始数据存储、无状态检查、情境检查和曲线层面检查、带制作者—复核者控制的异常处理、黄金价格、陈旧性、向交易系统和量化平台发布、审计以及日终导出。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-d">第四部分：融会贯通</a> <span>&rsaquo;</span> <span aria-current="page">模块 21</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m21-day-in-the-life.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#timeline">21.1 一天的轮廓</a></li><li><a href="#land">21.2 第 1 步：按快照到达的文件</a></li><li><a href="#resolve">21.3 第 2 步：解析标识符</a></li><li><a href="#raw">21.4 第 3 步：存储原始值</a></li><li><a href="#checks">21.5 第 4 步：检查</a></li><li><a href="#exceptions">21.6 第 5 步：异常与制作者—复核者审核</a></li><li><a href="#golden">21.7 第 6 步：黄金价格</a></li><li><a href="#staleness">21.8 第 7 步：陈旧性</a></li><li><a href="#publish">21.9 第 8 步：发布到交易系统、量化平台和其他使用方</a></li><li><a href="#audit">21.10 第 9 步：审计</a></li><li><a href="#export">21.11 第 10 步：日终导出</a></li><li><a href="#trace">21.12 端到端追踪两个黄金价格决策</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li class="current"><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第四部分：融会贯通 &middot; 模块 21</p><h1>市场数据平台的一天</h1><p class="meta only-full"><span>预计阅读时间：13 分钟</span> <span>&middot; 4,867 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>市场数据平台对每个地区快照运行同一条流水线：接收并验证供应商文件、解析标识符、以不可变方式存储原始值、运行检查、处理异常、选出黄金值、发布、审计和导出。</p>
+<p>检查分层进行：行级检查；对照预先计算的情境（如昨天的值、波动率、同类工具和其他来源）的情境检查；然后是曲线和曲面层面的检查。异常在系统强制的制作者—复核者控制下，凭证据和原因代码解决。黄金值遵循文档化的来源层级，有版本且为双时态，带有陈旧天数，并作为完整的、经过权限检查的数据集发布，供所有使用方一致使用。</p><h3>要点总结</h3><ul><li>市场数据平台对每个地区快照运行同一条流水线：接收并验证文件、解析标识符、以不可变方式存储原始值、检查、处理异常、选出黄金值、发布、审计和导出。</li><li>检查分层进行：无状态的行级检查、对照预先计算情境（昨天、波动率、同类工具、其他来源）的情境检查，然后是曲线和曲面层面的检查。</li><li>异常在系统强制的制作者—复核者控制下凭证据和原因代码处理；两者都不能是受影响的交易员。</li><li>黄金值遵循按数据类型文档化的来源层级，指回所用的原始值，有版本且为双时态。</li><li>陈旧性以随数据传递给使用方的天数来跟踪；沿用有限制并加标志。</li><li>发布是完整的、有版本的、经过权限检查并有确认回执的；更正是新版本，会流向每个使用方和历史数据。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">前面的一切都在这里汇合。本模块逐步跟随市场数据平台在悉尼的一个营业日，并追踪两个黄金价格决策从供应商文件到交易系统的全过程。时间仅为示意，每家银行的时间表各不相同。</p>
+
+<h2 id="timeline"><span class="secno">21.1</span> 一天的轮廓</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 250" role="img" aria-label="以悉尼时间表示的市场数据平台营业日时间线，从上午的 BBSW 定盘到晚间发布以及隔夜的海外快照">
+<line class="axis" x1="30" y1="60" x2="740" y2="60"/>
+<g class="lbl-s">
+<text x="30" y="45" class="muted">06:00</text><text x="140" y="45" class="muted">10:30</text><text x="330" y="45" class="muted">16:30</text><text x="440" y="45" class="muted">18:00</text><text x="545" y="45" class="muted">19:30</text><text x="660" y="45" class="muted">隔夜</text>
+</g>
+<rect class="box" x="30" y="75" width="100" height="56" rx="6"/><text x="80" y="98" text-anchor="middle" class="lbl-s">隔夜快照</text><text x="80" y="114" text-anchor="middle" class="lbl-s">伦敦/纽约账簿</text>
+<rect class="box-a" x="140" y="75" width="170" height="56" rx="6"/><text x="225" y="98" text-anchor="middle" class="lbl-s">BBSW 定盘、重置、</text><text x="225" y="114" text-anchor="middle" class="lbl-s">日内快照、参考数据</text>
+<rect class="box-w" x="330" y="75" width="100" height="56" rx="6"/><text x="380" y="98" text-anchor="middle" class="lbl-s">悉尼收市快照</text><text x="380" y="114" text-anchor="middle" class="lbl-s">文件到达</text>
+<rect class="box-b" x="440" y="75" width="95" height="56" rx="6"/><text x="487" y="98" text-anchor="middle" class="lbl-s">检查与</text><text x="487" y="114" text-anchor="middle" class="lbl-s">异常处理</text>
+<rect class="box-g" x="545" y="75" width="100" height="56" rx="6"/><text x="595" y="98" text-anchor="middle" class="lbl-s">黄金价格、发布</text><text x="595" y="114" text-anchor="middle" class="lbl-s">交易、量化</text>
+<rect class="box-v" x="655" y="75" width="85" height="56" rx="6"/><text x="697" y="98" text-anchor="middle" class="lbl-s">日终运行、</text><text x="697" y="114" text-anchor="middle" class="lbl-s">导出</text>
+<text x="385" y="170" text-anchor="middle" class="lbl-s muted">次日上午：损益解释残差、后期更正、审计报告，然后循环往复。</text>
+<text x="385" y="195" text-anchor="middle" class="lbl-s muted">亚洲、伦敦和纽约快照在各自当地收市时运行同一条流水线。</text>
+</svg>
+<figcaption>示意的悉尼一天。每个地区快照的流水线都相同。</figcaption></figure>
+<table>
+<thead><tr><th>时间（悉尼，示意）</th><th>发生什么</th></tr></thead>
+<tbody>
+<tr><td>隔夜至 07:00</td><td>海外账簿的伦敦和纽约日终快照到达并被处理；隔夜的供应商参考数据更新（新发行、公司行动、评级）加载</td></tr>
+<tr><td>上午</td><td>清理参考数据异常（昨天的未知标识符、今天开始交易的新发行）；确认今天生效的公司行动</td></tr>
+<tr><td>约 10:30</td><td>ASX 公布 BBSW；根据黄金定盘价在交易系统中设定今天的 FRN 票息和互换重置</td></tr>
+<tr><td>日间</td><td>用于日内风险和交易监控的日内快照；（议息日）下午 2:30 公布 RBA 决议</td></tr>
+<tr><td>16:00 至 16:30</td><td>ASX 收市及收市竞价；ASX 24 期货结算价</td></tr>
+<tr><td>16:30 至 17:00</td><td>悉尼日终快照：在快照时间发出预定的供应商请求；采集经纪商和交易场所快照</td></tr>
+<tr><td>17:00 至 18:00</td><td>文件到达，经过验证、解析和存储；运行检查</td></tr>
+<tr><td>18:00 至 19:30</td><td>调查并批准异常（制作者—复核者）；确定黄金价格</td></tr>
+<tr><td>19:30</td><td>发布截止：黄金数据发布到交易系统、量化平台和风险系统</td></tr>
+<tr><td>晚间及隔夜</td><td>交易系统运行日终估值、风险和损益；每日导出到数据仓库和风险历史</td></tr>
+<tr><td>次日上午</td><td>损益解释和风险复核；残差或使用方的问询可能重新打开昨天的数据；更正作为新版本发布</td></tr>
+</tbody></table>
+
+<h2 id="land"><span class="secno">21.2</span> 第 1 步：按快照到达的文件</h2>
+<p>每个来源都有自己的交付方式：Bloomberg Data License 响应文件、LSEG DataScope 提取、通过 API 获取的 ION 快照、通过安全文件传输发送的经纪商文件、交易所结算文件、内部交易员估值。数据接入层负责：</p>
+<ul>
+<li>把到达的内容与该快照预期内容的<strong>清单</strong>（来源、文件、预期行数范围）进行比较。在运行任何价格检查之前，缺失或迟到的文件就会触发运营警报。</li>
+<li>验证<strong>模式</strong>（列、类型、编码），对格式错误的文件整体拒收，而不是只加载半个文件。</li>
+<li>使加载具有<strong>幂等性</strong>：同一文件（按内容哈希）加载两次不会产生重复，因此重试是安全的。</li>
+<li>记录文件的身份、到达时间及其所属的快照。</li>
+</ul>
+
+<h2 id="resolve"><span class="secno">21.3</span> 第 2 步：解析标识符</h2>
+<p>每一行都带有供应商标识符（Bloomberg ticker、RIC、ISIN、经纪商代码）。标识符交叉引用表把它映射到营业日当时有效的内部工具、曲线点或曲面点 ID。</p>
+<ul>
+<li>未知标识符（新发行、公司更名）进入<strong>参考数据异常</strong>队列。价格以原始形式存储，但在完成映射之前不能成为黄金价格。</li>
+<li>有歧义的映射（一个供应商 ID 对应两个内部 ID）是错误，而不是可选项。</li>
+<li>参考数据（票息、到期日、惯例、单位）在这一步附加，因为检查需要它们。</li>
+</ul>
+
+<h2 id="raw"><span class="secno">21.4</span> 第 3 步：存储原始值</h2>
+<p>每个值都按收到时的原样写入原始数据存储，连同其来源、快照、营业日、买卖方向、报价类型、单位、文件引用和到达时间戳。原始数据存储只追加不修改。下游任何环节都不会改动它；更正是新的记录。</p>
+<pre><code>-- 示意的核心表（简化）
+raw_value(raw_id, source, snap, business_date, internal_id, side, quote_type,
+          unit, value, vendor_id, file_id, received_at)
+check_result(raw_id, rule_id, rule_version, outcome, metric, threshold, run_at)
+exception(exc_id, key, rule_id, severity, status, maker, checker,
+          action, reason_code, evidence, opened_at, closed_at)
+golden_value(key, business_date, snap, value, unit, quote_type, chosen_raw_ids,
+             method, staleness_days, version, valid_from, valid_to,      -- 业务时间
+             recorded_at, superseded_at)                                  -- 系统时间
+publication(pub_id, consumer, snap, business_date, golden_versions, sent_at, ack_at)</code></pre>
+<p>黄金值表是双时态的（模块 4）：<code>valid_from/valid_to</code> 说明某个值适用于哪些营业日；<code>recorded_at/superseded_at</code> 说明市场数据平台在何时认定它。这一对时间既能回答“11 月 27 日的价格是多少？”，也能回答“11 月 27 日晚上我们发给交易系统的是什么？”。</p>
+
+<h2 id="checks"><span class="secno">21.5</span> 第 4 步：检查</h2>
+<p>检查分三层进行，成本最低的先运行，这样明显的错误会在昂贵的检查对错误输入运行之前被发现。</p>
+<table>
+<thead><tr><th>层级</th><th>检查对象</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>1. 无状态（行级）</td><td>单个值及其参考数据</td><td>非空；为数值；单位合理（收益率为 425 说明是百分比 &times; 100）；买价 &le; 卖价；价格在绝对界限内；日期为营业日；必须为正的值为正</td></tr>
+<tr><td>2. 情境（预先计算的情境）</td><td>把该值与快照之前计算好的情境比较：昨天的黄金值、近期波动率、同类工具、其他来源</td><td>日间变动对照经波动率调整的阈值；相对同类组或基准的变动（州政府债券对照 ACGB，公司债利差对照其行业曲线）；跨来源差异；陈旧性（同类工具变动而它不变）</td></tr>
+<tr><td>3. 曲线和曲面层面</td><td>一条曲线或一个曲面的所有点</td><td>自举成功；远期利率平滑且合理；不可能倒挂之处没有倒挂；债券曲线拟合残差；波动率曲面没有日历和蝶式套利</td></tr>
+</tbody></table>
+<p>“预先计算的情境”是一项重要的工程选择。滚动波动率、同类映射、昨天的黄金值和预期变动（例如基准曲线的变化）在快照到达之前就计算好，这样情境检查只是简单的查找，整轮运行只需几分钟而不是几小时。公司行动和展期日历也是情境的一部分：今天生效的拆股会改变预期变动。</p>
+
+<h2 id="exceptions"><span class="secno">21.6</span> 第 5 步：异常与制作者—复核者审核</h2>
+<p>每一项未通过的检查都会为受影响的键创建或更新一条<a class="gl" href="glossary.html#exception" title="某个值未通过检查时创建的记录，由运营人员处理直至解决。">异常</a>，包括规则、数值、阈值和严重程度。运营分析人员处理异常队列：</p>
+<ol>
+<li>按优先级<strong>分诊</strong>（模块 22）：按敞口加权、受影响的使用方、距截止的时间。</li>
+<li><strong>调查</strong>：比较各来源，查看新闻和相关市场，检查参考数据和公司行动，询问交易台或供应商。</li>
+<li><strong>处置</strong>：接受该值（这是真实变动）、选择另一个来源、从第二家供应商重新获取，或凭证据录入人工覆盖。</li>
+<li>用<a class="gl" href="glossary.html#reason-code" title="记录某条异常为何以特定方式解决的标准代码。">原因代码</a>（例如 REAL_MOVE、SOURCE_SWITCH、REFETCH、MANUAL_OVERRIDE、STALE_ACCEPTED）<strong>记录</strong>处置并附上证据。</li>
+</ol>
+<p><a class="gl" href="glossary.html#maker-checker" title="由一个人提出操作、由另一个人批准的控制。">制作者—复核者</a>（四眼原则）意味着提出解决方案的分析人员（制作者）不能批准它，必须由第二个人（复核者）审核并批准。让它真正生效的规则：</p>
+<ul>
+<li>制作者和复核者必须是不同的人，由系统而非政策强制执行。</li>
+<li>两者都不能是头寸取决于该值的交易员。</li>
+<li>超过重要性阈值的覆盖可能需要资深复核者或产品控制部门。</li>
+<li>批量批准只允许用于低风险情形，并逐项记录。</li>
+</ul>
+
+<h2 id="golden"><span class="secno">21.7</span> 第 6 步：黄金价格</h2>
+<p>对每个键，<a class="gl" href="glossary.html#source-hierarchy" title="针对某类数据，从可用来源中选出黄金值的有序规则。">来源层级</a>（或“瀑布”）规定如何从通过检查或已获批准的值中选出黄金值。示例（示意）：</p>
+<table>
+<thead><tr><th>数据</th><th>黄金规则</th></tr></thead>
+<tbody>
+<tr><td>ACGB 和州政府债券收益率</td><td>快照时交易场所数据的可执行中间价；否则 Bloomberg；否则 LSEG；两者相差 0.5 个基点以内则取共识值</td></tr>
+<tr><td>公司债价格</td><td>质量评分高时取评估价；否则取可用交易商和评估来源的中位数；否则用利差曲线代理并加标志</td></tr>
+<tr><td>BBSW、AONIA</td><td>只取管理人的值（ASX、RBA），并与两家供应商核对</td></tr>
+<tr><td>外汇即期</td><td>快照时的主要供应商；通过三角换算交叉核对</td></tr>
+<tr><td>澳元互换节点</td><td>经纪商综合报价；否则供应商综合报价；对照曲线剔除异常值</td></tr>
+<tr><td>外汇波动率曲面</td><td>各期限的经纪商 ATM、RR、BF；拟合曲面必须通过套利检查</td></tr>
+</tbody></table>
+<p>黄金记录保留指向所用原始值的指针、方法、任何覆盖以及版本号。当没有可接受的值时，由政策决定是沿用前一个值（并加陈旧标志）还是推导一个代理值；绝不会无声地填补缺口。</p>
+
+<h2 id="staleness"><span class="secno">21.8</span> 第 7 步：陈旧性</h2>
+<p>没有变化的值不一定是错的（低流动性债券可能确实没有变动），但在相关市场变动时就值得怀疑。陈旧性不仅要检查，还要跟踪：</p>
+<ul>
+<li>每个黄金值都带有<strong>陈旧天数</strong>：自其底层来源上次变化、或自其被沿用以来的营业日数。</li>
+<li>规则随天数和情境升级：在行业曲线变动 10 个基点的同时连续 3 天不变，是一条异常；在本地假日连续 1 天不变则不是。</li>
+<li>沿用只允许在每个资产类别规定的有限天数内进行，使用方会收到陈旧天数，以便风险和 IPV 能恰当处理陈旧值。</li>
+</ul>
+
+<h2 id="publish"><span class="secno">21.9</span> 第 8 步：发布到交易系统、量化平台和其他使用方</h2>
+<ul>
+<li><strong>截止与完整性。</strong>到发布时间，市场数据平台为该快照发布一个完整的数据集：每个使用方订阅的每个键，连同状态（已批准、已沿用、代理）。对估值而言，部分发布比延迟发布更糟，所以首先检查完整性。</li>
+<li><strong>格式。</strong>交易系统针对价格、曲线和曲面的市场数据导入格式；量化平台通过 API 或文件；风险系统通过其自己的历史加载程序。</li>
+<li><strong>版本管理。</strong>每次发布都记录发送了哪些黄金版本。发布后的更正会创建新版本并重新发布，同时通知受影响的使用方。更正是触发今天估值的重新运行，还是作为次日调整处理，由与产品控制部门商定的政策决定。</li>
+<li><strong>权限。</strong>每个使用方只接收其许可覆盖的数据。</li>
+<li><strong>确认回执。</strong>使用方确认其加载了什么；不一致之处要进行核对。</li>
+</ul>
+
+<h2 id="audit"><span class="secno">21.10</span> 第 9 步：审计</h2>
+<p>每一个操作都被不可变地记录：收到的文件、运行的规则（及其版本）、检查结果、异常处置、制作者和复核者、附证据的覆盖、黄金版本和发布。据此，市场数据平台为运营管理层、产品控制和审计生成每日控制报告（新增和关闭的异常、按原因和用户统计的覆盖、按天数统计的陈旧值、迟到的文件），并能回答监管机构关于任何日期任何值的数据血缘问题。</p>
+
+<h2 id="export"><span class="secno">21.11</span> 第 10 步：日终导出</h2>
+<p>发布之后，当天的黄金数据、原始数据和控制结果被导出到数据仓库、风险历史存储和量化研究存储。导出要进行核对（每个键集的行数和校验和），后期更正作为新版本经同一路径流转，从而使各系统之间的历史保持一致。</p>
+
+<h2 id="trace"><span class="secno">21.12</span> 端到端追踪两个黄金价格决策</h2>
+<div class="example"><h4>一只没有异常的州政府债券</h4>
+<ol class="steps">
+<li>16:30 快照：Bloomberg 收益率 4.415%，LSEG 4.420%，ION 可执行买/卖 4.428 / 4.408（中间价 4.418%）。经交叉引用表，三者都映射到同一个内部 ID。</li>
+<li>无状态检查通过。情境：昨天的黄金收益率为 4.360%；相同期限的插值 ACGB 收益率今天上升 5.0 个基点。该债券上升 5.8 个基点，所以它相对 ACGB 的利差变动 +0.8 个基点，在 3 个基点的阈值之内。</li>
+<li>跨来源：三个值相互之间相差 0.5 个基点以内（4.415% 至 4.420%），在 2 个基点的容差之内。</li>
+<li>黄金规则：可执行交易场所中间价优先。黄金收益率 = <strong>4.418%</strong>，并按 RBA 公式计算净价一并存储。版本 1。全程无人工干预。</li>
+<li>19:30 发布到交易系统；风险系统和数据仓库在隔夜收到。</li>
+</ol></div>
+<div class="example"><h4>一只出现陈旧性异常的公司债</h4>
+<ol class="steps">
+<li>某 BBB 级澳元公司债的评估价已连续五个营业日为 98.75。同一期间，行业利差曲线扩大了 12 个基点。该债券的利差久期约为 4，所以它“应该”下跌约 12 &times; 0.04 = 0.48。</li>
+<li>情境检查：触发 STALE_VS_SECTOR，因为银行持有 3000 万澳元（估计影响为 0.48 / 100 &times; 3000 万 &asymp; 144,000 澳元），严重程度为高。</li>
+<li>制作者（运营分析人员）从第二家供应商重新获取评估价（98.20），并找到一家交易商的日终报价单 98.15 / 98.45（中间价 98.30）。两个独立来源相差 0.10 以内。</li>
+<li>制作者提议黄金价格 = 98.25（两个独立值的平均），原因代码 SOURCE_SWITCH，附上证据；并向第一家供应商提出供应商质询。</li>
+<li>复核者（第二名分析人员；由于超过重要性阈值，同时通知产品控制部门）审核并批准。黄金版本 1 = 98.25，陈旧天数重置为 0。</li>
+<li>交易系统重估该头寸：一笔被陈旧价格掩盖的 150,000 澳元亏损在今天得到确认。次日上午的损益解释显示它是信用利差变动，与行业一致。</li>
+</ol></div>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>市场数据平台对每个地区快照运行同一条流水线：接收并验证文件、解析标识符、以不可变方式存储原始值、检查、处理异常、选出黄金值、发布、审计和导出。</li><li>检查分层进行：无状态的行级检查、对照预先计算情境（昨天、波动率、同类工具、其他来源）的情境检查，然后是曲线和曲面层面的检查。</li><li>异常在系统强制的制作者—复核者控制下凭证据和原因代码处理；两者都不能是受影响的交易员。</li><li>黄金值遵循按数据类型文档化的来源层级，指回所用的原始值，有版本且为双时态。</li><li>陈旧性以随数据传递给使用方的天数来跟踪；沿用有限制并加标志。</li><li>发布是完整的、有版本的、经过权限检查并有确认回执的；更正是新版本，会流向每个使用方和历史数据。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#carry-forward">沿用（carry-forward）</a></li><li><a href="glossary.html#contextual-check">情境检查（contextual check）</a></li><li><a href="glossary.html#curve-check">曲线和曲面层面检查（curve- and surface-level check）</a></li><li><a href="glossary.html#exception">异常（exception）</a></li><li><a href="glossary.html#manifest">文件清单（file manifest）</a></li><li><a href="glossary.html#idempotent">幂等加载（idempotent load）</a></li><li><a href="glossary.html#maker-checker">制作者—复核者（maker-checker, 四眼原则）</a></li><li><a href="glossary.html#manual-override">人工覆盖（manual override）</a></li><li><a href="glossary.html#publication-cutoff">发布截止（publication cut-off）</a></li><li><a href="glossary.html#raw-store">原始数据存储（raw store）</a></li><li><a href="glossary.html#reason-code">原因代码（reason code）</a></li><li><a href="glossary.html#source-hierarchy">来源层级（source hierarchy, 瀑布）</a></li><li><a href="glossary.html#stale-price">陈旧价格（stale price）</a></li><li><a href="glossary.html#staleness-age">陈旧天数（staleness age）</a></li><li><a href="glossary.html#stateless-check">无状态检查（stateless check）</a></li><li><a href="glossary.html#vendor-challenge">供应商质询（vendor challenge）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>为什么格式错误的供应商文件应整体拒收，而不是部分加载？</p><details><summary>显示答案</summary><div class="answer">部分加载会产生一组对某些键看似完整、对另一些键却无声缺失的价格；检查和黄金价格选择会把缺失数据当作“没有更新”，而不是交付失败。拒收文件会触发明确的运营警报，并允许干净地重新交付。</div></details></li>
+<li><p>在快照之前预先计算情境（波动率、同类变动、昨天的黄金值）有什么好处？</p><details><summary>显示答案</summary><div class="answer">情境检查变成快速查找，整轮检查能在文件到达与发布截止之间的紧张时间窗口内完成。</div></details></li>
+<li><p>在制作者—复核者控制中，谁不能担任某个互换曲线节点覆盖的复核者？</p><details><summary>显示答案</summary><div class="answer">提出该覆盖的制作者，以及任何头寸或损益取决于该节点的交易员（或其他任何人）。</div></details></li>
+<li><p>某公司债价格连续四天不变，而其行业利差扩大了 15 个基点。其利差久期为 5，银行持有 2000 万澳元。估计被掩盖的损益。</p><details><summary>显示答案</summary><div class="answer">预期价格变化 &asymp; &minus;15 &times; 0.05 = 每 100 面值 &minus;0.75；2000 万澳元头寸：&minus;0.75 / 100 &times; 20,000,000 = 约 &minus;150,000 澳元。</div></details></li>
+<li><p>为什么黄金值表既需要业务时间又需要系统时间？</p><details><summary>显示答案</summary><div class="answer">业务时间说明某个值适用于哪个日期；系统时间说明市场数据平台在何时记录或替代了它。两者结合才能同时回答“该日期更正后的价格”和“那一刻我们已发布的内容”，而审计、回测和损益调查都需要这两者。</div></details></li>
+<li><p>某曲线节点的更正在发布之后的 21:00 获批。必须做什么？</p><details><summary>显示答案</summary><div class="answer">创建新的黄金版本并重新发布给该曲线的所有使用方，通知使用方，并由商定的政策决定是今晚重新运行估值还是作为次日调整处理。原始版本保留以备审计。</div></details></li>
+<li><p>请说出每日市场数据控制报告应包含的四项内容。</p><details><summary>显示答案</summary><div class="answer">任意四项：迟到或缺失的文件；按严重程度统计的新增、关闭和未结异常；按原因代码和用户统计的覆盖；按天数统计的陈旧值；以代理或沿用方式发布的值；使用方确认回执不一致；未结的供应商质询。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">各地区和使用方的快照时间表；来源清单；带有效期的标识符交叉引用表；带版本和阈值的规则定义；按数据类型的来源层级；制作者—复核者角色和重要性阈值；使用方订阅和权限。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">每个来源每个快照的原始值，不可变。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">检查结果、异常、带版本和陈旧天数的黄金值、发布记录、控制报告、导出。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">原始值：来源 + 快照 + 营业日 + 内部 ID + 买卖方向 + 报价类型。黄金值：键 + 营业日 + 快照 + 版本（双时态）。异常：键 + 规则 + 营业日。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">随每个值存储；检查按单位和报价类型参数化。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">文件清单和模式；标识符解析；分层价格检查；发布完整性；使用方确认回执核对；导出核对。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">文件迟到或不完整；新发行未映射；检查在错误的快照上运行；制作者和复核者是同一人；沿用陈旧值却没有标志；部分发布；更正未到达所有使用方。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">所有使用方。发布截止是平台的主要服务水平；错过它会延误全行的估值、风险和资本，可能构成 CPS 230 关键业务影响。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.bis.org/publ/bcbs239.htm" rel="noopener">BCBS 239</a>——这一每日流程在市场数据领域所落实的原则（英文）</li>
+<li><a href="https://www.apra.gov.au/practice-guides/cpg-235" rel="noopener">APRA：CPG 235 管理数据风险</a>——数据验证与控制（英文）</li>
+<li><a href="https://www.apra.gov.au/standards/cps-230" rel="noopener">APRA：CPS 230</a>——关键业务、容忍度和服务提供商（英文）</li>
+<li><a href="https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html" rel="noopener">RBA：定价公式</a>——把 ACGB 和州政府债券的黄金收益率换算为价格（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m20-surveillance-conduct.html"><small>上一章</small>模块 20: 交易监控与行为合规</a><a class="next" href="m22-data-quality-checks.html"><small>下一章</small>模块 22: 按资产类别的数据质量检查</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

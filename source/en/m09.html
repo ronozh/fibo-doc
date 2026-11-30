@@ -1,0 +1,209 @@
+<!--SUMMARY
+Spot, forwards and forward points, FX swaps, NDFs and options; base and quote currencies; covered interest parity; volatility surfaces quoted by ATM, risk reversal and butterfly; delta conventions; and why AUD shows downside skew.
+SUMMARY-->
+<!--BRIEF
+FX rates are quoted as units of the quote currency per unit of the base (AUD/USD 0.6500). Forwards follow covered interest parity, not forecasts, and are quoted as points; FX swaps are the most traded FX product and a core funding tool; NDFs cash-settle restricted currencies against fixings.
+FX options are priced with Garman-Kohlhagen: the 3-month at-the-money AUD/USD option at 9.5% volatility costs about 122 pips. Volatility is quoted by delta through ATM, risk reversals and butterflies, and turning a delta into a strike depends on the delta convention. AUD/USD usually shows downside skew: puts trade at higher volatility, yet an out-of-the-money put is still much cheaper than an at-the-money option.
+BRIEF-->
+<p class="lead">Foreign exchange (FX) is the largest and most continuously traded market in the world. Its prices are among the cleanest a market data platform receives, but its conventions (which currency is quoted in which, forward points, delta conventions, quoted volatility structures) are dense. This module works through them with AUD/USD as the running example.</p>
+
+<h2 id="who">Who uses FX and why</h2>
+<ul>
+<li><strong>Importers and exporters</strong>: an Australian miner earns USD and pays wages in AUD; an importer pays USD for goods and sells them for AUD. Both hedge with forwards and options.</li>
+<li><strong>Investors</strong>: an Australian super fund buys US shares and hedges some of the currency risk; a Japanese insurer buys ACGBs and hedges AUD back to JPY.</li>
+<li><strong>Banks</strong>: fund themselves in USD and EUR and swap back to AUD (FX swaps and cross-currency swaps); run FX dealing desks.</li>
+<li><strong>Central banks</strong>: manage reserves and, sometimes, intervene.</li>
+</ul>
+
+<h2 id="quoting">Quote conventions: base, quote and pips</h2>
+<p>An FX rate is the price of one currency in units of another. "AUD/USD 0.6500" (often written AUDUSD) means 1 Australian dollar costs 0.6500 US dollars.</p>
+<ul>
+<li>The first currency (AUD) is the {{g:base-currency|base currency}}; the second (USD) is the {{g:quote-currency|quote (or terms) currency}}. The rate is in units of the quote currency per one unit of base.</li>
+<li>Market convention fixes which currency is base for each pair, roughly in the order EUR, GBP, AUD, NZD, USD, CAD, CHF, JPY. So it is EUR/USD, GBP/USD, AUD/USD, but USD/JPY and USD/CAD.</li>
+<li>A {{g:pip|pip}} is the smallest standard price increment: 0.0001 for most pairs, 0.01 for JPY pairs. AUD/USD moving from 0.6500 to 0.6512 is a 12-pip rise. A "big figure" is 0.01 (100 pips).</li>
+<li>Cross rates are derived through USD: AUD/JPY = AUD/USD &times; USD/JPY. With AUD/USD 0.6500 and USD/JPY 150.00, AUD/JPY = 97.50.</li>
+</ul>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Store FX rates with an explicit base and quote currency, never as a bare number for a currency. "AUD 0.65" is ambiguous; inversions (USD/AUD = 1.5385) cause real errors. Cross-rate triangulation is a powerful check: if AUD/USD, USD/JPY and AUD/JPY come from the same snap, the triangle must close within a few pips.</p></div>
+
+<h2 id="spot">Spot</h2>
+<p>{{g:fx-spot|Spot}} is the exchange of currencies two business days after the trade date for most pairs (T+2), one business day for USD/CAD and a few others. The settlement date must be a business day in both currencies' centres, and USD holidays have special rules. Spot trades in a deep electronic market (EBS and Refinitiv Matching between dealers, plus banks' own streaming platforms to clients), so mid-market spot is observable almost continuously.</p>
+<p>End-of-day spot is usually snapped at a stated time. The most widely used benchmark is the WM/Reuters 4 pm London fix, which many fund managers use to value portfolios. The fix was at the centre of a 2013&ndash;2015 manipulation scandal, which led to fines and to the current methodology, based on a five-minute window of trades and quotes.</p>
+
+<h2 id="forwards">Forwards and forward points</h2>
+<p>An {{g:fx-forward|FX forward}} exchanges currencies on a date beyond spot at a rate agreed today. The forward rate is not a forecast. It is fixed by arbitrage, a relationship called {{g:cip|covered interest rate parity}}:</p>
+<div class="formula"><var>F</var> = <var>S</var> &times; <span class="frac"><span>1 + <var>r</var><sub>quote</sub> &times; &tau;<sub>quote</sub></span><span>1 + <var>r</var><sub>base</sub> &times; &tau;<sub>base</sub></span></span><span class="where">S = spot; r = interest rate for the period in each currency; &tau; = year fraction in each currency's money market convention (ACT/360 for USD, ACT/365 for AUD).</span></div>
+<p>Why: you could buy AUD spot, deposit it at the AUD rate, and sell the proceeds forward for USD. That must give the same USD as simply depositing USD at the USD rate. If not, banks would borrow in one currency and lend in the other risk-free until the rates lined up.</p>
+<div class="example"><h4>AUD/USD 3-month forward points</h4>
+<p>Spot 0.6500. 90-day USD rate 4.30% (ACT/360), 90-day AUD rate 4.10% (ACT/365). Illustrative rates.</p>
+<ol class="steps">
+<li>USD growth factor: 1 + 0.043 &times; 90/360 = 1.010750.</li>
+<li>AUD growth factor: 1 + 0.041 &times; 90/365 = 1.010110.</li>
+<li>Forward = 0.6500 &times; 1.010750 / 1.010110 = <strong>0.650412</strong>.</li>
+<li>{{g:forward-points|Forward points}} = (0.650412 &minus; 0.6500) &times; 10,000 = <strong>+4.1 pips</strong>.</li>
+</ol>
+<p>The forward is above spot because USD interest is higher than AUD interest: whoever holds AUD earns less interest, so they are compensated with a better forward rate. If AUD rates were higher than USD rates, the points would be negative.</p></div>
+<p>Forwards are quoted as points to add to spot, because points depend only on interest rates and move far more slowly than spot. Dealers quote points for standard tenors (overnight, tom-next, 1 week, 1, 2, 3, 6, 9, 12 months and beyond); broken dates are interpolated.</p>
+<div class="callout warn"><span class="callout-title">Classic data error</span><p>Points are sometimes delivered in pips (4.12) and sometimes in price units (0.000412), and the sign convention for "bid" and "ask" points can look reversed when points are negative. Store points with an explicit unit, and check that spot plus points gives an outright forward consistent with the interest rate differential (an implied-yield check).</p></div>
+
+<h2 id="swaps-ndfs">FX swaps and NDFs</h2>
+<p>An {{g:fx-swap|FX swap}} combines a spot trade and an opposite forward trade. For example, buy A$10m against USD 6.5m spot, and sell A$10m for USD 6,504,121 in three months. It is economically a secured loan in one currency against the other, and is the most heavily traded FX instrument by volume. Banks use FX swaps every day to manage their funding in each currency. The price is the forward points.</p>
+<p>A {{g:ndf|non-deliverable forward (NDF)}} is used for currencies whose movement offshore is restricted (for example the Indian rupee, Korean won, Taiwan dollar, Indonesian rupiah and, onshore, the Chinese yuan). No restricted currency changes hands. At maturity the difference between the agreed rate and an official fixing rate is settled in USD. NDFs add a data requirement: the fixing source and its publication time for each currency.</p>
+
+<h2 id="options">FX options</h2>
+<p>An FX option gives the right, not the obligation, to exchange currencies at a set {{g:strike|strike}} on the expiry date. Options are needed when a client wants protection but also wants to benefit if the rate moves in its favour. Module 13 explains option pricing; here we focus on FX specifics. If options are new to you, read Module 13's first sections first.</p>
+<ul>
+<li>Every FX option is a call on one currency and a put on the other. An AUD call/USD put pays if AUD rises.</li>
+<li>FX options are priced with the {{g:garman-kohlhagen|Garman-Kohlhagen model}}, Black-Scholes adapted for two interest rates.</li>
+<li>The premium can be paid in either currency, which matters for the delta convention (below).</li>
+</ul>
+<div class="example"><h4>A 3-month AUD/USD option priced from 9.5% volatility</h4>
+<p>AUD call/USD put, A$10m notional, strike at the forward. Spot 0.6500, USD rate 4.30%, AUD rate 4.10%, 3 months (T = 0.25), volatility 9.5%. For simplicity, rates here are continuously compounded, which gives a forward of 0.650325 (slightly different from the money market calculation above).</p>
+<ol class="steps">
+<li>&sigma;&radic;T = 0.095 &times; &radic;0.25 = 0.095 &times; 0.5 = <strong>0.0475</strong>.</li>
+<li>With the strike at the forward, ln(F/K) = 0, so d1 = &frac12;&sigma;&radic;T = 0.02375 and d2 = &minus;0.02375.</li>
+<li>N(d1) = 0.509474 and N(d2) = 0.490526 (N is the standard normal cumulative distribution), so N(d1) &minus; N(d2) = 0.018948.</li>
+<li>USD discount factor: e<sup>&minus;0.043 &times; 0.25</sup> = 0.989308.</li>
+<li>Premium = 0.989308 &times; [F &times; N(d1) &minus; K &times; N(d2)] = 0.989308 &times; 0.650325 &times; 0.018948 = <strong>0.012191 USD per AUD</strong>, i.e. <strong>121.9 USD pips</strong>.</li>
+<li>On A$10m: 10,000,000 &times; 0.012191 = <strong>US$121,906</strong>, or 1.875% of the AUD notional.</li>
+</ol>
+<p>The widgets use 91 days (T = 0.2493 years) rather than exactly 0.25, so their premiums differ from these hand calculations by a fraction of a pip.</p>
+<p>Rule of thumb: an at-the-money option costs about 0.4 &times; &sigma;&radic;T &times; spot: 0.4 &times; 0.0475 &times; 0.65 = 0.01235, close to the exact answer.</p></div>
+
+<h2 id="delta-conventions">Delta, and converting a delta to a strike</h2>
+<p>An option's {{g:delta|delta}} is how much its value changes for a small change in spot, which is also the amount of the underlying needed to hedge it (Module 13). FX options markets quote volatility not by strike but by delta: "the 25-delta call" is the call whose strike gives it a delta of 0.25. This keeps quotes comparable as spot moves: a 25-delta option is always "equally far" out of the money in probability terms.</p>
+<p>To use a delta quote you must convert it to a strike, and the answer depends on the {{g:delta-convention|delta convention}}:</p>
+<table>
+<thead><tr><th>Convention</th><th>Definition (call)</th><th>Used when</th></tr></thead>
+<tbody>
+<tr><td>Spot delta</td><td>e<sup>&minus;r<sub>base</sub>T</sup> &times; N(d1)</td><td>Most pairs up to 1 year</td></tr>
+<tr><td>Forward delta</td><td>N(d1)</td><td>Most pairs beyond 1 year</td></tr>
+<tr><td>Premium-adjusted (spot or forward)</td><td>Delta minus the premium expressed in base currency: (K/F) &times; N(d2), times e<sup>&minus;r<sub>base</sub>T</sup> for spot</td><td>Pairs where the premium is paid in the base currency, for example USD/JPY (premium in USD) and many emerging market pairs</td></tr>
+</tbody></table>
+<p>AUD/USD premiums are normally paid in USD, the quote currency, so AUD/USD uses unadjusted delta: spot delta to 1 year and forward delta beyond.</p>
+<div class="example"><h4>Converting 25-delta to a strike</h4>
+<p>The 3-month 25-delta AUD call has a volatility of 9.15% (from the smile below). Spot delta convention. F = 0.650325, T = 0.25, AUD rate 4.10%.</p>
+<ol class="steps">
+<li>Spot delta = e<sup>&minus;0.041 &times; 0.25</sup> &times; N(d1) = 0.25, so N(d1) = 0.25 &times; e<sup>0.01025</sup> = <strong>0.252576</strong>.</li>
+<li>d1 = N<sup>&minus;1</sup>(0.252576) = <strong>&minus;0.666406</strong>.</li>
+<li>&sigma;&radic;T = 0.0915 &times; 0.5 = 0.04575; &frac12;&sigma;&sup2;T = 0.5 &times; 0.0915&sup2; &times; 0.25 = 0.001047.</li>
+<li>Rearranging d1 = [ln(F/K) + &frac12;&sigma;&sup2;T] / &sigma;&radic;T gives K = F &times; exp(&minus;d1 &times; &sigma;&radic;T + &frac12;&sigma;&sup2;T) = 0.650325 &times; exp(0.666406 &times; 0.04575 + 0.001047) = 0.650325 &times; exp(0.031535) = <strong>0.6712</strong>.</li>
+</ol>
+<p>The 25-delta put at 10.35% volatility works out to a strike of <strong>0.6291</strong>. So "25-delta" here means strikes about 3.2% above and 3.3% below the forward.</p></div>
+<div class="widget" data-widget="delta-strike"></div>
+
+<h2 id="vol-surface">The FX volatility surface</h2>
+<p>If the Garman-Kohlhagen model were exactly right, every option on AUD/USD with the same expiry would have the same implied volatility. In reality, out-of-the-money options trade at different volatilities from at-the-money ones. Plotting implied volatility against strike gives a curve called the {{g:smile|smile}}; its tilt is the {{g:skew|skew}}. Combining smiles across expiries gives the {{g:vol-surface|volatility surface}}.</p>
+<p>FX dealers quote each expiry's smile with five numbers:</p>
+<table>
+<thead><tr><th>Quote</th><th>Meaning</th><th>What it measures</th></tr></thead>
+<tbody>
+<tr><td>ATM</td><td>Volatility of the at-the-money option, usually defined as the delta-neutral straddle (the strike at which a call and a put have equal and opposite delta)</td><td>Overall level</td></tr>
+<tr><td>25D {{g:risk-reversal|risk reversal (RR)}}</td><td>Vol of the 25-delta call minus vol of the 25-delta put</td><td>Skew: which side is more expensive</td></tr>
+<tr><td>25D {{g:butterfly|butterfly (BF)}}</td><td>Average vol of the 25-delta call and put minus ATM vol</td><td>Curvature: how much more the wings cost than the centre</td></tr>
+<tr><td>10D RR and 10D BF</td><td>The same at 10-delta</td><td>Shape further out in the wings</td></tr>
+</tbody></table>
+<p>To first order (the "smile strangle" approximation):</p>
+<div class="formula">&sigma;<sub>25C</sub> = ATM + BF + RR/2 &nbsp;&nbsp;&nbsp;&nbsp; &sigma;<sub>25P</sub> = ATM + BF &minus; RR/2</div>
+<div class="example"><h4>Rebuilding the 3-month AUD/USD smile</h4>
+<p>ATM 9.50%, 25D RR &minus;1.20, 25D BF +0.25 (illustrative).</p>
+<ol class="steps">
+<li>25-delta call vol = 9.50 + 0.25 + (&minus;1.20)/2 = <strong>9.15%</strong>.</li>
+<li>25-delta put vol = 9.50 + 0.25 &minus; (&minus;1.20)/2 = <strong>10.35%</strong>.</li>
+<li>Check: RR = 9.15 &minus; 10.35 = &minus;1.20; BF = (9.15 + 10.35)/2 &minus; 9.50 = 0.25.</li>
+</ol>
+<p>Market practice is more precise: the quoted butterfly is a "broker" or "market" strangle defined by a single volatility applied to both wings, and production systems solve for the smile that reprices it. The approximation above is close enough to understand the surface and to build sanity checks.</p></div>
+<div class="widget" data-widget="vol-smile"></div>
+
+<h2 id="aud-skew">Why AUD shows downside skew</h2>
+<p>For AUD/USD, the risk reversal is usually negative: AUD puts trade at higher volatility than AUD calls. Three reasons:</p>
+<ul>
+<li><strong>Crash behaviour.</strong> AUD is a "risk-sensitive" currency, linked to commodity prices and global growth. In global sell-offs (2008, March 2020) it has fallen fast, while its rallies have tended to be gradual. Options price that asymmetry.</li>
+<li><strong>Spot-volatility correlation.</strong> When AUD falls, volatility tends to rise. A put gains from both the move and the rise in volatility, so it is worth more than the model with constant volatility suggests.</li>
+<li><strong>Hedging demand.</strong> Offshore investors holding Australian assets buy AUD puts to protect against a falling AUD.</li>
+</ul>
+<p>Safe-haven currencies show the opposite: USD/JPY risk reversals often favour JPY calls (USD puts), because JPY tends to strengthen in a crisis.</p>
+<div class="bq"><p class="bq-q">Why is a 25-delta put cheaper than the ATM option even though its volatility is higher?</p><p>Because it is out of the money. Volatility is just the input; premium depends mostly on how likely the option is to pay off and by how much. The 25-delta put has a strike of 0.6291, about 3.3% below the forward, so it pays only if AUD falls a long way. In the example, it costs <strong>51.7 pips</strong> at its 10.35% volatility, against <strong>118.4 pips</strong> for the at-the-money (delta-neutral) call at 9.5%. At the ATM volatility of 9.5% the same put would cost 43.1 pips: the skew makes it about 20% dearer than a flat smile would, but it is still less than half the price of the ATM option. Volatility is quoted precisely because it lets you compare options that have very different premiums.</p></div>
+
+<h2 id="data">Reference data, daily data and errors</h2>
+<ul>
+<li><strong>Reference:</strong> currency pair, base and quote, pip size, spot lag, settlement calendars, NDF fixing sources, option delta and ATM conventions per pair and tenor, premium currency, cut-off times for option expiry (for example 10 am New York or 3 pm Tokyo cut).</li>
+<li><strong>Daily:</strong> spot (bid, mid, ask), forward points per tenor, deposit or implied yields, NDF fixings, ATM vols, 25D and 10D RR and BF per tenor.</li>
+<li><strong>Derived:</strong> outright forwards, implied yields, cross rates, smile vols by strike, interpolated surface.</li>
+</ul>
+<p>Typical errors: inverted pairs; spot from a different snap time than points; points in the wrong unit or sign; a stale broker vol for a less liquid tenor; RR sign convention reversed (some sources quote put minus call); ATM defined as ATMF by one source and DNS by another; and a cross rate whose triangle does not close.</p>
+
+<!--TAKEAWAYS
+- FX rates are quoted as units of the quote currency per one unit of the base (AUD/USD 0.6500 = 0.65 USD per AUD). Pips are 0.0001 (0.01 for JPY).
+- Forwards are set by covered interest parity, not forecasts. Forward points depend on the interest rate differential; higher USD than AUD rates give positive AUD/USD points.
+- FX swaps (spot plus opposite forward) are the most traded FX product and a core funding tool; NDFs cash settle restricted currencies against a fixing.
+- FX options are priced with Garman-Kohlhagen. The 3-month ATM AUD/USD option at 9.5% vol costs about 122 pips (1.9% of notional).
+- Vol is quoted by delta, not strike: ATM, risk reversals and butterflies at 25 and 10 delta. Converting a delta to a strike depends on the convention (spot, forward, premium-adjusted).
+- AUD/USD usually has negative risk reversals (downside skew): AUD puts are dearer in vol terms, yet OTM puts are still much cheaper than ATM options.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: AUD/USD is 0.6500 and USD/JPY is 151.20. What should AUD/JPY be, and what check does this suggest?
+A: 0.6500 &times; 151.20 = 98.28. Triangulation: cross rates from the same snap should match the product of the two USD legs within a few pips.
+Q: The 1-year USD rate is 4.30% (ACT/360) and the AUD rate 4.10% (ACT/365). With spot 0.6500, what are the 1-year forward points (365 days)?
+A: F = 0.6500 &times; (1 + 0.043 &times; 365/360) / (1 + 0.041 &times; 1) = 0.6500 &times; 1.043597 / 1.041 = 0.651622. Points = +16.2 pips.
+Q: If AUD interest rates were higher than USD rates, would AUD/USD forward points be positive or negative, and why?
+A: Negative. The holder of AUD would earn more interest, so to prevent arbitrage the forward rate for AUD must be lower than spot.
+Q: An FX option has ATM vol 8.0%, 25D RR +0.6 and 25D BF 0.30. What are the 25-delta call and put vols?
+A: Call: 8.0 + 0.30 + 0.3 = 8.60%. Put: 8.0 + 0.30 &minus; 0.3 = 8.00%.
+Q: Why do FX markets quote volatility by delta rather than by strike?
+A: Delta measures how far an option is out of the money in a way that stays comparable as spot moves and across expiries and volatility levels. A fixed strike becomes more or less out of the money every time spot moves.
+Q: Why does USD/JPY use premium-adjusted delta while AUD/USD does not?
+A: For USD/JPY the premium is normally paid in USD, the base currency, which itself changes the dealer's exposure to the base currency, so the hedge delta is adjusted for the premium. AUD/USD premiums are paid in USD, the quote currency, so no adjustment is needed.
+Q: Give two reasons AUD/USD risk reversals are usually negative.
+A: Any two: AUD tends to fall sharply in global risk-off episodes (crash risk); volatility rises when AUD falls (negative spot-vol correlation); offshore investors buy AUD puts to hedge Australian assets.
+Q: One vendor's risk reversal for AUD/USD 1M is &minus;0.9 and another's is +0.9 for the same snap. What is the most likely explanation?
+A: Opposite sign conventions: one source quotes call vol minus put vol, the other put minus call. Normalise to one convention before comparing.
+QUIZ-->
+
+<!--PLATFORM
+ref: Currency pair, base and quote, pip size, spot lag and settlement calendars, forward tenor schedule, NDF fixing source and time, option conventions per pair and tenor (delta type, ATM definition, premium currency, expiry cut).
+mkt: Spot bid/mid/ask, forward points per tenor, NDF points and fixings, ATM vol, 25D and 10D RR and BF per tenor, WM/Reuters fixes.
+der: Outright forwards, implied yields, cross rates, smile vols and strikes by delta, interpolated surface by expiry and strike.
+key: Spot: pair + snap + date. Forward: pair + tenor + snap + date. Vol surface point: pair + expiry tenor + delta label (ATM, 25C, 25P, 10C, 10P) or quote type (ATM, RR25, BF25) + snap + date.
+units: Spot in quote currency per base; points in pips (state the unit); vols in % per annum; RR and BF in vol points.
+checks: Spot day-on-day move in % (for example over 2% for a major pair needs review); triangulation of crosses in pips; forward points consistent with rate differentials (implied yield check); points smooth across tenors; vols positive, ATM term structure smooth; wing vols consistent with no butterfly arbitrage; RR sign consistent across sources.
+errors: Pair inversion, points unit or sign, spot and points from different snaps, RR sign convention, ATM convention mismatch (DNS vs ATMF), stale illiquid tenors, wrong expiry cut.
+consumers: The trading system (FX and cross-currency valuation, every foreign-currency position's AUD value), treasury funding (FX swaps), the quant platform (vol surface building), market risk and FRTB FX risk class, finance (revaluation of all foreign currency balances). A wrong spot rate revalues every foreign-currency balance in the bank.
+PLATFORM-->
+
+<!--READING
+https://www.rba.gov.au/ | Reserve Bank of Australia | exchange rate statistics and explainers
+https://www.quantlib.org/docs.shtml | QuantLib documentation | Garman-Kohlhagen and FX delta conventions in code
+https://www.lseg.com/en/data-analytics | LSEG Data &amp; Analytics | home of the WM/Reuters FX benchmarks
+https://www.isda.org/ | ISDA | FX and currency option definitions
+READING-->
+
+<!--TERMS
+fx | Foreign exchange (FX) | The market for exchanging one currency for another, spot or forward, and for currency options.
+currency-codes | Currency codes (AUD, USD, EUR, GBP, JPY, NZD, CAD, CHF, CNH, INR) | Three-letter ISO 4217 codes: Australian dollar, US dollar, euro, pound sterling, Japanese yen, New Zealand dollar, Canadian dollar, Swiss franc, offshore Chinese yuan, Indian rupee.
+base-currency | Base currency | The first currency in a pair; the rate is the price of one unit of it. AUD in AUD/USD.
+quote-currency | Quote (terms) currency | The second currency in a pair, in which the rate is expressed. USD in AUD/USD.
+pip | Pip | The smallest standard price increment in FX: 0.0001 for most pairs, 0.01 for JPY pairs.
+cross-rate | Cross rate | An exchange rate between two currencies derived through a third (usually USD), such as AUD/JPY from AUD/USD and USD/JPY.
+fx-spot | FX spot | Exchange of currencies for settlement two business days after the trade (one for USD/CAD).
+fx-forward | FX forward | An agreement to exchange currencies on a date after spot at a rate agreed today.
+forward-points | Forward points | The difference between the forward and spot rates, in pips, determined by the interest rate differential.
+cip | Covered interest rate parity | The no-arbitrage condition linking spot, forward and the two currencies' interest rates.
+fx-swap | FX swap | A spot exchange combined with an opposite forward exchange; economically a secured loan in one currency against another.
+ndf | Non-deliverable forward (NDF) | A forward on a restricted currency settled in USD against an official fixing, without delivering the restricted currency.
+wmr-fix | WM/Reuters 4 pm fix | The widely used London 4 pm benchmark FX rates, calculated from trades and quotes in a five-minute window.
+strike | Strike | The price or rate at which an option can be exercised.
+garman-kohlhagen | Garman-Kohlhagen model | The Black-Scholes model adapted for FX options, using both currencies' interest rates.
+delta | Delta | The rate of change of an option's value with the underlying price; the hedge ratio. Also used to quote FX and equity option strikes.
+delta-convention | Delta convention | Which definition of delta is used to convert quoted deltas to strikes: spot, forward, or premium-adjusted.
+premium-adjusted-delta | Premium-adjusted delta | Delta reduced by the option premium when the premium is paid in the base currency (for example USD/JPY).
+atm | At-the-money (ATM) | The option strike at the centre of the smile. FX usually uses the delta-neutral straddle strike; other markets use spot or the forward (ATMF).
+dns | Delta-neutral straddle (DNS) | The strike at which a call and a put have equal and opposite deltas; the usual FX ATM definition.
+risk-reversal | Risk reversal (RR) | The volatility of an out-of-the-money call minus that of the put with the same delta. Measures skew.
+butterfly | Butterfly (BF) | The average volatility of out-of-the-money call and put with the same delta minus ATM volatility. Measures smile curvature.
+smile | Volatility smile | The pattern of implied volatility across strikes for one expiry.
+skew | Volatility skew | The asymmetry of the smile, where one side (often out-of-the-money puts) has higher implied volatility.
+vol-surface | Volatility surface | Implied volatilities across both strikes (or deltas) and expiries.
+atmf | At-the-money forward (ATMF) | An ATM definition in which the strike equals the forward rate. Used by some markets and for long tenors; differs from the delta-neutral straddle.
+ebs | EBS and Refinitiv Matching | The main electronic interdealer platforms for FX spot trading.
+TERMS-->

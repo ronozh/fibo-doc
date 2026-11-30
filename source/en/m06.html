@@ -1,0 +1,183 @@
+<!--SUMMARY
+How loans become bonds: SPVs, tranches and waterfalls, pool factors, prepayment and weighted average life; ABS, RMBS and CMBS; the 2008 crisis; and how all this differs from covered bonds.
+SUMMARY-->
+<!--BRIEF
+Securitisation sells a pool of loans to a special purpose vehicle that issues tranches of notes. Cash flows go down the waterfall from senior to junior and losses go up from the bottom, so subordination lets senior tranches be rated AAA.
+Securitised notes repay principal as borrowers pay, so holdings must be valued on current face (original face times pool factor), and prepayment speed, summarised by weighted average life, is part of the price. Agency MBS carry little credit risk; non-agency MBS and CDOs were central to the 2008 crisis. Covered bonds differ: they stay on the bank's balance sheet, give dual recourse, pay at a fixed maturity and are not tranched.
+BRIEF-->
+<p class="lead">Securitisation turns a pool of loans (mortgages, car loans, credit card balances) into bonds that investors can buy. The bonds repay as the borrowers repay, so their cash flows are uncertain and their outstanding amount shrinks over time. That makes them one of the trickiest instruments for market data.</p>
+
+<h2 id="what">What securitisation is and why banks do it</h2>
+<p>A bank that lends A$500 million of home loans has to fund them and hold capital against them for up to 30 years. Securitisation lets it sell the loans to a separate legal entity, which pays for them by issuing bonds to investors. The bank gets its cash back, can lend again, and (if the structure meets the rules) reduces the capital it must hold.</p>
+<ul>
+<li><strong>Issuers (originators):</strong> banks, non-bank lenders (which rely heavily on securitisation because they have no deposits), car finance companies, credit card issuers.</li>
+<li><strong>Investors:</strong> fund managers, insurers, banks' treasury portfolios, and, for the safest tranches, central banks' repo facilities.</li>
+<li><strong>Self-securitisation:</strong> Australian banks also create internal RMBS that they keep, purely so they can use them as collateral in repo with the RBA.</li>
+</ul>
+
+<h2 id="structure">The structure: SPV, tranches and the waterfall</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Securitisation structure: borrowers pay a pool of loans held by an SPV, which pays investors through senior, mezzanine and equity tranches">
+<defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="box" x="10" y="40" width="130" height="70" rx="8"/><text x="75" y="68" text-anchor="middle" class="lbl-b">Borrowers</text><text x="75" y="88" text-anchor="middle" class="lbl-s">thousands of loans</text>
+<rect class="box-a" x="10" y="180" width="130" height="70" rx="8"/><text x="75" y="208" text-anchor="middle" class="lbl-b">Originator</text><text x="75" y="228" text-anchor="middle" class="lbl-s">bank; usually servicer</text>
+<rect class="box-w" x="210" y="95" width="170" height="110" rx="8"/><text x="295" y="125" text-anchor="middle" class="lbl-b">SPV (trust)</text><text x="295" y="147" text-anchor="middle" class="lbl-s">owns the loan pool</text><text x="295" y="165" text-anchor="middle" class="lbl-s">bankruptcy remote</text><text x="295" y="183" text-anchor="middle" class="lbl-s">from the originator</text>
+<path class="arrow" d="M140 75 L208 120" marker-end="url(#ah6)"/><text x="150" y="105" class="lbl-s muted">repayments</text>
+<path class="arrow" d="M140 215 L208 180" marker-end="url(#ah6)"/><text x="140" y="268" class="lbl-s muted">sells loans (true sale)</text>
+<path class="arrow dash" d="M208 195 L142 228" marker-end="url(#ah6)"/><text x="150" y="182" class="lbl-s muted">cash</text>
+<rect class="box-g" x="450" y="30" width="160" height="62" rx="6"/><text x="530" y="56" text-anchor="middle" class="lbl-b">Class A (senior)</text><text x="530" y="74" text-anchor="middle" class="lbl-s">~90%, AAA, paid first</text>
+<rect class="box-w" x="450" y="104" width="160" height="62" rx="6"/><text x="530" y="130" text-anchor="middle" class="lbl-b">Class B&ndash;E (mezz)</text><text x="530" y="148" text-anchor="middle" class="lbl-s">AA to BB, paid next</text>
+<rect class="box-b" x="450" y="178" width="160" height="62" rx="6"/><text x="530" y="204" text-anchor="middle" class="lbl-b">Equity / F</text><text x="530" y="222" text-anchor="middle" class="lbl-s">unrated, first loss</text>
+<path class="arrow" d="M380 150 L448 61" marker-end="url(#ah6)"/><path class="arrow" d="M380 150 L448 135" marker-end="url(#ah6)"/><path class="arrow" d="M380 150 L448 209" marker-end="url(#ah6)"/>
+<text x="690" y="70" text-anchor="middle" class="lbl-s">cash flows</text><text x="690" y="86" text-anchor="middle" class="lbl-s">top down</text>
+<path class="arrow-g" d="M690 96 V210" marker-end="url(#ah6)"/>
+<text x="690" y="232" text-anchor="middle" class="lbl-s">losses</text><text x="690" y="248" text-anchor="middle" class="lbl-s">bottom up</text>
+<text x="380" y="290" text-anchor="middle" class="lbl-s muted">Interest and principal from the pool pass down the waterfall; losses are absorbed from the bottom tranche upwards.</text>
+</svg>
+<figcaption>A typical securitisation. Percentages are illustrative.</figcaption></figure>
+<ol>
+<li>The originator sells a pool of loans to a {{g:spv|special purpose vehicle (SPV)}}, in Australia usually a trust with an independent trustee. The sale is a "true sale": if the originator later fails, its creditors cannot claim the loans.</li>
+<li>The SPV issues several classes of notes, called {{g:tranche|tranches}}, with different priority.</li>
+<li>Borrowers keep paying. The originator usually stays the servicer, collecting payments and passing them to the SPV for a fee.</li>
+<li>Each payment date, cash from the pool is paid out according to the {{g:waterfall|waterfall}} in the deal documents: fees and senior interest first, then interest on lower tranches, then principal.</li>
+<li>Losses on defaulted loans are absorbed from the bottom up: the equity tranche first, then mezzanine, and only then the senior notes.</li>
+</ol>
+<p>This {{g:credit-enhancement|credit enhancement}} through subordination is why a senior tranche can be rated AAA even though the individual loans are not. Other forms of enhancement include excess spread (the pool earns more interest than the notes pay), reserve funds, and in Australia, lenders' mortgage insurance on high loan-to-value loans.</p>
+<div class="example"><h4>Losses through a two-tranche waterfall</h4>
+<p>A A$100m pool funds a A$90m Class A senior tranche and a A$10m Class B junior tranche.</p>
+<ol class="steps">
+<li>Pool losses of A$6m are absorbed by Class B: Class B falls to A$4m; Class A is untouched at A$90m.</li>
+<li>Pool losses of A$14m wipe out Class B (A$10m) and the remaining A$4m hits Class A, which falls to A$86m: a 4.4% loss for senior investors.</li>
+</ol>
+<p>Class B protects Class A up to 10% pool losses. That 10% is Class A's credit enhancement.</p></div>
+
+<h2 id="types">The main types</h2>
+<table>
+<thead><tr><th>Type</th><th>Underlying assets</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>{{g:rmbs|RMBS}} (residential mortgage-backed securities)</td><td>Home loans</td><td>The largest part of the Australian market, issued by banks and non-bank lenders. Notes are usually floating rate, paying 1-month BBSW plus a margin, monthly</td></tr>
+<tr><td>{{g:cmbs|CMBS}} (commercial mortgage-backed securities)</td><td>Loans on offices, shopping centres, warehouses</td><td>Fewer, larger loans; large in the US and Europe, small in Australia</td></tr>
+<tr><td>{{g:abs|ABS}} (asset-backed securities), auto</td><td>Car loans and leases</td><td>Short (2 to 5 years), amortise quickly</td></tr>
+<tr><td>ABS, credit cards</td><td>Credit card receivables</td><td>Revolving: during a revolving period, repayments buy new receivables, so the pool does not shrink until amortisation starts</td></tr>
+<tr><td>Other ABS</td><td>Equipment leases, personal loans, student loans</td><td>Same principles</td></tr>
+<tr><td>CLOs (collateralised loan obligations)</td><td>Leveraged corporate loans</td><td>Actively managed pool; large in the US and Europe</td></tr>
+</tbody></table>
+
+<h2 id="pool-factor">Pool factor, prepayment and weighted average life</h2>
+<p>Unlike a normal bond, a securitised note repays principal along the way, as borrowers repay. The fraction still outstanding is the {{g:pool-factor|pool factor}} (or note factor), published by the trustee or servicer after each payment date.</p>
+<div class="formula"><var>current face</var> = <var>original face</var> &times; <var>pool factor</var></div>
+<div class="example"><h4>Valuing a holding using the pool factor</h4>
+<p>A bank holds A$20m original face of an RMBS Class A note. The note was issued at A$500m and A$362.5m is now outstanding.</p>
+<ol class="steps">
+<li>Pool factor = 362.5 / 500 = <strong>0.7250</strong>.</li>
+<li>Current face of the holding = 20,000,000 &times; 0.7250 = <strong>A$14,500,000</strong>.</li>
+<li>At a price of 99.80 per 100 of current face, the value is 14,500,000 &times; 0.998 = <strong>A$14,471,000</strong>.</li>
+<li>Valuing on original face would give A$19,960,000: an overstatement of almost A$5.5m.</li>
+</ol></div>
+<p>Borrowers can repay early: they sell the house, refinance at a lower rate, or make extra repayments. This is {{g:prepayment|prepayment}}, usually measured as a conditional prepayment rate (CPR): the annualised percentage of the remaining pool repaid early. An 18% CPR is about 1.64% a month. Australian mortgage pools often have high CPRs (well into the teens or above) because refinancing is easy and many loans have no early repayment penalty.</p>
+<p>Because principal comes back early and unpredictably, investors summarise timing with {{g:wal|weighted average life (WAL)}}: the average time until each dollar of principal is repaid.</p>
+<div class="formula"><var>WAL</var> = &Sigma; (<var>t</var> &times; principal repaid at <var>t</var>) / total principal</div>
+<div class="example"><h4>Prepayment shortens WAL</h4>
+<p>A A$100 note amortises over 5 years.</p>
+<ol class="steps">
+<li>Scheduled only, A$20 a year: WAL = (1&times;20 + 2&times;20 + 3&times;20 + 4&times;20 + 5&times;20) / 100 = 300 / 100 = <strong>3.00 years</strong>.</li>
+<li>With prepayments, principal comes back as 35, 25, 18, 12 and 10: WAL = (35 + 50 + 54 + 48 + 50) / 100 = <strong>2.37 years</strong>.</li>
+</ol>
+<p>Prices of securitised notes are usually quoted at a spread to the swap curve at the expected WAL, under a stated CPR assumption. Change the CPR and the WAL, the spread and the price all change, so the prepayment assumption is part of the price.</p></div>
+
+<h2 id="agency-2008">Agency versus non-agency MBS, and the 2008 crisis</h2>
+<p>In the US, most mortgage-backed securities (MBS) are {{g:agency-mbs|agency MBS}}: issued or guaranteed by Ginnie Mae (explicit US government guarantee) or by Fannie Mae and Freddie Mac (government-sponsored enterprises, in government conservatorship since 2008). Investors bear prepayment and rate risk but little credit risk. The agency MBS market is one of the largest and most liquid bond markets in the world; much trades in a forward "TBA" (to-be-announced) market where the exact pools are chosen at settlement.</p>
+<p>Non-agency (private-label) MBS carry the credit risk of the loans. Before 2008, US lenders made large volumes of subprime loans, packaged them into non-agency MBS, and repackaged lower tranches again into collateralised debt obligations (CDOs). Rating models assumed house prices would not fall nationally. When they did, losses ran through mezzanine tranches that had been rated AA or A, prices collapsed, the market stopped trading, and banks holding these assets suffered huge losses. Valuation of illiquid securitised assets, with no observable prices, became a central problem, and it is one reason for the modern emphasis on independent price verification and observability (Modules 16 and 18).</p>
+<p>Australian RMBS performed well through 2008: arrears and losses stayed low. Since then, regulators everywhere have required originators to keep "skin in the game" (risk retention) and to disclose loan-level data.</p>
+
+<h2 id="vs-covered">Securitisation versus covered bonds</h2>
+<p>Both are funded by mortgages, so they are often confused. They differ in almost every way that matters for data.</p>
+<table>
+<thead><tr><th></th><th>RMBS</th><th>Covered bond (Module 5)</th></tr></thead>
+<tbody>
+<tr><td>Balance sheet</td><td>Loans sold to an SPV; can leave the bank's balance sheet (if the transfer qualifies)</td><td>Loans stay on the bank's balance sheet, ring-fenced in a guarantor</td></tr>
+<tr><td>Recourse</td><td>Only to the pool. If the loans default, investors lose; the bank is not liable</td><td>Dual: to the bank first, then to the cover pool</td></tr>
+<tr><td>Pool</td><td>Static (or revolving for a defined period)</td><td>Dynamic: the bank must top up and replace assets to keep over-collateralisation</td></tr>
+<tr><td>Cash flows</td><td>Pass-through: principal returned as borrowers repay; uncertain timing</td><td>Bullet: fixed maturity like a normal bond (with possible extension if the bank fails)</td></tr>
+<tr><td>Tranching</td><td>Several tranches with different ratings</td><td>Single class, usually AAA</td></tr>
+<tr><td>Key data fields</td><td>Pool factor, CPR, WAL, tranche, credit enhancement, arrears, call date (clean-up call)</td><td>Issuer, cover pool size and OC, maturity, soft-bullet extension terms</td></tr>
+<tr><td>Price unit</td><td>Price per 100 of <em>current</em> face; spread at WAL</td><td>Price per 100 face; spread to swap or semis</td></tr>
+</tbody></table>
+<div class="bq"><p class="bq-q">Why can a mortgage be securitised when a term deposit cannot be traded?</p><p>A mortgage is an asset the bank owns: a right to receive the borrower's payments. Rights to receive money can be sold (assigned) to a trust, which then issues bonds backed by them. A term deposit is the opposite: an obligation the bank owes to the depositor, under a contract that does not allow the depositor to transfer it (Module 7). Banks can sell their assets; depositors cannot sell a non-transferable deposit contract.</p></div>
+
+<h2 id="data">Reference data, daily data and errors</h2>
+<p>Securitised notes add a layer of "periodic" data between static reference data and daily prices: pool factors, coupons and performance statistics published monthly or quarterly after each payment date.</p>
+<ul>
+<li><strong>Static:</strong> deal, tranche, ISIN, original face, coupon index and margin, payment frequency, legal final maturity, call (clean-up) provisions, seniority, ratings at issue.</li>
+<li><strong>Periodic:</strong> pool factor, current coupon, interest and principal paid, losses, arrears, CPR, credit enhancement level, rating changes.</li>
+<li><strong>Daily:</strong> price or discount margin, usually evaluated rather than traded.</li>
+</ul>
+<p>Typical errors: a stale pool factor (one payment period behind), which misstates the position size; valuing on original face; using a price quoted on current face with a factor from the wrong date; confusing the legal final maturity (decades away) with the expected maturity (much shorter); missing that a clean-up call has been exercised; and evaluated prices that assume a CPR very different from the pool's actual experience. Securitised products also face an "observability" problem: few trades, so most prices are Level 2 or Level 3 in the fair value hierarchy (Module 16).</p>
+
+<!--TAKEAWAYS
+- Securitisation sells a pool of loans to an SPV, which issues tranches of notes. Cash flows go down the waterfall from senior to junior; losses go up from the bottom.
+- Subordination and other credit enhancement let senior tranches be rated AAA though the loans are not.
+- Securitised notes repay principal as borrowers pay. Value holdings on current face = original face &times; pool factor.
+- Prepayment (CPR) makes timing uncertain; WAL summarises it, and the CPR assumption is part of the price.
+- Agency MBS carry little credit risk; non-agency MBS and CDOs were at the centre of the 2008 crisis, which made valuation of illiquid assets a regulatory priority.
+- Covered bonds are on balance sheet, dual recourse, bullet, single-tranche; RMBS are sold, pool-only recourse, pass-through and tranched.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: An RMBS note was issued at A$1 billion and now has a pool factor of 0.4120. You hold A$25m original face priced at 100.15. What is the value?
+A: Current face = 25,000,000 &times; 0.4120 = A$10,300,000. Value = 10,300,000 &times; 1.0015 = A$10,315,450.
+Q: A A$200m pool funds A$184m of Class A and A$16m of junior notes. Pool losses are A$12m. What happens to each class?
+A: The junior notes absorb all A$12m and fall to A$4m. Class A is untouched: its credit enhancement was 8% (16/200) and losses were 6% of the pool.
+Q: Why do prepayments matter to the price of an RMBS note bought at a premium (above 100)?
+A: Faster prepayments return principal at par sooner, so the investor loses the premium faster and earns the above-market coupon for less time. The value falls as prepayment speeds rise.
+Q: Name three differences between a covered bond and an RMBS note.
+A: Any three: covered bond assets stay on the bank's balance sheet (RMBS loans are sold); covered bonds have dual recourse (RMBS only to the pool); covered bond pools are dynamic and topped up (RMBS static); covered bonds pay at a fixed maturity (RMBS pass through principal); covered bonds are a single class (RMBS are tranched).
+Q: What is the difference between legal final maturity and expected maturity or WAL for a securitised note, and which should drive a staleness or pricing check?
+A: Legal final maturity is the latest date the note can repay, often 30+ years out. WAL and expected maturity reflect expected amortisation and prepayment, often only a few years. Pricing and risk should use the expected profile (WAL), not legal final.
+Q: Why can a term deposit not be traded while a mortgage can be securitised?
+A: A term deposit is the bank's liability under a non-transferable contract with the depositor. A mortgage is the bank's asset, a right to receive payments, which can be legally assigned to a trust and funded by issuing bonds.
+Q: A position system shows a sudden 27% fall in the market value of an RMBS holding on the 15th of the month, while the price barely moved. What is the likely explanation, and is it an error?
+A: The pool factor was updated after a payment date: principal was repaid, reducing current face. It is not a market loss (the cash was received). It is an error only if the factor was applied without recording the cash, or applied to the wrong date.
+QUIZ-->
+
+<!--PLATFORM
+ref: Deal and tranche identifiers, original face, index and margin, payment frequency, legal final maturity, call provisions, seniority and original credit enhancement, servicer and trustee.
+ref: Periodic data with effective dates: pool factor, current coupon, credit enhancement, arrears, CPR, losses, ratings.
+mkt: Price per 100 of current face or discount margin; mostly evaluated prices; occasional trades.
+der: Current face (original &times; factor), WAL under a CPR assumption, spread at WAL, projected cash flows.
+key: Tranche (ISIN) + source + snap + date for prices. Pool factor: ISIN + factor date (payment date), not the price date.
+units: Price per 100 of current face; DM in bp over 1-month BBSW (AUD RMBS); CPR in % per annum.
+checks: Factor between 0 and 1 and non-increasing (except for revolving structures); factor date matches the latest payment date; price day-on-day change in price points or DM bp; stale price while the factor changed; cross-source comparison of DM; evaluated price quality score.
+errors: Stale factor; original instead of current face; legal final used as maturity; clean-up call missed; CPR assumption far from actual; prices on the wrong tranche of the same deal.
+consumers: The trading system and treasury valuations, liquidity reporting (repo-eligible RMBS), market risk (spread risk), FRTB securitisation risk classes and default risk charge, which treat securitisations separately and more conservatively. A stale factor misstates position size and capital.
+PLATFORM-->
+
+<!--READING
+https://www.rba.gov.au/mkt-operations/ | RBA: Domestic market operations | RMBS and self-securitisations as repo collateral
+https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html | RBA explainer: Bonds and the yield curve | background on bond pricing
+https://www.bis.org/basel_framework/standard/MAR.htm | Basel Framework: MAR (market risk) | treatment of securitisation positions in FRTB
+READING-->
+
+<!--TERMS
+securitisation | Securitisation | Selling a pool of loans or receivables to a special purpose vehicle that funds the purchase by issuing notes repaid from the pool's cash flows.
+spv | Special purpose vehicle (SPV) | A separate legal entity, in Australia usually a trust, that holds securitised assets and issues notes; bankruptcy remote from the originator.
+true-sale | True sale | A legal transfer of assets to an SPV such that the originator's creditors cannot claim them if the originator fails.
+tranche | Tranche | One class of notes in a securitisation, with its own priority, rating, coupon and size.
+waterfall | Waterfall | The contractual order in which a securitisation's cash flows are paid to fees and tranches, and losses allocated.
+credit-enhancement | Credit enhancement | Protection for a tranche against pool losses: subordination of lower tranches, excess spread, reserve funds, mortgage insurance.
+rmbs | Residential mortgage-backed securities (RMBS) | Securitised notes backed by home loans. The largest part of the Australian securitisation market.
+cmbs | Commercial mortgage-backed securities (CMBS) | Securitised notes backed by loans on commercial property.
+abs | Asset-backed securities (ABS) | Securitised notes backed by assets other than mortgages, such as car loans, credit card receivables or equipment leases.
+mbs | Mortgage-backed securities (MBS) | General term for securitised notes backed by mortgages; in the US often means agency pass-through securities.
+agency-mbs | Agency MBS | US MBS issued or guaranteed by Ginnie Mae, Fannie Mae or Freddie Mac, with little credit risk.
+cdo | Collateralised debt obligation (CDO) | A securitisation of bonds or loans, including tranches of other securitisations. Central to the 2008 crisis.
+clo | Collateralised loan obligation (CLO) | A securitisation of leveraged corporate loans, usually actively managed.
+pool-factor | Pool factor | The fraction of a securitised note's original face still outstanding. Current face = original face &times; pool factor.
+prepayment | Prepayment | Early repayment of loan principal by borrowers, which returns principal to securitisation investors sooner than scheduled.
+cpr | Conditional prepayment rate (CPR) | The annualised percentage of a pool's outstanding balance prepaid in a period.
+wal | Weighted average life (WAL) | The average time until each unit of principal is repaid, weighted by the amount repaid.
+legal-final | Legal final maturity | The latest date by which a securitised note must be repaid, usually far later than its expected repayment.
+clean-up-call | Clean-up call | An option for the issuer to repay all remaining notes once the pool has shrunk below a small percentage of its original size.
+self-securitisation | Self-securitisation | An RMBS a bank creates and keeps, so it can use the notes as collateral for repo with the central bank.
+tba | To-be-announced (TBA) market | The forward market for US agency MBS in which the specific pools delivered are chosen just before settlement.
+TERMS-->

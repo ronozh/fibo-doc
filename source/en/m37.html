@@ -1,0 +1,74 @@
+<!--SUMMARY
+The commodity keys beyond Tier 1: listed contract terms, notice and delivery dates, settlement and exercise, option underlying month, delivery location, grade and electricity profile, averaging method, and specialist environmental and freight terms, plus the data kept outside the flat object.
+SUMMARY-->
+<!--BRIEF
+Tier 2 holds the listed contract terms (size, tick, last trading date), the first notice and last delivery dates of physically delivered contracts, settlement type and exercise style, the underlying future month of an option, delivery location, quality grade, the electricity delivery profile, the swap averaging method and payment calendar, and secondary identifiers.
+Tier 3 holds the CFI code, business-day convention, certificate vintage year and freight route.
+Contract and pricing calendars and index constituents are child tables; the commodity product, price assessment and underlying future are relationships; prices, curves and volatilities are excluded.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>The commodity keys beyond Tier 1, in the same format as <a href="m36-commodities-dictionary.html#tier1">Module 36</a>, generated from the same dictionary file.</p></div>
+
+<h2 id="tier2">Tier 2 keys</h2>
+{{dict:cmd:tier2}}
+
+<h2 id="tier3">Tier 3 keys</h2>
+{{dict:cmd:tier3}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:cmd:matrix23}}
+
+<h2 id="values">Allowed values</h2>
+{{dict:values:unit_of_measure}}
+{{dict:values:delivery_profile}}
+{{dict:values:averaging_method}}
+
+<h2 id="outside">Kept outside the flat object</h2>
+<h3 id="repeating">Repeating data: child tables</h3>
+{{dict:cmd:repeating}}
+<h3 id="relationships">Relationships</h3>
+{{dict:cmd:relationships}}
+<h3 id="excluded">Excluded: market data and analytics</h3>
+{{dict:cmd:excluded}}
+
+<!--TAKEAWAYS
+- Physically delivered futures need first notice and last delivery dates; liquidity moves to the next month before first notice.
+- Electricity contracts need a delivery profile, because baseload and peak are separate curves.
+- Swaps need an averaging method and payment calendar to be checked against futures over the same period.
+- Contract calendars, pricing calendars and index constituents are child tables; prices and curves are market data.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why does first_notice_date matter for a physically delivered future?
+A: After it, holders of long positions can be delivered the commodity, so trading moves to the next month; checks and rolls must treat the contract differently.
+Q: Which key separates baseload from peak electricity contracts?
+A: delivery_profile (Tier 2), required when commodity_type is ELECTRICITY.
+Q: How is an option on a commodity future linked to the future?
+A: Through contract_code and underlying_contract_month, which identify the future it exercises into.
+Q: Where are the pricing days of a swap kept?
+A: In the pricing_calendar child table, one row per published-price day in the swap's pricing period.
+Q: Why is freight_route only Tier 3?
+A: Freight is a small market for most banks; it is required only for freight contracts and is not needed for routine checks elsewhere.
+QUIZ-->
+
+<!--PLATFORM
+ref: 16 Tier 2 and 4 Tier 3 commodity keys for contract terms, delivery, settlement, product detail and swap averaging.
+mkt: Settlement prices, assessed prices, swap quotes and volatilities are market data.
+der: Swap fair values from futures strips and forward curves are derived using these terms.
+key: Contract calendars by product, MIC and month; pricing days by instrument and date.
+units: Contract size in units of measure; tick size in price per unit; tick value in currency per contract.
+checks: Roll checks around first notice, swap against futures average, profile-consistent electricity curves, location spreads.
+errors: Delivery dates missing on physical contracts, peak contracts on the baseload curve, swap pricing days not matching the published calendar.
+consumers: Commodity trading, hedging for clients and market risk depend on these terms.
+PLATFORM-->
+
+<!--READING
+m36-commodities-dictionary.html | Module 36: Commodities attribute dictionary | sub-types and Tier 1
+m11-commodities.html | Module 11: Commodities | contract months, expiry and rolls
+https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/ForwardRateAgreement | FIBO: derivatives basics | delivery and notice date properties live in this ontology
+READING-->
+
+<!--TERMS
+first-notice-date | First notice date | The first day the seller of a physically delivered future can give notice of delivery; trading usually moves to the next month before it.
+delivery-profile | Delivery profile | The hours in which an electricity contract delivers power: baseload (all hours), peak or off-peak.
+TERMS-->

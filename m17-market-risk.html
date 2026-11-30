@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market risk &middot; Market Data Tutorial</title>
+<meta name="description" content="Sensitivities (DV01, CS01, vega), Value-at-Risk, Expected Shortfall, stress testing, risk factors and backtesting, and why clean historical time series are the ">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-c">Part C: How the bank uses the data</a> <span>&rsaquo;</span> <span aria-current="page">Module 17</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m17-market-risk.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#sensitivities">17.1 Sensitivities</a></li><li><a href="#risk-factors">17.2 Risk factors</a></li><li><a href="#var">17.3 Value-at-Risk</a></li><li><a href="#es">17.4 Expected Shortfall</a></li><li><a href="#stress">17.5 Stress testing</a></li><li><a href="#backtesting">17.6 Backtesting</a></li><li><a href="#clean-history">17.7 Why clean historical time series matter</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li class="current"><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part C: How the bank uses the data &middot; Module 17</p><h1>Market risk</h1><p class="meta only-full"><span>Estimated reading time: 11 min</span> <span>&middot; 2,155 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Market risk measures how much the bank could lose when markets move. Sensitivities (DV01 by bucket, CS01, FX delta, vega) measure local exposure to each risk factor. VaR is the loss exceeded with a small probability; Expected Shortfall averages the tail beyond it; stress tests replay crises or hypothetical shocks; backtesting counts days when losses exceed VaR.</p>
+<p>All of these are computed from history. One bad historical price creates two extreme scenarios that can inflate VaR and especially ES for a year, while a stale price hides risk. Risk factor histories must therefore be complete, consistent in snap and definition, adjusted for events, and reproducible.</p><h3>Key takeaways</h3><ul><li>Sensitivities (DV01 by bucket, CS01, FX delta, vega) measure local exposure to each risk factor and are the basis of limits and of FRTB's standardised approach.</li><li>A risk factor is a market variable that drives value; each needs a clean daily history, with documented proxies where data is missing.</li><li>VaR is the loss exceeded with a given small probability; historical simulation applies past daily changes to today's portfolio.</li><li>Expected Shortfall averages the tail beyond the percentile; it replaced VaR for FRTB capital and is more sensitive to single bad data points.</li><li>Stress tests replay crises or hypothetical shocks; backtesting counts days when losses exceed VaR.</li><li>One bad historical price can inflate VaR and ES for a year; a stale price hides risk. Complete, consistent, adjusted, reproducible histories are essential.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">Market risk management asks one question: how much could we lose if markets move against us? The answers (sensitivities, VaR, Expected Shortfall, stress tests) are only as good as the market data histories they are computed from. This is the consumer that cares most about the platform's history, not just today's price.</p>
+
+<h2 id="sensitivities"><span class="secno">17.1</span> Sensitivities</h2>
+<p>A sensitivity measures how much a position's value changes for a small move in one market variable. They are the first and simplest risk measure, computed every day for every book.</p>
+<table>
+<thead><tr><th>Sensitivity</th><th>Bump</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>DV01 (PV01) by curve bucket</td><td>+1 bp on one curve pillar</td><td>A$50m of the 3-year 5% bond: A$13,616 per bp</td></tr>
+<tr><td>CS01</td><td>+1 bp on a credit spread</td><td>A$10m 5-year CDS: about A$4,150 per bp</td></tr>
+<tr><td>FX delta</td><td>+1% in a spot rate</td><td>A long US$10m position: about A$154,000 per 1% move in AUD/USD at 0.65 (10m / 0.65 &times; 1%)</td></tr>
+<tr><td>Vega by expiry and strike</td><td>+1 vol point</td><td>The 3-month ATM AUD/USD option on A$10m: about US$12,830 per vol point</td></tr>
+<tr><td>Equity delta, commodity delta</td><td>+1% in price</td><td>Value change per 1% move</td></tr>
+</tbody></table>
+<p>Sensitivities are local (they assume small moves) and say nothing about how likely a move is. Limits are often set on them ("the desk's 10-year DV01 must stay below A$200,000"), and FRTB's standardised approach (Module 18) is built on them.</p>
+
+<h2 id="risk-factors"><span class="secno">17.2</span> Risk factors</h2>
+<p>A <a class="gl" href="glossary.html#risk-factor" title="A market variable that drives the value of positions, such as a curve pillar, a spread, a spot rate or a volatility point.">risk factor</a> is a market variable that drives the value of positions: a curve pillar (AUD BBSW swap 5-year), a credit spread (an issuer's 5-year CDS), an FX spot rate, a volatility surface point, a share price, a commodity contract. Risk systems map each position to the risk factors it depends on, then ask how those factors might move.</p>
+<p>A typical bank has tens of thousands of risk factors. Each needs a daily history going back years. Not every position has its own liquid market price, so some are mapped to proxies (a bond to its issuer's or sector's spread curve; an illiquid currency's vol to a related one). The choice of risk factors and proxies is a model decision with direct data consequences: every risk factor needs a clean, complete time series.</p>
+
+<h2 id="var"><span class="secno">17.3</span> Value-at-Risk</h2>
+<p><a class="gl" href="glossary.html#var" title="The loss that should be exceeded only with a given small probability over a given horizon, such as 1-day 99%.">Value-at-Risk (VaR)</a> answers: "what is the loss we expect to exceed only rarely?" A 1-day 99% VaR of A$5 million means that on 99 days out of 100 the loss should be smaller than A$5 million.</p>
+<p>Three main methods:</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#historical-simulation" title="Computing VaR or ES by applying past daily changes in risk factors to today&#x27;s portfolio.">Historical simulation</a></strong>: take the last N days (often 250 to 500) of actual daily changes in every risk factor, apply each day's changes to today's portfolio, and read the loss at the chosen percentile. No distributional assumption; correlations come straight from history. The most common method in banks.</li>
+<li><strong>Parametric (variance-covariance)</strong>: assume normally distributed changes, use volatilities and correlations: VaR = <var>z</var> &times; &sigma; &times; sensitivity. Fast, but misses fat tails and non-linear positions.</li>
+<li><strong>Monte Carlo</strong>: simulate many scenarios from a statistical model. Flexible, expensive.</li>
+</ul>
+<div class="example"><h4>Parametric VaR for a bond position</h4>
+<p>A book has a DV01 of A$50,000 per bp on the 10-year AUD yield. The daily standard deviation of the 10-year yield is 6 bp. The 99% one-tailed normal quantile is 2.326.</p>
+<ol class="steps">
+<li>1-day 99% VaR = 2.326 &times; 6 &times; 50,000 = <strong>A$697,800</strong>.</li>
+<li>10-day VaR by the square-root-of-time rule: 697,800 &times; &radic;10 = <strong>A$2.21 million</strong>.</li>
+</ol></div>
+<div class="example"><h4>Historical simulation VaR and ES</h4>
+<p>A portfolio is revalued under each of the last 250 days of market changes. The ten worst simulated losses, in A$ thousands, are: 410, 355, 320, 290, 270, 260, 245, 230, 222, 215.</p>
+<ol class="steps">
+<li>99% VaR: 1% of 250 is 2.5 scenarios; a common convention takes the 3rd worst loss: <strong>A$320k</strong>.</li>
+<li>97.5% Expected Shortfall: 2.5% of 250 is 6.25 scenarios; average the 6 worst: (410 + 355 + 320 + 290 + 270 + 260) / 6 = <strong>A$317.5k</strong>.</li>
+</ol>
+<p>Now suppose a bad price got into the history: one day's 10-year swap rate was recorded 100 bp too high and corrected the next day. The two daily changes it creates (+100 bp, then &minus;100 bp) become two extreme scenarios, and one of them is a simulated loss of A$1,800k for this book.</p>
+<ol class="steps">
+<li>New worst losses: 1,800, 410, 355, 320, &hellip; VaR (3rd worst) rises from 320 to <strong>355</strong>.</li>
+<li>ES (average of 6 worst) rises from 317.5 to (1,800 + 410 + 355 + 320 + 290 + 270) / 6 = <strong>574</strong>, up 81%.</li>
+</ol>
+<p>A single bad historical price inflates risk for as long as it stays in the window (a year or more), and ES is much more sensitive to it than VaR, because ES averages the tail. Conversely, a stale price that does not move hides risk: every scenario for that factor shows zero change.</p></div>
+
+<h2 id="es"><span class="secno">17.4</span> Expected Shortfall</h2>
+<p>VaR says where the tail starts but nothing about how bad it is. Two portfolios can have the same VaR while one hides a catastrophic tail (for example by selling deep out-of-the-money options). <a class="gl" href="glossary.html#expected-shortfall" title="The average loss in the tail beyond a percentile, such as the average of the worst 2.5% of outcomes. Used in FRTB.">Expected Shortfall (ES)</a> is the average loss in the tail beyond the percentile. FRTB replaced 99% VaR with 97.5% ES for regulatory capital (Module 18), because ES captures tail severity and is better behaved mathematically (it rewards diversification consistently). For a normal distribution, 97.5% ES is about the same size as 99% VaR, but for fat-tailed data it is larger.</p>
+
+<h2 id="stress"><span class="secno">17.5</span> Stress testing</h2>
+<p>VaR and ES are built from recent history and normal-ish days. <a class="gl" href="glossary.html#stress-test" title="Valuing the portfolio under a severe historical or hypothetical scenario.">Stress tests</a> ask about specific severe scenarios:</p>
+<ul>
+<li><strong>Historical</strong>: replay the market moves of a past crisis on today's portfolio: the 2008 global financial crisis, March 2020 (COVID-19), the 1994 global bond sell-off, the 2022 UK gilt crisis.</li>
+<li><strong>Hypothetical</strong>: scenarios designed by risk managers, such as "RBA raises the cash rate 200 bp, AUD falls 15%, credit spreads double".</li>
+<li><strong>Reverse stress tests</strong>: what scenario would cause a loss large enough to threaten the bank?</li>
+<li><strong>Regulatory stress tests</strong>, run by APRA and other regulators across the industry.</li>
+</ul>
+<p>Historical stress tests need long histories, including risk factors that did not exist at the time (SOFR did not exist in 2008), which must be proxied in a documented way.</p>
+
+<h2 id="backtesting"><span class="secno">17.6</span> Backtesting</h2>
+<p><a class="gl" href="glossary.html#backtesting" title="Comparing risk estimates such as VaR with realised P&amp;L to count exceptions and test the model.">Backtesting</a> checks whether VaR does what it claims. Each day, compare the VaR with the actual P&amp;L (and with a "hypothetical" P&amp;L from holding yesterday's positions unchanged). A day when the loss exceeds VaR is an exception. A 99% VaR should be exceeded about 2 to 3 times in 250 days. The Basel "traffic light" test counts exceptions over 250 days: 0 to 4 is green, 5 to 9 amber (capital multiplier increases), 10 or more red. FRTB applies backtesting at the level of each trading desk as well as the whole bank (Module 18).</p>
+<p>Data quality affects backtesting from both sides: a bad price in today's valuation creates a P&amp;L spike that looks like an exception; a bad price in history distorts VaR. Both can push a desk towards losing its model approval.</p>
+
+<h2 id="clean-history"><span class="secno">17.7</span> Why clean historical time series matter</h2>
+<p>Every number in this module is computed from history. The market data platform (or a risk data store fed by it) must provide time series that are:</p>
+<table>
+<thead><tr><th>Property</th><th>What goes wrong without it</th></tr></thead>
+<tbody>
+<tr><td>Complete: a value for every business day of every risk factor</td><td>Gaps filled crudely (zero change) understate risk; dropped days misalign factors and break correlations</td></tr>
+<tr><td>Free of spikes and errors</td><td>One bad price creates two extreme scenarios that inflate VaR and ES for a year</td></tr>
+<tr><td>Not stale</td><td>A price carried forward for weeks shows no volatility, then one big jump</td></tr>
+<tr><td>Adjusted for events</td><td>Splits, dividends, rolls and index changes appear as fake returns</td></tr>
+<tr><td>Consistent in time of day</td><td>AUD factors at Sydney close and USD factors at New York close produce artificial lags in correlation</td></tr>
+<tr><td>Consistent in definition</td><td>A curve's construction changes (new instruments, new interpolation) and the series jumps</td></tr>
+<tr><td>Reproducible (bitemporal)</td><td>Cannot explain yesterday's VaR after data has been corrected; regulators and auditors ask</td></tr>
+<tr><td>Long enough, with documented proxies</td><td>Stressed periods (like 2008) cannot be replayed for new risk factors</td></tr>
+</tbody></table>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Corrections to history are as important as today's checks. When a bad historical value is found, the market data platform must correct it, keep the original for audit, and notify risk so that VaR and ES are recomputed. Risk teams often apply their own "time series cleaning" on top; agreeing who owns that cleaning, and making sure both see the same corrected history, avoids two versions of the truth.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Sensitivities (DV01 by bucket, CS01, FX delta, vega) measure local exposure to each risk factor and are the basis of limits and of FRTB's standardised approach.</li><li>A risk factor is a market variable that drives value; each needs a clean daily history, with documented proxies where data is missing.</li><li>VaR is the loss exceeded with a given small probability; historical simulation applies past daily changes to today's portfolio.</li><li>Expected Shortfall averages the tail beyond the percentile; it replaced VaR for FRTB capital and is more sensitive to single bad data points.</li><li>Stress tests replay crises or hypothetical shocks; backtesting counts days when losses exceed VaR.</li><li>One bad historical price can inflate VaR and ES for a year; a stale price hides risk. Complete, consistent, adjusted, reproducible histories are essential.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#backtesting">Backtesting</a></li><li><a href="glossary.html#backtesting-exception">Backtesting exception</a></li><li><a href="glossary.html#expected-shortfall">Expected Shortfall (ES)</a></li><li><a href="glossary.html#historical-simulation">Historical simulation</a></li><li><a href="glossary.html#hypothetical-pnl">Hypothetical P&amp;L</a></li><li><a href="glossary.html#market-risk">Market risk</a></li><li><a href="glossary.html#monte-carlo">Monte Carlo simulation</a></li><li><a href="glossary.html#parametric-var">Parametric VaR</a></li><li><a href="glossary.html#proxy">Proxy (risk factor)</a></li><li><a href="glossary.html#reverse-stress-test">Reverse stress test</a></li><li><a href="glossary.html#risk-factor">Risk factor</a></li><li><a href="glossary.html#stress-test">Stress test</a></li><li><a href="glossary.html#time-series-cleaning">Time series cleaning</a></li><li><a href="glossary.html#traffic-light">Traffic light test</a></li><li><a href="glossary.html#var">Value-at-Risk (VaR)</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>A position has a DV01 of A$20,000 per bp and the relevant yield has a daily volatility of 5 bp. What is the 1-day 99% parametric VaR?</p><details><summary>Show answer</summary><div class="answer">2.326 &times; 5 &times; 20,000 = A$232,600.</div></details></li>
+<li><p>With 500 historical scenarios, which loss would you use for 99% VaR, and how many losses would you average for 97.5% ES?</p><details><summary>Show answer</summary><div class="answer">1% of 500 = 5, so around the 5th to 6th worst loss (a common convention takes the 6th worst, or interpolates). 2.5% of 500 = 12.5, so average roughly the 12 to 13 worst losses.</div></details></li>
+<li><p>Why does a single spike in a historical price series create two extreme scenarios?</p><details><summary>Show answer</summary><div class="answer">A spike on one day creates a large change into the bad value and a large opposite change when it returns to normal the next day; both daily changes are used as scenarios.</div></details></li>
+<li><p>Why can a stale price understate risk?</p><details><summary>Show answer</summary><div class="answer">While the price is carried forward, its daily changes are zero, so scenarios show no movement for that risk factor, understating volatility and the risk of positions exposed to it.</div></details></li>
+<li><p>Give two reasons ES is preferred to VaR for regulatory capital under FRTB.</p><details><summary>Show answer</summary><div class="answer">ES captures the severity of losses beyond the percentile, not just where the tail starts; and it is a coherent risk measure that consistently recognises diversification, unlike VaR.</div></details></li>
+<li><p>A desk had 7 days in the last 250 when losses exceeded its 99% VaR. What does the Basel traffic light say?</p><details><summary>Show answer</summary><div class="answer">Amber zone (5 to 9 exceptions): the model may be underestimating risk and the capital multiplier increases.</div></details></li>
+<li><p>AUD curve data is snapped at Sydney close and USD curve data at New York close. What problem does that cause for VaR?</p><details><summary>Show answer</summary><div class="answer">The two series are measured at different times, so moves that happen during the Sydney night show up in USD today but in AUD tomorrow, distorting correlations and diversification in historical simulation.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Risk factor definitions (curve pillar, spread curve tenor, vol point, spot), mapping of instruments to risk factors and proxies, time series construction rules (snap, adjustments, roll rules), history start dates.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">Daily golden values for every risk factor, including historical corrections with their original values kept.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Daily returns or changes per risk factor, cleaned and adjusted series, proxy series, volatilities and correlations, scenario sets, VaR, ES and stress results.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Risk factor ID + business date (+ snap) with bitemporal versioning so that any past run can be reproduced.</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Changes in the factor's natural unit: bp for rates and spreads, % for prices and FX, vol points for volatility. Absolute versus relative shift is part of the risk factor definition.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Completeness (every business day for every factor), spike detection (z-scores of daily changes against recent history), staleness (runs of zero change), consistency of snap times across related factors, event adjustments applied, history unchanged unless corrected with an audit trail.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Spikes from bad prices, stale runs, unadjusted corporate actions and rolls, mixed snap times, silent backfills, proxy breaks when a source changes.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">Market risk (VaR, ES, stress testing, limits), FRTB IMA (ES, backtesting, PLA), economic capital, stress testing for regulators, board risk reporting. Bad history inflates or hides risk for the whole length of the window.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">Basel Framework: MAR</a> &mdash; regulatory requirements for VaR, ES, backtesting and stress testing</li>
+<li><a href="https://www.apra.gov.au/standards/aps-116" rel="noopener">APRA APS 116</a> &mdash; current Australian market risk standard (internal model approach and backtesting)</li>
+<li><a href="https://www.apra.gov.au/practice-guides/apg-116" rel="noopener">APRA APG 116</a> &mdash; guidance on market risk management practices</li>
+<li><a href="https://www.bis.org/publ/bcbs239.htm" rel="noopener">BCBS 239</a> &mdash; principles for risk data aggregation and reporting</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m16-valuation-ipv.html"><small>Previous</small>Module 16: Valuation and independent price verification</a><a class="next" href="m18-regulatory-capital-frtb.html"><small>Next</small>Module 18: Regulatory capital and FRTB</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

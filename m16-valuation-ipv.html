@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valuation and independent price verification &middot; Market Data Tutorial</title>
+<meta name="description" content="Mark-to-market and mark-to-model; the Level 1, 2 and 3 fair value hierarchy; independent price verification and product control; prudent valuation; why vendor p">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">Market Data Tutorial</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> <a href="index.html#part-c">Part C: How the bank uses the data</a> <span>&rsaquo;</span> <span aria-current="page">Module 16</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">Full</button><button type="button" data-view="summary">Summary</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a class="lang-link" href="zh/m16-valuation-ipv.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+    <a class="toolbtn" href="summaries.html">All summaries</a>
+    <a class="toolbtn" href="glossary.html">Glossary</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+<p class="toc-title toc-page">On this page</p>
+<ol class="toc-list"><li><a href="#mtm-mtmodel">16.1 Mark-to-market and mark-to-model</a></li><li><a href="#hierarchy">16.2 The fair value hierarchy: Level 1, 2 and 3</a></li><li><a href="#product-control">16.3 Product control and independent price verification</a></li><li><a href="#prudent-valuation">16.4 Prudent valuation</a></li><li><a href="#vendor-trust">16.5 Why banks cannot simply trust vendor prices</a></li><li><a href="#rogue-traders">16.6 Lessons from rogue-trader and mismarking cases</a></li><li><a href="#takeaways">Key takeaways</a></li><li><a href="#glossary-terms">Glossary terms introduced</a></li><li><a href="#quiz">Self-check quiz</a></li><li><a href="#data-platform">What this means for a market data platform</a></li><li><a href="#reading">Further reading</a></li></ol>
+<p class="toc-title toc-site">Modules</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> How financial markets work</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> Interest rate basics</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> Prices, yields and quotes</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> Market data fundamentals</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> Fixed income</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> Securitised products</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> Money markets</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> Interest rate derivatives and curves</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> Foreign exchange</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> Equity</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> Commodities</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> Credit derivatives</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> Options and volatility</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD (to be confirmed)</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> Trading and market making</a></li><li class="current"><a href="m16-valuation-ipv.html"><span class="mnum">16</span> Valuation and independent price verification</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> Market risk</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> Regulatory capital and FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> Other consumers of market data</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> Trade surveillance and conduct</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> A day in the life of the market data platform</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> Data quality checks by asset class</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> Capstone: cheat sheets</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> FIBO for market data engineers</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> Designing a flat instrument attribute dictionary</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> Fixed income attribute dictionary</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> Fixed income: Tier 2 and Tier 3 attributes</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> Interest rate derivatives attribute dictionary</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> Interest rate derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> Foreign exchange attribute dictionary</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> Foreign exchange: Tier 2 and Tier 3 attributes</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> Equity attribute dictionary</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> Equity: Tier 2 and Tier 3 attributes</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> Credit derivatives attribute dictionary</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> Credit derivatives: Tier 2 and Tier 3 attributes</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> Commodities attribute dictionary</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> Commodities: Tier 2 and Tier 3 attributes</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">Part C: How the bank uses the data &middot; Module 16</p><h1>Valuation and independent price verification</h1><p class="meta only-full"><span>Estimated reading time: 11 min</span> <span>&middot; 2,189 words</span></p><p class="meta only-summary"><span>Estimated reading time: 2 min</span></p><section class="brief only-summary" aria-label="In brief"><h2 class="brief-h">In brief</h2><p>Positions are marked to market where prices are observable and to model otherwise. The Level 1, 2 and 3 fair value hierarchy classifies values by how observable their inputs are, with extra disclosure and reserves for Level 3.</p>
+<p>Product control signs off P&L, runs independent price verification (variance = input difference × sensitivity), takes valuation reserves and applies prudent valuation adjustments, all of which need source counts, dispersion and staleness, not just a single golden price. Vendor prices still need verification, and mismarking cases such as NAB's currency options losses, Credit Suisse in 2008 and the London Whale show how trader-influenced, stale or edge-of-spread marks hide losses.</p><h3>Key takeaways</h3><ul><li>Positions are marked to market where prices are observable, and to model otherwise; reliability depends on how observable the model inputs are.</li><li>The Level 1/2/3 hierarchy classifies fair values by observability of significant inputs; Level 3 gets extra disclosure, reserves and day-one P&amp;L restrictions.</li><li>Product control signs off P&amp;L, runs independent price verification, takes valuation reserves and assigns fair value levels; IPV variance = input difference &times; sensitivity.</li><li>Prudent valuation adds adjustments for price uncertainty, close-out costs, model risk and concentration; its inputs are source counts, dispersion and staleness.</li><li>Vendor prices need verification: vendors disclaim liability, share contributors, use models and make errors.</li><li>Rogue-trader and mismarking cases (NAB, Credit Suisse, the London Whale) show the danger of trader-influenced, stale or edge-of-spread marks.</li></ul><p><button type="button" class="linkbtn" data-view="full">Read the full module &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">A bank's published profit, its capital, and the bonuses of its traders all rest on the value it puts on positions every night. Valuation is therefore controlled by a function independent of the traders, and the market data platform is its main source of evidence. This module explains what that function does and why it needs the market data platform to keep sources, history and audit trails, not just a single "right" price.</p>
+
+<h2 id="mtm-mtmodel"><span class="secno">16.1</span> Mark-to-market and mark-to-model</h2>
+<ul>
+<li><a class="gl" href="glossary.html#mark-to-market" title="Valuing a position at current observable market prices.">Mark-to-market</a>: value a position at observable market prices, for example an ASX-listed share at its closing price, or a futures contract at its settlement price.</li>
+<li><a class="gl" href="glossary.html#mark-to-model" title="Valuing a position with a model fed by market inputs, when a direct market price is not available.">Mark-to-model</a>: value it with a model fed by market inputs, for example a swap from a bootstrapped curve, an option from a volatility surface, an illiquid bond from a spread curve. Most of a bank's derivatives are marked to model.</li>
+</ul>
+<p>The distinction is a spectrum, not a switch. A swap marked to model using liquid, directly quoted swap rates is almost as reliable as a market price. A 20-year exotic option marked to a model calibrated to extrapolated volatilities is not.</p>
+
+<h2 id="hierarchy"><span class="secno">16.2</span> The fair value hierarchy: Level 1, 2 and 3</h2>
+<p>Accounting standards (IFRS 13, adopted in Australia as AASB 13; ASC 820 in the US) require banks to classify fair value measurements by the observability of their inputs, and to disclose the totals in their financial statements.</p>
+<table>
+<thead><tr><th>Level</th><th>Definition</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#level1" title="Fair value from unadjusted quoted prices in active markets for identical instruments.">Level 1</a></td><td>Unadjusted quoted prices in active markets for identical instruments</td><td>Listed shares; exchange-traded futures; on-the-run government bonds</td></tr>
+<tr><td><a class="gl" href="glossary.html#level2" title="Fair value from observable inputs other than Level 1 prices, such as curves and comparable prices.">Level 2</a></td><td>Inputs other than Level 1 prices that are observable, directly or indirectly</td><td>Vanilla swaps from liquid curves; FX forwards; most corporate bonds priced from dealer quotes or comparables; ATM options with quoted volatility</td></tr>
+<tr><td><a class="gl" href="glossary.html#level3" title="Fair value that depends significantly on unobservable inputs.">Level 3</a></td><td>A significant input is unobservable</td><td>Long-dated or exotic options using extrapolated vol or correlation; illiquid securitisations; distressed debt; private equity</td></tr>
+</tbody></table>
+<p>The level is decided by the least observable input that is significant to the value. Level 3 positions get extra scrutiny: sensitivity disclosures, model reserves, and (under IFRS 9) a profit on a new Level 3 trade generally cannot be recognised on day one unless supported by observable inputs.</p>
+<div class="callout dp"><span class="callout-title">Market data angle</span><p>Observability is a property of market data. To classify a position, finance needs to know, for each input, whether there were real quotes or trades on or near the valuation date, how many, and from where. A market data platform that keeps source counts, quote types and staleness per data point can supply that evidence directly; one that only keeps the golden value cannot.</p></div>
+
+<h2 id="product-control"><span class="secno">16.3</span> Product control and independent price verification</h2>
+<p><a class="gl" href="glossary.html#product-control" title="The finance function independent of the front office that owns official P&amp;L, independent price verification, reserves and fair value levels.">Product control</a> (also called valuation control) is the finance function that owns the official P&amp;L and balance sheet values of the trading business. It is independent of the front office and usually reports to the chief financial officer. Its core activities:</p>
+<ol>
+<li><strong>Daily P&amp;L sign-off</strong>: review and explain each desk's P&amp;L (Module 15).</li>
+<li><strong><a class="gl" href="glossary.html#ipv" title="Regular comparison of the prices and inputs used to value positions with independent sources, with adjustments for differences outside tolerance.">Independent price verification (IPV)</a></strong>: compare the prices and model inputs used to value positions with independent sources, at least monthly (daily for liquid, material positions), and correct differences outside tolerance.</li>
+<li><strong>Valuation adjustments and reserves</strong>: bid-offer (close-out) reserves, model risk reserves, concentration and liquidity reserves, day-one P&amp;L deferral.</li>
+<li><strong>Fair value levelling</strong> and disclosure.</li>
+<li><strong>Prudent valuation</strong> for regulatory capital (below).</li>
+</ol>
+<p>Where the front office supplies its own end-of-day marks, IPV tests them. Where the market data platform supplies independent golden prices directly to valuation, IPV tests the quality of those sources and the remaining trader-marked inputs (often the illiquid ones). Either way, the market data platform holds the evidence.</p>
+<div class="example"><h4>An IPV variance on a bond and on a vol</h4>
+<p><strong>Bond.</strong> The desk holds A$40m of a semi-government bond marked at 101.20. Three independent sources give 100.80, 100.85 and 100.90; the consensus is 100.85. The IPV tolerance for this liquidity class is 0.25 in price.</p>
+<ol class="steps">
+<li>Difference = 101.20 &minus; 100.85 = 0.35, outside the 0.25 tolerance.</li>
+<li>Variance = 0.35 / 100 &times; 40,000,000 = <strong>A$140,000</strong> overvaluation.</li>
+<li>Product control books an adjustment of &minus;A$140,000 to the desk's P&amp;L and asks the desk to explain the mark.</li>
+</ol>
+<p><strong>Volatility.</strong> A swaption book is marked with a 1y10y normal volatility of 92 bp; broker consensus is 88 bp. The book's vega to that point is A$25,000 per 1 bp of normal vol.</p>
+<ol class="steps">
+<li>Difference = 4 bp of vol.</li>
+<li>Variance = 4 &times; 25,000 = <strong>A$100,000</strong>.</li>
+</ol>
+<p>IPV variance is the product of a price or input difference and the position's sensitivity to it. That is why IPV needs both market data and risk sensitivities.</p></div>
+
+<h2 id="prudent-valuation"><span class="secno">16.4</span> Prudent valuation</h2>
+<p>Fair value is a best estimate. Regulators also want to know how wrong it could plausibly be. The Basel framework's <a class="gl" href="glossary.html#prudent-valuation" title="Regulatory requirements to value positions conservatively given valuation uncertainty, through adjustments that reduce capital (Basel CAP50; EU AVAs).">prudent valuation</a> guidance (chapter CAP50) requires banks to have robust valuation systems and to make adjustments for less liquid positions. The EU makes this explicit as additional valuation adjustments (AVAs) deducted from capital. In Australia, APRA's market risk standard (APS 116) requires prudent valuation practices for trading book positions as part of the trading book policy.</p>
+<p>Typical sources of valuation uncertainty, each a separate adjustment:</p>
+<ul>
+<li><strong>Market price uncertainty</strong>: the range of plausible prices across sources.</li>
+<li><strong>Close-out costs</strong>: the bid-offer spread to exit.</li>
+<li><strong>Model risk</strong>: the range of values from reasonable alternative models or calibrations.</li>
+<li><strong>Concentrated positions</strong>: a position too large to exit at the quoted price.</li>
+<li>Others: unearned credit spreads, funding costs, future administrative costs.</li>
+</ul>
+<div class="example"><h4>A market price uncertainty adjustment</h4>
+<p>The same A$40m bond position, valued at the consensus mid of 100.85. The independent sources range from 100.80 to 100.90. The bank's methodology takes the prudent value as the point in the range where it is 90% confident it could exit, here estimated at 100.80.</p>
+<ol class="steps">
+<li>Adjustment = (100.85 &minus; 100.80) / 100 &times; 40,000,000 = <strong>A$20,000</strong>.</li>
+<li>The wider the dispersion of sources, the larger the adjustment. A position with only one stale source would attract a large adjustment, or need an expert-judgement range.</li>
+</ol></div>
+<p>Again the inputs are market data: the number of sources, their dispersion and their age.</p>
+
+<h2 id="vendor-trust"><span class="secno">16.5</span> Why banks cannot simply trust vendor prices</h2>
+<div class="bq"><p class="bq-q">If we pay for the best vendors, why check their prices at all?</p><ul>
+<li>Vendor contracts disclaim liability. The bank, not the vendor, signs the financial statements and the regulatory returns.</li>
+<li>Regulators and auditors require the bank to demonstrate independent verification and to understand its valuation inputs, not to outsource that judgement.</li>
+<li>Vendors often draw on the same dealer contributions, so two vendors agreeing is weaker evidence than it looks. Vendors may even use the bank's own contributed quotes.</li>
+<li>Evaluated prices are models that can lag fast markets or follow poor comparables (Module 4).</li>
+<li>Vendor errors happen: stale values, mapping errors, unit errors, missed corporate actions.</li>
+<li>For illiquid positions, the bank may have better information (its own trades, client enquiries) than the vendor.</li>
+</ul></div>
+
+<h2 id="rogue-traders"><span class="secno">16.6</span> Lessons from rogue-trader and mismarking cases</h2>
+<p>Several of the largest trading losses involved prices that were wrong because the people with an interest in them set or influenced them, or because nobody checked they were changing.</p>
+<table>
+<thead><tr><th>Case</th><th>What happened</th><th>Market data lesson</th></tr></thead>
+<tbody>
+<tr><td>National Australia Bank, currency options, 2004</td><td>Four traders' losses grew to about A$360 million. Investigations by PwC and APRA found the losses were hidden with fictitious trades and by exploiting weaknesses in how positions were revalued, while repeated limit breaches were not acted on.</td><td>Revaluation inputs must be independent of the traders, and controls must act on what they find. APRA strengthened its supervision of banks' market risk practices afterwards.</td></tr>
+<tr><td>Credit Suisse, 2008</td><td>Traders in structured credit overstated the value of subprime mortgage-backed bond positions as the market fell; the bank wrote down about US$2.65 billion and senior traders later pleaded guilty to falsifying prices.</td><td>Illiquid positions need independent sources and ranges, not trader marks; falling markets are when incentives to mismark are strongest.</td></tr>
+<tr><td>JPMorgan Chase "London Whale", 2012</td><td>The Chief Investment Office's credit derivatives portfolio lost about US$6.2 billion. A US Senate investigation found positions were marked at favourable points within the bid-ask spread rather than at mid, understating losses, and that the valuation control group did not challenge the marks effectively.</td><td>Within-spread marking can hide large losses on big positions; IPV must test the point within the spread, and concentration adjustments matter.</td></tr>
+<tr><td>Barings (1995), Soci&eacute;t&eacute; G&eacute;n&eacute;rale (2008), UBS (2011)</td><td>Unauthorised positions hidden in error accounts or offset by fictitious trades; losses of about &pound;827 million, &euro;4.9 billion and US$2.3 billion.</td><td>Not primarily price errors, but the same control family: independent reconciliation of positions, trades and P&amp;L to market data, and investigation of P&amp;L that is "too smooth".</td></tr>
+</tbody></table>
+<p>Two patterns are worth designing for: prices that stop changing (a stale mark hides a loss as effectively as a wrong one) and marks that sit consistently at the favourable edge of the range. The market data platform can detect both from its history.</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">Key takeaways</h2>
+<ul><li>Positions are marked to market where prices are observable, and to model otherwise; reliability depends on how observable the model inputs are.</li><li>The Level 1/2/3 hierarchy classifies fair values by observability of significant inputs; Level 3 gets extra disclosure, reserves and day-one P&amp;L restrictions.</li><li>Product control signs off P&amp;L, runs independent price verification, takes valuation reserves and assigns fair value levels; IPV variance = input difference &times; sensitivity.</li><li>Prudent valuation adds adjustments for price uncertainty, close-out costs, model risk and concentration; its inputs are source counts, dispersion and staleness.</li><li>Vendor prices need verification: vendors disclaim liability, share contributors, use models and make errors.</li><li>Rogue-trader and mismarking cases (NAB, Credit Suisse, the London Whale) show the danger of trader-influenced, stale or edge-of-spread marks.</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">Glossary terms introduced</h2>
+<ul class="termlist"><li><a href="glossary.html#ava">Additional valuation adjustment (AVA)</a></li><li><a href="glossary.html#close-out-cost">Close-out cost</a></li><li><a href="glossary.html#concentration-adjustment">Concentration adjustment</a></li><li><a href="glossary.html#consensus-price">Consensus price</a></li><li><a href="glossary.html#day-one-pnl">Day-one P&amp;L deferral</a></li><li><a href="glossary.html#fair-value-hierarchy">Fair value hierarchy</a></li><li><a href="glossary.html#ipv">Independent price verification (IPV)</a></li><li><a href="glossary.html#ipv-variance">IPV variance</a></li><li><a href="glossary.html#level1">Level 1</a></li><li><a href="glossary.html#level2">Level 2</a></li><li><a href="glossary.html#level3">Level 3</a></li><li><a href="glossary.html#mark-to-market">Mark-to-market (MTM)</a></li><li><a href="glossary.html#mark-to-model">Mark-to-model</a></li><li><a href="glossary.html#product-control">Product control (valuation control)</a></li><li><a href="glossary.html#prudent-valuation">Prudent valuation</a></li><li><a href="glossary.html#valuation-reserve">Valuation reserve (adjustment)</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">Self-check quiz</h2>
+<ol class="quiz">
+<li><p>Classify by fair value level: an ASX-listed share; a 5-year AUD swap; a 25-year USD/JPY option whose value depends on extrapolated long-dated vol and correlation.</p><details><summary>Show answer</summary><div class="answer">Level 1; Level 2 (observable swap curve inputs); Level 3 (significant unobservable inputs).</div></details></li>
+<li><p>A trader marks A$25m of a bond at 98.60. Independent consensus is 98.20 with tolerance 0.30. What is the IPV variance and is it outside tolerance?</p><details><summary>Show answer</summary><div class="answer">Difference 0.40, outside the 0.30 tolerance. Variance = 0.40 / 100 &times; 25,000,000 = A$100,000 overvaluation.</div></details></li>
+<li><p>Why does IPV need risk sensitivities as well as market data?</p><details><summary>Show answer</summary><div class="answer">The financial impact of an input difference is the difference times the position's sensitivity to that input (for example vega to a vol point, DV01 to a curve point).</div></details></li>
+<li><p>Give three reasons a bank cannot simply rely on a top-tier vendor's prices.</p><details><summary>Show answer</summary><div class="answer">Any three: vendors disclaim liability; regulators and auditors require independent verification; vendors share contributors so agreement is weak evidence; evaluated prices are models that can lag; vendor errors (stale, mapping, units); the bank may have better information on illiquid positions.</div></details></li>
+<li><p>What market data pattern did the London Whale case show could hide losses?</p><details><summary>Show answer</summary><div class="answer">Marking large positions at favourable points within the bid-ask spread instead of at mid. Each mark looked defensible, but on a very large position the difference was huge.</div></details></li>
+<li><p>Why is a price that never changes a risk, even if it was correct when first set?</p><details><summary>Show answer</summary><div class="answer">A stale price stops reflecting market moves, so losses (or gains) are hidden until the price is updated. Staleness checks compare the price's movement with related market moves.</div></details></li>
+<li><p>What market data does a market price uncertainty adjustment need?</p><details><summary>Show answer</summary><div class="answer">The set of independent prices for each input (number of sources, their values and dispersion), their quote types and their age or staleness.</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">What this means for a market data platform</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">Instrument reference data (static terms)</div><div class="dp-v">Fair value level policy per product; IPV tolerance by product and liquidity class; mapping of positions to the market data inputs they depend on.</div></div>
+<div class="dp-row"><div class="dp-k">Market data (changes daily or intraday)</div><div class="dp-v">All independent source prices per input, not just the golden price, with quote types and timestamps.</div></div>
+<div class="dp-row"><div class="dp-k">Derived data</div><div class="dp-v">Consensus values, dispersion and ranges, source counts, staleness metrics, observability flags per input, IPV variances, reserves and prudent valuation adjustments.</div></div>
+<div class="dp-row"><div class="dp-k">Natural key and grain</div><div class="dp-v">Same keys as the underlying prices, plus the valuation date and the IPV cycle (daily, month-end).</div></div>
+<div class="dp-row"><div class="dp-k">Quote conventions and units</div><div class="dp-v">Same as the inputs; variances and reserves in reporting currency.</div></div>
+<div class="dp-row"><div class="dp-k">Checks that apply (and their units)</div><div class="dp-v">Coverage (share of positions with independent sources); tolerance breaches; persistent one-sided differences between trader marks and independent sources; stale inputs; single-source inputs; levels consistent with observability evidence.</div></div>
+<div class="dp-row"><div class="dp-k">Typical vendor and internal errors</div><div class="dp-v">Golden price derived from the trader's own mark; independent sources that are really the same contributor; stale consensus; observability overstated.</div></div>
+<div class="dp-row"><div class="dp-k">Who depends on it and what breaks</div><div class="dp-v">Product control (IPV, reserves, P&amp;L sign-off), finance (fair value levels, disclosures), regulatory capital (prudent valuation), audit. If the market data platform cannot show source evidence, the bank may have to take larger reserves or classify more positions as Level 3.</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">Further reading</h2>
+<ul class="reading">
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" rel="noopener">IFRS 13 Fair Value Measurement</a> &mdash; the fair value hierarchy and disclosure requirements</li>
+<li><a href="https://www.bis.org/basel_framework/chapter/CAP/50.htm" rel="noopener">Basel Framework: CAP50 Prudent valuation guidance</a> &mdash; supervisory expectations for valuation of less liquid positions</li>
+<li><a href="https://www.apra.gov.au/standards/aps-116" rel="noopener">APRA APS 116 Capital Adequacy: Market Risk</a> &mdash; includes trading book policy and prudent valuation requirements</li>
+<li><a href="https://www.apra.gov.au/practice-guides/apg-116" rel="noopener">APRA APG 116 Market Risk</a> &mdash; practice guidance on market risk management</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m15-trading-market-making.html"><small>Previous</small>Module 15: Trading and market making</a><a class="next" href="m17-market-risk.html"><small>Next</small>Module 17: Market risk</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>Market Data Tutorial. Illustrative numbers only: nothing here is live market data or advice. Regulatory statements are dated where they appear.</p>
+</footer>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

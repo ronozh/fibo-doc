@@ -1,0 +1,194 @@
+<!--SUMMARY
+One-page cheat sheets per asset class (sub-classes, key reference fields, daily data, quote units, natural key, typical checks and errors), ten rules for the market data platform, and the link to the global glossary.
+SUMMARY-->
+<!--BRIEF
+The tutorial condensed into one reference card per asset class: sub-classes, key reference fields, daily data, quote units, natural key, typical checks and typical errors, followed by ten design rules for a market data platform. The natural key of any price combines the instrument, curve point or surface point with its source, snapshot, date, side and quote type, and every threshold must be expressed in the value's own unit. The global glossary holds every term used.
+BRIEF-->
+<p class="lead">This module condenses the tutorial into reference cards, one per asset class, for use when designing a data model, writing a check or triaging an exception. The full definitions of every term are in the <a href="glossary.html">global glossary</a>.</p>
+
+<h2 id="how-to-use">How to use these sheets</h2>
+<p>Each sheet answers the same questions in the same order: what the sub-classes are, which fields are static reference data, what arrives every day, in what unit, what the natural key of a price is, which checks apply and which errors to expect. The {{g:natural-key|natural key}} and {{g:grain|grain}} line is the one to read first when designing tables. All thresholds are illustrative starting points (Module 22).</p>
+
+<h2 id="sheets-rates">Fixed income, securitised and money markets</h2>
+<div class="sheet"><h3 id="sheet-govt">Government and semi-government bonds</h3><dl>
+<dt>Sub-classes</dt><dd>ACGBs (Treasury Bonds), Treasury Indexed Bonds, Treasury Notes; semis (TCorp, TCV, QTC, WATC, SAFA and others); SSA and Kangaroos; UST, gilts, Bunds</dd>
+<dt>Reference fields</dt><dd>ISIN, issuer, currency, coupon and frequency (semi-annual for ACGBs), maturity, day count (ACT/ACT ICMA), ex-interest days, amount outstanding (taps, buybacks), indexation terms for TIBs</dd>
+<dt>Daily data</dt><dd>Bid/mid/ask yield (or price), venue executable quotes, futures settlement</dd>
+<dt>Quote unit</dt><dd>Yield % (semi-annual) for ACGBs and semis, price via RBA formula; semis also as bp spread to ACGB; UST price in 32nds</dd>
+<dt>Natural key</dt><dd>Instrument + source + snap + date + side + quote type</dd>
+<dt>Typical checks</dt><dd>Yield change 10&ndash;15 bp or volatility-scaled; semi spread change 3&ndash;5 bp; cross-source 1&ndash;2 bp; fitted curve residuals; price-yield round trip</dd>
+<dt>Typical errors</dt><dd>Clean/dirty mix; 32nds parsed as decimals; compounding mismatch; matured bond still expected; tap not reflected in outstanding</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-credit-bonds">Bank and corporate bonds</h3><dl>
+<dt>Sub-classes</dt><dd>Covered, senior unsecured, Tier 2, AT1 (being phased out in Australia from 2027); IG and HY corporates; fixed, callable, step-up, convertible</dd>
+<dt>Reference fields</dt><dd>Issuer and guarantor LEI, seniority, collateral or cover pool, call/put schedules, coupon terms, ratings with dates, sector, capital tier</dd>
+<dt>Daily data</dt><dd>Spread or price from dealers and evaluated services with quality score, trade prints</dd>
+<dt>Quote unit</dt><dd>bp spread to swap (AUD) or Treasuries (USD); price per 100; yield</dd>
+<dt>Natural key</dt><dd>Instrument + source + snap + date + side + quote type; issuer/sector spread curves: curve ID + tenor</dd>
+<dt>Typical checks</dt><dd>Spread change 10&ndash;25 bp or residual vs sector; staleness vs sector; evaluated score; issuer curve consistency</dd>
+<dt>Typical errors</dt><dd>Stale evaluated prices; new issue mapped to old bond; missed calls; defaulted bonds quoted flat; wrong seniority on proxy curve</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-frn">Floating-rate notes</h3><dl>
+<dt>Sub-classes</dt><dd>BBSW-based (term, set in advance) and compounded overnight (AONIA, SOFR, SONIA; set in arrears with lookback)</dd>
+<dt>Reference fields</dt><dd>Index and tenor, quoted margin, reset and payment dates, reset lag or lookback, caps/floors, fallback; current coupon with effective dates</dd>
+<dt>Daily data</dt><dd>Price or discount margin; fixings</dd>
+<dt>Quote unit</dt><dd>Price per 100 or DM in bp</dd>
+<dt>Natural key</dt><dd>Instrument + source + snap + date; current coupon: instrument + period start</dd>
+<dt>Typical checks</dt><dd>DM change 5&ndash;10 bp; coupon = fixing + margin on reset; price near par after reset if DM unchanged</dd>
+<dt>Typical errors</dt><dd>Missed reset (stale coupon, wrong accrued); 3M vs 6M BBSW; compounding conventions wrong</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-securitised">Securitised products</h3><dl>
+<dt>Sub-classes</dt><dd>RMBS (prime, non-conforming), ABS (auto, cards, equipment), CMBS, CLOs; agency vs non-agency MBS</dd>
+<dt>Reference fields</dt><dd>Deal, tranche, original face, index and margin, legal final, call provisions, seniority; periodic: pool factor, coupon, CPR, arrears, credit enhancement</dd>
+<dt>Daily data</dt><dd>Price per current face or DM, mostly evaluated</dd>
+<dt>Quote unit</dt><dd>Price per 100 of current face; DM bp over 1M BBSW (AUD RMBS); spread at WAL</dd>
+<dt>Natural key</dt><dd>Tranche + source + snap + date; factor: tranche + factor date</dd>
+<dt>Typical checks</dt><dd>Factor in [0,1], non-increasing, dated to latest payment; price change over 1 point; DM 10&ndash;20 bp</dd>
+<dt>Typical errors</dt><dd>Stale factor; original vs current face; legal final used as maturity; wrong tranche</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-mm">Money markets and fixings</h3><dl>
+<dt>Sub-classes</dt><dd>Bank bills, NCDs, CP, Treasury Notes, repo; fixings BBSW 1&ndash;6M, AONIA, SOFR, SONIA, &euro;STR; RBA cash rate target</dd>
+<dt>Reference fields</dt><dd>Quote basis (yield or discount), day count, calendar, administrator and publication time, fallback</dd>
+<dt>Daily data</dt><dd>Fixings; bill and NCD yields by tenor; repo rates; ASX cash rate and bank bill futures</dd>
+<dt>Quote unit</dt><dd>% simple interest ACT/365F (AUD); discount rate ACT/360 (US bills); futures 100 &minus; rate</dd>
+<dt>Natural key</dt><dd>Index + tenor + fixing date; generic rate: currency + tenor + snap + date</dd>
+<dt>Typical checks</dt><dd>Exact match to administrator; business-day presence; tenor ordering; wider tolerance on RBA days</dd>
+<dt>Typical errors</dt><dd>Prior-day fixing; discount rate stored as yield; wrong tenor; percent vs decimal</dd></dl></div>
+
+<h2 id="sheets-derivs">Rates derivatives, FX and options</h2>
+<div class="sheet"><h3 id="sheet-irs">Interest rate swaps and curves</h3><dl>
+<dt>Sub-classes</dt><dd>IRS (AUD: quarterly 3M BBSW to 3y, semi-annual 6M BBSW beyond), OIS, basis swaps, cross-currency swaps, FRAs, futures</dd>
+<dt>Reference fields</dt><dd>Conventions per currency and index; curve definitions (instruments per pillar, interpolation, discounting curve, dependencies); futures specs</dd>
+<dt>Daily data</dt><dd>Par swap rates, OIS rates, basis spreads, cross-currency basis, futures settlements, deposits and fixings</dd>
+<dt>Quote unit</dt><dd>% for rates; bp for spreads; 100 &minus; rate for futures</dd>
+<dt>Natural key</dt><dd>Curve ID (currency + index + instrument type) + tenor + snap + date</dd>
+<dt>Typical checks</dt><dd>Pillar change 5&ndash;10 bp (volatility-scaled); cross-broker 0.5&ndash;1 bp; forward smoothness; bootstrap reprices inputs; futures consistency</dd>
+<dt>Typical errors</dt><dd>Stale pillar; wrong index tenor; OIS vs IRS confusion; futures price stored as rate; dependent curves from different snaps</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-rates-vol">Rates options: caps, floors and swaptions</h3><dl>
+<dt>Sub-classes</dt><dd>Caps and floors on BBSW and overnight rates; payer and receiver swaptions; matrix (expiry &times; tenor) and cube (&times; strike)</dd>
+<dt>Reference fields</dt><dd>Vol type (normal bp or lognormal %), model (Bachelier, Black, SABR), strike representation (absolute or ATM offset), underlying swap conventions</dd>
+<dt>Daily data</dt><dd>ATM vols by expiry and tenor; strike offsets; cap vols by maturity and strike</dd>
+<dt>Quote unit</dt><dd>Normal vol in bp per annum (most common) or lognormal %</dd>
+<dt>Natural key</dt><dd>Currency + expiry + tenor + strike (or ATM offset) + snap + date; flag observed vs fitted</dd>
+<dt>Typical checks</dt><dd>Change 5&ndash;10 bp normal vol; smooth across matrix; strike arbitrage; observed vs fitted residuals</dd>
+<dt>Typical errors</dt><dd>Normal vs lognormal mixed; fitted points presented as observed; expiry mis-mapped</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-fx">FX spot, forwards, swaps and NDFs</h3><dl>
+<dt>Sub-classes</dt><dd>Spot, outright forwards, FX swaps, NDFs; majors, crosses, emerging market pairs</dd>
+<dt>Reference fields</dt><dd>Pair, base and quote, pip size, spot lag, settlement calendars, tenor schedule, NDF fixing source and time</dd>
+<dt>Daily data</dt><dd>Spot bid/mid/ask, forward points per tenor, NDF fixings, WM/Reuters fixes</dd>
+<dt>Quote unit</dt><dd>Quote currency per unit of base; points in pips</dd>
+<dt>Natural key</dt><dd>Pair + tenor (spot or forward tenor) + snap + date</dd>
+<dt>Typical checks</dt><dd>Spot change 1.5&ndash;2% for majors; triangulation within a few pips; implied yield check on points; smooth points by tenor</dd>
+<dt>Typical errors</dt><dd>Pair inversion; points unit or sign; spot and points from different snaps</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-fxvol">FX options and volatility surfaces</h3><dl>
+<dt>Sub-classes</dt><dd>Vanilla calls and puts, quoted surfaces (ATM, 25D and 10D RR and BF), exotics (out of scope here)</dd>
+<dt>Reference fields</dt><dd>Delta convention per pair and tenor (spot, forward, premium-adjusted), ATM definition (DNS or ATMF), premium currency, expiry cut</dd>
+<dt>Daily data</dt><dd>ATM, RR and BF per tenor; sometimes strike-based vols</dd>
+<dt>Quote unit</dt><dd>Vol % per annum; RR and BF in vol points</dd>
+<dt>Natural key</dt><dd>Pair + expiry tenor + quote type (ATM, RR25, BF25, RR10, BF10) or delta label + snap + date</dd>
+<dt>Typical checks</dt><dd>ATM change 1&ndash;2 vol points; RR/BF 0.5; butterfly and calendar arbitrage; RR sign consistency</dd>
+<dt>Typical errors</dt><dd>RR sign convention reversed; ATM convention mismatch; delta convention wrong when converting to strikes; stale wings</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-options">Options and volatility (cross-asset summary)</h3><dl>
+<dt>Models</dt><dd>Black-Scholes (spot), Black-76 (forwards, caps, swaptions), Garman-Kohlhagen (FX), Bachelier (normal), SABR (smile)</dd>
+<dt>Reference fields</dt><dd>Exercise style, expiry, strike, vol type, model, surface definition</dd>
+<dt>Daily data</dt><dd>Implied vols or option prices by expiry and strike</dd>
+<dt>Quote unit</dt><dd>Vol %, or bp for normal vol</dd>
+<dt>Natural key</dt><dd>Surface ID + expiry + strike/delta/moneyness (+ tenor for swaptions) + snap + date</dd>
+<dt>Typical checks</dt><dd>Positivity; call spread, butterfly and calendar arbitrage; smoothness; consistency with volatility indices</dd>
+<dt>Typical errors</dt><dd>Vol type mix; strike vs delta confusion; stale points; arbitrageable fitted surfaces</dd></dl></div>
+
+<h2 id="sheets-other">Equity, commodities and credit derivatives</h2>
+<div class="sheet"><h3 id="sheet-equity">Equities, indices and ETFs</h3><dl>
+<dt>Sub-classes</dt><dd>Shares, indices (price and total return), ETFs, index futures (SPI 200), single-stock and index options, dividends</dd>
+<dt>Reference fields</dt><dd>ISIN, MIC, ticker, currency, share class, index membership, corporate action records, dividend schedule</dd>
+<dt>Daily data</dt><dd>Closing auction price, bid/ask, volume, index levels, futures settlement, vols, declared dividends</dd>
+<dt>Quote unit</dt><dd>Currency per share (watch GBp vs GBP); index points; vol %</dd>
+<dt>Natural key</dt><dd>Listing (ISIN + MIC + currency) + snap + date</dd>
+<dt>Typical checks</dt><dd>Change 10&ndash;15% for large caps unless explained by a corporate action; halts; ETF premium/discount; futures fair value</dd>
+<dt>Typical errors</dt><dd>Missed corporate action; positions not adjusted with prices; price vs total return index; dual listing currency</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-commodities">Commodities</h3><dl>
+<dt>Sub-classes</dt><dd>Agriculture, energy (oil, gas, power), environmental (ACCUs, LGCs, carbon), freight, base and precious metals, iron ore and coal</dd>
+<dt>Reference fields</dt><dd>Exchange, product, contract month, last trading and first notice days, settlement type, delivery location and quality, contract size, unit and currency</dd>
+<dt>Daily data</dt><dd>Settlement price per contract, option vols, PRA assessments, Baltic route assessments, broker quotes for certificates</dd>
+<dt>Quote unit</dt><dd>US$/bbl, US$/MMBtu, A$/MWh, US cents/bushel, US$/t, US$/oz, US$/day, Worldscale</dd>
+<dt>Natural key</dt><dd>Contract (exchange + product + delivery month) + snap + date</dd>
+<dt>Typical checks</dt><dd>Change 5&ndash;10% front month (wider near expiry, for power and freight); negatives only where possible; seasonal shape vs prior years</dd>
+<dt>Typical errors</dt><dd>Unit and currency confusion; generic tickers stored as one series; roll jumps treated as moves; cancelled trades</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-cds">Credit derivatives</h3><dl>
+<dt>Sub-classes</dt><dd>Single-name CDS; indices CDX, iTraxx Europe, Crossover, Asia, Japan, Australia; generic proxy curves</dd>
+<dt>Reference fields</dt><dd>Reference entity (RED code, LEI), seniority, currency, doc clause, standard coupon, recovery assumption, index series and version, index factor, successions</dd>
+<dt>Daily data</dt><dd>Spreads by tenor, upfronts, index quotes, recovery quotes for distressed names, auction results</dd>
+<dt>Quote unit</dt><dd>bp per annum; upfront % (or price); recovery %</dd>
+<dt>Natural key</dt><dd>Entity + seniority + currency + doc clause + tenor + snap + date; index: family + series + version + tenor</dd>
+<dt>Typical checks</dt><dd>Larger of 25 bp or 15&ndash;20% relative; curve shape; index vs constituents; spread-upfront consistency</dd>
+<dt>Typical errors</dt><dd>Doc clause or seniority mismatch; recovery mismatch; series roll as a move; stale composites; defaulted names still priced</dd></dl></div>
+
+<div class="sheet"><h3 id="sheet-od">OD (to be confirmed)</h3><dl>
+<dt>Status</dt><dd>To be completed once the asset class is identified (Module 14).</dd></dl></div>
+
+<h2 id="ten-rules">Ten rules for the market data platform</h2>
+<ol>
+<li>A number without its unit, quote type, side, source, snap and date is not data.</li>
+<li>Never overwrite raw values; golden values are versioned decisions that point back to them.</li>
+<li>Keep reference, market and derived data separate, and give curves and surfaces their own identities.</li>
+<li>Store both business time and system time, so any past state can be reproduced.</li>
+<li>Check in the most stable unit, with volatility-scaled thresholds and context.</li>
+<li>Expect legitimate jumps: events, corporate actions, rolls, resets and policy days.</li>
+<li>Prioritise exceptions by exposure, and enforce maker-checker in the system.</li>
+<li>Track staleness as an age and give it to consumers.</li>
+<li>Publish complete, entitlement-checked, versioned sets, and make every consumer use the same version.</li>
+<li>Keep the evidence (sources, observations, lineage): valuation, capital and regulators depend on it.</li>
+</ol>
+
+<!--TAKEAWAYS
+- Every asset class can be summarised by the same questions: sub-classes, reference fields, daily data, quote unit, natural key, checks and errors.
+- The natural key always includes source, snap, date, side and quote type, plus the identity of the instrument, curve point or surface point.
+- Units differ by asset class, so thresholds must be expressed in each value's own unit.
+- The ten rules summarise the design principles behind the market data platform.
+- The global glossary holds every term used in the tutorial, linked to the module that introduces it.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: What is the natural key of an FX volatility quote, and which convention fields must accompany it?
+A: Pair + expiry tenor + quote type (ATM, RR25, BF25, RR10, BF10) or delta label + snap + date. It must carry the delta convention, ATM definition, premium currency and RR sign convention.
+Q: Which three asset classes in the cheat sheets most commonly produce legitimate large jumps, and why?
+A: Equities (corporate actions such as splits and dividends), commodities (rolls, expiry effects, negative prices, seasonality) and credit derivatives (distress and credit events). Also FRNs and securitised products at resets and factor dates.
+Q: Why does the key for a securitised note's pool factor differ from the key for its price?
+A: The factor is periodic data that applies from a payment date (factor date), while the price is daily market data keyed by snap and business date. Using the price date for the factor causes stale or premature factors.
+Q: For each, name the most stable unit to check in: a semi-government bond, AUD/USD spot, a 3M AUD/USD ATM vol, an iTraxx Australia quote.
+A: Spread to ACGBs in bp; percent change (or pips) for spot; vol points; bp of spread (with a relative measure).
+Q: Which of the ten rules would have prevented a stale corporate bond price from hiding a loss, and how?
+A: Rule 5 (context: compare with the sector curve's move), rule 8 (track staleness age and pass it on), and rule 10 (keep evidence of when the source last changed).
+Q: A downstream team asks for "the AUD swap curve". What questions must the market data platform answer before it can deliver it?
+A: Which index and curve (OIS or BBSW 3M or 6M forecasting, or discounting), which snap and date, inputs or built curve, which version, which interpolation and conventions if built, and whether the team is licensed for the underlying sources.
+QUIZ-->
+
+<!--PLATFORM
+ref: Every sheet's reference fields belong in the instrument, curve and surface masters with effective dating.
+mkt: Every sheet's daily data belongs in the raw store per source and snap.
+der: Curves, surfaces, converted units, staleness ages and golden values are derived, versioned and bitemporal.
+key: Instrument point: instrument + source + snap + date + side + quote type. Curve point: curve + tenor + snap + date. Surface point: surface + expiry + strike or delta (+ tenor) + snap + date.
+units: As listed on each sheet; stored with every value.
+checks: As listed on each sheet; tiered (stateless, contextual, curve or surface), volatility-scaled, event-aware and prioritised by exposure.
+errors: As listed on each sheet; the recurring families are units and conventions, identity and mapping, staleness, events, and timing.
+consumers: The trading system, the quant platform, market risk, regulatory capital, product control and finance, collateral, surveillance, quant research and client reporting.
+PLATFORM-->
+
+<!--READING
+glossary.html | Global glossary | every term in the tutorial, with links to the introducing module
+index.html#outline | Full outline | the map of all modules
+https://www.bis.org/basel_framework/standard/MAR.htm | Basel Framework: MAR | the capital rules that depend on this data
+https://www.quantlib.org/ | QuantLib | open-source reference implementation of conventions, curves and models
+READING-->
+
+<!--TERMS
+natural-key | Natural key | The combination of business attributes that uniquely identifies a record, such as instrument + source + snap + date + side + quote type for a price.
+grain | Grain | The level of detail of one row in a table: an instrument price, a curve point or a surface point.
+cheat-sheet | Cheat sheet (asset class card) | A one-page summary of an asset class's sub-classes, reference fields, daily data, units, keys, checks and typical errors.
+TERMS-->

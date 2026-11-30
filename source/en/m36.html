@@ -1,0 +1,122 @@
+<!--SUMMARY
+The commodities dictionary derived from FIBO: six sub-types, commodity group and type from FIBO's resource classes, product, unit and pricing-period keys from exchange specifications, and the Tier 1 keys with their applicability.
+SUMMARY-->
+<!--BRIEF
+Commodities are the most varied asset class: every product has its own unit, quality, delivery location and pricing period. FIBO provides the contract types (future, option, swap, forward, spot, index) as Production classes, plus a set of commodity categories (agricultural, energy, environmental, freight, metal, and some types such as oil, gas, grain, bullion and base metal), but none of the product detail.
+The dictionary classifies commodities on two FIBO-based dimensions, commodity_group and commodity_type, and identifies the product with underlying_commodity, unit_of_measure and contract keys taken from exchange specifications. Swaps are identified by their pricing period and the price series they settle on.
+The 21 Tier 1 keys cover identity, the two classification dimensions, product and unit, quote convention, listed contract identity, the swap pricing period and underlying price series, and option terms.
+BRIEF-->
+<div class="callout warn"><span class="callout-title">Under review</span><p>This module covers sub-types, dimensions, Tier 1 keys and applicability. Tier 2 and Tier 3 keys and the data kept outside the flat object are in <a href="m37-commodities-tier2-tier3.html">Module 37</a>. The tables are generated from <code>fibo-dictionary/data/cmd_keys.ini</code>.</p></div>
+<p class="lead">Module 11 described agricultural, energy, environmental, freight and metals markets. This module turns them into keys.</p>
+
+<h2 id="sub-types">Sub-types</h2>
+{{dict:cmd:subtypes}}
+<p>Freight forward agreements are COMMODITY_SWAP in the FREIGHT group. Environmental certificates, such as Australian carbon credit units and large-scale generation certificates, are COMMODITY_SPOT or COMMODITY_FORWARD in the ENVIRONMENTAL group.</p>
+
+<h2 id="dimensions">Group, type and product</h2>
+<p>Three keys narrow a commodity down step by step. <code>commodity_group</code> uses FIBO's resource classes. <code>commodity_type</code> uses FIBO's commodity classes where they exist and market practice elsewhere. <code>underlying_commodity</code> names the exact {{g:commodity-product|product}} (commodity, grade and location) and links to a product record.</p>
+{{dict:values:commodity_group}}
+{{dict:values:commodity_type}}
+<p>The {{g:unit-of-measure|unit of measure}} is Tier 1 because commodity prices are only comparable in the same unit: thermal coal in USD per tonne, electricity in AUD per megawatt hour, gas in AUD per gigajoule.</p>
+
+<h2 id="tier1">Tier 1 keys</h2>
+{{dict:cmd:tier1}}
+
+<h2 id="matrix">Applicability by sub-type</h2>
+<p>R required, O optional, C conditional (see the last column), - not applicable.</p>
+{{dict:cmd:matrix1}}
+
+<h2 id="examples">Worked examples</h2>
+<div class="example"><h4>An electricity baseload quarterly future</h4>
+<pre><code>{
+  "asset_class": "COMMODITY",
+  "instrument_type": "FUTURE",
+  "sub_type": "COMMODITY_FUTURE",
+  "name": "NSW BASELOAD ELECTRICITY Q1 2027 FUTURE",
+  "status": "ACTIVE",
+  "currency": "AUD",
+  "commodity_group": "ENERGY",
+  "commodity_type": "ELECTRICITY",
+  "underlying_commodity": "NSW_BASELOAD_ELECTRICITY",
+  "unit_of_measure": "MWH",
+  "primary_exchange_mic": "XSFE",
+  "contract_code": "BN",
+  "contract_month": "2027-03",
+  "expiry_date": "2027-03-26",
+  "quote_convention": "PRICE_PER_UNIT"
+}</code></pre>
+<p>The product and contract codes and the expiry date are illustrative. The delivery profile (BASELOAD) is a Tier 2 key, required for electricity.</p>
+</div>
+<div class="example"><h4>A crude oil swap for one quarter</h4>
+<pre><code>{
+  "asset_class": "COMMODITY",
+  "instrument_type": "SWAP",
+  "sub_type": "COMMODITY_SWAP",
+  "name": "CRUDE OIL SWAP Q2 2027",
+  "status": "ACTIVE",
+  "currency": "USD",
+  "commodity_group": "ENERGY",
+  "commodity_type": "CRUDE_OIL",
+  "underlying_commodity": "WTI_CRUDE",
+  "unit_of_measure": "BBL",
+  "pricing_start_date": "2027-04-01",
+  "pricing_end_date": "2027-06-30",
+  "underlying_index": "WTI_FRONT_MONTH_SETTLEMENT",
+  "quote_convention": "PRICE_PER_UNIT"
+}</code></pre>
+<p>The swap pays the fixed price against the average of the front-month futures settlement over the quarter. The codes are illustrative.</p>
+</div>
+
+<h2 id="gaps">FIBO gaps</h2>
+<table>
+<thead><tr><th>Gap</th><th>How it is filled</th></tr></thead>
+<tbody>
+<tr><td>No product, unit or location per contract</td><td><code>underlying_commodity</code>, <code>unit_of_measure</code>, <code>delivery_location</code> (exchange specifications)</td></tr>
+<tr><td>No pricing period or averaging rules</td><td><code>pricing_start_date</code>, <code>pricing_end_date</code>, <code>averaging_method</code> (ISDA commodity definitions, cited by name)</td></tr>
+<tr><td>Only some commodity types</td><td><code>commodity_type</code> values partly NON_FIBO</td></tr>
+<tr><td>No electricity load profile, certificate vintage or freight route</td><td><code>delivery_profile</code>, <code>vintage_year</code>, <code>freight_route</code> (Tier 2 and 3)</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- Six sub-types map to FIBO Production commodity contract classes: future, option, swap, forward, spot and index.
+- commodity_group and commodity_type come from FIBO's resource and commodity classes; underlying_commodity names the exact product.
+- unit_of_measure is Tier 1 because commodity prices are only comparable in the same unit.
+- Swaps are identified by their pricing period and the published price series they settle on.
+- FIBO has no product detail; units, locations, grades and contract terms come from exchange specifications.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Which keys tell a NSW electricity future from a Victorian one?
+A: underlying_commodity (the product includes the region) and, in Tier 2, delivery_location.
+Q: Why is unit_of_measure Tier 1 for commodities?
+A: Prices are per unit; comparing a price per tonne with a price per barrel or per megawatt hour is meaningless, and a wrong unit is a large error.
+Q: How is a quarterly crude oil swap identified, given it has no contract month?
+A: By its product, its pricing period (pricing_start_date and pricing_end_date) and the price series it settles on (underlying_index).
+Q: Where does FIBO stop for commodities?
+A: At contract types and broad categories. It has no product list, units, delivery locations, grades (except oil grade) or pricing periods.
+Q: Which group and sub-type does a large-scale generation certificate belong to?
+A: Group ENVIRONMENTAL, type RENEWABLE_CERTIFICATES, sub-type COMMODITY_SPOT (or COMMODITY_FORWARD for forward delivery).
+QUIZ-->
+
+<!--PLATFORM
+ref: Group, type and product, unit, listed contract identity, swap pricing period and price series, option terms.
+mkt: Futures and swap prices, assessed spot prices, volatilities and open interest are market data.
+der: Forward curves are built from futures and swaps; averages over pricing periods are derived.
+key: Futures: contract code, MIC and month. Swaps: product, pricing period and price series. Spot: product and location.
+units: Price per unit of measure in the contract currency; electricity per MWh, gas per GJ, oil per barrel, coal per tonne.
+checks: Forward-curve shape, seasonal patterns, swap against the average of futures over the same period, location spreads.
+errors: Wrong unit (per tonne against per barrel), peak and baseload mixed on one curve, a swap period off by a month.
+consumers: Commodity trading, client hedging and market risk depend on correctly identified products and units.
+PLATFORM-->
+
+<!--READING
+m11-commodities.html | Module 11: Commodities | the markets behind these keys
+m37-commodities-tier2-tier3.html | Module 37: Commodities Tier 2 and Tier 3 | the keys beyond Tier 1
+https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/CommodityDerivative | FIBO: commodity derivative | contract types and commodity categories
+READING-->
+
+<!--TERMS
+commodity-product | Commodity product | The exact commodity a contract is based on, including grade and delivery location, such as NSW baseload electricity.
+unit-of-measure | Unit of measure | The physical unit in which a commodity quantity and price are expressed, such as a barrel, tonne or megawatt hour.
+pricing-period | Pricing period | The dates over which a published price is averaged to settle a commodity swap or average-price forward.
+TERMS-->

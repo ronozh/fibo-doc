@@ -1,0 +1,218 @@
+<!--SUMMARY
+One business day of the market data platform end to end: files landing per snap, identifier resolution, raw storage, stateless, contextual and curve-level checks, exceptions with maker-checker, golden prices, staleness, publishing to the trading system and the quant platform, audit and the end-of-day export.
+SUMMARY-->
+<!--BRIEF
+A market data platform runs the same pipeline for each regional snapshot: land and validate vendor files, resolve identifiers, store raw values immutably, run checks, work exceptions, choose golden values, publish, audit and export.
+Checks run in tiers: row-level checks, contextual checks against pre-computed context such as yesterday's value, volatility, peers and other sources, then curve- and surface-level checks. Exceptions are resolved with evidence and reason codes under system-enforced maker-checker. Golden values follow a documented source hierarchy, are versioned and bitemporal, carry a staleness age, and are published as complete, entitlement-checked sets that every consumer uses consistently.
+BRIEF-->
+<p class="lead">Everything so far comes together here. This module follows one Sydney business day through a market data platform, step by step, and traces two golden-price decisions from vendor file to the trading system. Times are illustrative; every bank's schedule differs.</p>
+
+<h2 id="timeline">The shape of the day</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 250" role="img" aria-label="Timeline of a market data platform business day in Sydney time, from the morning BBSW fixing to the evening publication and overnight offshore snaps">
+<line class="axis" x1="30" y1="60" x2="740" y2="60"/>
+<g class="lbl-s">
+<text x="30" y="45" class="muted">06:00</text><text x="140" y="45" class="muted">10:30</text><text x="330" y="45" class="muted">16:30</text><text x="440" y="45" class="muted">18:00</text><text x="545" y="45" class="muted">19:30</text><text x="660" y="45" class="muted">overnight</text>
+</g>
+<rect class="box" x="30" y="75" width="100" height="56" rx="6"/><text x="80" y="98" text-anchor="middle" class="lbl-s">Overnight snaps</text><text x="80" y="114" text-anchor="middle" class="lbl-s">London/NY books</text>
+<rect class="box-a" x="140" y="75" width="170" height="56" rx="6"/><text x="225" y="98" text-anchor="middle" class="lbl-s">BBSW fixing, resets,</text><text x="225" y="114" text-anchor="middle" class="lbl-s">intraday snaps, ref data</text>
+<rect class="box-w" x="330" y="75" width="100" height="56" rx="6"/><text x="380" y="98" text-anchor="middle" class="lbl-s">Sydney close</text><text x="380" y="114" text-anchor="middle" class="lbl-s">snap, files land</text>
+<rect class="box-b" x="440" y="75" width="95" height="56" rx="6"/><text x="487" y="98" text-anchor="middle" class="lbl-s">Checks and</text><text x="487" y="114" text-anchor="middle" class="lbl-s">exceptions</text>
+<rect class="box-g" x="545" y="75" width="100" height="56" rx="6"/><text x="595" y="98" text-anchor="middle" class="lbl-s">Golden, publish</text><text x="595" y="114" text-anchor="middle" class="lbl-s">trading, quant</text>
+<rect class="box-v" x="655" y="75" width="85" height="56" rx="6"/><text x="697" y="98" text-anchor="middle" class="lbl-s">EOD runs,</text><text x="697" y="114" text-anchor="middle" class="lbl-s">export</text>
+<text x="385" y="170" text-anchor="middle" class="lbl-s muted">Next morning: P&amp;L explain residuals, late corrections, audit reports, and the cycle repeats.</text>
+<text x="385" y="195" text-anchor="middle" class="lbl-s muted">Asia, London and New York snaps run the same pipeline at their own local close.</text>
+</svg>
+<figcaption>An illustrative Sydney day. The pipeline is the same for every regional snap.</figcaption></figure>
+<table>
+<thead><tr><th>Time (Sydney, illustrative)</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Overnight to 07:00</td><td>London and New York end-of-day snaps for offshore books arrive and are processed; overnight vendor reference data updates (new issues, corporate actions, ratings) load</td></tr>
+<tr><td>Morning</td><td>Reference data exceptions cleared (unknown identifiers from yesterday, new issues trading today); corporate actions effective today confirmed</td></tr>
+<tr><td>About 10:30</td><td>BBSW published by ASX; FRN coupons and swap resets for today set in the trading system from the golden fixing</td></tr>
+<tr><td>During the day</td><td>Intraday snaps for intraday risk and surveillance; RBA decision (on meeting days) at 2:30 pm</td></tr>
+<tr><td>16:00 to 16:30</td><td>ASX close and closing auction; ASX 24 futures settlement prices</td></tr>
+<tr><td>16:30 to 17:00</td><td>Sydney end-of-day snap: vendor requests scheduled at the snap time; broker and venue snapshots taken</td></tr>
+<tr><td>17:00 to 18:00</td><td>Files land, are validated, resolved and stored; checks run</td></tr>
+<tr><td>18:00 to 19:30</td><td>Exceptions investigated and approved (maker-checker); golden prices finalised</td></tr>
+<tr><td>19:30</td><td>Publication cut-off: golden data published to the trading system, the quant platform and risk</td></tr>
+<tr><td>Evening and overnight</td><td>The trading system end-of-day valuation, risk and P&amp;L runs; daily export to the data warehouse and risk history</td></tr>
+<tr><td>Next morning</td><td>P&amp;L explain and risk reviews; residuals or consumer queries may reopen yesterday's data; corrections published as new versions</td></tr>
+</tbody></table>
+
+<h2 id="land">Step 1: files land per snap</h2>
+<p>Each source delivers in its own way: Bloomberg Data License response files, LSEG DataScope extractions, ION snapshots via API, broker files by secure file transfer, exchange settlement files, internal trader marks. The ingestion layer:</p>
+<ul>
+<li>Compares what arrived with a <strong>manifest</strong> of what was expected for that snap (source, file, expected row count range). Missing or late files raise an operational alert before any price check runs.</li>
+<li>Validates the <strong>schema</strong> (columns, types, encodings) and rejects malformed files whole, rather than loading half a file.</li>
+<li>Makes loading <strong>idempotent</strong>: the same file (by content hash) loaded twice produces no duplicates, so retries are safe.</li>
+<li>Records the file's identity, arrival time and the snap it belongs to.</li>
+</ul>
+
+<h2 id="resolve">Step 2: identifiers resolved</h2>
+<p>Each row carries a vendor identifier (Bloomberg ticker, RIC, ISIN, broker code). The identifier cross-reference maps it to an internal instrument, curve-point or surface-point ID, as at the business date.</p>
+<ul>
+<li>Unknown identifiers (a new issue, a renamed company) go to a <strong>reference data exception</strong> queue. The price is stored raw but cannot become golden until mapped.</li>
+<li>Ambiguous mappings (one vendor ID to two internal IDs) are errors, not choices.</li>
+<li>Reference data (coupon, maturity, conventions, unit) is attached at this step, because checks need it.</li>
+</ul>
+
+<h2 id="raw">Step 3: raw values stored</h2>
+<p>Every value is written to the raw store exactly as received, with its source, snap, business date, side, quote type, unit, file reference and arrival timestamp. The raw store is append-only. Nothing downstream ever changes it; corrections are new records.</p>
+<pre><code>-- Illustrative core tables (simplified)
+raw_value(raw_id, source, snap, business_date, internal_id, side, quote_type,
+          unit, value, vendor_id, file_id, received_at)
+check_result(raw_id, rule_id, rule_version, outcome, metric, threshold, run_at)
+exception(exc_id, key, rule_id, severity, status, maker, checker,
+          action, reason_code, evidence, opened_at, closed_at)
+golden_value(key, business_date, snap, value, unit, quote_type, chosen_raw_ids,
+             method, staleness_days, version, valid_from, valid_to,      -- business time
+             recorded_at, superseded_at)                                  -- system time
+publication(pub_id, consumer, snap, business_date, golden_versions, sent_at, ack_at)</code></pre>
+<p>The golden table is bitemporal (Module 4): <code>valid_from/valid_to</code> say which business dates a value applies to; <code>recorded_at/superseded_at</code> say when the market data platform believed it. That pair answers both "what is the price for 27 November?" and "what did we send the trading system on the evening of 27 November?".</p>
+
+<h2 id="checks">Step 4: checks</h2>
+<p>Checks run in three tiers, cheapest first, so that obvious errors are caught before expensive ones run on bad inputs.</p>
+<table>
+<thead><tr><th>Tier</th><th>Looks at</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>1. Stateless (row level)</td><td>One value and its reference data</td><td>Not null; numeric; unit plausible (a yield of 425 is percent &times; 100); bid &le; ask; price within absolute bounds; date is a business day; value positive where it must be</td></tr>
+<tr><td>2. Contextual (pre-computed context)</td><td>The value against context computed before the snap: yesterday's golden value, recent volatility, peers, other sources</td><td>Day-on-day change against a volatility-scaled threshold; move versus peer group or benchmark (a semi against ACGBs, a corporate spread against its sector curve); cross-source difference; staleness (unchanged while peers moved)</td></tr>
+<tr><td>3. Curve and surface level</td><td>All points of a curve or surface together</td><td>Bootstrapping succeeds; forward rates smooth and plausible; no inversions where impossible; bond curve fit residuals; volatility surface free of calendar and butterfly arbitrage</td></tr>
+</tbody></table>
+<p>"Pre-computed context" is an important engineering choice. Rolling volatilities, peer mappings, yesterday's golden values and expected moves (for example the change in the benchmark curve) are computed before the snap lands, so contextual checks are simple lookups and the whole run takes minutes, not hours. Corporate action and roll calendars are part of that context: a split effective today changes the expected move.</p>
+
+<h2 id="exceptions">Step 5: exceptions and maker-checker review</h2>
+<p>Every failed check creates or updates an {{g:exception|exception}} for the affected key, with the rule, the values, the threshold and a severity. Operations analysts work the queue:</p>
+<ol>
+<li><strong>Triage</strong> by priority (Module 22): exposure-weighted, consumers affected, time to cut-off.</li>
+<li><strong>Investigate</strong>: compare sources, look at news and the related market, check reference data and corporate actions, ask the desk or the vendor.</li>
+<li><strong>Act</strong>: accept the value (it is a real move), choose another source, re-fetch from a second vendor, or enter a manual override with evidence.</li>
+<li><strong>Record</strong> the action with a {{g:reason-code|reason code}} (for example REAL_MOVE, SOURCE_SWITCH, REFETCH, MANUAL_OVERRIDE, STALE_ACCEPTED) and attach evidence.</li>
+</ol>
+<p>{{g:maker-checker|Maker-checker}} (four eyes) means the analyst who proposes a resolution (the maker) cannot approve it; a second person (the checker) reviews and approves. Rules that make it real:</p>
+<ul>
+<li>Maker and checker must be different people, enforced by the system, not policy.</li>
+<li>Neither may be a trader whose positions depend on the value.</li>
+<li>Overrides above a materiality threshold may need a senior checker or product control.</li>
+<li>Bulk approvals are allowed for low-risk cases only, and are logged item by item.</li>
+</ul>
+
+<h2 id="golden">Step 6: golden prices</h2>
+<p>For each key, a {{g:source-hierarchy|source hierarchy}} (or "waterfall") defines how the golden value is chosen from the values that passed checks or were approved. Examples (illustrative):</p>
+<table>
+<thead><tr><th>Data</th><th>Golden rule</th></tr></thead>
+<tbody>
+<tr><td>ACGB and semi yields</td><td>Executable mid from venue data at snap; else Bloomberg; else LSEG; consensus if two agree within 0.5 bp</td></tr>
+<tr><td>Corporate bond prices</td><td>Evaluated price if quality score is high; else median of available dealer and evaluated sources; else spread curve proxy, flagged</td></tr>
+<tr><td>BBSW, AONIA</td><td>Administrator value only (ASX, RBA), verified against two vendors</td></tr>
+<tr><td>FX spot</td><td>Primary vendor at snap; cross-checked by triangulation</td></tr>
+<tr><td>AUD swap pillars</td><td>Broker composite; else vendor composite; outliers removed against the curve</td></tr>
+<tr><td>FX vol surface</td><td>Broker ATM, RR, BF per tenor; fitted surface must pass arbitrage checks</td></tr>
+</tbody></table>
+<p>The golden record keeps pointers to the raw values used, the method, any override, and a version number. When nothing acceptable exists, the policy decides between carrying the previous value forward (with a staleness flag) and deriving a proxy; it never silently fills a gap.</p>
+
+<h2 id="staleness">Step 7: staleness</h2>
+<p>A value that has not changed is not necessarily wrong (an illiquid bond may genuinely not move), but it is suspicious when related markets moved. Staleness is tracked, not just checked:</p>
+<ul>
+<li>Every golden value carries a <strong>staleness age</strong>: business days since its underlying source last changed, or since it was carried forward.</li>
+<li>Rules escalate with age and with context: unchanged for 3 days while the sector curve moved 10 bp is an exception; unchanged for 1 day on a local holiday is not.</li>
+<li>Carry-forward is allowed only for a limited number of days per asset class, and consumers receive the age so that risk and IPV can treat stale values appropriately.</li>
+</ul>
+
+<h2 id="publish">Step 8: publishing to the trading system, the quant platform and others</h2>
+<ul>
+<li><strong>Cut-off and completeness.</strong> At the publication time, the market data platform publishes a complete set for the snap: every key each consumer subscribes to, with status (approved, carried forward, proxy). Partial publication is worse than late publication for valuation, so completeness is checked first.</li>
+<li><strong>Formats.</strong> The trading system's market data import formats for prices, curves and surfaces; the quant platform via API or files; risk via its own history loader.</li>
+<li><strong>Versioning.</strong> Each publication records which golden versions were sent. A correction after publication creates a new version, is re-published, and the affected consumers are notified. Whether a correction re-runs today's valuation or is taken as a next-day adjustment is a policy agreed with product control.</li>
+<li><strong>Entitlements.</strong> Each consumer receives only data its licence covers.</li>
+<li><strong>Acknowledgement.</strong> Consumers confirm what they loaded; mismatches are reconciled.</li>
+</ul>
+
+<h2 id="audit">Step 9: audit</h2>
+<p>Every action is logged immutably: files received, rules run (with versions), check outcomes, exception actions, maker and checker, overrides with evidence, golden versions and publications. From these, the market data platform produces daily control reports (exceptions raised and closed, overrides by reason and user, stale values by age, late files) for operations management, product control and audit, and can answer a regulator's lineage question for any value on any date.</p>
+
+<h2 id="export">Step 10: end-of-day export</h2>
+<p>After publication, the day's golden data, raw data and control results are exported to the data warehouse, the risk history store and the quant research store. The export is reconciled (row counts and checksums per key set), and late corrections flow through the same path as new versions, so history stays consistent across systems.</p>
+
+<h2 id="trace">Two golden-price decisions traced end to end</h2>
+<div class="example"><h4>A semi-government bond with no exception</h4>
+<ol class="steps">
+<li>16:30 snap: Bloomberg yield 4.415%, LSEG 4.420%, ION executable bid/ask 4.428 / 4.408 (mid 4.418%). All map through the xref to the same internal ID.</li>
+<li>Stateless checks pass. Context: yesterday's golden yield 4.360%; the interpolated ACGB yield at the same maturity rose 5.0 bp today. The bond rose 5.8 bp, so its spread to ACGBs moved +0.8 bp, inside the 3 bp threshold.</li>
+<li>Cross-source: the three values are within 0.5 bp of each other (4.415% to 4.420%), inside the 2 bp tolerance.</li>
+<li>Golden rule: executable venue mid first. Golden yield = <strong>4.418%</strong>, with the clean price computed from the RBA formula and stored alongside. Version 1. No human touched it.</li>
+<li>Published to the trading system at 19:30; risk and the warehouse receive it overnight.</li>
+</ol></div>
+<div class="example"><h4>A corporate bond with a staleness exception</h4>
+<ol class="steps">
+<li>The evaluated price for a BBB-rated AUD corporate bond has been 98.75 for five business days. Over the same period the sector spread curve widened 12 bp. The bond's spread duration is about 4, so it "should" have fallen roughly 12 &times; 0.04 = 0.48.</li>
+<li>Contextual check: STALE_VS_SECTOR raised, severity high because the bank holds A$30m (estimated impact 0.48 / 100 &times; 30m &asymp; A$144,000).</li>
+<li>Maker (operations analyst) re-fetches an evaluated price from the second vendor (98.20) and finds a dealer's end-of-day run quote of 98.15 / 98.45 (mid 98.30). Two independent sources agree within 0.10.</li>
+<li>Maker proposes golden = 98.25 (average of the two independent values), reason code SOURCE_SWITCH, evidence attached; raises a vendor challenge with the first vendor.</li>
+<li>Checker (a second analyst; above the materiality threshold, product control is notified) reviews and approves. Golden version 1 = 98.25, staleness age reset to 0.</li>
+<li>The trading system revalues the position: a A$150,000 loss that had been hidden by the stale price is recognised today. The P&amp;L explain the next morning shows it as a credit spread move, consistent with the sector.</li>
+</ol></div>
+
+<!--TAKEAWAYS
+- The market data platform runs the same pipeline for each regional snap: land and validate files, resolve identifiers, store raw values immutably, check, handle exceptions, choose golden values, publish, audit and export.
+- Checks run in tiers: stateless row checks, contextual checks against pre-computed context (yesterday, volatility, peers, other sources), then curve- and surface-level checks.
+- Exceptions are worked with evidence and reason codes under system-enforced maker-checker; neither person may be the trader affected.
+- Golden values follow a documented source hierarchy per data type, point back to the raw values used, and are versioned and bitemporal.
+- Staleness is tracked as an age carried to consumers; carry-forward is limited and flagged.
+- Publication is complete, versioned, entitlement-checked and acknowledged; corrections are new versions that flow to every consumer and the history.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Why should a malformed vendor file be rejected whole rather than loaded partially?
+A: A partial load creates a set of prices that looks complete for some keys and silently missing for others; checks and golden selection would treat missing data as "no update" rather than a delivery failure. Rejecting the file raises a clear operational alert and allows a clean re-delivery.
+Q: What is the advantage of pre-computing context (volatilities, peer moves, yesterday's golden values) before the snap?
+A: Contextual checks become fast lookups, so the full check run completes within the tight window between file arrival and publication cut-off.
+Q: In maker-checker, who may not act as checker for an override of a swap curve pillar?
+A: The maker who proposed it, and any trader (or anyone else) whose positions or P&amp;L depend on that pillar.
+Q: A corporate bond's price was unchanged for four days while its sector widened 15 bp. Its spread duration is 5 and the bank holds A$20m. Estimate the hidden P&amp;L.
+A: Expected price change &asymp; &minus;15 &times; 0.05 = &minus;0.75 per 100; on A$20m: &minus;0.75 / 100 &times; 20,000,000 = about &minus;A$150,000.
+Q: Why does the golden table need both business time and system time?
+A: Business time says which date a value applies to; system time says when the market data platform recorded or superseded it. Together they answer both "the corrected price for that date" and "what we had published at that moment", which audit, backtesting and P&amp;L investigations need.
+Q: A correction to a curve pillar is approved at 21:00, after publication. What must happen?
+A: A new golden version is created and re-published to all consumers of that curve, consumers are notified, and the agreed policy decides whether valuations are re-run tonight or the change is taken as a next-day adjustment. The original version is kept for audit.
+Q: Name four items a daily market data control report should contain.
+A: Any four: files late or missing; exceptions raised, closed and outstanding by severity; overrides by reason code and user; stale values by age; values published as proxies or carried forward; consumer acknowledgement mismatches; vendor challenges open.
+QUIZ-->
+
+<!--PLATFORM
+ref: Snap schedules per region and consumer; source manifests; identifier xref with validity dates; rule definitions with versions and thresholds; source hierarchies per data type; maker-checker roles and materiality thresholds; consumer subscriptions and entitlements.
+mkt: Raw values per source per snap, immutable.
+der: Check results, exceptions, golden values with versions and staleness ages, publication records, control reports, exports.
+key: Raw: source + snap + business date + internal ID + side + quote type. Golden: key + business date + snap + version (bitemporal). Exception: key + rule + business date.
+units: Stored with every value; checks parameterised by unit and quote type.
+checks: File manifest and schema; identifier resolution; tiered price checks; publication completeness; consumer acknowledgement reconciliation; export reconciliation.
+errors: Late or partial files; unmapped new issues; checks run on wrong snap; maker and checker the same person; stale carry-forward without flag; partial publication; corrections not reaching all consumers.
+consumers: All. The publication cut-off is the platform's main service level; missing it delays valuation, risk and capital for the whole bank, which can be a CPS 230 critical-operation impact.
+PLATFORM-->
+
+<!--READING
+https://www.bis.org/publ/bcbs239.htm | BCBS 239 | principles that this daily process implements for market data
+https://www.apra.gov.au/practice-guides/cpg-235 | APRA: CPG 235 Managing Data Risk | data validation and controls
+https://www.apra.gov.au/standards/cps-230 | APRA: CPS 230 | critical operations, tolerance levels and service providers
+https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html | RBA: Pricing formulae | converting golden yields to prices for ACGBs and semis
+READING-->
+
+<!--TERMS
+manifest | File manifest | The list of files, sources and expected row counts for a snap, used to detect missing or partial deliveries.
+idempotent | Idempotent load | A load that produces the same result when repeated, so retries do not create duplicates.
+raw-store | Raw store | The append-only store of every value exactly as received from each source.
+stateless-check | Stateless check | A data quality check on a single value and its reference data, with no history or other values needed.
+contextual-check | Contextual check | A check comparing a value with pre-computed context: its previous value, recent volatility, peers, benchmarks or other sources.
+curve-check | Curve- and surface-level check | A check on all points of a curve or surface together, such as forward smoothness, fit residuals or arbitrage.
+exception | Exception | A record created when a value fails a check, worked by operations until resolved.
+maker-checker | Maker-checker (four eyes) | A control in which one person proposes an action and a different person approves it.
+reason-code | Reason code | A standard code recording why an exception was resolved in a particular way.
+manual-override | Manual override | A golden value entered by a person rather than taken from a source, requiring evidence and approval.
+source-hierarchy | Source hierarchy (waterfall) | The ordered rules for choosing a golden value from available sources for a type of data.
+carry-forward | Carry-forward | Reusing the previous golden value when no acceptable new value exists, with a staleness flag and a maximum age.
+staleness-age | Staleness age | The number of business days since a value's underlying source last changed or since it was carried forward.
+stale-price | Stale price | A price that has not been updated to reflect current market conditions.
+publication-cutoff | Publication cut-off | The time by which golden data must be published to consumers for the end-of-day run.
+vendor-challenge | Vendor challenge | A formal query to a data vendor disputing a value, with evidence, asking it to review and correct.
+TERMS-->

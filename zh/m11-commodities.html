@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大宗商品 &middot; 市场数据教程</title>
+<meta name="description" content="农产品、能源（包括负油价和负电价）、环境类证书（ACCU、LGC、碳配额）、航运和金属；期货月份、到期与展期；交割与质量；升水、贴水与季节性。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 11</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m11-commodities.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#who">11.1 谁在交易大宗商品，为什么</a></li><li><a href="#sub-classes">11.2 子类别</a></li><li><a href="#futures-structure">11.3 合约月份、到期、交割与质量</a></li><li><a href="#contango">11.4 现货与期货：升水、贴水与持有成本</a></li><li><a href="#roll-continuous">11.5 展期与连续序列</a></li><li><a href="#seasonality">11.6 季节性</a></li><li><a href="#data">11.7 参考数据、每日数据与错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li class="current"><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 11</p><h1>大宗商品</h1><p class="meta only-full"><span>预计阅读时间：13 分钟</span> <span>&middot; 4,820 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>大宗商品是实物，因此价格取决于交割地点、时间、质量和仓储，随季节变化，甚至可能为负（2020 年 4 月的 WTI，澳大利亚电价也常见负值）。大部分风险通过 CME、ICE、LME、SGX 和 ASX 的期货交易，而许多实物价格由价格报告机构和波罗的海交易所评估。</p>
+<p>仓储充裕时期货曲线呈升水（contango），供应紧张时呈贴水（backwardation），展期头寸会产生展期收益。价格的键是具体的合约月份；连续序列是带有文档化展期规则的衍生数据。环境类证书（ACCU、LGC、碳配额）和航运市场交易清淡、受政策或事件驱动，且单位特殊。</p><h3>要点总结</h3><ul><li>大宗商品是实物：价格取决于交割地点、时间、质量和仓储，并随季节变化。</li><li>大部分风险通过期货（CME、ICE、LME、SGX、ASX）交易；许多实物价格来自价格报告机构和波罗的海交易所。</li><li>价格可能为负（2020 年 4 月的 WTI，澳大利亚电力也常见）。在可能出现负值的地方，检查和模型必须允许负值。</li><li>仓储充裕时期货曲线呈升水（期货高于现货），供应紧张时呈贴水；展期会产生展期收益。</li><li>价格的键是具体合约月份。连续序列是带有文档化展期和调整规则的衍生数据。</li><li>环境类（ACCU、LGC、碳配额）和航运市场交易清淡、受政策或事件驱动，单位特殊。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">大宗商品是需要种植、开采、储存和运输的实物。这一物理属性以债券和货币从未经历过的方式塑造着价格：价格取决于在何时何地交割，随季节变化，甚至可能为负。对市场数据平台而言，大宗商品带来了大量单位、大量合约月份，以及与其他资产类别不同的价格来源。</p>
+
+<h2 id="who"><span class="secno">11.1</span> 谁在交易大宗商品，为什么</h2>
+<ul>
+<li><strong>生产者</strong>（农民、矿企、油气生产商、发电商）远期卖出以锁定收入。</li>
+<li><strong>消费者</strong>（航空公司、制造商、能源零售商、食品加工商）远期买入以固定成本。</li>
+<li><strong>贸易商</strong>在不同地点和时间之间调运实物，从价差中获利。</li>
+<li><strong>投资者</strong>买入商品指数或期货，以分散投资或防范通胀。</li>
+<li><strong>银行</strong>为客户（小麦农户、煤矿企业、能源零售商）提供对冲并在交易所对冲掉，同时为商品库存提供融资。</li>
+</ul>
+<p>大部分商品价格风险通过交易所的<a class="gl" href="glossary.html#futures" title="在交易所交易、约定在未来某日以约定价格买卖标准数量的协议，通过 CCP 每日计算保证金。">期货</a>交易：CME 集团（能源在 NYMEX，金属在 COMEX，谷物在 CBOT）、ICE（布伦特原油、欧洲天然气、软商品、纽卡斯尔煤炭）、伦敦金属交易所（LME）、新加坡交易所（SGX，包括铁矿石）以及 ASX（澳大利亚电力和环境类产品）。许多品级和地点的实物价格由 S&amp;P Global Platts 和 Argus 等价格报告机构评估，它们是另一类需要许可的数据来源。</p>
+
+<h2 id="sub-classes"><span class="secno">11.2</span> 子类别</h2>
+<table>
+<thead><tr><th>子类别</th><th>示例</th><th>主要交易场所与基准</th><th>常用单位</th></tr></thead>
+<tbody>
+<tr><td>农产品：谷物</td><td>小麦、玉米、大豆、油菜籽</td><td>CBOT（CME）、泛欧交易所（Euronext）</td><td>美分/蒲式耳（CBOT）；其他地方按吨</td></tr>
+<tr><td>农产品：软商品与畜产品</td><td>糖、咖啡、可可、棉花、牛；羊毛</td><td>ICE US、CME</td><td>美分/磅；按吨</td></tr>
+<tr><td>能源：原油及成品油</td><td>WTI、布伦特、迪拜；柴油（瓦斯油）、航空煤油、汽油</td><td>NYMEX WTI、ICE 布伦特、Platts 新加坡评估</td><td>美元/桶；部分成品油按吨</td></tr>
+<tr><td>能源：天然气与液化天然气</td><td>Henry Hub（美国）、TTF（欧洲）、JKM（亚洲液化天然气）</td><td>NYMEX、ICE Endex、Platts</td><td>美元或欧元/百万英热单位或/兆瓦时</td></tr>
+<tr><td>能源：电力</td><td>按地区划分的基荷和峰荷电力</td><td>ASX 澳大利亚电力期货（新南威尔士、维多利亚、昆士兰、南澳）、欧洲的 EEX</td><td>货币/兆瓦时</td></tr>
+<tr><td>环境类</td><td>ACCU、LGC、保障机制信用额度、欧盟碳配额、新西兰排放单位</td><td>经纪商（场外）、ASX、ICE Endex、EEX</td><td>货币/证书（每吨二氧化碳当量或每兆瓦时）</td></tr>
+<tr><td>航运</td><td>干散货（海岬型、巴拿马型、超灵便型）、油轮</td><td>波罗的海交易所航线评估；在 SGX、EEX 清算的 FFA</td><td>美元/天（期租）或美元/吨；油轮以 Worldscale 点计</td></tr>
+<tr><td>基本金属</td><td>铜、铝、镍、锌、铅、锡</td><td>LME、COMEX 铜、上海期货交易所</td><td>美元/吨</td></tr>
+<tr><td>贵金属</td><td>金、银、铂、钯</td><td>LBMA 竞价价格、COMEX 期货</td><td>美元/金衡盎司</td></tr>
+<tr><td>大宗散货（澳大利亚出口）</td><td>铁矿石（62% 品位粉矿）、动力煤和炼焦煤</td><td>SGX 铁矿石期货、ICE 纽卡斯尔煤炭期货</td><td>美元/干公吨或美元/吨</td></tr>
+</tbody></table>
+
+<h3 id="energy">能源，以及油价变成负数的那一天</h3>
+<p>NYMEX WTI 原油合约在俄克拉何马州库欣进行实物交割。2020 年 4 月，新冠疫情封锁使需求崩溃，而生产仍在继续，库欣的储油设施接近满载。无法接收实物的 2020 年 5 月合约持有人必须在到期前卖出，而几乎没有拥有储存能力的买家。2020 年 4 月 20 日，5 月合约结算价为 <strong>每桶 &minus;37.63 美元</strong>：卖方倒贴钱让买方把油拿走。</p>
+<p>给市场数据平台的教训：</p>
+<ul>
+<li>绝不要对商品硬编码“价格必须为正”。澳大利亚批发电力市场（国家电力市场）在晴朗的白天，当屋顶和公用事业级太阳能发电超过需求时，经常出现负的现货价格。</li>
+<li>假设价格服从对数正态分布（始终为正）的模型会失效。此后不久，CME 把受影响能源合约的期权定价改为允许负价格的模型（Bachelier 正态模型）。</li>
+<li>临近到期时，近月合约可能与下一个合约脱节。那一天 6 月 WTI 合约仍为正值，约 20 美元。</li>
+</ul>
+
+<h3 id="environmental">环境类市场</h3>
+<ul>
+<li><a class="gl" href="glossary.html#accu" title="由清洁能源监管局签发、代表减少或清除一吨二氧化碳当量的证书。">澳大利亚碳信用单位（ACCU）</a>由清洁能源监管局为减少或清除排放的项目签发，一个 ACCU 代表一吨二氧化碳当量。需求来自受保障机制（Safeguard Mechanism，该机制还签发保障机制信用额度）约束的企业和自愿买家。</li>
+<li><a class="gl" href="glossary.html#lgc" title="依据可再生能源目标、代表一兆瓦时合格可再生电力的证书。">大规模发电证书（LGC）</a>依据可再生能源目标创设：每兆瓦时合格的可再生电力对应一个 LGC。电力零售商每年必须上缴。小规模技术证书（STC）覆盖屋顶太阳能。</li>
+<li>国际上，欧盟排放交易体系的配额（EUA）是最大的碳市场；新西兰有自己的市场（NZU）。</li>
+</ul>
+<p>这些市场比石油或金属规模更小、流动性更差。大量交易通过经纪商在场外进行，价格来源是经纪商评估和交易所结算价；清洁能源监管局按季度发布市场报告。价格可能因政策公告而跳变。对于为能源企业提供对冲的澳大利亚银行而言，这些是数据稀少的真实风险因子。</p>
+
+<h3 id="freight">航运</h3>
+<p>运费是海运货物的成本。波罗的海交易所每天根据船舶经纪商小组的报价，发布标准航线和船型的评估。最著名的之一是 C5，即从西澳大利亚向中国运输铁矿石的海岬型航线。<a class="gl" href="glossary.html#ffa" title="以波罗的海交易所某航线评估未来平均值为基础的现金结算合约。">远期运费协议（FFA）</a>是以某航线评估在一个月或一个季度内的平均值为基础的现金结算合约，在 SGX 和 EEX 等交易所清算。运费波动很大（几周内可能翻倍或减半），而且单位特殊：期租等价以美元/天计，程租航线以美元/吨计，油轮以 Worldscale 点计。</p>
+
+<h3 id="metals">金属</h3>
+<p>LME 的结构独特：它不仅有月度合约，还交易三个月以内的每日“交割日”（prompt date），更远的则按周和按月。基准是“3 个月”（三个月后的交割日）和“现货”（两天后）。2022 年 3 月，一次逼空使 LME 镍价在几小时内突破每吨 10 万美元；LME 暂停交易并取消了当天上午的成交。即使是交易所价格也可能事后被取消，市场数据平台必须能够更正历史数据。</p>
+<p>金银基准价格由伦敦 LBMA 电子竞价确定。澳大利亚最大的出口商品铁矿石，通过以 62% 铁含量指数为基础的 SGX 期货交易，中国的交易所也很重要。</p>
+
+<h2 id="futures-structure"><span class="secno">11.3</span> 合约月份、到期、交割与质量</h2>
+<p>商品期货合约精确规定了交割什么、在哪里交割、何时交割：</p>
+<ul>
+<li><strong>合约月份</strong>，用字母代码表示：F（1 月）、G（2 月）、H（3 月）、J（4 月）、K（5 月）、M（6 月）、N（7 月）、Q（8 月）、U（9 月）、V（10 月）、X（11 月）、Z（12 月）。“CLZ6”是 NYMEX WTI 原油 2026 年 12 月合约。</li>
+<li><strong>最后交易日</strong>，以及实物交割合约的首个通知日，此后多头持有人可能收到交割通知。</li>
+<li><strong>交割地点</strong>：WTI 在库欣；LME 金属在认可仓库；电力在特定电网区域。同一商品在不同地点就是不同的价格（“地点基差”）。</li>
+<li><strong>质量</strong>：原油品级（密度、含硫量）、铁矿石铁含量、小麦蛋白质含量。不同品级相对基准存在价差。</li>
+<li><strong>结算</strong>：实物交割（WTI、LME 金属）或按指数现金结算（布伦特、铁矿石、航运、ASX 电力）。</li>
+</ul>
+<p><a class="gl" href="glossary.html#futures-curve" title="一个期货产品各连续合约月份的价格。">期货曲线</a>列出各合约月份的价格。与由同类工具在不同期限构成的债券收益率曲线不同，商品曲线上的每个点都是一个独立的合约，各有自己的流动性，通常近月流动性最好。</p>
+
+<h2 id="contango"><span class="secno">11.4</span> 现货与期货：升水、贴水与持有成本</h2>
+<p>为什么六个月后交割的石油会比今天的石油更贵或更便宜？因为持有实物商品既有成本也有收益：</p>
+<div class="formula"><var>F</var> &asymp; <var>S</var> &times; (1 + <var>r</var> &times; <var>t</var>) + 仓储成本 &minus; 便利收益<span class="where">S = 现货价格；r = 利率；t = 距交割时间；便利收益 = 手头持有实物的好处（避免短缺）。</span></div>
+<ul>
+<li><a class="gl" href="glossary.html#contango" title="远月价格高于近月或现货的期货曲线。">升水（contango）</a>：期货高于现货，并随期限上升。库存充裕时常见：储存可以获得报酬。</li>
+<li><a class="gl" href="glossary.html#backwardation" title="远月价格低于近月或现货的期货曲线。">贴水（backwardation）</a>：期货低于现货。供应紧张时常见：现在拥有一桶油比以后拥有更值钱。</li>
+</ul>
+<div class="example"><h4>升水下的展期收益</h4>
+<p>一位投资者以 70.00 美元持有近月原油合约，下个月合约为 71.20 美元（升水）。到期前，投资者展期：以 70.00 卖出近月合约，以 71.20 买入下一合约。</p>
+<ol class="steps">
+<li>如果现货价格保持在 70.00，新合约到期时会向下收敛到 70.00。</li>
+<li>投资者每月每桶损失 71.20 &minus; 70.00 = <strong>1.20 美元</strong>，约 1.7%，尽管现货价格一直没动。</li>
+<li>在贴水下，展期反而赚钱。这种“展期收益”是商品指数回报可能与现货价格变化相差很大的原因。</li>
+</ol></div>
+
+<h2 id="roll-continuous"><span class="secno">11.5</span> 展期与连续序列</h2>
+<p>每个合约都会到期。风险模型和量化人员需要很长的连续价格历史，于是把各个合约拼接成<a class="gl" href="glossary.html#continuous-series" title="把相继合约拼接而成的长期价格历史，带有文档化的展期日期规则和调整方法。">连续序列</a>（“第一近月”、“第二近月”）。每次展期时，价格从一个合约跳到下一个合约，这不是市场变动。</p>
+<div class="example"><h4>展期时调整连续序列</h4>
+<p>展期日到期合约为 70.00，下一合约为 71.20。</p>
+<ol class="steps">
+<li>未调整序列：从 70.00 跳到 71.20，出现虚假的 +1.7%“收益”。</li>
+<li>差额（回溯）调整：把之前所有价格加上 1.20。以金额计的收益正确，但历史价格水平被平移，在长期历史中甚至可能变成负数。</li>
+<li>比例调整：把之前的价格乘以 71.20 / 70.00 = 1.01714。百分比收益得以保留，价格水平被平移。</li>
+</ol>
+<p>应把单个合约作为事实来源存储，把连续序列作为衍生数据构建，并记录展期规则（例如“在最后交易日前 5 个营业日展期”）。</p></div>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>商品期货价格的自然键是具体合约（交易所 + 产品 + 交割月份），而不是“原油”。“近月合约”这类通用代码的含义会在展期日改变；如果市场数据平台把通用代码的价格存成一条时间序列，序列在每次展期时都会跳变，检查就会把它们标记出来。应在接收时把通用代码解析为具体合约。</p></div>
+
+<h2 id="seasonality"><span class="secno">11.6</span> 季节性</h2>
+<p>许多商品曲线有可预测的季节形态：北半球天然气在冬季月份更贵；澳大利亚电力期货在夏季季度（热浪）和冬季傍晚更贵；谷物在收获季前后；美国汽油在驾车出行季。这对检查有两个影响：相邻合约月份之间可能存在合理的大幅差异；为利率设计的曲线平滑度检查会错误地标记季节性曲线。检查应把每个合约与它自己的历史，或往年同一月份进行比较。</p>
+
+<h2 id="data"><span class="secno">11.7</span> 参考数据、每日数据与错误</h2>
+<ul>
+<li><strong>参考数据：</strong>交易所、产品代码、合约月份、最后交易日、首个通知日、结算方式、交割地点、质量规格、合约规模、价格单位和币种、最小变动价位、交易所节假日日历。</li>
+<li><strong>每日数据：</strong>各合约结算价、按合约和行权价的期权波动率、价格报告机构的实物评估、航线评估、证书价格。</li>
+<li><strong>衍生数据：</strong>连续序列、插值到日历日期的远期曲线、季节调整、地点和质量价差。</li>
+</ul>
+<p>常见错误：单位混淆（以美分/蒲式耳计的 CBOT 谷物被存为美元；美元/吨与美元/磅混淆）；通用代码展期后合约月份错误；已到期合约仍在等待价格；负价格被拒绝；比较了不同交易所收市时间的结算价；被取消的交易所成交（LME 镍）未反映到历史中；流动性差的远月合约连续数周不变。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>大宗商品是实物：价格取决于交割地点、时间、质量和仓储，并随季节变化。</li><li>大部分风险通过期货（CME、ICE、LME、SGX、ASX）交易；许多实物价格来自价格报告机构和波罗的海交易所。</li><li>价格可能为负（2020 年 4 月的 WTI，澳大利亚电力也常见）。在可能出现负值的地方，检查和模型必须允许负值。</li><li>仓储充裕时期货曲线呈升水（期货高于现货），供应紧张时呈贴水；展期会产生展期收益。</li><li>价格的键是具体合约月份。连续序列是带有文档化展期和调整规则的衍生数据。</li><li>环境类（ACCU、LGC、碳配额）和航运市场交易清淡、受政策或事件驱动，单位特殊。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#accu">澳大利亚碳信用单位（Australian Carbon Credit Unit, ACCU）</a></li><li><a href="glossary.html#backwardation">贴水（backwardation）</a></li><li><a href="glossary.html#commodity">大宗商品（commodity）</a></li><li><a href="glossary.html#contango">升水（contango）</a></li><li><a href="glossary.html#continuous-series">连续（展期）序列（continuous series）</a></li><li><a href="glossary.html#contract-month">合约月份（contract month）</a></li><li><a href="glossary.html#convenience-yield">便利收益（convenience yield）</a></li><li><a href="glossary.html#eua">欧盟排放配额（EU Allowance, EUA）</a></li><li><a href="glossary.html#first-notice-day">首个通知日（first notice day）</a></li><li><a href="glossary.html#ffa">远期运费协议（forward freight agreement, FFA）</a></li><li><a href="glossary.html#futures">期货合约（futures contract）</a></li><li><a href="glossary.html#futures-curve">期货曲线（futures curve）</a></li><li><a href="glossary.html#gas-benchmarks">天然气基准（Henry Hub、TTF、JKM）</a></li><li><a href="glossary.html#lgc">大规模发电证书（large-scale generation certificate, LGC）</a></li><li><a href="glossary.html#lbma">LBMA 金银价格（LBMA Gold and Silver Prices）</a></li><li><a href="glossary.html#lng">液化天然气（liquefied natural gas, LNG）</a></li><li><a href="glossary.html#location-basis">地点（及质量）基差（location basis）</a></li><li><a href="glossary.html#lme">伦敦金属交易所（London Metal Exchange, LME）</a></li><li><a href="glossary.html#nem">国家电力市场（National Electricity Market, NEM）</a></li><li><a href="glossary.html#physical-cash-settlement">实物交割与现金结算（physical vs cash settlement）</a></li><li><a href="glossary.html#pra">价格报告机构（price reporting agency, PRA）</a></li><li><a href="glossary.html#roll">展期（roll）</a></li><li><a href="glossary.html#roll-yield">展期收益（roll yield）</a></li><li><a href="glossary.html#smc">保障机制信用额度（Safeguard Mechanism Credit, SMC）</a></li><li><a href="glossary.html#seasonality">季节性（seasonality）</a></li><li><a href="glossary.html#sgx-eex">SGX 与 EEX</a></li><li><a href="glossary.html#wti-brent">WTI 与布伦特（WTI and Brent）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>黄金现货为每盎司 2,500 美元（示意），6 个月利率为 4.3%，仓储成本可忽略。6 个月期货的大致价格是多少？</p><details><summary>显示答案</summary><div class="answer">2,500 &times; (1 + 0.043 &times; 0.5) = 2,500 &times; 1.0215 = 2,553.75 美元。黄金通常接近完全持有成本交易，因为它数量充足、储存成本低。</div></details></li>
+<li><p>为什么 2020 年 5 月 WTI 合约以负价格结算？</p><details><summary>显示答案</summary><div class="answer">它在库欣实物交割，而那里储存几乎满载、需求崩溃。无法接收实物的持有人必须在到期前卖出，几乎没有能储油的买家，于是他们只好倒贴钱让别人接走。</div></details></li>
+<li><p>“CLZ6”是什么意思？为什么合约月份是价格键的一部分？</p><details><summary>显示答案</summary><div class="answer">NYMEX WTI 原油（CL）2026 年（6）12 月（Z）合约。每个月份都是独立的合约，各有自己的价格；通用的“原油”价格会混合不同合约，并在每次展期时跳变。</div></details></li>
+<li><p>某原油曲线为：近月 75.00，次月 74.10，第三个月 73.30。是升水还是贴水？这说明了市场的什么情况？</p><details><summary>显示答案</summary><div class="answer">贴水（远月更便宜）。相对需求而言供应紧张；现在持有石油比以后持有更值钱（便利收益高）。</div></details></li>
+<li><p>一条连续序列从价格为 50.00 的合约展期到价格为 52.00 的合约。采用比例调整，历史价格 40.00 会变成多少？</p><details><summary>显示答案</summary><div class="answer">乘以 52.00 / 50.00 = 1.04，变为 41.60。</div></details></li>
+<li><p>为什么为利率设计的曲线平滑度检查会在澳大利亚电力期货曲线上产生误报？</p><details><summary>显示答案</summary><div class="answer">电力有很强的季节性：夏季季度（以及部分冬季时段）比过渡季节贵得多，曲线合理地呈锯齿状。检查应把每个季度与其自身历史或往年同期比较。</div></details></li>
+<li><p>请举出三个大宗商品特有的单位错误。</p><details><summary>显示答案</summary><div class="answer">任意三个：以美分/蒲式耳计的 CBOT 谷物被当作美元；每磅与每吨混淆；成品油每桶与每吨混淆；天然气每百万英热单位与每兆瓦时混淆；油轮 Worldscale 点与美元/吨混淆；每金衡盎司与每克混淆；币种（美元与澳元）混淆。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">交易所和产品代码、合约月份、最后交易日、首个通知日、结算方式、交割地点和质量、合约规模、价格单位和币种、最小变动价位、交易所日历、连续序列的展期规则。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">每个合约的每日结算价、按合约和行权价的期权波动率、价格报告机构评估、波罗的海航线评估、环境类证书的经纪商报价。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">连续（展期）序列、日历日期远期曲线、季节和地点价差、隐含便利收益。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">合约（交易所 + 产品 + 交割月份）+ 快照 + 日期。实物评估：评估代码（品级 + 地点 + 时间）+ 日期。期权波动率：合约 + 行权价 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">差异很大：美元/桶、美元/百万英热单位、澳元/兆瓦时、美分/蒲式耳、美元/吨、美元/金衡盎司、美元/天、Worldscale 点。始终显式存储单位和币种。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">按产品设定的 % 日间变动阈值，临近到期和交易清淡的市场放宽；只在可能出现负值的地方允许负值（电力、部分能源）；剔除已到期合约；用往年季节形态而非平滑度检查曲线；交易所收市后结算价已到位；每个合约的期权波动率无套利。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">单位和币种混淆、通用代码被存为单一序列、展期跳变被当作市场变动、负价格被拒绝、被取消的交易所成交未反映、流动性差的远月合约长期不变。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统（为客户提供的商品对冲）、市场风险和 FRTB 商品风险类别、抵押品（商品融资）、商品客户的信用风险。近月展期错误会扭曲风险敞口，并造成虚假的损益和 VaR 尖峰。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.ice.com/" rel="noopener">ICE</a>——布伦特、欧洲天然气、纽卡斯尔煤炭和软商品合约规格（英文）</li>
+<li><a href="https://www.lme.com/" rel="noopener">伦敦金属交易所</a>——交割日结构与官方价格（英文）</li>
+<li><a href="https://www.cmegroup.com/" rel="noopener">CME 集团</a>——NYMEX、COMEX 和 CBOT 合约规格，包括 WTI（英文）</li>
+<li><a href="https://www.balticexchange.com/" rel="noopener">波罗的海交易所</a>——航线评估与运费指数（英文）</li>
+<li><a href="https://cer.gov.au/" rel="noopener">清洁能源监管局</a>——ACCU、LGC、保障机制和季度碳市场报告（英文）</li>
+<li><a href="https://www.asx.com.au/" rel="noopener">ASX</a>——澳大利亚电力和环境类期货（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m10-equity.html"><small>上一章</small>模块 10: 股票</a><a class="next" href="m12-credit-derivatives.html"><small>下一章</small>模块 12: 信用衍生品</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

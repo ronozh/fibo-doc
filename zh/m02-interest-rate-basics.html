@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利率基础 &middot; 市场数据教程</title>
+<meta name="description" content="货币时间价值、贴现、复利、计息天数惯例、营业日、节假日日历和结算周期：每个价格背后的基础设施。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-a">第一部分：基础</a> <span>&rsaquo;</span> <span aria-current="page">模块 2</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m02-interest-rate-basics.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#time-value">2.1 货币时间价值</a></li><li><a href="#discount-factors">2.2 贴现因子</a></li><li><a href="#compounding">2.3 复利惯例</a></li><li><a href="#day-counts">2.4 计息天数惯例</a></li><li><a href="#business-days">2.5 营业日惯例与节假日日历</a></li><li><a href="#settlement">2.6 交易日、结算日与结算周期</a></li><li><a href="#why-it-matters">2.7 为什么这些惯例对市场数据平台很重要</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li class="current"><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第一部分：基础 &middot; 模块 2</p><h1>利率基础</h1><p class="meta only-full"><span>预计阅读时间：12 分钟</span> <span>&middot; 4,199 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>几乎每个价格都是把未来现金流贴现到今天，因此每个数字背后都有三项惯例：利率本身、日期如何换算为年化比例，以及哪些日子是营业日。脱离复利频率和计息天数惯例，利率毫无意义：同样是 5%，按不同复利方式，有效年利率在 5.00% 到 5.13% 之间；同一个报价利率下，ACT/360 支付的利息比 ACT/365 多。</p>
+<p>修正顺延等营业日惯例借助节假日日历把日期移出节假日，而节假日日历是需要提前多年准备的参考数据。结算周期（T+1、T+2）决定资金何时交收。市场数据平台必须把惯例与每个利率一起存储，因为惯例不一致会造成误报和隐藏错误。</p><h3>要点总结</h3><ul><li>今天的一元钱比以后的一元钱更值钱。贴现把未来现金流换算为今天的价值；贴现因子是未来某日支付 1 单位货币在今天的价值。</li><li>脱离复利频率和计息天数惯例，利率毫无意义。同样的 5%，按不同复利方式，有效年利率在 5.00% 到 5.13% 之间。</li><li>计息天数惯例（ACT/365F、ACT/360、30/360、ACT/ACT）把日期换算为年化比例。澳元货币市场用 ACT/365F，美元和欧元用 ACT/360。</li><li>营业日惯例（顺延、修正顺延、提前）把日期移出节假日。日历是参考数据，必须提前多年保证正确。</li><li>结算通常为 T+1 或 T+2，取决于市场。应计利息和远期价格取决于结算日。</li><li>市场数据平台必须把惯例与每个利率一起存储。惯例不一致会造成误报和隐藏错误。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">金融中几乎每个价格都是把一组未来现金流贴现回今天。要做到这一点，需要三样东西：一个利率，一条把日期换算为年化比例的规则，以及一条判断哪些日子算营业日的规则。其中任何一项出错，下游的每个数字都会悄无声息地出错。</p>
+
+<h2 id="time-value"><span class="secno">2.1</span> 货币时间价值</h2>
+<p>今天的一元钱比明年的一元钱更值钱，因为今天的钱可以拿去投资并在这期间赚取利息。利率就是时间的价格。</p>
+<p>如果把金额 <var>PV</var>（现值）以年利率 <var>r</var> 投资 <var>n</var> 年，每年计息一次，最终得到终值 <var>FV</var>：</p>
+<div class="formula"><var>FV</var> = <var>PV</var> &times; (1 + <var>r</var>)<sup><var>n</var></sup></div>
+<p>把公式反过来就是<strong>贴现</strong>：未来收到的一笔钱在今天的价值。</p>
+<div class="formula"><var>PV</var> = <span class="frac"><span><var>FV</var></span><span>(1 + <var>r</var>)<sup><var>n</var></sup></span></span></div>
+<div class="example"><h4>增长与贴现</h4>
+<ol class="steps">
+<li>以年利率 5% 投资 10,000 澳元，为期 3 年：10,000 &times; 1.05<sup>3</sup> = 10,000 &times; 1.157625 = <strong>11,576.25 澳元</strong>。</li>
+<li>如果 2 年期利率为 4.5%，2 年后收到的 1,000,000 澳元今天值多少？1,000,000 / 1.045<sup>2</sup> = 1,000,000 / 1.092025 = <strong>915,729.95 澳元</strong>。</li>
+</ol>
+<p>第二个数字是理性投资者今天愿意为“两年后支付 100 万澳元”的承诺付出的价格，前提是他在其他地方以相同风险能赚取 4.5%。</p></div>
+
+<h2 id="discount-factors"><span class="secno">2.2</span> 贴现因子</h2>
+<p>从业者通常不直接使用利率，而是使用<a class="gl" href="glossary.html#discount-factor" title="未来某日支付的 1 单位货币在今天的价值。为固定现金流定价，就是把每笔现金流乘以其贴现因子后求和。">贴现因子</a> <var>DF</var>(<var>t</var>)：在时间 <var>t</var> 支付的 1 单位货币在今天的价值。在上例中，<var>DF</var>(2 年) = 1 / 1.092025 = 0.915730。</p>
+<p>贴现因子有三个有用的性质：</p>
+<ul>
+<li>利率为正时，贴现因子在 0 和 1 之间，并随 <var>t</var> 增大而减小。（在负利率环境下，例如 2010 年代后期的欧元区和日本，贴现因子可以大于 1。）</li>
+<li>定价变成简单求和：任何一组固定现金流的价值 = <var>CF</var><sub>1</sub>&times;<var>DF</var>(<var>t</var><sub>1</sub>) + <var>CF</var><sub>2</sub>&times;<var>DF</var>(<var>t</var><sub>2</sub>) + &hellip;</li>
+<li>没有歧义。利率需要复利频率和计息天数惯例才有意义，贴现因子则不需要。</li>
+</ul>
+<p>收益率曲线（模块 8）本质上是一个函数，对任意日期返回一个贴现因子。大多数曲线系统在内部存储贴现因子或零息利率，再按用户要求的惯例展示利率。</p>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>市场数据平台存储利率时，必须把惯例一起存储。单独的“4.25%”不是数据，“4.25%，年复利，ACT/365 Fixed”才是。贴现因子之所以是更安全的系统间交换格式，正是因为它不带任何隐含惯例。</p></div>
+
+<h2 id="compounding"><span class="secno">2.3</span> 复利惯例</h2>
+<p>报价为“年利率 5%”的利率，根据利息计入本金的频率不同，实际产生的利息也不同。</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#simple-interest" title="只对本金计算的利息：本金 × 利率 × 年化比例。货币市场工具的标准做法。">单利</a></strong>：利息 = 本金 &times; 利率 &times; 时间，利息不再生息。用于一年以内的货币市场工具（银行票据、存款、回购）。</li>
+<li><strong>周期复利</strong>：每年计息 <var>m</var> 次，<var>t</var> 年的增长为 (1 + <var>r</var>/<var>m</var>)<sup><var>m</var>&times;<var>t</var></sup>。澳大利亚政府债券收益率按半年复利（<var>m</var> = 2）报价，因为这些债券每年付息两次。</li>
+<li><strong><a class="gl" href="glossary.html#continuous-compounding" title="无限频繁复利的极限；时间 t 内的增长为 e rt 。用于模型和曲线引擎内部。">连续复利</a></strong>：<var>m</var> 无限增大时的极限，增长为 <var>e</var><sup><var>r</var><var>t</var></sup>。因为数学形式更简洁，常用于模型和曲线引擎内部。</li>
+</ul>
+<div class="example"><h4>同样的 5%，不同的复利方式</h4>
+<p>有效年利率（EAR）是一年的增长减去 1。</p>
+<table class="calc"><thead><tr><th>复利方式</th><th>计算</th><th class="num">有效年利率</th></tr></thead><tbody>
+<tr><td>年复利</td><td>(1 + 0.05)<sup>1</sup> &minus; 1</td><td class="num">5.0000%</td></tr>
+<tr><td>半年复利</td><td>(1 + 0.05/2)<sup>2</sup> &minus; 1 = 1.025<sup>2</sup> &minus; 1</td><td class="num">5.0625%</td></tr>
+<tr><td>季度复利</td><td>(1 + 0.05/4)<sup>4</sup> &minus; 1</td><td class="num">5.0945%</td></tr>
+<tr><td>日复利（365）</td><td>(1 + 0.05/365)<sup>365</sup> &minus; 1</td><td class="num">5.1267%</td></tr>
+<tr><td>连续复利</td><td><var>e</var><sup>0.05</sup> &minus; 1</td><td class="num">5.1271%</td></tr>
+</tbody></table>
+<p>年复利与连续复利相差约 13 个基点。对于一个以 2 个基点容差比较两家供应商收益率的数据检查来说，复利惯例不一致必然导致误报；更糟的是，如果两边以同样方式出错，错误就会被隐藏。</p></div>
+<p>要把每年复利 <var>m</var><sub>1</sub> 次的利率 <var>r</var><sub>1</sub> 换算为每年复利 <var>m</var><sub>2</sub> 次的等价利率，只需令一年的增长相等：</p>
+<div class="formula">(1 + <var>r</var><sub>1</sub>/<var>m</var><sub>1</sub>)<sup><var>m</var><sub>1</sub></sup> = (1 + <var>r</var><sub>2</sub>/<var>m</var><sub>2</sub>)<sup><var>m</var><sub>2</sub></sup></div>
+<p>例如，半年复利 5% 一年增长 1.025<sup>2</sup> = 1.050625，等于年复利 5.0625%。等价的连续复利利率 <var>r</var><sub>c</sub> 满足 <var>e</var><sup><var>r</var><sub>c</sub></sup> = 1.050625，因此 <var>r</var><sub>c</sub> = 2 &times; ln(1.025) = 4.9385%。实际工作中这由程序库完成。重要的习惯是：不核对双方的惯例，就绝不比较两个利率。</p>
+
+<h2 id="day-counts"><span class="secno">2.4</span> 计息天数惯例</h2>
+<p>利息在两个日期之间的期间内累计。<a class="gl" href="glossary.html#day-count" title="把两个日期之间的期间换算为年化比例的规则，例如 ACT/365 Fixed、ACT/360、30/360、ACT/ACT。">计息天数惯例</a>把这段期间换算为年化比例，即“年化天数比例”（常写作 &tau;，tau）。该期利息 = 名义本金 &times; 利率 &times; &tau;。</p>
+<table>
+<thead><tr><th>惯例</th><th>年化比例</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td><strong>ACT/365 Fixed</strong>（ACT/365F）</td><td>实际天数 / 365，闰年也一样</td><td>澳元、新西兰元和英镑的货币市场与互换；BBSW；AONIA；SONIA</td></tr>
+<tr><td><strong>ACT/360</strong></td><td>实际天数 / 360</td><td>美元和欧元货币市场；SOFR 和 €STR；大多数其他货币的货币市场</td></tr>
+<tr><td><strong>30/360</strong>（债券基准）和 <strong>30E/360</strong>（欧洲债券基准）</td><td>每月按 30 天、每年按 360 天计算，对 31 日有专门规则</td><td>美国公司债和机构债；欧元互换固定端；许多欧洲债券</td></tr>
+<tr><td><strong>ACT/ACT</strong></td><td>ICMA 版本：实际天数 / 付息期内实际天数 &times; 付息频率。ISDA 版本：按日历年拆分期间，分别除以 365 或 366</td><td>ICMA：政府债券（澳大利亚、美国、英国和欧元区政府债券用它计算应计利息）。ISDA：部分互换</td></tr>
+</tbody></table>
+<div class="example"><h4>100 万澳元，利率 4%，2026 年 1 月 15 日至 7 月 15 日</h4>
+<ol class="steps">
+<li>计算实际天数：1 月剩余 16 天 + 28（2 月）+ 31（3 月）+ 30（4 月）+ 31（5 月）+ 30（6 月）+ 15（7 月）= <strong>181 天</strong>。</li>
+<li>ACT/365F：1,000,000 &times; 0.04 &times; 181/365 = <strong>19,835.62 澳元</strong>。</li>
+<li>ACT/360：1,000,000 &times; 0.04 &times; 181/360 = <strong>20,111.11 澳元</strong>。</li>
+<li>30/360：6 个整月 &times; 30 = 180 天，因此 1,000,000 &times; 0.04 &times; 180/360 = <strong>20,000.00 澳元</strong>。</li>
+</ol>
+<p>同样的报价利率下，ACT/360 比 ACT/365F 多付 275 澳元。换句话说，ACT/360 下的 4.00% 等于 ACT/365F 下的 4.00% &times; 365/360 = 4.0556%：5.6 个基点的差异与市场毫无关系。</p></div>
+<div class="widget" data-widget="day-count"></div>
+
+<h2 id="business-days"><span class="secno">2.5</span> 营业日惯例与节假日日历</h2>
+<p>付款只能在银行和支付系统营业的日子进行。如果计划的付款日落在周末或节假日，<a class="gl" href="glossary.html#business-day-convention" title="日期落在非营业日时如何移动的规则：顺延、修正顺延、提前或不调整。">营业日惯例</a>决定把它移到哪一天。</p>
+<table>
+<thead><tr><th>惯例</th><th>规则</th><th>2026 年 10 月 31 日（周六）调整为</th></tr></thead>
+<tbody>
+<tr><td>顺延（Following）</td><td>下一个营业日</td><td>2026 年 11 月 2 日（周一）</td></tr>
+<tr><td>修正顺延（Modified following）</td><td>下一个营业日，除非它落入下个月，此时改为前一个营业日</td><td>2026 年 10 月 30 日（周五）</td></tr>
+<tr><td>提前（Preceding）</td><td>前一个营业日</td><td>2026 年 10 月 30 日（周五）</td></tr>
+<tr><td>不调整（Unadjusted）</td><td>不移动（部分债券的计息日采用此规则，即使付款日被调整）</td><td>2026 年 10 月 31 日（周六）</td></tr>
+</tbody></table>
+<p>修正顺延在互换和货币市场工具中最常用，因为它能让付款留在当月。与之相关的“月末规则”规定：如果一个日程从某月最后一个营业日开始，此后每个日期都落在各自月份的最后一个营业日。</p>
+<p>还有两个细节很重要：</p>
+<ul>
+<li><strong>调整与不调整的计息期。</strong>互换通常计息到调整后的付款日。许多债券计息到未调整的日期，因此即使付款日移动，票息金额也保持不变。</li>
+<li><strong>组合日历。</strong>AUD/USD 外汇交易必须在悉尼和纽约都是营业日的日子结算。一笔互换可能用悉尼日历确定定盘日，用悉尼加伦敦日历确定付款日。每笔交易都要存储它所使用的日历。</li>
+</ul>
+<p><a class="gl" href="glossary.html#holiday-calendar" title="一个金融中心（例如悉尼、纽约、伦敦、TARGET）的非营业日列表。生成任何日程都需要的参考数据。">节假日日历</a>是一个金融中心的非营业日列表。悉尼日历包括全国公共假日、新南威尔士州公共假日，以及 8 月第一个星期一的新南威尔士州银行假日（2026 年 8 月 3 日，星期一）：这一天银行休业，但大多数其他行业照常营业。日历属于参考数据：银行从供应商购买或自行维护，而且必须提前多年载入，因为一笔 30 年期互换需要未来 30 年的日期。</p>
+<div class="bq"><p class="bq-q">日历怎么会出错？</p><p>政府会临时增加假日（例如伊丽莎白二世女王去世后，澳大利亚在 2022 年 9 月 22 日设立全国哀悼日，只提前约一周宣布）。假日落在周末时会顺延。错误的日历会移动付款日、改变应计利息、让市场数据平台在市场休市的日子仍期待价格，还可能导致结算失败。</p></div>
+
+<h2 id="settlement"><span class="secno">2.6</span> 交易日、结算日与结算周期</h2>
+<p><a class="gl" href="glossary.html#trade-date" title="交易达成的日期。">交易日</a>（T）是价格达成的日期。<a class="gl" href="glossary.html#settlement-date" title="现金与证券或货币实际交收的日期，通常表示为 T 加若干营业日。">结算日</a>是现金和证券实际交收的日期。“T+2”表示交易日之后的第二个营业日。</p>
+<table>
+<thead><tr><th>市场</th><th>标准结算周期</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>ASX 股票</td><td>T+2</td><td>通过 ASX 的清算结算系统 CHESS 结算</td></tr>
+<tr><td>澳大利亚联邦政府债券和州政府债券</td><td>T+2</td><td>在 Austraclear 结算</td></tr>
+<tr><td>澳大利亚货币市场（银行票据、可转让存单、回购）</td><td>常为 T+0（当日）</td><td>在 Austraclear 结算</td></tr>
+<tr><td>美国国债</td><td>T+1</td><td>当日结算也很常见</td></tr>
+<tr><td>美国、加拿大和墨西哥股票</td><td>自 2024 年 5 月起为 T+1</td><td>由 T+2 改为 T+1</td></tr>
+<tr><td>欧盟和英国股票</td><td>T+2，计划于 2027 年 10 月 11 日改为 T+1</td><td>计划日期，请核实最新情况</td></tr>
+<tr><td>外汇即期（包括 AUD/USD 在内的大多数货币对）</td><td>T+2</td><td>USD/CAD 为 T+1。两种货币的日历都必须是营业日</td></tr>
+<tr><td>期货</td><td>每日通过变动保证金以现金结算盈亏</td><td>到期时最终结算</td></tr>
+</tbody></table>
+<p>结算对定价很重要，因为债券价格包含截至结算日的应计利息（模块 3），而外汇远期的价格取决于即期结算日与远期结算日之间的间隔（模块 9）。</p>
+
+<h2 id="why-it-matters"><span class="secno">2.7</span> 为什么这些惯例对市场数据平台很重要</h2>
+<p>在看到它们造成的错误之前，这些惯例似乎只是琐碎细节：</p>
+<ul>
+<li>供应商发送了一个美元货币市场利率（ACT/360），而使用方把它当作 ACT/365 处理：每个数值都偏差 365/360 倍。</li>
+<li>用错误的节假日日历构建的曲线把一个支点放在了假日；曲线系统把它移动一天，导致该日期的贴现因子跳变。</li>
+<li>由于日历中没有澳新军团日（Anzac Day），市场数据平台在当天标记“价格缺失”，运营团队浪费时间追查一个本不该存在的价格。</li>
+<li>比较两家供应商的收益率时，一家按年复利、一家按半年复利，出现了 6 个基点的虚假差异。</li>
+</ul>
+<p>QuantLib（模块 13）等程序库仔细实现了这些惯例。平台的职责是了解并存储每个利率适用的惯例。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>今天的一元钱比以后的一元钱更值钱。贴现把未来现金流换算为今天的价值；贴现因子是未来某日支付 1 单位货币在今天的价值。</li><li>脱离复利频率和计息天数惯例，利率毫无意义。同样的 5%，按不同复利方式，有效年利率在 5.00% 到 5.13% 之间。</li><li>计息天数惯例（ACT/365F、ACT/360、30/360、ACT/ACT）把日期换算为年化比例。澳元货币市场用 ACT/365F，美元和欧元用 ACT/360。</li><li>营业日惯例（顺延、修正顺延、提前）把日期移出节假日。日历是参考数据，必须提前多年保证正确。</li><li>结算通常为 T+1 或 T+2，取决于市场。应计利息和远期价格取决于结算日。</li><li>市场数据平台必须把惯例与每个利率一起存储。惯例不一致会造成误报和隐藏错误。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#thirty360">30/360</a></li><li><a href="glossary.html#act360">ACT/360</a></li><li><a href="glossary.html#act365">ACT/365 Fixed（ACT/365F）</a></li><li><a href="glossary.html#actact">ACT/ACT</a></li><li><a href="glossary.html#austraclear">Austraclear</a></li><li><a href="glossary.html#afma">澳大利亚金融市场协会（AFMA）</a></li><li><a href="glossary.html#business-day-convention">营业日惯例（business day convention）</a></li><li><a href="glossary.html#chess">CHESS</a></li><li><a href="glossary.html#compounding">复利频率（compounding frequency）</a></li><li><a href="glossary.html#continuous-compounding">连续复利（continuous compounding）</a></li><li><a href="glossary.html#day-count">计息天数惯例（day count convention）</a></li><li><a href="glossary.html#discount-factor">贴现因子（discount factor, DF）</a></li><li><a href="glossary.html#ear">有效年利率（effective annual rate, EAR）</a></li><li><a href="glossary.html#holiday-calendar">节假日日历（holiday calendar）</a></li><li><a href="glossary.html#icma">国际资本市场协会（ICMA）</a></li><li><a href="glossary.html#modified-following">修正顺延（modified following）</a></li><li><a href="glossary.html#present-value">现值（present value, PV）</a></li><li><a href="glossary.html#settlement-date">结算日（settlement date）</a></li><li><a href="glossary.html#simple-interest">单利（simple interest）</a></li><li><a href="glossary.html#target-calendar">TARGET 日历（TARGET calendar）</a></li><li><a href="glossary.html#time-value">货币时间价值（time value of money）</a></li><li><a href="glossary.html#trade-date">交易日（trade date, T）</a></li><li><a href="glossary.html#year-fraction">年化天数比例（year fraction）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>如果 3 年期利率为 4%（年复利），3 年后收到的 500,000 澳元现值是多少？</p><details><summary>显示答案</summary><div class="answer">500,000 / 1.04<sup>3</sup> = 500,000 / 1.124864 = 444,498.18 澳元。贴现因子为 0.888996。</div></details></li>
+<li><p>一笔美元存款按 ACT/360 支付 4.00% 的利息。按 ACT/365 Fixed 计算的等价利率是多少？</p><details><summary>显示答案</summary><div class="answer">4.00% &times; 365/360 = 4.0556%。同样的报价数字下，ACT/360 支付的利息更多，因此 ACT/365 的等价利率更高。</div></details></li>
+<li><p>一笔互换的付款日定在 2026 年 5 月 31 日（周日）。按顺延和修正顺延分别移到哪一天？</p><details><summary>显示答案</summary><div class="answer">顺延移到 2026 年 6 月 1 日（周一）。由于这已进入下个月，修正顺延改为移到 2026 年 5 月 29 日（周五）。</div></details></li>
+<li><p>为什么一笔 AUD/USD 外汇交易需要两个节假日日历？</p><details><summary>显示答案</summary><div class="answer">结算涉及在澳大利亚支付澳元、在美国支付美元，因此结算日必须同时是悉尼和纽约的营业日。</div></details></li>
+<li><p>按一年内产生的利息，从高到低排列年复利 5%、半年复利 5% 和连续复利 5%。</p><details><summary>显示答案</summary><div class="answer">连续复利（有效年利率 5.1271%）最高，其次是半年复利（5.0625%），最后是年复利（5.0000%）。</div></details></li>
+<li><p>两家供应商对同一只债券给出的 5 年期收益率分别为 4.30% 和 4.35%。在提交异常之前，你会核对哪些惯例问题？</p><details><summary>显示答案</summary><div class="answer">复利频率（年复利还是半年复利）、计息天数惯例、是否一个是买价而另一个是中间价或卖价、快照时间，以及是否一个是到期收益率而另一个是赎回收益率或其他收益率定义。</div></details></li>
+<li><p>为什么节假日日历必须提前多年载入？</p><details><summary>显示答案</summary><div class="answer">长期交易（例如 30 年期互换或债券）需要现在就把未来每个付款日和定盘日调整到营业日，才能在今天对其估值和管理风险。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v"><ul><li>计息天数惯例、复利频率、营业日惯例、付款和定盘日历、结算延迟、月末规则。这些属于工具（或曲线、利率指数的定义），很少变化。</li><li>各金融中心（悉尼、墨尔本、纽约、伦敦、欧元的 TARGET）的节假日日历，以日历代码和日期为键，并带生效时间元数据，使临时宣布的假日可以审计。</li></ul></div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">每个营业日公布一次的利率定盘值（例如 3 个月 BBSW、AONIA、SOFR）。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">年化天数比例、贴现因子、换算后的利率（例如把年复利利率重述为连续复利利率）。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">利率观测值：利率指数 + 期限 + 定盘日 + 来源。日历条目：日历代码 + 日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">利率以年化百分比或小数表示，并始终附带计息天数惯例和复利方式。务必记录采用哪一种：混淆 4.25（百分比）和 0.0425（小数）是经典错误。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">日历中每个营业日都有定盘值，节假日没有；日历覆盖范围至少延伸到最长的交易；利率的惯例与其指数定义一致。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">遗漏或临时宣布的假日；ACT/360 与 ACT/365 混淆；百分比与小数混淆；换算时假设了错误的复利方式。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统和量化平台的日程生成与曲线构建；结算系统；任何计算应计利息的使用方。错误的日历或计息天数惯例会给使用它的每笔交易定错价。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/mkt-operations/resources/tech-notes/pricing-formulae.html" rel="noopener">RBA：联邦政府证券定价公式</a>——由收益率计算价格的官方公式，含计息天数与复利方式（英文）</li>
+<li><a href="https://www.quantlib.org/docs.shtml" rel="noopener">QuantLib 文档</a>——计息天数、日历和营业日惯例的参考实现（英文）</li>
+<li><a href="https://afma.com.au/" rel="noopener">澳大利亚金融市场协会（AFMA）</a>——发布澳大利亚场外工具的市场惯例（英文）</li>
+<li><a href="https://www.newyorkfed.org/markets/reference-rates/sofr" rel="noopener">纽约联邦储备银行：SOFR</a>——可与 AONIA 对比的 ACT/360 隔夜利率（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m01-financial-markets.html"><small>上一章</small>模块 1: 金融市场如何运作</a><a class="next" href="m03-prices-yields-quotes.html"><small>下一章</small>模块 3: 价格、收益率与报价</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/widgets.js"></script>
+</body>
+</html>

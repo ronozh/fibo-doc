@@ -1,0 +1,122 @@
+<article class="module home">
+<p class="kicker">概览</p>
+<h1>金融市场与市场数据：写给工程师的教程</h1>
+<p class="meta"><span><!--TOTALS--></span></p>
+<p class="lead">本教程面向软件工程师和架构师，从零业务基础出发，讲解设计和运行银行市场数据平台所需的知识。市场数据平台从数据供应商（Bloomberg、LSEG、交易场所、经纪商、内部系统）收集市场数据，对数据进行检查，通过“制作人—复核人”（maker-checker）双人复核处理异常，生成黄金价格（golden price），并把它们发布给交易系统、量化平台、风险管理和监管资本计算。</p>
+
+<h2 id="who-for">适合谁读</h2>
+<p>本教程写给熟悉 Python、SQL 和数据平台，但几乎没有接受过正式金融训练的数据工程师和架构师。读完之后，你应当足够理解业务，能够自己做出设计决策：一个价格的自然键是什么，哪些检查在什么单位下才有意义，为什么一个“坏”价格有时其实是对的，以及价格出错时下游会出什么问题。</p>
+<p>示例以澳大利亚为主（AUD、BBSW、AONIA、ASX、RBA、APRA、AOFM、联邦政府与州政府债券），同时给出美国、英国和欧元区的对应概念（SOFR、SONIA、€STR、美联储、英格兰银行、欧洲央行）。</p>
+
+<h2 id="how-to-use">如何使用本教程</h2>
+<ul>
+<li><strong>第一次请按顺序阅读。</strong>各模块循序渐进：第一部分建立词汇，第二部分把它应用到各资产类别，第三部分说明银行如何使用这些数据，第四部分把一切落到平台的日常运行上。第五部分基于 FIBO 构建工具参考数据的属性字典，从固定收益开始。</li>
+<li><strong>顺序上的一个例外：</strong>模块 13（期权与波动率）讲的是通用的期权理论，模块 8（利率上限、下限和互换期权）和模块 9（外汇期权）都会用到。如果你对期权还不熟悉，请在阅读模块 8 和 9 的期权部分之前，先读 13.1 至 13.6 节。</li>
+<li><strong>每个模块的结尾结构相同：</strong>要点总结、本章术语、带隐藏答案的自测题、“对市场数据平台的意义”专栏，以及附有原始资料链接的延伸阅读。</li>
+<li><strong>动手使用交互工具。</strong>它们是在页面中离线运行的小计算器。不断改变输入，直到结果不再让你意外。</li>
+<li><strong>日后当作参考资料。</strong><a href="glossary.html">术语表</a>和模块 23 的<a href="m23-capstone-cheat-sheets.html">速查表</a>用一页纸总结每个资产类别。带点状下划线的词语链接到术语表。</li>
+<li><strong>切换语言和阅读深度。</strong>点击顶部栏的 <strong>EN | 中文</strong> 可打开另一种语言的同一页面；在任一模块点击 <strong>全文 | 摘要</strong>，可在完整内容与简短摘要（含要点总结）之间切换，你的选择会被记住。<a href="summaries.html">摘要页</a>把各章摘要汇集在一页中。</li>
+<li><strong>键盘：</strong>按 <kbd>[</kbd> 和 <kbd>]</kbd> 跳转到上一章或下一章。</li>
+</ul>
+
+<div class="callout warn"><span class="callout-title">数字仅为示意</span><p>本教程中的所有数字（利率、价格、波动率、利差）均为示意，目的是让计算过程清晰易懂。除非注明来源和日期，它们都不是实时或历史市场数据，也不构成任何投资、会计或法律建议。监管相关表述均注明日期；监管规则仍在变化，请查阅所链接的原始资料。</p></div>
+
+<h2 id="learning-map">学习路线图</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 400" role="img" aria-label="学习路线图：第一部分基础支撑第二部分资产类别，进而支撑第三部分数据的使用，最后汇入第四部分市场数据平台的运行；第五部分在底层构建工具参考数据字典">
+<defs><marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="box-a" x="10" y="20" width="170" height="290" rx="10"/>
+<text x="95" y="44" text-anchor="middle" class="lbl-b">一、基础</text>
+<text x="95" y="74" text-anchor="middle" class="lbl">1 金融市场</text><text x="95" y="98" text-anchor="middle" class="lbl">2 利率基础</text><text x="95" y="122" text-anchor="middle" class="lbl">3 价格与报价</text><text x="95" y="146" text-anchor="middle" class="lbl">4 市场数据</text>
+<text x="95" y="190" text-anchor="middle" class="lbl-s muted">词汇、惯例、</text><text x="95" y="206" text-anchor="middle" class="lbl-s muted">标识符、供应商</text>
+<rect class="box-g" x="205" y="20" width="200" height="290" rx="10"/>
+<text x="305" y="44" text-anchor="middle" class="lbl-b">二、资产类别</text>
+<text x="305" y="70" text-anchor="middle" class="lbl">5 固定收益</text><text x="305" y="90" text-anchor="middle" class="lbl">6 证券化产品</text><text x="305" y="110" text-anchor="middle" class="lbl">7 货币市场</text><text x="305" y="130" text-anchor="middle" class="lbl">8 利率衍生品</text><text x="305" y="150" text-anchor="middle" class="lbl">9 外汇</text><text x="305" y="170" text-anchor="middle" class="lbl">10 股票</text><text x="305" y="190" text-anchor="middle" class="lbl">11 大宗商品</text><text x="305" y="210" text-anchor="middle" class="lbl">12 信用衍生品</text><text x="305" y="230" text-anchor="middle" class="lbl">13 期权与波动率</text><text x="305" y="250" text-anchor="middle" class="lbl">14 OD（待定）</text>
+<text x="305" y="285" text-anchor="middle" class="lbl-s muted">13 是 8、9、10 中期权部分的基础</text>
+<rect class="box-w" x="430" y="20" width="160" height="290" rx="10"/>
+<text x="510" y="44" text-anchor="middle" class="lbl-b">三、数据的使用</text>
+<text x="510" y="74" text-anchor="middle" class="lbl">15 交易</text><text x="510" y="98" text-anchor="middle" class="lbl">16 估值与 IPV</text><text x="510" y="122" text-anchor="middle" class="lbl">17 市场风险</text><text x="510" y="146" text-anchor="middle" class="lbl">18 资本与 FRTB</text><text x="510" y="170" text-anchor="middle" class="lbl">19 其他使用方</text><text x="510" y="194" text-anchor="middle" class="lbl">20 交易监控</text>
+<rect class="box-v" x="615" y="20" width="135" height="290" rx="10"/>
+<text x="682" y="44" text-anchor="middle" class="lbl-b">四、平台</text>
+<text x="682" y="74" text-anchor="middle" class="lbl">21 平台的一天</text><text x="682" y="102" text-anchor="middle" class="lbl">22 质量检查</text><text x="682" y="130" text-anchor="middle" class="lbl">23 速查表</text><text x="682" y="146" text-anchor="middle" class="lbl">与术语表</text>
+<rect class="box" x="10" y="335" width="740" height="56" rx="10"/><text x="380" y="358" text-anchor="middle" class="lbl-b">第五部分：基于 FIBO 的工具参考数据</text><text x="380" y="378" text-anchor="middle" class="lbl">24 FIBO 入门 &#183; 25 字典设计 &#183; 26&#8211;37 各资产类别字典：固定收益、利率、外汇、股票、信用、大宗商品</text>
+<path class="arrow" d="M180 165 H203" marker-end="url(#ahx)"/><path class="arrow" d="M405 165 H428" marker-end="url(#ahx)"/><path class="arrow" d="M590 165 H613" marker-end="url(#ahx)"/>
+</svg>
+<figcaption>基础支撑资产类别，资产类别支撑数据的各种用途，最后一切汇入平台的日常运行。第五部分以工具参考数据的属性字典为这一切打下基础。</figcaption></figure>
+
+<h2 id="modules">模块</h2>
+<!--MODULECARDS-->
+
+<h2 id="outline">完整大纲</h2>
+<p>下表列出每个模块的主要章节、算例和交互工具，也可以当作课程覆盖范围的核对清单。</p>
+<table>
+<thead><tr><th>模块</th><th>主要章节</th><th>算例与交互工具</th></tr></thead>
+<tbody>
+<tr><td><a href="m01-financial-markets.html">1 金融市场</a></td><td>市场为何存在；一级市场与二级市场；交易所与场外（OTC）；买方与卖方；经纪商与做市商（自营风险、库存、价差、义务与豁免）；银行与自营交易公司；交易生命周期；中央对手方、抵押品与保证金；流动性的多个维度</td><td>交易商一买一卖及利率变动造成的亏损；期货变动保证金；向订单簿卖出 3000 万澳元。图示：交易生命周期</td></tr>
+<tr><td><a href="m02-interest-rate-basics.html">2 利率基础</a></td><td>货币时间价值；贴现；复利惯例；单利、复利与连续复利；计息天数惯例（ACT/365、ACT/360、30/360、ACT/ACT）；营业日惯例；节假日日历；结算周期（T+1、T+2）</td><td>100 万澳元的现值；复利频率换算；四种计息天数惯例下 100 万澳元的利息。交互工具：计息天数与营业日计算器</td></tr>
+<tr><td><a href="m03-prices-yields-quotes.html">3 价格与报价</a></td><td>买价、中间价、卖价；报价类型（价格、收益率、利差、贴现利差、点数、波动率）；公允价值、成交价与评估价（BVAL）；净价与全价</td><td>收益率为 6% 和 4% 时的 3 年期 5% 债券；半年付息债券的应计利息；同一只债券的五种报价方式。交互工具：债券价格与收益率</td></tr>
+<tr><td><a href="m04-market-data-fundamentals.html">4 市场数据</a></td><td>参考数据、市场数据与衍生数据；按地区和日内的快照；标识符（ISIN、CUSIP、FIGI、Bloomberg ID、RIC、LEI）；CFI（ISO 10962）；FIBO、ISO 20022、FIX SecurityDefinition、ESMA FIRDS；供应商与许可；评估价如何构建；为什么供应商数据仍需检查</td><td>ISIN 校验位；解读 CFI 代码；同一工具在不同标识体系下的表示。图示：从供应商到黄金价格再到使用方</td></tr>
+<tr><td><a href="m05-fixed-income.html">5 固定收益</a></td><td>政府债券（含通胀挂钩债券和短期国库券）；州政府债券；SSA；金融机构债券（优先、次级、二级资本、AT1、担保债券）；公司债（投资级、高收益）；浮息债（BBSW 期限利率与复利隔夜利率）；零息、可赎回、可回售、票息递增、可转换债券；久期与凸性；应计利息；信用利差；增发与回购；新券与旧券；为什么参考数据最难</td><td>3 年期债券的久期与凸性；计息期中途利率冲击后的浮息债；信用利差冲击后的浮息债；复利 AONIA 票息。交互工具：债券价格与收益率、浮息债利率冲击</td></tr>
+<tr><td><a href="m06-securitised-products.html">6 证券化产品</a></td><td>ABS、RMBS、CMBS、汽车贷款、信用卡；特殊目的载体、分档与现金流瀑布；资产池因子；提前还款；加权平均期限；机构与非机构 MBS 及 2008 年危机；与担保债券的比较</td><td>资产池因子与剩余面值；两档结构在损失下的分配；提前还款下的加权平均期限。图示：证券化结构</td></tr>
+<tr><td><a href="m07-money-markets.html">7 货币市场</a></td><td>银行票据、可转让存单、商业票据、短期国库券、回购、定期存款（为何不能交易、存款保障、存款人优先）；贴现工具与附息工具；BBSW 的计算；RBA 现金利率与公开市场操作；谁借款、谁放款</td><td>90 天银行票据定价；贴现率与收益率；回购利息；银行票据期货</td></tr>
+<tr><td><a href="m08-interest-rate-derivatives.html">8 利率衍生品</a></td><td>利率互换；隔夜指数互换；基差互换；交叉货币互换；远期利率协议；ASX 期货；利率上限与下限；互换期权；曲线构建：支点、报价支点与拟合支点、自举法、插值、贴现曲线与预测曲线、多曲线框架、LIBOR 转换</td><td>企业支付固定利率的澳元互换；银行用于资产负债管理的收取固定利率互换；居中的交易商；自举求贴现因子；ASX 3 年期期货价格。交互工具：收益率曲线支点与插值。图示：互换现金流</td></tr>
+<tr><td><a href="m09-foreign-exchange.html">9 外汇</a></td><td>即期、远期与远期点、外汇掉期、无本金交割远期、期权；报价惯例；抛补利率平价；波动率曲面（ATM、RR、BF、Delta 惯例）；微笑与偏斜；澳元的下行偏斜</td><td>AUD/USD 远期点；以 9.5% 波动率定价的 AUD/USD 3 个月期权；25 Delta 换算为行权价。交互工具：Delta 换算行权价、波动率微笑</td></tr>
+<tr><td><a href="m10-equity.html">10 股票</a></td><td>股票、指数、ETF（资产净值、申购与赎回）；公司行动与合理的价格跳变；期权与期货；隐含波动率指数</td><td>拆股调整；除息下跌；配股的理论除权价；ETF 相对资产净值的溢价</td></tr>
+<tr><td><a href="m11-commodities.html">11 大宗商品</a></td><td>农产品；能源（含 2020 年 WTI 负油价）；环境类（ACCU、LGC、碳配额）；航运（FFA）；金属；合约月份、到期与展期；交割；升水与贴水；季节性</td><td>展期收益；升水下的持有成本；连续序列的展期调整</td></tr>
+<tr><td><a href="m12-credit-derivatives.html">12 信用衍生品</a></td><td>单一名称 CDS；指数（含 iTraxx Australia 的 iTraxx、CDX）；基准曲线；回收率；信用事件；平价利差与固定票息加预付款报价</td><td>由风险率和回收率推算利差；由利差和票息推算预付款；评级下调时的 CDS</td></tr>
+<tr><td><a href="m13-options-volatility.html">13 期权与波动率</a></td><td>收益结构；历史波动率与隐含波动率；时间平方根规则；Black-Scholes、Black-76、Garman-Kohlhagen；复制；希腊字母；Delta 作为概率及 Delta 换算行权价；微笑与曲面；互换期权波动率立方；套利检查；QuantLib</td><td>由收益率计算历史波动率；AUD/USD 期权；为什么 25 Delta 看跌期权更便宜。交互工具：期权费、时间平方根、波动率微笑</td></tr>
+<tr><td><a href="m14-od-tbc.html">14 OD</a></td><td>占位：资产类别确定后再补充；新资产类别接入清单</td><td>&ndash;</td></tr>
+<tr><td><a href="m15-trading-market-making.html">15 交易</a></td><td>报价、报价倾斜、对冲、库存、客户流量与做市、损益及其解释</td><td>债券与互换组合的每日损益解释</td></tr>
+<tr><td><a href="m16-valuation-ipv.html">16 估值与 IPV</a></td><td>盯市与盯模型；第一、二、三层级；审慎估值；产品控制；为什么不能盲目相信供应商价格；违规交易员与错误估值案例</td><td>IPV 差异与容差；审慎估值调整</td></tr>
+<tr><td><a href="m17-market-risk.html">17 市场风险</a></td><td>DV01、CS01、Vega；风险价值（VaR）；预期短缺（ES）；压力测试；风险因子；干净的时间序列</td><td>基于历史情景的 VaR；ES；一个错误价格对 VaR 的影响</td></tr>
+<tr><td><a href="m18-regulatory-capital-frtb.html">18 资本与 FRTB</a></td><td>巴塞尔 III、巴塞尔 2.5 以及为何需要 FRTB；交易账簿边界；标准法（SbM、DRC、RRAO）；内部模型法（含流动性期限的 ES、交易台、回测、PLAT、RFET、NMRF、退回标准法）；数据要求；APRA APS 116 现状（注明日期）；美国、欧盟、英国；BCBS 239、CPS 230、CPS 234</td><td>ES 的流动性期限换算；RFET 计数；PLAT 区间</td></tr>
+<tr><td><a href="m19-other-consumers.html">19 其他使用方</a></td><td>量化研究与回测；在量化平台上构建曲线；抵押品与保证金；财务与产品控制；客户估值报告</td><td>幸存者偏差与前视偏差示例</td></tr>
+<tr><td><a href="m20-surveillance-conduct.html">20 交易监控</a></td><td>对敲交易、幌骗、层叠下单、抢先交易、利益冲突；ASIC 市场诚信规则；为什么准确的价格很重要</td><td>偏离市场价格交易的识别</td></tr>
+<tr><td><a href="m21-day-in-the-life.html">21 平台的一天</a></td><td>按快照接收文件；标识符解析；原始数据存储；无状态检查、上下文检查与曲线级检查；异常与双人复核；黄金价格；陈旧性；发布；审计；日终导出</td><td>一个营业日的时间线；端到端追踪一个黄金价格的决策。图示：数据流</td></tr>
+<tr><td><a href="m22-data-quality-checks.html">22 质量检查</a></td><td>按资产类别和单位设定阈值；陈旧价格；多源比较；从第二供应商重新获取；曲线和曲面形状；按敞口确定优先级；运营团队如何处理异常</td><td>基于历史校准阈值；优先级评分</td></tr>
+<tr><td><a href="m23-capstone-cheat-sheets.html">23 总结</a></td><td>每个资产类别一页速查表；链接到术语表</td><td>&ndash;</td></tr>
+<tr><td><a href="m24-fibo-primer.html">24 FIBO 入门</a></td><td>FIBO 的构成（类、属性、限制、个体、IRI）；领域、模块与本体；正式版与开发版；OMG Commons 与 LCC；用 rdflib 读取 FIBO；各资产类别的覆盖程度；FIBO 不涵盖的内容</td><td>解读浮动利率票据类</td></tr>
+<tr><td><a href="m25-attribute-dictionary-design.html">25 字典设计</a></td><td>工具参考数据的用途；扁平 JSONB 对象与属性目录；可扁平化程度；命名与单位；层级与平台用途；独立的分类维度；适用性矩阵；缓慢变化的值；共享键；记录与 FIBO 的匹配</td><td>把债券图扁平化；目录校验示意</td></tr>
+<tr><td><a href="m26-fixed-income-dictionary.html">26 固定收益字典</a></td><td>基于 FIBO 债务层级的子类型；分类维度；第 1 层键；适用性矩阵；第 1 层支持的检查；FIBO 缺口（第 2、3 层待续）</td><td>银行 FRN 与银行承兑汇票的扁平对象；目录会拒绝什么</td></tr>
+<tr><td><a href="m27-fixed-income-tier2-tier3.html">27 固定收益第 2、3 层</a></td><td>与第 1 层格式相同的第 2 层、第 3 层键；适用性；取值；重复数据、关联关系与排除的市场数据</td><td>&ndash;</td></tr>
+<tr><td><a href="m28-rates-derivatives-dictionary.html">28&#8211;29 利率衍生品字典</a> (<a href="m29-rates-derivatives-tier2-tier3.html">第 2、3 层</a>)</td><td>通用工具与有固定日期的工具；腿的约定；九个子类型；第 1、2、3 层键；交割篮子与合约日历</td><td>5 年期澳元掉期利率；90 天银行承兑汇票期货</td></tr>
+<tr><td><a href="m30-fx-dictionary.html">30&#8211;31 外汇字典</a> (<a href="m31-fx-tier2-tier3.html">第 2、3 层</a>)</td><td>基础货币与报价货币；包括 NDF 在内的五个子类型；期权报价键；Delta、ATM 与点数惯例</td><td>澳元/美元 1 个月远期点；25 Delta 风险逆转</td></tr>
+<tr><td><a href="m32-equity-dictionary.html">32&#8211;33 股票字典</a> (<a href="m33-equity-tier2-tier3.html">第 2、3 层</a>)</td><td>七个子类型；标的关联；指数收益类型；股份数据；作为事件的公司行动</td><td>普通股与上市看涨期权</td></tr>
+<tr><td><a href="m34-credit-derivatives-dictionary.html">34&#8211;35 信用衍生品字典</a> (<a href="m35-credit-derivatives-tier2-tier3.html">第 2、3 层</a>)</td><td>什么决定一条 CDS 曲线；指数系列与版本；标准票息与报价回收率</td><td>5 年期银行高级 CDS；指数 CDS</td></tr>
+<tr><td><a href="m36-commodities-dictionary.html">36&#8211;37 大宗商品字典</a> (<a href="m37-commodities-tier2-tier3.html">第 2、3 层</a>)</td><td>类别、类型与产品；计量单位；掉期定价期；交割时段与通知日</td><td>电力季度期货；原油掉期</td></tr>
+</tbody></table>
+
+<h2 id="running-examples">贯穿全书的示例</h2>
+<p>几个示例在多个模块中反复出现，方便你从不同角度观察同一个工具。</p>
+<table>
+<thead><tr><th>示例</th><th>条款（示意）</th><th>出现在</th></tr></thead>
+<tbody>
+<tr><td>3 年期 5% 债券</td><td>面值 100 澳元，年付票息 5%，期限 3 年。分别按 5%、6% 和 4% 的收益率定价。</td><td>模块 3、5、17</td></tr>
+<tr><td>银行浮息债</td><td>3 年期优先级浮息债，按季付息，票息为 3 个月 BBSW 加 100 基点</td><td>模块 5、7、16</td></tr>
+<tr><td>Harbour Logistics</td><td>一家虚构的澳大利亚公司，有一笔 1 亿澳元、3 年期、利率为 BBSW 加 1.50% 的浮动利率贷款，用支付固定利率的互换对冲</td><td>模块 8、15</td></tr>
+<tr><td>AUD/USD 期权</td><td>即期 0.6500，期限 3 个月，美元利率 4.30%，澳元利率 4.10%，ATM 波动率 9.5%</td><td>模块 9、13、17</td></tr>
+<tr><td>市场数据的一天</td><td>一个营业日中的文件、检查、异常和发布</td><td>模块 21、22</td></tr>
+</tbody></table>
+
+<h2 id="widgets">交互工具</h2>
+<ul>
+<li><a href="m02-interest-rate-basics.html#day-counts">计息天数与营业日计算器</a>（模块 2）</li>
+<li><a href="m03-prices-yields-quotes.html#price-yield">债券价格与收益率</a>（模块 3，模块 5 中再次出现）</li>
+<li><a href="m05-fixed-income.html#frn">利率或利差冲击后的浮息债价格</a>（模块 5）</li>
+<li><a href="m08-interest-rate-derivatives.html#interpolation">收益率曲线支点与插值</a>（模块 8）</li>
+<li><a href="m09-foreign-exchange.html#delta-conventions">Delta 换算行权价</a>（模块 9）</li>
+<li><a href="m09-foreign-exchange.html#vol-surface">由风险逆转和蝶式构建波动率微笑</a>（模块 9，模块 13 中再次出现）</li>
+<li><a href="m13-options-volatility.html#black-scholes">期权费与波动率、行权价的关系</a>（模块 13）</li>
+<li><a href="m13-options-volatility.html#sqrt-time">波动率的时间平方根换算</a>（模块 13）</li>
+</ul>
+
+<h2 id="conventions">本教程的约定</h2>
+<ul>
+<li><strong>术语：</strong>中文术语首次出现时在括号中附英文原文，BBSW、FRTB、DV01 等缩写保留英文；全部术语在<a href="glossary.html">术语表</a>中有定义。</li>
+<li><strong>利率</strong>除非另有说明，均为年化利率。“bp”指基点（0.01%）。</li>
+<li><strong>债券价格</strong>除非另有说明，均为每 100 面值的价格。</li>
+<li><strong>文本框：</strong>蓝色提示框提供背景；琥珀色“新手提问”框回答初学者真正会问的问题；绿色“算例”框逐步展示计算；紫色框把主题与市场数据平台联系起来。</li>
+<li><strong>离线：</strong>本网站由纯 HTML、一个样式表和两个小脚本组成，无需构建步骤，也无需联网；外部链接仅供延伸阅读。</li>
+<li><strong>日期：</strong>监管现状的表述截至 2026 年 11 月 28 日。</li>
+</ul>
+</article>

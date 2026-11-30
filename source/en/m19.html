@@ -1,0 +1,145 @@
+<!--SUMMARY
+Quant research and backtesting, curve building on the quant platform, collateral and margining, finance and product control, treasury, regulatory reporting and client valuation statements: what each needs from the market data platform.
+SUMMARY-->
+<!--BRIEF
+Beyond valuation and risk, many teams depend on the same market data. Quant researchers need long, point-in-time history including dead instruments, to avoid survivorship and look-ahead bias. The trading system and the quant platform must build curves from the same versioned inputs.
+Collateral teams value collateral, agree variation margin and compute initial margin, so differences in curves cause margin disputes. Finance uses market data for month-end valuation, FX revaluation, hedge accounting, funds transfer pricing and liquidity reporting. Regulatory reporting and client valuation statements must reconcile to the books and respect licensing for external distribution.
+BRIEF-->
+<p class="lead">Valuation, risk and capital are the platform's biggest consumers, but not its only ones. Quants, collateral teams, finance, treasury, regulatory reporting and client services all depend on the same golden data, and each needs it in a slightly different form. Designing for them early avoids a proliferation of private copies.</p>
+
+<h2 id="quant">Quant research and backtesting</h2>
+<p>Quantitative analysts ("quants") build pricing models, trading strategies, risk models and hedging rules. They test them on history, a process called {{g:strategy-backtest|backtesting}} (not to be confused with VaR backtesting in Module 17). Their needs are demanding:</p>
+<ul>
+<li><strong>Long, deep history</strong>: years of daily (sometimes intraday) data, including instruments that no longer exist.</li>
+<li><strong>Point-in-time correctness</strong>: data as it was known on each date, not as corrected later.</li>
+<li><strong>Raw and adjusted versions</strong>: prices adjusted for corporate actions and rolls, and the raw values.</li>
+<li><strong>Bulk access</strong>: large extracts or a queryable store, not the daily publication feed.</li>
+</ul>
+<p>Two biases ruin backtests and both are data problems.</p>
+<div class="example"><h4>Survivorship bias</h4>
+<p>A quant tests "hold an equal-weighted basket of the companies in today's index for the last 10 years". Suppose 10 years ago there were 10 qualifying companies. Eight survived and returned +10% a year on average. Two fell out of the index (one failed, one shrank) and returned &minus;40% a year on average.</p>
+<ol class="steps">
+<li>Using only today's members (the survivors): average return <strong>+10%</strong>.</li>
+<li>Using the members as they were known at the time: (8 &times; 10% + 2 &times; (&minus;40%)) / 10 = <strong>0%</strong>.</li>
+</ol>
+<p>{{g:survivorship-bias|Survivorship bias}} arises when a dataset contains only instruments that still exist. The market data platform must keep delisted, matured and defaulted instruments with their full history and index membership as at each date.</p></div>
+<div class="example"><h4>Look-ahead bias</h4>
+<p>On 3 March a bond's price was published as 97.80. On 6 March it was corrected to 98.40. A backtest that uses 98.40 on 3 March is using information nobody had then. A strategy that "bought" at 97.80 and appears to have made 0.60 immediately is an illusion.</p>
+<p>{{g:look-ahead-bias|Look-ahead bias}} is avoided with bitemporal data (Module 4): query "the value for business date 3 March as known at the end of 3 March". The market data platform should offer both "latest corrected" and "as known at" views.</p></div>
+
+<h2 id="beacon">Curve and surface building on the quant platform </h2>
+<p>The quant platform is the environment where curves and surfaces are built, models are calibrated and analytics run. There are two common designs:</p>
+<table>
+<thead><tr><th>Design</th><th>How it works</th><th>Trade-offs</th></tr></thead>
+<tbody>
+<tr><td>market data platform publishes inputs; the quant platform builds</td><td>The market data platform validates and publishes golden instrument quotes (deposits, futures, swaps, vols); the quant platform bootstraps curves and fits surfaces</td><td>One owner of curve methodology; but curve-level checks happen after the market data platform has signed off its inputs, so they must feed back into the platform's exception process</td></tr>
+<tr><td>market data platform publishes outputs</td><td>The market data platform (using a curve library) builds and checks curves and surfaces itself and publishes them</td><td>Curve checks and input checks in one place; but the market data platform then owns methodology that quants change often</td></tr>
+</tbody></table>
+<p>Whichever design is chosen, three rules hold:</p>
+<ul>
+<li><strong>Same inputs, same version, everywhere.</strong> The trading system and the quant platform must use the same golden inputs at the same snap, or valuations and risk will disagree (and FRTB's PLAT will suffer).</li>
+<li><strong>Reproducibility.</strong> Store the curve definition (instruments, interpolation, conventions) as versioned configuration, so a past curve can be rebuilt exactly.</li>
+<li><strong>Close the loop.</strong> A curve that fails a shape check (a kinked forward, a negative density) points to an input; route it back to the market data platform exception queue with the suspect input identified.</li>
+</ul>
+
+<h2 id="collateral">Collateral and margining</h2>
+<p>Collateral teams value what the bank posts and receives against derivatives and repo (Module 1):</p>
+<ul>
+<li><strong>Variation margin</strong> on bilateral derivatives under CSAs: daily MTM of each counterparty portfolio, agreed with the counterparty. If the two sides use different curves, they disagree, and a margin dispute follows.</li>
+<li><strong>Initial margin</strong> on uncleared derivatives: most banks use {{g:simm|ISDA SIMM}}, a sensitivities-based model with risk weights published by ISDA, so the inputs are the bank's sensitivities (which depend on its curves and surfaces).</li>
+<li><strong>CCP margin</strong>: the bank reconciles CCP margin calls with its own valuations.</li>
+<li><strong>Collateral valuation</strong>: bonds and shares received or posted are valued daily, less haircuts.</li>
+</ul>
+<div class="example"><h4>Valuing bond collateral</h4>
+<p>A counterparty posts A$20m face of a semi-government bond. The golden clean price is 98.50 (ignore accrued for simplicity) and the CSA haircut is 2%.</p>
+<ol class="steps">
+<li>Market value = 20,000,000 &times; 0.9850 = A$19,700,000.</li>
+<li>Collateral value after haircut = 19,700,000 &times; (1 &minus; 0.02) = <strong>A$19,306,000</strong>.</li>
+<li>If the price were wrongly published at 99.50, the bank would credit A$196,000 more collateral than it really holds, and could be under-collateralised without knowing.</li>
+</ol></div>
+
+<h2 id="finance">Finance, product control and treasury</h2>
+<ul>
+<li><strong>Month-end close</strong>: official valuations, fair value levels (Module 16), and revaluation of every foreign currency balance in the bank at month-end FX rates. A wrong month-end FX rate misstates the whole balance sheet.</li>
+<li><strong>Hedge accounting</strong>: tests whether hedges (often swaps against bonds or loans) are effective, using the same curves.</li>
+<li><strong>{{g:ftp|Funds transfer pricing (FTP)}}</strong>: treasury charges business units for the funding they use and credits them for funding they raise, using curves built from BBSW, swaps and the bank's own funding spreads.</li>
+<li><strong>Liquidity reporting</strong>: the market value of high-quality liquid assets for the Liquidity Coverage Ratio.</li>
+<li><strong>Credit risk</strong>: exposure models for counterparty credit risk and CVA (Module 12) simulate future market paths calibrated to curves, volatilities and histories.</li>
+</ul>
+
+<h2 id="regulatory-reporting">Regulatory reporting</h2>
+<p>Banks report positions, valuations and risk to regulators on schedules. In Australia this includes APRA's prudential reporting (capital, market risk, liquidity) and ASIC's derivative transaction reporting, under which banks report OTC derivative trades and their valuations to trade repositories. Reported valuations must match the bank's books; where they are built from the platform's data, the platform's lineage supports the reconciliation.</p>
+
+<h2 id="client-statements">Client valuation statements</h2>
+<p>Banks send corporate and institutional clients periodic statements valuing their derivatives with the bank: Harbour Logistics (Module 8) receives a monthly valuation of its pay-fixed swap for its own financial statements and its auditors. Statements must be consistent with the bank's own books (a client comparing a statement with a collateral call will notice differences), carry clear disclaimers about indicative values, and use only data the bank is licensed to distribute externally. Client-facing use of vendor data is a redistribution question (Module 4).</p>
+
+<h2 id="consumer-matrix">Who needs what</h2>
+<table>
+<thead><tr><th>Consumer</th><th>Grain</th><th>Timing</th><th>Special need</th></tr></thead>
+<tbody>
+<tr><td>The trading system (valuation)</td><td>Golden instrument prices, curve inputs or curves, surfaces</td><td>Every evening per regional snap</td><td>Complete, on time, consistent with the quant platform</td></tr>
+<tr><td>Quant platform</td><td>Curve and surface inputs; history</td><td>Daily and on demand</td><td>Versioned, reproducible, bulk history</td></tr>
+<tr><td>Market risk</td><td>Risk factor time series</td><td>Daily, history over years</td><td>Clean history, corrections propagated</td></tr>
+<tr><td>Capital (FRTB)</td><td>Risk factors, real price observations</td><td>Daily and monthly</td><td>Observability evidence and lineage</td></tr>
+<tr><td>Product control and finance</td><td>All sources, not just golden; month-end rates</td><td>Daily and month-end</td><td>Dispersion, staleness, levels</td></tr>
+<tr><td>Collateral</td><td>Prices of collateral securities; curves for MTM</td><td>Daily, early</td><td>Agreement with counterparties' values</td></tr>
+<tr><td>Quant research</td><td>Everything, including dead instruments</td><td>Bulk, ad hoc</td><td>Point-in-time (as-known-at) views</td></tr>
+<tr><td>Surveillance (Module 20)</td><td>Intraday and end-of-day prices</td><td>Next day or near real time</td><td>Fair reference prices at trade time</td></tr>
+<tr><td>Client statements</td><td>Trade valuations</td><td>Monthly</td><td>External redistribution rights</td></tr>
+</tbody></table>
+
+<!--TAKEAWAYS
+- Quants need long, deep, point-in-time history including dead instruments; survivorship and look-ahead bias are data problems solved by full history and bitemporal "as known at" views.
+- Whether the market data platform publishes curve inputs or built curves, the trading system and the quant platform must use the same versioned inputs, curve definitions must be reproducible, and curve-level failures must route back to the platform's exceptions.
+- Collateral valuation, variation margin, SIMM initial margin and CCP reconciliation all depend on golden prices and curves; differences cause margin disputes.
+- Finance uses the platform's data for month-end valuation and FX revaluation, hedge accounting, FTP and liquidity reporting.
+- Regulatory reporting and client valuation statements must reconcile to the books and respect licensing for external distribution.
+TAKEAWAYS-->
+
+<!--QUIZ
+Q: Explain survivorship bias with an example relevant to a bond backtest.
+A: Testing a strategy only on bonds that exist today excludes bonds that defaulted or were called, so returns look better than an investor could really have achieved. The dataset must include matured, called and defaulted bonds as they were at each date.
+Q: A price for 10 March was corrected on 12 March. Which value should a backtest use for a decision made at the end of 10 March?
+A: The original value as known at the end of 10 March (an "as known at" or point-in-time query), not the corrected value.
+Q: Why must the trading system and the quant platform use the same golden inputs and snap?
+A: Otherwise valuations, sensitivities and risk computed in the two systems disagree, producing unexplained P&amp;L, inconsistent hedges and, under FRTB, PLAT failures.
+Q: A counterparty posts A$15m face of bonds priced at 101.20 with a 3% haircut. What is the collateral value?
+A: 15,000,000 &times; 1.012 &times; 0.97 = A$14,724,600.
+Q: Why does a client valuation statement raise a licensing question?
+A: It sends values derived from vendor data outside the bank. External distribution or redistribution may need additional rights under the vendor licence.
+Q: Name two finance processes that use the market data platform's data at month end.
+A: Any two: official valuation and fair value levelling; revaluation of foreign currency balances at month-end FX rates; hedge accounting effectiveness; liquidity reporting; funds transfer pricing curves.
+QUIZ-->
+
+<!--PLATFORM
+ref: Consumer registry: who receives what, at which snap, in what format, under which licence; curve and surface definitions with versions; collateral eligibility and haircut schedules (owned by collateral teams but linked to instruments).
+mkt: Golden values per consumer contract; month-end official rates.
+der: Point-in-time history views, adjusted series, built curves and surfaces (if the market data platform builds them), collateral values.
+key: Same keys as the data published, plus consumer and publication version, so every delivery can be traced.
+units: As per instrument; consumers must receive explicit units and quote types.
+checks: Delivery completeness and timeliness per consumer; reconciliation of what each consumer loaded versus what was published; consistency of the same key across consumers; entitlement check before external distribution.
+errors: Consumers silently using stale copies; different consumers on different versions after a correction; external distribution of restricted data; history views that silently reflect later corrections.
+consumers: The quant platform, collateral management, finance, treasury (FTP, liquidity), regulatory reporting, client services, quant research. A correction that reaches the trading system but not collateral creates margin disputes; one that reaches risk but not finance creates reconciliation breaks.
+PLATFORM-->
+
+<!--READING
+https://www.isda.org/ | ISDA | ISDA SIMM methodology and margin documentation
+https://www.quantlib.org/docs.shtml | QuantLib documentation | reproducible curve building
+https://www.apra.gov.au/standards/cps-230 | APRA: CPS 230 | service levels and critical operations relevant to data delivery
+https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules | ASIC: Market integrity rules | market conduct context for client dealings
+READING-->
+
+<!--TERMS
+strategy-backtest | Strategy backtest | Testing a trading or investment rule on historical data to estimate how it would have performed.
+survivorship-bias | Survivorship bias | Overstated results from using only instruments that still exist, excluding those that failed, matured or were removed.
+look-ahead-bias | Look-ahead bias | Using information in a historical test that was not available at the time, such as later corrections or future index changes.
+point-in-time | Point-in-time (as-known-at) data | Data as it was known at a past moment, retrieved from bitemporal history.
+quant-platform | Quant platform | The environment where quants build curves and surfaces, calibrate models and run analytics.
+simm | ISDA SIMM | The Standard Initial Margin Model, a sensitivities-based model published by ISDA for computing initial margin on uncleared derivatives.
+margin-dispute | Margin dispute | A disagreement between counterparties over a margin call, usually caused by different valuations of the same trades.
+ftp | Funds transfer pricing (FTP) | The internal charging of funding costs and crediting of funding benefits between a bank's treasury and its business units, based on market curves and the bank's funding spreads.
+hedge-accounting | Hedge accounting | Accounting rules that let a hedge and the item it hedges be measured consistently, subject to effectiveness tests.
+lcr | Liquidity Coverage Ratio (LCR) | A regulatory requirement to hold high-quality liquid assets at least equal to 30 days of stressed net cash outflows.
+trade-repository | Trade repository | A registered entity that collects reports of derivative transactions and valuations for regulators.
+client-valuation | Client valuation statement | A periodic statement sent to a client showing the bank's valuation of the client's derivative positions.
+TERMS-->

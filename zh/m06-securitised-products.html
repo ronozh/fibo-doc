@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证券化产品 &middot; 市场数据教程</title>
+<meta name="description" content="贷款如何变成债券：特殊目的载体、分档与现金流瀑布、资产池因子、提前还款与加权平均期限；ABS、RMBS 和 CMBS；2008 年危机；以及这一切与担保债券有何不同。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-b">第二部分：资产类别</a> <span>&rsaquo;</span> <span aria-current="page">模块 6</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m06-securitised-products.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#what">6.1 什么是证券化，银行为什么要做证券化</a></li><li><a href="#structure">6.2 结构：特殊目的载体、分档与瀑布</a></li><li><a href="#types">6.3 主要类型</a></li><li><a href="#pool-factor">6.4 资产池因子、提前还款与加权平均期限</a></li><li><a href="#agency-2008">6.5 机构与非机构 MBS，以及 2008 年危机</a></li><li><a href="#vs-covered">6.6 证券化与担保债券的对比</a></li><li><a href="#data">6.7 参考数据、每日数据与错误</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li class="current"><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第二部分：资产类别 &middot; 模块 6</p><h1>证券化产品</h1><p class="meta only-full"><span>预计阅读时间：12 分钟</span> <span>&middot; 4,376 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>证券化把一组贷款出售给特殊目的载体，由它发行不同档次的票据。现金流沿瀑布从优先档流向劣后档，损失则从最底层向上吸收，因此次级化使优先档可以获得 AAA 评级。</p>
+<p>证券化票据随借款人还款而偿还本金，因此持仓必须按当前面值（原始面值乘以资产池因子）估值，而以加权平均期限概括的提前还款速度本身就是价格的一部分。机构 MBS 信用风险很小；非机构 MBS 和 CDO 是 2008 年危机的核心。担保债券则不同：资产留在银行资产负债表上，具有双重追索权，按固定期限偿还，也不分档。</p><h3>要点总结</h3><ul><li>证券化把一组贷款出售给 SPV，由其发行多档票据。现金流沿瀑布从优先档流向劣后档；损失从底层向上吸收。</li><li>次级化和其他信用增级手段使优先档即使底层贷款评级不高，也能获得 AAA 评级。</li><li>证券化票据随借款人还款偿还本金。持仓按当前面值估值：当前面值 = 原始面值 &times; 资产池因子。</li><li>提前还款（CPR）使时间分布不确定；WAL 对其进行概括，CPR 假设是价格的一部分。</li><li>机构 MBS 信用风险很小；非机构 MBS 和 CDO 是 2008 年危机的核心，使低流动性资产的估值成为监管重点。</li><li>担保债券留在资产负债表上、双重追索、子弹型、单一档次；RMBS 则被出售、只追索资产池、转付并分档。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">证券化把一组贷款（住房按揭、汽车贷款、信用卡余额）转化为投资者可以购买的债券。这些债券随借款人还款而偿还，所以现金流不确定，未偿余额也随时间缩减。这使它们成为市场数据中最棘手的工具之一。</p>
+
+<h2 id="what"><span class="secno">6.1</span> 什么是证券化，银行为什么要做证券化</h2>
+<p>一家发放了 5 亿澳元住房贷款的银行，需要为这些贷款筹集资金，并在长达 30 年的时间里为其计提资本。证券化让银行可以把这些贷款卖给一个独立的法律实体，后者通过向投资者发行债券来支付购买款。银行收回现金，可以再次放贷，而且（如果结构符合规定）可以减少必须持有的资本。</p>
+<ul>
+<li><strong>发行人（发起人）：</strong>银行、非银行贷款机构（它们没有存款，因此高度依赖证券化）、汽车金融公司、信用卡发卡机构。</li>
+<li><strong>投资者：</strong>基金管理人、保险公司、银行的资金部投资组合，以及（对最安全的档次而言）央行的回购工具。</li>
+<li><strong>自证券化：</strong>澳大利亚银行还会创设自己持有的内部 RMBS，纯粹是为了把它们作为与 RBA 进行回购的抵押品。</li>
+</ul>
+
+<h2 id="structure"><span class="secno">6.2</span> 结构：特殊目的载体、分档与瀑布</h2>
+<figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="证券化结构：借款人向特殊目的载体持有的贷款池还款，载体再通过优先档、夹层档和权益档向投资者支付">
+<defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="box" x="10" y="40" width="130" height="70" rx="8"/><text x="75" y="68" text-anchor="middle" class="lbl-b">借款人</text><text x="75" y="88" text-anchor="middle" class="lbl-s">数以千计的贷款</text>
+<rect class="box-a" x="10" y="180" width="130" height="70" rx="8"/><text x="75" y="208" text-anchor="middle" class="lbl-b">发起人</text><text x="75" y="228" text-anchor="middle" class="lbl-s">银行；通常兼任服务商</text>
+<rect class="box-w" x="210" y="95" width="170" height="110" rx="8"/><text x="295" y="125" text-anchor="middle" class="lbl-b">SPV（信托）</text><text x="295" y="147" text-anchor="middle" class="lbl-s">拥有贷款池</text><text x="295" y="165" text-anchor="middle" class="lbl-s">与发起人</text><text x="295" y="183" text-anchor="middle" class="lbl-s">破产隔离</text>
+<path class="arrow" d="M140 75 L208 120" marker-end="url(#ah6)"/><text x="150" y="105" class="lbl-s muted">还款</text>
+<path class="arrow" d="M140 215 L208 180" marker-end="url(#ah6)"/><text x="140" y="268" class="lbl-s muted">出售贷款（真实出售）</text>
+<path class="arrow dash" d="M208 195 L142 228" marker-end="url(#ah6)"/><text x="150" y="182" class="lbl-s muted">现金</text>
+<rect class="box-g" x="450" y="30" width="160" height="62" rx="6"/><text x="530" y="56" text-anchor="middle" class="lbl-b">A 档（优先）</text><text x="530" y="74" text-anchor="middle" class="lbl-s">约 90%，AAA，最先受偿</text>
+<rect class="box-w" x="450" y="104" width="160" height="62" rx="6"/><text x="530" y="130" text-anchor="middle" class="lbl-b">B&ndash;E 档（夹层）</text><text x="530" y="148" text-anchor="middle" class="lbl-s">AA 至 BB，其次受偿</text>
+<rect class="box-b" x="450" y="178" width="160" height="62" rx="6"/><text x="530" y="204" text-anchor="middle" class="lbl-b">权益档 / F 档</text><text x="530" y="222" text-anchor="middle" class="lbl-s">无评级，首先承担损失</text>
+<path class="arrow" d="M380 150 L448 61" marker-end="url(#ah6)"/><path class="arrow" d="M380 150 L448 135" marker-end="url(#ah6)"/><path class="arrow" d="M380 150 L448 209" marker-end="url(#ah6)"/>
+<text x="690" y="70" text-anchor="middle" class="lbl-s">现金流</text><text x="690" y="86" text-anchor="middle" class="lbl-s">自上而下</text>
+<path class="arrow-g" d="M690 96 V210" marker-end="url(#ah6)"/>
+<text x="690" y="232" text-anchor="middle" class="lbl-s">损失</text><text x="690" y="248" text-anchor="middle" class="lbl-s">自下而上</text>
+<text x="380" y="290" text-anchor="middle" class="lbl-s muted">资产池的利息和本金沿瀑布向下支付；损失从最底层档次开始向上吸收。</text>
+</svg>
+<figcaption>典型的证券化结构。百分比仅为示意。</figcaption></figure>
+<ol>
+<li>发起人把一组贷款出售给<a class="gl" href="glossary.html#spv" title="持有证券化资产并发行票据的独立法律实体，在澳大利亚通常是信托；与发起人破产隔离。">特殊目的载体（SPV）</a>，在澳大利亚通常是由独立受托人管理的信托。这是“真实出售”：即使发起人日后倒闭，其债权人也不能索取这些贷款。</li>
+<li>SPV 发行若干类优先顺序不同的票据，称为<a class="gl" href="glossary.html#tranche" title="证券化中的一类票据，有自己的优先顺序、评级、票息和规模。">档次</a>（tranche）。</li>
+<li>借款人继续还款。发起人通常继续担任服务商，收取还款并转交给 SPV，收取服务费。</li>
+<li>每个付款日，资产池的现金按交易文件规定的<a class="gl" href="glossary.html#waterfall" title="证券化现金流支付给各项费用和各档次、以及损失分配的合同顺序。">瀑布</a>支付：先支付费用和优先档利息，再支付较低档次的利息，然后偿还本金。</li>
+<li>违约贷款造成的损失自下而上吸收：先由权益档承担，然后是夹层档，最后才轮到优先档票据。</li>
+</ol>
+<p>这种通过次级化实现的<a class="gl" href="glossary.html#credit-enhancement" title="保护某档次免受资产池损失的机制：较低档次的次级化、超额利差、储备基金、按揭保险。">信用增级</a>，正是优先档即使底层贷款没有 AAA 评级、自身也能获得 AAA 评级的原因。其他增级方式包括超额利差（资产池赚取的利息多于票据支付的利息）、储备基金，以及在澳大利亚对高贷款价值比贷款提供的贷款人按揭保险。</p>
+<div class="example"><h4>两档结构中的损失分配</h4>
+<p>一个 1 亿澳元的资产池为 9000 万澳元的 A 档优先票据和 1000 万澳元的 B 档劣后票据提供资金。</p>
+<ol class="steps">
+<li>资产池损失 600 万澳元，由 B 档吸收：B 档降至 400 万澳元，A 档仍为 9000 万澳元，毫发无损。</li>
+<li>资产池损失 1400 万澳元，B 档（1000 万澳元）被全部吞噬，剩余 400 万澳元打到 A 档，A 档降至 8600 万澳元：优先档投资者损失 4.4%。</li>
+</ol>
+<p>B 档在资产池损失不超过 10% 时保护 A 档。这 10% 就是 A 档的信用增级。</p></div>
+
+<h2 id="types"><span class="secno">6.3</span> 主要类型</h2>
+<table>
+<thead><tr><th>类型</th><th>基础资产</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="glossary.html#rmbs" title="以住房贷款为支持的证券化票据，是澳大利亚证券化市场最大的组成部分。">RMBS</a>（住房抵押贷款支持证券）</td><td>住房贷款</td><td>澳大利亚市场最大的组成部分，由银行和非银行贷款机构发行。票据通常为浮动利率，按月支付 1 个月 BBSW 加利差</td></tr>
+<tr><td><a class="gl" href="glossary.html#cmbs" title="以商业地产贷款为支持的证券化票据。">CMBS</a>（商业抵押贷款支持证券）</td><td>写字楼、购物中心、仓库的贷款</td><td>贷款数量更少、单笔更大；在美国和欧洲规模大，在澳大利亚规模小</td></tr>
+<tr><td><a class="gl" href="glossary.html#abs" title="以按揭以外资产（如汽车贷款、信用卡应收款或设备租赁）为支持的证券化票据。">ABS</a>（资产支持证券）：汽车</td><td>汽车贷款和租赁</td><td>期限短（2 至 5 年），摊还快</td></tr>
+<tr><td>ABS：信用卡</td><td>信用卡应收款</td><td>循环结构：在循环期内，还款用于购买新的应收款，因此在摊还期开始前资产池不会缩减</td></tr>
+<tr><td>其他 ABS</td><td>设备租赁、个人贷款、学生贷款</td><td>原理相同</td></tr>
+<tr><td>CLO（担保贷款凭证）</td><td>杠杆企业贷款</td><td>资产池主动管理；在美国和欧洲规模大</td></tr>
+</tbody></table>
+
+<h2 id="pool-factor"><span class="secno">6.4</span> 资产池因子、提前还款与加权平均期限</h2>
+<p>与普通债券不同，证券化票据随着借款人还款而逐步偿还本金。仍未偿还的比例称为<a class="gl" href="glossary.html#pool-factor" title="证券化票据原始面值中仍未偿还的比例。当前面值 = 原始面值 × 资产池因子。">资产池因子</a>（或票据因子），由受托人或服务商在每个付款日之后公布。</p>
+<div class="formula"><var>当前面值</var> = <var>原始面值</var> &times; <var>资产池因子</var></div>
+<div class="example"><h4>用资产池因子为持仓估值</h4>
+<p>一家银行持有原始面值 2000 万澳元的某 RMBS A 档票据。该票据发行时为 5 亿澳元，目前未偿 3.625 亿澳元。</p>
+<ol class="steps">
+<li>资产池因子 = 362.5 / 500 = <strong>0.7250</strong>。</li>
+<li>持仓的当前面值 = 20,000,000 &times; 0.7250 = <strong>14,500,000 澳元</strong>。</li>
+<li>按当前面值每 100 价格 99.80 计算，价值为 14,500,000 &times; 0.998 = <strong>14,471,000 澳元</strong>。</li>
+<li>若按原始面值估值，结果为 19,960,000 澳元：高估了近 550 万澳元。</li>
+</ol></div>
+<p>借款人可以提前还款：卖掉房子、以更低利率再融资，或额外还款。这就是<a class="gl" href="glossary.html#prepayment" title="借款人提前偿还贷款本金，使证券化投资者比计划更早收回本金。">提前还款</a>，通常以条件提前还款率（CPR）衡量：剩余资产池中被提前偿还部分的年化百分比。18% 的 CPR 约相当于每月 1.64%。澳大利亚按揭资产池的 CPR 往往很高（远高于百分之十几），因为再融资很容易，而且许多贷款没有提前还款罚金。</p>
+<p>由于本金会提前且不可预测地回流，投资者用<a class="gl" href="glossary.html#wal" title="以偿还金额加权的、每单位本金被偿还前的平均时间。">加权平均期限（WAL）</a>概括时间分布：每一元本金被偿还前的平均时间。</p>
+<div class="formula"><var>WAL</var> = &Sigma; (<var>t</var> &times; 在 <var>t</var> 时偿还的本金) / 本金总额</div>
+<div class="example"><h4>提前还款缩短加权平均期限</h4>
+<p>一张 100 澳元的票据在 5 年内摊还。</p>
+<ol class="steps">
+<li>仅按计划还款，每年 20 澳元：WAL = (1&times;20 + 2&times;20 + 3&times;20 + 4&times;20 + 5&times;20) / 100 = 300 / 100 = <strong>3.00 年</strong>。</li>
+<li>有提前还款时，本金依次回流 35、25、18、12 和 10：WAL = (35 + 50 + 54 + 48 + 50) / 100 = <strong>2.37 年</strong>。</li>
+</ol>
+<p>证券化票据通常在给定的 CPR 假设下，以预期 WAL 处互换曲线加利差的方式报价。改变 CPR，WAL、利差和价格都会改变，所以提前还款假设是价格的一部分。</p></div>
+
+<h2 id="agency-2008"><span class="secno">6.5</span> 机构与非机构 MBS，以及 2008 年危机</h2>
+<p>在美国，大多数抵押贷款支持证券（MBS）是<a class="gl" href="glossary.html#agency-mbs" title="由 Ginnie Mae、Fannie Mae 或 Freddie Mac 发行或担保的美国 MBS，信用风险很小。">机构 MBS</a>：由 Ginnie Mae（美国政府明确担保）或 Fannie Mae 和 Freddie Mac（政府支持企业，自 2008 年起由政府接管）发行或担保。投资者承担提前还款和利率风险，但信用风险很小。机构 MBS 市场是全球规模最大、流动性最好的债券市场之一，大量交易在远期“TBA”（待公告）市场进行，具体资产池在结算时才选定。</p>
+<p>非机构（私人品牌）MBS 承担贷款的信用风险。2008 年之前，美国贷款机构发放了大量次级贷款，把它们打包成非机构 MBS，又把较低档次重新打包成担保债务凭证（CDO）。评级模型假设全国房价不会下跌。当房价真的下跌时，损失穿透了曾被评为 AA 或 A 的夹层档，价格崩溃，市场停止交易，持有这些资产的银行损失惨重。为没有可观测价格的低流动性证券化资产估值成为核心难题，这也是如今强调独立价格核验和可观测性（模块 16 和 18）的原因之一。</p>
+<p>澳大利亚 RMBS 在 2008 年期间表现良好，拖欠和损失都保持在低位。此后，各地监管机构都要求发起人保留“风险自留”（skin in the game），并披露逐笔贷款数据。</p>
+
+<h2 id="vs-covered"><span class="secno">6.6</span> 证券化与担保债券的对比</h2>
+<p>两者都以按揭贷款为资金基础，因此常被混淆。但在对数据有影响的几乎所有方面，它们都不同。</p>
+<table>
+<thead><tr><th></th><th>RMBS</th><th>担保债券（模块 5）</th></tr></thead>
+<tbody>
+<tr><td>资产负债表</td><td>贷款出售给 SPV；可以移出银行资产负债表（如果转让符合条件）</td><td>贷款留在银行资产负债表上，隔离于担保人名下</td></tr>
+<tr><td>追索权</td><td>只能追索资产池。贷款违约则投资者亏损，银行不承担责任</td><td>双重：先追索银行，再追索担保池</td></tr>
+<tr><td>资产池</td><td>静态（或在规定期限内循环）</td><td>动态：银行必须补充和替换资产，以维持超额抵押</td></tr>
+<tr><td>现金流</td><td>转付：随借款人还款返还本金；时间不确定</td><td>子弹型：像普通债券一样固定到期（银行倒闭时可能延期）</td></tr>
+<tr><td>分档</td><td>多个档次，评级不同</td><td>单一类别，通常为 AAA</td></tr>
+<tr><td>关键数据字段</td><td>资产池因子、CPR、WAL、档次、信用增级、拖欠、赎回日（清仓赎回）</td><td>发行人、担保池规模和超额抵押、到期日、软子弹延期条款</td></tr>
+<tr><td>价格单位</td><td>按<em>当前</em>面值每 100 的价格；WAL 处的利差</td><td>每 100 面值价格；相对互换或州政府债券的利差</td></tr>
+</tbody></table>
+<div class="bq"><p class="bq-q">为什么按揭贷款可以证券化，而定期存款却不能交易？</p><p>按揭贷款是银行拥有的资产：收取借款人还款的权利。收款权可以出售（转让）给信托，再由信托以此为支持发行债券。定期存款恰恰相反：它是银行对存款人的负债，依据的合同不允许存款人转让（模块 7）。银行可以出售自己的资产，存款人却不能出售一份不可转让的存款合同。</p></div>
+
+<h2 id="data"><span class="secno">6.7</span> 参考数据、每日数据与错误</h2>
+<p>证券化票据在静态参考数据与每日价格之间增加了一层“周期性”数据：每个付款日之后按月或按季公布的资产池因子、票息和表现统计。</p>
+<ul>
+<li><strong>静态：</strong>交易、档次、ISIN、原始面值、票息指数和利差、付息频率、法定最终到期日、（清仓）赎回条款、受偿顺序、发行时评级。</li>
+<li><strong>周期性：</strong>资产池因子、本期票息、已付利息和本金、损失、拖欠、CPR、信用增级水平、评级变化。</li>
+<li><strong>每日：</strong>价格或贴现利差，通常是评估价而非成交价。</li>
+</ul>
+<p>常见错误：资产池因子陈旧（落后一个付款期），导致头寸规模错误；按原始面值估值；用按当前面值报出的价格搭配错误日期的因子；把法定最终到期日（几十年后）与预期到期日（短得多）混淆；没注意到清仓赎回已被行使；以及评估价假设的 CPR 与资产池实际表现相差甚远。证券化产品还面临“可观测性”问题：成交很少，所以大多数价格在公允价值层级中属于第二或第三层级（模块 16）。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>证券化把一组贷款出售给 SPV，由其发行多档票据。现金流沿瀑布从优先档流向劣后档；损失从底层向上吸收。</li><li>次级化和其他信用增级手段使优先档即使底层贷款评级不高，也能获得 AAA 评级。</li><li>证券化票据随借款人还款偿还本金。持仓按当前面值估值：当前面值 = 原始面值 &times; 资产池因子。</li><li>提前还款（CPR）使时间分布不确定；WAL 对其进行概括，CPR 假设是价格的一部分。</li><li>机构 MBS 信用风险很小；非机构 MBS 和 CDO 是 2008 年危机的核心，使低流动性资产的估值成为监管重点。</li><li>担保债券留在资产负债表上、双重追索、子弹型、单一档次；RMBS 则被出售、只追索资产池、转付并分档。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#agency-mbs">机构 MBS（agency MBS）</a></li><li><a href="glossary.html#abs">资产支持证券（ABS）</a></li><li><a href="glossary.html#clean-up-call">清仓赎回（clean-up call）</a></li><li><a href="glossary.html#cdo">担保债务凭证（collateralised debt obligation, CDO）</a></li><li><a href="glossary.html#clo">担保贷款凭证（collateralised loan obligation, CLO）</a></li><li><a href="glossary.html#cmbs">商业抵押贷款支持证券（CMBS）</a></li><li><a href="glossary.html#cpr">条件提前还款率（conditional prepayment rate, CPR）</a></li><li><a href="glossary.html#credit-enhancement">信用增级（credit enhancement）</a></li><li><a href="glossary.html#legal-final">法定最终到期日（legal final maturity）</a></li><li><a href="glossary.html#mbs">抵押贷款支持证券（MBS）</a></li><li><a href="glossary.html#pool-factor">资产池因子（pool factor）</a></li><li><a href="glossary.html#prepayment">提前还款（prepayment）</a></li><li><a href="glossary.html#rmbs">住房抵押贷款支持证券（RMBS）</a></li><li><a href="glossary.html#securitisation">证券化（securitisation）</a></li><li><a href="glossary.html#self-securitisation">自证券化（self-securitisation）</a></li><li><a href="glossary.html#spv">特殊目的载体（special purpose vehicle, SPV）</a></li><li><a href="glossary.html#tba">待公告市场（to-be-announced, TBA）</a></li><li><a href="glossary.html#tranche">档次（tranche）</a></li><li><a href="glossary.html#true-sale">真实出售（true sale）</a></li><li><a href="glossary.html#waterfall">瀑布（waterfall）</a></li><li><a href="glossary.html#wal">加权平均期限（weighted average life, WAL）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>一张 RMBS 票据发行时为 10 亿澳元，目前资产池因子为 0.4120。你持有原始面值 2500 万澳元，价格为 100.15。价值是多少？</p><details><summary>显示答案</summary><div class="answer">当前面值 = 25,000,000 &times; 0.4120 = 10,300,000 澳元。价值 = 10,300,000 &times; 1.0015 = 10,315,450 澳元。</div></details></li>
+<li><p>一个 2 亿澳元的资产池为 1.84 亿澳元的 A 档和 1600 万澳元的劣后票据提供资金。资产池损失 1200 万澳元。各档会怎样？</p><details><summary>显示答案</summary><div class="answer">劣后票据吸收全部 1200 万澳元损失，降至 400 万澳元。A 档毫发无损：其信用增级为 8%（16/200），而损失只占资产池的 6%。</div></details></li>
+<li><p>为什么提前还款会影响溢价（高于 100）买入的 RMBS 票据的价格？</p><details><summary>显示答案</summary><div class="answer">提前还款越快，本金越早按面值返还，投资者越快损失溢价，享受高于市场票息的时间也越短。因此提前还款速度上升时价值下降。</div></details></li>
+<li><p>请说出担保债券与 RMBS 票据的三点不同。</p><details><summary>显示答案</summary><div class="answer">任意三点：担保债券资产留在银行资产负债表上（RMBS 贷款被出售）；担保债券具有双重追索权（RMBS 只追索资产池）；担保债券资产池是动态的、需要补充（RMBS 为静态）；担保债券固定到期（RMBS 转付本金）；担保债券为单一类别（RMBS 分档）。</div></details></li>
+<li><p>证券化票据的法定最终到期日与预期到期日或 WAL 有何区别？陈旧性检查或定价检查应以哪个为依据？</p><details><summary>显示答案</summary><div class="answer">法定最终到期日是票据最晚的偿还日期，常在 30 年以上；WAL 和预期到期日反映预期的摊还和提前还款，往往只有几年。定价和风险应使用预期还款分布（WAL），而不是法定最终到期日。</div></details></li>
+<li><p>为什么定期存款不能交易，而按揭贷款可以证券化？</p><details><summary>显示答案</summary><div class="answer">定期存款是银行依据不可转让合同对存款人承担的负债。按揭贷款是银行的资产，即收款权，可以依法转让给信托，并通过发行债券来融资。</div></details></li>
+<li><p>某持仓系统显示，一笔 RMBS 持仓的市值在某月 15 日突然下跌 27%，而价格几乎没动。最可能的原因是什么？这是错误吗？</p><details><summary>显示答案</summary><div class="answer">付款日之后资产池因子更新了：本金已被偿还，当前面值减少。这不是市场损失（现金已经收到）。只有在更新了因子却没有记录现金，或因子应用到错误日期时，才算错误。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v"><ul><li>交易和档次标识符、原始面值、指数和利差、付息频率、法定最终到期日、赎回条款、受偿顺序和初始信用增级、服务商和受托人。</li><li>带生效日期的周期性数据：资产池因子、本期票息、信用增级、拖欠、CPR、损失、评级。</li></ul></div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">按当前面值每 100 的价格或贴现利差；大多是评估价；偶有成交。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">当前面值（原始面值 &times; 因子）、给定 CPR 假设下的 WAL、WAL 处的利差、预测现金流。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">价格：档次（ISIN）+ 来源 + 快照 + 日期。资产池因子：ISIN + 因子日期（付款日），而不是价格日期。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">按当前面值每 100 的价格；DM 以高于 1 个月 BBSW 的基点表示（澳元 RMBS）；CPR 为年化 %。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">因子介于 0 和 1 之间且不增（循环结构除外）；因子日期与最近的付款日一致；以价格点或 DM 基点计的日间变化；因子变化时价格却陈旧不变；DM 的跨来源比较；评估价质量评分。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">因子陈旧；用原始面值代替当前面值；把法定最终到期日当作到期日；漏掉清仓赎回；CPR 假设与实际相差甚远；价格对应到同一交易中的错误档次。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统和资金部估值、流动性报告（可用于回购的 RMBS）、市场风险（利差风险）、FRTB 证券化风险类别和违约风险资本（对证券化单独且更保守地处理）。陈旧的因子会扭曲头寸规模和资本。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/mkt-operations/" rel="noopener">RBA：国内市场操作</a>——RMBS 和自证券化产品作为回购抵押品（英文）</li>
+<li><a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" rel="noopener">RBA 讲解：债券与收益率曲线</a>——债券定价背景知识（英文）</li>
+<li><a href="https://www.bis.org/basel_framework/standard/MAR.htm" rel="noopener">巴塞尔框架：MAR（市场风险）</a>——FRTB 中证券化头寸的处理（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="m05-fixed-income.html"><small>上一章</small>模块 5: 固定收益</a><a class="next" href="m07-money-markets.html"><small>下一章</small>模块 7: 货币市场</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>

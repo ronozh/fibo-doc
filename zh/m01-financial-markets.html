@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融市场如何运作 &middot; 市场数据教程</title>
+<meta name="description" content="谁和谁交易、在哪里交易、为什么交易。一级与二级市场、交易所与场外市场、经纪商与做市商、中央对手方与保证金，以及流动性的真正含义。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('md-theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('md-view')==='summary')d.classList.add('view-summary');}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">市场数据教程</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">首页</a> <span>&rsaquo;</span> <a href="index.html#part-a">第一部分：基础</a> <span>&rsaquo;</span> <span aria-current="page">模块 1</span></nav>
+  <div class="tools">
+    <div class="seg viewswitch" role="group" aria-label="View"><button type="button" data-view="full">全文</button><button type="button" data-view="summary">摘要</button></div>
+    <div class="seg langswitch" role="group" aria-label="Language"><a class="lang-link" href="../m01-financial-markets.html" hreflang="en-AU" lang="en-AU">EN</a><span class="on" aria-current="true">中文</span></div>
+    <a class="toolbtn" href="summaries.html">各章摘要</a>
+    <a class="toolbtn" href="glossary.html">术语表</a>
+    <button class="toolbtn" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">&#9680;</button>
+    <button class="toolbtn" id="toc-toggle" type="button" aria-label="Show contents">&#9776;</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc" id="toc" aria-label="本页内容">
+<p class="toc-title toc-page">本页内容</p>
+<ol class="toc-list"><li><a href="#why-markets">1.1 金融市场为何存在</a></li><li><a href="#primary-secondary">1.2 一级市场与二级市场</a></li><li><a href="#exchange-otc">1.3 交易所交易与场外交易</a></li><li><a href="#buy-sell-side">1.4 买方与卖方</a></li><li><a href="#brokers-market-makers">1.5 经纪商与做市商</a></li><li><a href="#banks-vs-quant">1.6 银行与自营交易公司</a></li><li><a href="#trade-lifecycle">1.7 一笔交易的生命周期</a></li><li><a href="#ccp">1.8 清算所、抵押品与保证金</a></li><li><a href="#liquidity">1.9 流动性的真正含义</a></li><li><a href="#who-produces-prices">1.10 平台的价格从哪里来</a></li><li><a href="#takeaways">要点总结</a></li><li><a href="#glossary-terms">本章术语</a></li><li><a href="#quiz">自测题</a></li><li><a href="#data-platform">对市场数据平台的意义</a></li><li><a href="#reading">延伸阅读</a></li></ol>
+<p class="toc-title toc-site">模块</p>
+<ol class="toc-modules"><li class="current"><a href="m01-financial-markets.html"><span class="mnum">1</span> 金融市场如何运作</a></li><li><a href="m02-interest-rate-basics.html"><span class="mnum">2</span> 利率基础</a></li><li><a href="m03-prices-yields-quotes.html"><span class="mnum">3</span> 价格、收益率与报价</a></li><li><a href="m04-market-data-fundamentals.html"><span class="mnum">4</span> 市场数据基础</a></li><li><a href="m05-fixed-income.html"><span class="mnum">5</span> 固定收益</a></li><li><a href="m06-securitised-products.html"><span class="mnum">6</span> 证券化产品</a></li><li><a href="m07-money-markets.html"><span class="mnum">7</span> 货币市场</a></li><li><a href="m08-interest-rate-derivatives.html"><span class="mnum">8</span> 利率衍生品与收益率曲线</a></li><li><a href="m09-foreign-exchange.html"><span class="mnum">9</span> 外汇</a></li><li><a href="m10-equity.html"><span class="mnum">10</span> 股票</a></li><li><a href="m11-commodities.html"><span class="mnum">11</span> 大宗商品</a></li><li><a href="m12-credit-derivatives.html"><span class="mnum">12</span> 信用衍生品</a></li><li><a href="m13-options-volatility.html"><span class="mnum">13</span> 期权与波动率</a></li><li><a href="m14-od-tbc.html"><span class="mnum">14</span> OD（待定）</a></li><li><a href="m15-trading-market-making.html"><span class="mnum">15</span> 交易与做市</a></li><li><a href="m16-valuation-ipv.html"><span class="mnum">16</span> 估值与独立价格核验</a></li><li><a href="m17-market-risk.html"><span class="mnum">17</span> 市场风险</a></li><li><a href="m18-regulatory-capital-frtb.html"><span class="mnum">18</span> 监管资本与 FRTB</a></li><li><a href="m19-other-consumers.html"><span class="mnum">19</span> 市场数据的其他使用方</a></li><li><a href="m20-surveillance-conduct.html"><span class="mnum">20</span> 交易监控与行为合规</a></li><li><a href="m21-day-in-the-life.html"><span class="mnum">21</span> 市场数据平台的一天</a></li><li><a href="m22-data-quality-checks.html"><span class="mnum">22</span> 按资产类别的数据质量检查</a></li><li><a href="m23-capstone-cheat-sheets.html"><span class="mnum">23</span> 总结：速查表</a></li><li><a href="m24-fibo-primer.html"><span class="mnum">24</span> 面向市场数据工程师的 FIBO</a></li><li><a href="m25-attribute-dictionary-design.html"><span class="mnum">25</span> 设计扁平化的工具属性字典</a></li><li><a href="m26-fixed-income-dictionary.html"><span class="mnum">26</span> 固定收益属性字典</a></li><li><a href="m27-fixed-income-tier2-tier3.html"><span class="mnum">27</span> 固定收益：第 2 层与第 3 层属性</a></li><li><a href="m28-rates-derivatives-dictionary.html"><span class="mnum">28</span> 利率衍生品属性字典</a></li><li><a href="m29-rates-derivatives-tier2-tier3.html"><span class="mnum">29</span> 利率衍生品：第 2 层与第 3 层属性</a></li><li><a href="m30-fx-dictionary.html"><span class="mnum">30</span> 外汇属性字典</a></li><li><a href="m31-fx-tier2-tier3.html"><span class="mnum">31</span> 外汇：第 2 层与第 3 层属性</a></li><li><a href="m32-equity-dictionary.html"><span class="mnum">32</span> 股票属性字典</a></li><li><a href="m33-equity-tier2-tier3.html"><span class="mnum">33</span> 股票：第 2 层与第 3 层属性</a></li><li><a href="m34-credit-derivatives-dictionary.html"><span class="mnum">34</span> 信用衍生品属性字典</a></li><li><a href="m35-credit-derivatives-tier2-tier3.html"><span class="mnum">35</span> 信用衍生品：第 2 层与第 3 层属性</a></li><li><a href="m36-commodities-dictionary.html"><span class="mnum">36</span> 大宗商品属性字典</a></li><li><a href="m37-commodities-tier2-tier3.html"><span class="mnum">37</span> 大宗商品：第 2 层与第 3 层属性</a></li></ol>
+</aside>
+<main id="content">
+<article class="module"><p class="kicker">第一部分：基础 &middot; 模块 1</p><h1>金融市场如何运作</h1><p class="meta only-full"><span>预计阅读时间：19 分钟</span> <span>&middot; 6,829 字</span></p><p class="meta only-summary"><span>预计阅读时间：2 分钟</span></p><section class="brief only-summary" aria-label="内容提要"><h2 class="brief-h">内容提要</h2><p>金融市场把储蓄者与借款人联系起来，并把风险转移给愿意承担的人。证券在一级市场创设，此后在二级市场交易：要么在交易所（公开的订单簿和官方结算价），要么在场外（分散的交易商报价，银行必须自己判断该信任哪个来源）。</p>
+<p>经纪商以代理人身份行事；做市商以本人身份交易，持有库存，以买卖价差作为承担风险的报酬。中央对手方站在买卖双方之间，用初始保证金和变动保证金保护自己，两者都由每日价格驱动。流动性有多个维度（价差、深度、即时性、弹性、价格冲击），流动性差的工具产生的价格可靠性也较低。</p><h3>要点总结</h3><ul><li>市场把储蓄者与借款人联系起来，并把风险转移给愿意承担的人；双方达成的价格就是市场数据平台收集的对象。</li><li>一级市场创设证券（发行人获得现金）；二级市场在此后交易证券。市场数据平台收集的价格大多是二级市场价格。</li><li>交易所提供公开、标准化的价格和官方结算价。场外市场分散，银行必须决定信任哪个来源。</li><li>经纪商以代理人身份行事，不承担价格风险。做市商以本人身份交易，持有库存，以买卖价差作为承担风险和提供即时性的报酬。</li><li>中央对手方站在交易双方之间（更替），用初始保证金和变动保证金保护自己，两者都依赖每日市场数据。</li><li>流动性有多个维度（价差、深度、即时性、弹性、价格冲击），并随时间变化。流动性差的工具产生的价格可靠性较低。</li></ul><p><button type="button" class="linkbtn" data-view="full">阅读本章全文 &rarr;</button></p></section><div class="full only-full">
+
+<p class="lead">要检查一个价格，首先得知道价格从哪里来。本模块讲解谁在交易、在哪里交易、一笔交易如何从握手成交走到结算，以及为什么同一只债券今天有一个紧密可靠的价格，明天却几乎没有价格。</p>
+
+<div class="callout"><span class="callout-title">如何阅读本模块</span>
+<p>每个模块都遵循同样的结构：先讲直觉，再给出正式定义，然后是算例，最后说明它对市场数据平台意味着什么。市场数据平台是银行中负责收集供应商价格、检查价格、处理异常，并向下游系统发布“黄金”价格的系统。你会在下面这种紫色“市场数据视角”提示框中看到这一角度，每个模块结尾也有固定的专栏。</p></div>
+
+<h2 id="why-markets"><span class="secno">1.1</span> 金融市场为何存在</h2>
+<p>金融市场把有钱的人和需要钱的人联系起来，也把承担风险的人和愿意承担风险的人联系起来。这就是全部的核心思想，其余都是关于这些联系如何建立的细节。</p>
+<ul>
+<li><strong>融资。</strong>澳大利亚联邦政府、州政府、银行或企业今天需要现金，并承诺日后偿还；养老金基金（superannuation fund）今天有现金，希望获得回报。债券把双方连接起来。</li>
+<li><strong>风险转移。</strong>一家进口以美元（USD）计价商品的公司，面临澳元（AUD）贬值的风险。银行可以通过远期或期权替它承担这一风险，并收取一定价格。</li>
+<li><strong>价格发现。</strong>当众多买方和卖方相遇，他们达成的价格汇总了所有人的信息。市场数据平台收集的正是这些价格。</li>
+<li><strong>流动性。</strong>市场让投资者可以改变主意。一只明天就能卖出的债券，比一只必须持有十年的债券对你更有价值。</li>
+</ul>
+
+<h2 id="primary-secondary"><span class="secno">1.2</span> 一级市场与二级市场</h2>
+<p><a class="gl" href="glossary.html#primary-market" title="证券首次创设和出售、由发行人获得募集资金的市场（招标、银团发行、首次公开发行）。">一级市场</a>是证券首次创设和出售的地方，发行人获得现金。<a class="gl" href="glossary.html#secondary-market" title="已发行证券在投资者之间交易的市场，发行人不是交易方。">二级市场</a>是该证券此后在投资者之间买卖的地方，发行人不参与，也得不到任何资金。</p>
+<table>
+<caption>澳大利亚一级市场示例</caption>
+<thead><tr><th>发行人</th><th>发行方式</th><th>谁来购买</th></tr></thead>
+<tbody>
+<tr><td>澳大利亚联邦政府</td><td><a class="gl" href="glossary.html#aofm" title="负责发行和管理联邦政府债务的澳大利亚政府机构：国债、通胀指数债券和短期国库券。">澳大利亚金融管理办公室（AOFM）</a>主要通过竞争性招标发行国债（Treasury Bonds），新券有时通过银团发行（由一组银行建立订单簿）。</td><td>银行、基金管理人、外国央行、养老金基金</td></tr>
+<tr><td>州政府</td><td>各州的中央融资机构（例如新南威尔士州财政公司 TCorp、维多利亚州财政公司 TCV、昆士兰州财政公司 QTC）发行“半政府”债券，通常通过银团或交易商团发行。</td><td>大致相同的投资者群体，加上银行的流动性组合</td></tr>
+<tr><td>银行</td><td>银团发行的优先级债券、担保债券、次级债；每天发行的短期票据（银行票据和可转让存单）。</td><td>基金管理人、其他银行、企业财务主管</td></tr>
+<tr><td>企业</td><td>在澳大利亚证券交易所（ASX）首次公开发行（IPO）股票；通过银团发行公司债。</td><td>机构投资者和散户投资者</td></tr>
+</tbody></table>
+<p>一次招标或簿记建档在某一天产生一个出清价格或收益率。此后由二级市场接手，证券价格每天都在变化。市场数据平台主要关注二级市场价格，但一级市场也很重要：新债券没有价格历史，它的第一个价格往往来自发行条款。</p>
+
+<h2 id="exchange-otc"><span class="secno">1.3</span> 交易所交易与场外交易</h2>
+<p>交易有两种基本方式。</p>
+<p>在<a class="gl" href="glossary.html#exchange" title="受监管的交易场所，标准化合约按公开规则交易，通常通过中央限价订单簿撮合，每天有官方结算价或收盘价。">交易所</a>，标准化合约在一个规则公开的集中场所交易。买方和卖方把订单提交到<a class="gl" href="glossary.html#clob" title="交易所中按价格列出的全部挂单，按价格优先、时间优先撮合。">中央限价订单簿</a>，任何有权限的人都能看到最优买价、最优卖价和最新成交价。例如股票和交易所交易基金在 ASX 交易，澳大利亚利率和股指期货在 ASX 24 交易，美国有 CME Group，伦敦有 ICE Futures Europe。</p>
+<p><a class="gl" href="glossary.html#otc" title="双方（通常是客户与交易商）直接达成而非在交易所进行的交易。条款可定制，价格分散。">场外交易（OTC）</a>指双方直接达成交易，通常一方是交易商银行，条款可以量身定制。大多数债券、几乎所有互换、大部分外汇（FX）和大部分信用衍生品都在场外交易。场外交易有多种渠道：</p>
+<ul>
+<li><strong>电话（voice）</strong>：客户致电银行的销售人员，或银行致电交易商间经纪商。</li>
+<li><strong>询价（<a class="gl" href="glossary.html#rfq" title="客户同时向多家交易商询价，并与最优报价方成交的交易方式。">RFQ</a>）平台</strong>：客户在 Bloomberg、Tradeweb 或 Yieldbroker（澳大利亚政府债券广泛使用）等平台上同时向多家交易商询价，选择最优报价成交。</li>
+<li><strong>交易商流式报价与单一交易商平台</strong>：银行持续推送可成交价格，在外汇市场很常见。</li>
+<li><strong>交易商间场所</strong>：交易商之间通过 TP ICAP、BGC 等经纪商以电话或电子方式交易。</li>
+</ul>
+<table>
+<caption>这种差别对市场数据意味着什么</caption>
+<thead><tr><th></th><th>交易所交易</th><th>场外交易</th></tr></thead>
+<tbody>
+<tr><td>价格可见度</td><td>公开的订单簿、成交记录，每天有官方结算价</td><td>价格分散在不同交易商和平台；许多只是参考报价，不可成交</td></tr>
+<tr><td>合约条款</td><td>标准化，由交易所公布</td><td>协商确定，记录在交易确认书中</td></tr>
+<tr><td>交易对手风险</td><td>清算所居中</td><td>双边风险，除非交易在清算所清算</td></tr>
+<tr><td>日终价格</td><td>交易所结算价具有权威性</td><td>银行必须决定信任哪个来源：这正是平台的核心工作</td></tr>
+</tbody></table>
+<div class="callout dp"><span class="callout-title">市场数据视角</span><p>对交易所交易工具来说，难点在于标识符映射和时点（采用哪个结算价、哪个交易时段）。对场外工具来说，难点在于“真相”：没有唯一的官方价格，市场数据平台必须比较多个来源，判断哪些报价是真实的，并记录选择的理由。</p></div>
+
+<h2 id="buy-sell-side"><span class="secno">1.4</span> 买方与卖方</h2>
+<p><a class="gl" href="glossary.html#sell-side" title="提供市场准入、价格和流动性的机构，主要是银行交易商和经纪商。">卖方</a>提供市场准入、价格和流动性，主要是投资银行和商业银行的市场业务部门，通常称为交易商。<a class="gl" href="glossary.html#buy-side" title="使用市场进行投资和对冲的机构：养老金基金、基金管理人、保险公司、对冲基金、企业、央行。">买方</a>利用这些服务进行投资或对冲。</p>
+<ul>
+<li><strong>买方：</strong>养老金基金、基金管理人、保险公司、对冲基金、央行和主权财富基金、为业务做对冲的企业财务部门，以及管理债务的政府。</li>
+<li><strong>卖方：</strong>澳大利亚各大银行的机构银行与市场业务、全球投资银行，以及连接交易商之间的交易商间经纪商。</li>
+</ul>
+<p>银行的市场业务属于卖方。负责管理银行自身资产负债表的银行账簿资金部（treasury）的行为则更像买方投资者。两者都使用市场数据平台。</p>
+
+<h2 id="brokers-market-makers"><span class="secno">1.5</span> 经纪商与做市商</h2>
+<p>这一区别很重要，因为它决定了谁承担风险，也就决定了谁每天都需要准确的价格。</p>
+<p><a class="gl" href="glossary.html#broker" title="为客户安排交易并收取费用或佣金、但不取得证券所有权的代理人，因此不承担持仓价格风险。">经纪商</a>以代理人身份行事。它为客户寻找交易对手，收取佣金或费用，任何时候都不持有证券，因此不承担持仓带来的价格风险。在 ASX 执行客户订单的股票经纪商，或撮合两家银行互换交易的交易商间经纪商，都是例子。</p>
+<p><a class="gl" href="glossary.html#market-maker" title="报出买卖价格并以本人身份交易的机构，持有库存，以买卖价差作为承担风险的回报。">做市商</a>（或交易商）以本人身份交易。它从客户手中买入证券记入自己的账簿，之后再卖出，希望赚取<a class="gl" href="glossary.html#bid-ask-spread" title="交易商愿意买入的价格（买价）与卖出的价格（卖价）之差，衡量交易成本和流动性。">买卖价差</a>。持仓期间它承担<a class="gl" href="glossary.html#principal-risk" title="机构为自身账户交易并持有头寸（而非作为代理人）时承担的亏损风险。">自营风险</a>：如果价格朝不利方向变动，它就会亏损。</p>
+<div class="example"><h4>做市商在一只债券上的一天</h4>
+<p>一家交易商对一只州政府债券报出买入收益率 4.62%、卖出收益率 4.58%。收益率上升时价格下跌（见模块 3）。这只债券每 1 个基点收益率约值每 100 面值 0.054，所以 4 个基点的价差在价格上约为 0.22：买价 99.40，卖价 99.62。</p>
+<ol class="steps">
+<li>一家养老金基金按买价 99.40 向交易商卖出面值 2000 万澳元。交易商支付 19,880,000 澳元（忽略应计利息），现在持有 2000 万澳元的<strong><a class="gl" href="glossary.html#inventory" title="做市商因客户交易而持有、尚未卖出或对冲的头寸。">库存</a></strong>。</li>
+<li>如果一小时后一家保险公司按卖价 99.62 买入同样的 2000 万澳元，交易商收到 19,924,000 澳元。</li>
+<li>毛利 = 19,924,000 &minus; 19,880,000 = <strong>44,000 澳元</strong>：即 2000 万澳元上每 100 面值 0.22 的全部价差。</li>
+<li>现在假设在保险公司出现之前，市场收益率上升了 5 个基点（bp，即百分之一的百分之一）。整个价格水平下跌约 5 &times; 0.054 = 0.27，新的卖价为 99.35。即使按卖价卖出，也亏损 (99.40 &minus; 99.35) / 100 &times; 2000 万澳元 = <strong>10,000 澳元</strong>。如果交易商必须迅速按新的买价（99.13）卖给另一家交易商，亏损为 0.27 / 100 &times; 2000 万澳元 = <strong>54,000 澳元</strong>。</li>
+</ol>
+<p>价差是承担这种风险、随时提供报价的报酬。交易商通常用债券期货或互换对冲，而对冲头寸每天都用市场数据重新估值。</p></div>
+<p>做市商提供<strong><a class="gl" href="glossary.html#liquidity" title="能否以接近当前中间价的价格、在不明显推动价格的情况下迅速成交可观数量。用价差、深度、即时性、弹性和价格冲击衡量。">流动性</a></strong>：让客户可以立即成交，而不必等待自然的对手方。交易所和监管机构常常把这一点制度化：</p>
+<ul>
+<li><strong>义务。</strong>交易所设有做市商计划（ASX 对期权、交易所交易基金和部分期货设有此类计划），参与者承诺在一定比例的交易时间内，以不超过规定价差、不低于规定数量持续报价。AOFM 和州融资机构依靠一组交易商支持政府债券的一级发行和二级市场流动性。</li>
+<li><strong>豁免。</strong>做市需要卖空和持有库存，因此规则往往为其开辟例外。例如：卖空规则中对做市商的豁免；美国沃尔克规则（Volcker Rule）禁止银行自营交易，但允许为合理预期的客户需求持有库存的做市豁免；以及对报价的费用减免或返还。</li>
+</ul>
+<div class="bq"><p class="bq-q">如果交易商只是撮合买方和卖方，为什么它不是经纪商？</p><p>因为买方和卖方很少同时出现。交易商先买入、持有债券、之后再卖出，中间这段时间风险归它所有；经纪商则从不拥有风险。这就是交易商每晚都要对库存盯市的原因，也是银行要遵守市场风险资本规则（模块 18）而纯代理经纪商大多不受约束的原因。</p></div>
+
+<h2 id="banks-vs-quant"><span class="secno">1.6</span> 银行与自营交易公司</h2>
+<p>一种新型做市商已经占据了交易所市场的很大份额：<a class="gl" href="glossary.html#prop-trading-firm" title="只用自有资本交易的非银行机构，通常在交易所市场担任电子化做市商（例如 Optiver、IMC、Jane Street、Citadel Securities）。">自营交易公司</a>，例如 Optiver、IMC、Jane Street 和 Citadel Securities。Optiver 和 IMC 在悉尼都有大型办公室，是 ASX 股票期权和期货的主要流动性提供者。</p>
+<table>
+<thead><tr><th></th><th>银行交易商</th><th>自营交易公司</th></tr></thead>
+<tbody>
+<tr><td>资本</td><td>银行资产负债表，部分由存款提供资金；受严格监管（在澳大利亚由 APRA 监管）</td><td>合伙人和公司自有资本；作为市场参与者而非银行受监管</td></tr>
+<tr><td>客户</td><td>企业、机构、政府；基于客户关系的场外业务</td><td>通常没有客户：匿名与市场交易</td></tr>
+<tr><td>交易场所</td><td>场外债券、互换、外汇、信用、结构性产品，并在交易所对冲</td><td>主要是交易所和电子化市场：期权、期货、ETF、现货股票，并日益涉足电子化债券和外汇</td></tr>
+<tr><td>持有期</td><td>数天到数年；头寸可能规模大、流动性差</td><td>数秒到数天；库存相对成交量很小</td></tr>
+<tr><td>优势</td><td>客户流量、资产负债表、承接风险和设计产品的能力</td><td>速度、定价模型、低成本、极高的成交量</td></tr>
+<tr><td>市场数据</td><td>日终黄金价格对估值、风险和资本很重要；交易需要日内数据</td><td>超低延迟的直连行情；日终数据只是副产品</td></tr>
+</tbody></table>
+<p>对市场数据平台而言，关键在于银行持有的头寸往往不常交易。银行的日终估值必须经得起审计师和监管机构的检验，这与在微秒级别作出反应是完全不同的问题。</p>
+
+<h2 id="trade-lifecycle"><span class="secno">1.7</span> 一笔交易的生命周期</h2>
+<p>一笔交易在成交之后要经过许多系统，几乎每一步都需要市场数据。</p>
+<figure class="figure">
+<svg viewBox="0 0 760 270" role="img" aria-label="从报价到到期的交易生命周期，以及需要市场数据的环节">
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<g class="lbl">
+<rect class="box-a" x="10" y="30" width="105" height="56" rx="8"/><text x="62" y="54" text-anchor="middle" class="lbl-b">交易前</text><text x="62" y="72" text-anchor="middle" class="lbl-s">报价 / 询价</text>
+<rect class="box-a" x="135" y="30" width="105" height="56" rx="8"/><text x="187" y="54" text-anchor="middle" class="lbl-b">执行</text><text x="187" y="72" text-anchor="middle" class="lbl-s">价格达成</text>
+<rect class="box" x="260" y="30" width="105" height="56" rx="8"/><text x="312" y="54" text-anchor="middle" class="lbl-b">录入</text><text x="312" y="72" text-anchor="middle" class="lbl-s">录入交易系统</text>
+<rect class="box" x="385" y="30" width="105" height="56" rx="8"/><text x="437" y="54" text-anchor="middle" class="lbl-b">确认</text><text x="437" y="72" text-anchor="middle" class="lbl-s">条款核对</text>
+<rect class="box" x="510" y="30" width="105" height="56" rx="8"/><text x="562" y="54" text-anchor="middle" class="lbl-b">清算</text><text x="562" y="72" text-anchor="middle" class="lbl-s">CCP 更替</text>
+<rect class="box" x="635" y="30" width="115" height="56" rx="8"/><text x="692" y="54" text-anchor="middle" class="lbl-b">结算</text><text x="692" y="72" text-anchor="middle" class="lbl-s">券款交收</text>
+<path class="arrow" d="M115 58 H133" marker-end="url(#ah1)"/><path class="arrow" d="M240 58 H258" marker-end="url(#ah1)"/><path class="arrow" d="M365 58 H383" marker-end="url(#ah1)"/><path class="arrow" d="M490 58 H508" marker-end="url(#ah1)"/><path class="arrow" d="M615 58 H633" marker-end="url(#ah1)"/>
+<rect class="box-v" x="135" y="150" width="490" height="56" rx="8"/><text x="380" y="173" text-anchor="middle" class="lbl-b">到期前每天：重估、风险、保证金、损益、资本</text><text x="380" y="192" text-anchor="middle" class="lbl-s">需要日终黄金价格、曲线和曲面</text>
+<path class="arrow dash" d="M312 86 V148" marker-end="url(#ah1)"/><path class="arrow dash" d="M562 86 V148" marker-end="url(#ah1)"/>
+<rect class="box-w" x="10" y="150" width="105" height="56" rx="8"/><text x="62" y="173" text-anchor="middle" class="lbl-b">市场数据</text><text x="62" y="192" text-anchor="middle" class="lbl-s">实时价格</text>
+<path class="arrow" d="M62 148 V88" marker-end="url(#ah1)"/>
+<rect class="box" x="645" y="150" width="105" height="56" rx="8"/><text x="697" y="173" text-anchor="middle" class="lbl-b">生命周期事件</text><text x="697" y="192" text-anchor="middle" class="lbl-s">重置、付息</text>
+<path class="arrow" d="M625 178 H643" marker-end="url(#ah1)"/>
+<text x="380" y="240" text-anchor="middle" class="lbl-s muted">利率重置（例如浮动票息按 BBSW 定盘）同样需要市场数据：当天的定盘利率。</text>
+</g></svg>
+<figcaption>交易生命周期。开始时使用实时市场数据，此后在交易存续期内每晚使用。</figcaption></figure>
+<ol>
+<li><strong>交易前。</strong>交易员根据实时价格和曲线报价。</li>
+<li><strong>执行。</strong>双方就价格达成一致。成交价本身就是市场数据（一个“真实价格观测值”，这对模块 18 的资本规则很重要）。</li>
+<li><strong>录入。</strong>交易录入交易与风险管理系统。银行通常使用供应商的交易、风险和处理平台（Murex、Calypso 和 FIS 的产品是常见例子）。</li>
+<li><strong>确认。</strong>双方以书面形式确认经济条款。场外衍生品的法律框架是<a class="gl" href="glossary.html#isda-master" title="由国际掉期与衍生工具协会（ISDA）发布、规范双方之间场外衍生品交易的标准法律合同。">ISDA 主协议</a>。</li>
+<li><strong>清算。</strong>符合条件的交易提交给中央对手方（见下一节）。</li>
+<li><strong>结算。</strong>在约定的结算日交收现金和证券（见模块 2）。</li>
+<li><strong>交易存续期。</strong>到期前每晚都要对头寸重新估值、计量风险、计算保证金和资本，这些都使用平台的黄金价格。</li>
+</ol>
+<p>银行把这些工作分给<a class="gl" href="glossary.html#front-office" title="前台：承担风险、服务客户的交易员和销售。中台：独立于交易员的风险、产品控制和估值控制。后台：交易确认、结算与运营。">前台</a>（交易员和销售）、中台（风险、产品控制、估值控制）和后台（运营与结算）。市场数据平台通常隶属于中台或为中台服务，因为它的输出必须独立于被估值头寸所属的交易员。</p>
+
+<h2 id="ccp"><span class="secno">1.8</span> 清算所、抵押品与保证金</h2>
+<p>如果交易对手在交易完成前破产，你可能会损失这笔交易的价值，这就是<a class="gl" href="glossary.html#counterparty-risk" title="交易对手在交易现金流结清前违约的风险。">交易对手信用风险</a>。2008 年危机（例如雷曼兄弟倒闭）表明，错综复杂的双边场外交易网络会把一次违约扩散到整个系统。</p>
+<p><a class="gl" href="glossary.html#ccp" title="成为每个卖方的买方、每个买方的卖方的清算所，以保证金和违约基金管理违约风险。例如 ASX Clear、LCH、CME Clearing。">中央对手方（CCP）</a>或清算所消除了大部分此类风险。双方达成交易后，CCP 用两笔交易取而代之：CCP 分别与每一方各做一笔。这一步称为<a class="gl" href="glossary.html#novation" title="用新合约替换原合约；在清算中，指用两笔与 CCP 的交易替换一笔双边交易。">更替</a>（novation）。此后每一方只面对 CCP。</p>
+<ul>
+<li>澳大利亚的 CCP：ASX Clear（股票和股票期权）和 ASX Clear (Futures)（期货和场外利率衍生品）。</li>
+<li>全球性的 CCP：LCH（其 SwapClear 服务清算了全球大部分利率互换，包括大量澳元互换）、CME Clearing、ICE Clear、Eurex Clearing。</li>
+<li>监管机构要求大型交易商之间的标准化场外利率衍生品进行强制清算。在澳大利亚，ASIC 的衍生品清算规则适用于澳元及其他主要货币的标准利率互换。</li>
+</ul>
+<p>CCP 用<a class="gl" href="glossary.html#collateral" title="为覆盖风险暴露而质押的现金或证券，风险暴露结束后返还。">抵押品</a>（即保证金）保护自己：</p>
+<ul>
+<li><strong><a class="gl" href="glossary.html#variation-margin" title="每天交换、用于结清头寸市值变化的抵押品，根据日终价格计算。">变动保证金（VM）</a></strong>结算当天的盈亏。如果你的头寸今天贬值 200 万澳元，你就向 CCP 支付 200 万澳元，CCP 再转给盈利方。VM 根据日终估值计算，因此直接取决于当天的价格。</li>
+<li><strong><a class="gl" href="glossary.html#initial-margin" title="预先缴纳、用于覆盖违约方头寸平仓期间潜在损失的抵押品，根据历史或压力价格变动确定。">初始保证金（IM）</a></strong>是预先缴纳的缓冲，用于覆盖 CCP 在平仓违约方头寸期间可能遭受的损失，通常按高置信水平下数天的不利价格变动来确定，基于历史价格变动计算。</li>
+</ul>
+<p>对于保持双边的交易，双方会签署 ISDA 主协议下的<a class="gl" href="glossary.html#csa" title="ISDA 主协议中规定双边衍生品抵押品交换规则的部分。">信用支持附件（CSA）</a>，约定如何交换抵押品。大型银行还必须就未清算衍生品交换初始保证金；在澳大利亚，这由 APRA 的审慎标准 CPS 226（非集中清算衍生品的保证金与风险缓释）规定。</p>
+<div class="example"><h4>期货头寸的变动保证金</h4>
+<p>一家银行持有 100 手 ASX 90 天银行票据期货多头。昨天的结算价为 95.70，今天为 95.74。每 0.01 的变动（一个最小变动价位）每手约值 24 澳元（准确数值随利率水平变化，见模块 7）。</p>
+<ol class="steps">
+<li>价格变动 = 95.74 &minus; 95.70 = 0.04，即 4 个最小变动价位。</li>
+<li>每手盈利 &asymp; 4 &times; 24 澳元 = 96 澳元。</li>
+<li>收到的变动保证金 &asymp; 100 &times; 96 澳元 = <strong>9,600 澳元</strong>。</li>
+</ol>
+<p>这里的价格来自交易所。对于在 LCH 清算的场外互换，CCP 用自己的曲线对互换估值；银行必须用自己的曲线复算这个数字来核对保证金追缴。银行曲线与 CCP 曲线的差异会表现为保证金争议或无法解释的损益。</p></div>
+
+<h2 id="liquidity"><span class="secno">1.9</span> 流动性的真正含义</h2>
+<p>“流动性好”这个词常被随意使用。从业者实际指的是几件不同的事情：</p>
+<table>
+<thead><tr><th>维度</th><th>回答的问题</th><th>如何衡量</th></tr></thead>
+<tbody>
+<tr><td>紧密度</td><td>买进再卖出一次要花多少成本？</td><td>买卖价差（例如 10 年期政府债券收益率差 0.5 个基点，公司债则为数个基点）</td></tr>
+<tr><td><a class="gl" href="glossary.html#depth" title="在最优买卖价附近可成交的数量。">深度</a></td><td>在最优价格附近能成交多少？</td><td>订单簿或交易商报价中每个价位可成交的数量</td></tr>
+<tr><td>即时性</td><td>多快能成交？</td><td>执行所需时间；愿意报价的交易商数量</td></tr>
+<tr><td>弹性</td><td>大额交易后价格多快恢复？</td><td>价差和深度恢复所需的时间</td></tr>
+<tr><td><a class="gl" href="glossary.html#price-impact" title="一笔交易把市场价格推向不利方向的幅度；平均成交价与交易前中间价之差。">价格冲击</a></td><td>我自己的交易会把价格推动多远？</td><td>平均成交价与交易前中间价之差</td></tr>
+</tbody></table>
+<div class="example"><h4>向订单簿卖出</h4>
+<p>某只债券的最优买单为：99.50 上 1000 万澳元、99.48 上 1500 万澳元、99.45 上 2500 万澳元。最优卖价为 99.52，因此中间价为 99.51。你需要立即卖出 3000 万澳元。</p>
+<table class="calc"><thead><tr><th>价位</th><th class="num">卖出数量</th><th class="num">价格</th><th class="num">数量 &times; 价格</th></tr></thead><tbody>
+<tr><td>1</td><td class="num">10m</td><td class="num">99.50</td><td class="num">995.00m</td></tr>
+<tr><td>2</td><td class="num">15m</td><td class="num">99.48</td><td class="num">1,492.20m</td></tr>
+<tr><td>3</td><td class="num">5m</td><td class="num">99.45</td><td class="num">497.25m</td></tr>
+<tr class="total"><td>合计</td><td class="num">30m</td><td class="num">99.4817</td><td class="num">2,984.45m</td></tr>
+</tbody></table>
+<ol class="steps">
+<li>平均价格 = 2,984.45 / 30 = 每 100 面值 99.4817。</li>
+<li>相对中间价的成本 = 99.51 &minus; 99.4817 = 每 100 面值 0.0283。</li>
+<li>折合金额：0.0283 / 100 &times; 30,000,000 澳元 = <strong>约 8,500 澳元</strong>。</li>
+</ol>
+<p>如果只卖 500 万澳元，成本只有每 100 面值 0.01（500 澳元）。流动性不是一个单一的数字：它取决于交易规模。</p></div>
+<p>流动性也会随时间变化。2020 年 3 月新冠疫情危机初期，即使是政府债券市场也有几天难以交易，RBA 购买债券以恢复市场运作。流动性枯竭时，报价变成参考报价，价差扩大，供应商可能继续发布前一天的价格。这恰恰是平台的检查最需要发挥作用的时候。</p>
+<div class="bq"><p class="bq-q">流动性为什么对数据平台很重要？</p><p>因为价格的可靠性取决于它。流动性好的工具，其价格背后有大量真实成交和可成交报价支持；流动性差的工具，其价格可能只是模型输出或陈旧的复制值。流动性决定公允价值层级（模块 16）、资本规则中的流动性期限和可建模性测试（模块 18），以及数据质量检查中设定的容差（模块 22）。</p></div>
+
+<h2 id="who-produces-prices"><span class="secno">1.10</span> 平台的价格从哪里来</h2>
+<p>综上所述，市场数据平台收到的价格主要来自以下几个地方：</p>
+<ul>
+<li><strong>交易所</strong>：官方结算价、收盘集合竞价价格、最新成交价。</li>
+<li><strong>交易商报价</strong>：银行给出的可成交或参考性买卖报价，通常由供应商汇总。</li>
+<li><strong>交易商间经纪商</strong>：交易商之间的报价和成交，以数据产品形式出售（对互换、外汇期权和信用违约互换很重要）。</li>
+<li><strong>交易报告</strong>：交易后透明度制度公布的成交，例如美国公司债的 TRACE。</li>
+<li><strong>受管理的基准</strong>：由管理人根据交易计算的利率，例如 ASX 计算的 BBSW 和 RBA 公布的现金利率（模块 7）。</li>
+<li><strong>评估价</strong>：供应商为不交易的工具给出的模型价格（模块 3 和模块 4）。</li>
+<li><strong>内部来源</strong>：银行交易员自己的估值标记，以及银行自己的成交。</li>
+</ul>
+<p>模块 4 会把这些整理成一个数据模型。</p>
+
+
+
+
+
+
+
+
+
+
+
+<section class="end end-takeaways"><h2 id="takeaways">要点总结</h2>
+<ul><li>市场把储蓄者与借款人联系起来，并把风险转移给愿意承担的人；双方达成的价格就是市场数据平台收集的对象。</li><li>一级市场创设证券（发行人获得现金）；二级市场在此后交易证券。市场数据平台收集的价格大多是二级市场价格。</li><li>交易所提供公开、标准化的价格和官方结算价。场外市场分散，银行必须决定信任哪个来源。</li><li>经纪商以代理人身份行事，不承担价格风险。做市商以本人身份交易，持有库存，以买卖价差作为承担风险和提供即时性的报酬。</li><li>中央对手方站在交易双方之间（更替），用初始保证金和变动保证金保护自己，两者都依赖每日市场数据。</li><li>流动性有多个维度（价差、深度、即时性、弹性、价格冲击），并随时间变化。流动性差的工具产生的价格可靠性较低。</li></ul>
+</section>
+<section class="end end-glossary"><h2 id="glossary-terms">本章术语</h2>
+<ul class="termlist"><li><a href="glossary.html#aofm">澳大利亚金融管理办公室（Australian Office of Financial Management, AOFM）</a></li><li><a href="glossary.html#apra">澳大利亚审慎监管局（APRA）</a></li><li><a href="glossary.html#asic">澳大利亚证券和投资委员会（ASIC）</a></li><li><a href="glossary.html#asx">澳大利亚证券交易所（Australian Securities Exchange, ASX）</a></li><li><a href="glossary.html#bp">基点（basis point, bp）</a></li><li><a href="glossary.html#bid-ask-spread">买卖价差（bid-ask spread）</a></li><li><a href="glossary.html#broker">经纪商（broker）</a></li><li><a href="glossary.html#buy-side">买方（buy side）</a></li><li><a href="glossary.html#ccp">中央对手方（central counterparty, CCP）</a></li><li><a href="glossary.html#clob">中央限价订单簿（central limit order book, CLOB）</a></li><li><a href="glossary.html#cme">CME 集团（CME、CBOT、NYMEX、COMEX）</a></li><li><a href="glossary.html#collateral">抵押品（collateral）</a></li><li><a href="glossary.html#counterparty-risk">交易对手信用风险（counterparty credit risk）</a></li><li><a href="glossary.html#csa">信用支持附件（Credit Support Annex, CSA）</a></li><li><a href="glossary.html#exchange">交易所（exchange）</a></li><li><a href="glossary.html#front-office">前台、中台与后台（front, middle and back office）</a></li><li><a href="glossary.html#initial-margin">初始保证金（initial margin, IM）</a></li><li><a href="glossary.html#ice">洲际交易所（Intercontinental Exchange, ICE）</a></li><li><a href="glossary.html#idb">交易商间经纪商（interdealer broker, IDB）</a></li><li><a href="glossary.html#inventory">库存（inventory）</a></li><li><a href="glossary.html#isda-master">ISDA 主协议（ISDA Master Agreement）</a></li><li><a href="glossary.html#lch">LCH</a></li><li><a href="glossary.html#liquidity">流动性（liquidity）</a></li><li><a href="glossary.html#market-data-platform">市场数据平台（market data platform）</a></li><li><a href="glossary.html#depth">市场深度（market depth）</a></li><li><a href="glossary.html#market-maker">做市商（market maker, dealer）</a></li><li><a href="glossary.html#novation">更替（novation）</a></li><li><a href="glossary.html#otc">场外交易（over-the-counter, OTC）</a></li><li><a href="glossary.html#price-impact">价格冲击（price impact）</a></li><li><a href="glossary.html#primary-market">一级市场（primary market）</a></li><li><a href="glossary.html#principal-risk">自营风险（principal risk）</a></li><li><a href="glossary.html#prop-trading-firm">自营交易公司（proprietary trading firm）</a></li><li><a href="glossary.html#rfq">询价（request for quote, RFQ）</a></li><li><a href="glossary.html#rba">澳大利亚储备银行（Reserve Bank of Australia, RBA）</a></li><li><a href="glossary.html#secondary-market">二级市场（secondary market）</a></li><li><a href="glossary.html#sell-side">卖方（sell side）</a></li><li><a href="glossary.html#trading-system">交易与风险管理系统（trading and risk management system）</a></li><li><a href="glossary.html#variation-margin">变动保证金（variation margin, VM）</a></li></ul>
+</section>
+<section class="end end-quiz"><h2 id="quiz">自测题</h2>
+<ol class="quiz">
+<li><p>AOFM 的一次国债招标募集了 10 亿澳元。一周后，一家养老金基金把其中 5000 万澳元卖给一家银行。哪笔交易属于一级市场，哪笔属于二级市场？每笔交易中谁收到现金？</p><details><summary>显示答案</summary><div class="answer">招标属于一级市场：澳大利亚联邦政府（通过 AOFM）收到现金。养老金基金的出售属于二级市场：养老金基金从银行收到现金，政府什么也得不到。</div></details></li>
+<li><p>一家交易商以 99.20 买入 1000 万澳元债券，一小时后以 99.30 卖出。毛利是多少？这一小时内交易商承担了什么风险？</p><details><summary>显示答案</summary><div class="answer">(99.30 &minus; 99.20) / 100 &times; 10,000,000 澳元 = 10,000 澳元。这一小时内交易商承担了自营（市场）风险：如果收益率上升，价格下跌，交易商可能亏损。</div></details></li>
+<li><p>什么是更替（novation）？它为什么能降低交易对手风险？</p><details><summary>显示答案</summary><div class="answer">更替把 A 与 B 之间的一笔交易替换为两笔交易：A 与 CCP、CCP 与 B。每一方只对资本雄厚、持有全部成员保证金的 CCP 有风险暴露，而不是彼此之间。</div></details></li>
+<li><p>哪种保证金直接取决于当天的日终价格？为什么？</p><details><summary>显示答案</summary><div class="answer">变动保证金。它转移头寸当天的价值变化，因此要用今天的结算价或估值与昨天的相比来计算。</div></details></li>
+<li><p>请给出两个理由，说明为什么市场数据平台核实一只场外公司债的价格比核实一只 ASX 上市股票的价格更难。</p><details><summary>显示答案</summary><div class="answer">任意两条：没有集中的订单簿或官方收盘价；报价分散在不同交易商和平台；许多报价只是参考报价、不可成交；债券可能多天没有成交；供应商价格可能是评估（模型）价格而非成交价。</div></details></li>
+<li><p>最优买单为 100.10 上 500 万澳元、100.05 上 1000 万澳元，卖价为 100.14。你卖出 1200 万澳元。平均价格是多少？相对中间价的成本是多少？</p><details><summary>显示答案</summary><div class="answer">收入：5 &times; 100.10 + 7 &times; 100.05 = 500.50 + 700.35 = 1,200.85，除以 12 得 100.0708。中间价 = (100.10 + 100.14) / 2 = 100.12。成本 = 100.12 &minus; 100.0708 = 每 100 面值 0.0492，在 1200 万澳元上约为 5,900 澳元。</div></details></li>
+<li><p>Optiver 这样的自营交易公司与银行交易商相比，对日终市场数据的需求有何不同？</p><details><summary>显示答案</summary><div class="answer">自营交易公司在交易所市场中极快地周转少量库存，需要超低延迟的实时数据；日终数据主要用于自身会计。银行持有规模更大、期限更长、流动性更差的头寸，其日终估值驱动损益、风险、保证金和监管资本，并且必须经得起审计师和监管机构的检验。</div></details></li>
+</ol>
+</section>
+<section class="end end-dp"><h2 id="data-platform">对市场数据平台的意义</h2><div class="dp-box">
+<div class="dp-row"><div class="dp-k">工具参考数据（静态条款）</div><div class="dp-v">交易场所和市场标识码（MIC，ISO 10383）、工具是交易所交易还是场外交易、是否可清算及所属 CCP、交易时间和交易时段、结算周期。这些很少变化，属于参考数据。</div></div>
+<div class="dp-row"><div class="dp-k">市场数据（每日或日内变化）</div><div class="dp-v">按来源和快照时间采集的买价、卖价、成交、数量和交易所结算价。</div></div>
+<div class="dp-row"><div class="dp-k">衍生数据</div><div class="dp-v">中间价、价差、流动性评分（例如贡献报价的交易商数量或报价数量）、价格冲击估计。</div></div>
+<div class="dp-row"><div class="dp-k">自然键与粒度</div><div class="dp-v">工具 + 来源 + 快照（例如“ASX 结算价”或“悉尼下午 4:30 快照”）+ 营业日。同一工具可以有多个有效价格，粒度必须把它们区分开。</div></div>
+<div class="dp-row"><div class="dp-k">报价惯例与单位</div><div class="dp-v">取决于工具（每 100 面值价格、收益率、利差）；务必把报价类型和单位与数值一起存储。</div></div>
+<div class="dp-row"><div class="dp-k">适用的检查（及其单位）</div><div class="dp-v">买价 &le; 卖价；数量非负；价差处于该工具的正常范围（价差越宽，价格越不可靠）；官方结算时间之后交易所价格应已到位。</div></div>
+<div class="dp-row"><div class="dp-k">常见的供应商与内部错误</div><div class="dp-v">把参考报价当作可成交报价；采用休市或节假日市场的价格；无人成交时重复发布前一天的价格；买价与卖价颠倒。</div></div>
+<div class="dp-row"><div class="dp-k">谁依赖这些数据，出错会怎样</div><div class="dp-v">交易系统估值、与 CCP 的变动保证金核对、风险与资本。错误的结算价会导致错误的保证金追缴和无法解释的损益。</div></div>
+</div></section>
+<section class="end end-reading"><h2 id="reading">延伸阅读</h2>
+<ul class="reading">
+<li><a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" rel="noopener">RBA 讲解：债券与收益率曲线</a>——央行的简明入门（英文）</li>
+<li><a href="https://www.aofm.gov.au/securities/treasury-bonds" rel="noopener">AOFM：国债</a>——澳大利亚政府债券如何发行（英文）</li>
+<li><a href="https://www.asic.gov.au/regulatory-resources/markets/market-integrity-rules" rel="noopener">ASIC：市场诚信规则</a>——澳大利亚市场参与者的规则（英文）</li>
+<li><a href="https://www.apra.gov.au/standards/cps-230" rel="noopener">APRA 审慎标准（以 CPS 230 为例）</a>——可由此页进入 APRA 标准索引（英文）</li>
+<li><a href="https://www.isda.org/" rel="noopener">ISDA</a>——ISDA 主协议和衍生品定义的发布者（英文）</li>
+</ul>
+</section></div><nav class="prevnext" aria-label="Previous and next"><a class="prev" href="index.html"><small>上一章</small>概览与学习路线</a><a class="next" href="m02-interest-rate-basics.html"><small>下一章</small>模块 2: 利率基础</a></nav></article>
+</main>
+</div>
+<footer class="sitefoot">
+<p>市场数据教程. 所有数字均为示意，并非实时市场数据，也不构成任何建议。监管相关表述均注明日期。</p>
+</footer>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>
